@@ -1553,12 +1553,12 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
       <!-- ============ PERFIL ============ -->
       <section class="screen" id="scr-perfil" aria-label="Perfil">
         <div class="prof-head">
-          <div class="big-av">AG</div>
+          <div class="big-av" id="profAv">AG</div>
           <div>
-            <h2>Agustín García Hernández</h2>
-            <span class="muted small">Matrícula 160I0241 · ISC 7.º "B"</span><br />
+            <h2 id="profName">Agustín García Hernández</h2>
+            <span class="muted small" id="profMat">Matrícula 160I0241 · ISC 7.º "B"</span><br />
             <span class="role-pill" id="rolePill">Rol: Reportero</span>
-            <span class="vbadge" style="margin-top:5px">✓ Reportero verificado</span>
+            <span class="vbadge" id="profBadge" style="margin-top:5px">✓ Reportero verificado</span>
             <span class="goldpill" style="margin-top:5px">★ Nivel Plata · 340 pts</span>
           </div>
         </div>
@@ -1574,7 +1574,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <div class="card">
           <p class="small" style="margin:0 0 12px;line-height:1.55">Verificada como Reportero: tus precios se publican con tu sello de confianza.</p>
           <div style="display:grid;gap:8px;font-size:13.5px;line-height:1.5">
-            <div>✓ <b>Identidad confirmada</b> — matrícula 160I0241, verificada por el Administrador</div>
+            <div id="profIdent">✓ <b>Identidad confirmada</b> — matrícula 160I0241, verificada por el Administrador</div>
             <div>✓ <b>Afiliado a un punto de captura</b> — Báscula de San Manuel</div>
             <div>✓ <b>Historial confiable</b> — 98% de reportes sin corrección</div>
           </div>
@@ -2535,7 +2535,7 @@ function renderRoles(){
     var r=this.getAttribute("data-role");
     for(var j=0;j<b.length;j++) b[j].classList.toggle("on", b[j]===this);
     $("rolePill").textContent=ROLES[r].pill;
-    $("roleNote").textContent=ROLES[r].note+" (Vista previa del prototipo: tu rol real es Reportero.)";
+    $("roleNote").textContent=ROLES[r].note+" (Vista previa del prototipo: tu rol real es "+(window.sessionRole||"Reportero")+".)";
   });
   $("roleNote").textContent=ROLES["Reportero"].note;
 }
@@ -3514,6 +3514,11 @@ function openAdminLogin(){
   $("adminSuccess").classList.toggle("show",adminMode);
   $("adminVeil").classList.add("show"); $("adminModal").classList.add("show");
   if(!adminMode) setTimeout(function(){ $("adminUser").focus(); },60);
+  try {
+    var sesionReal = (typeof window.SIMA_SUPABASE !== "undefined" && window.SIMA_SUPABASE.modo === "real" && typeof simaUsuario !== "undefined" && simaUsuario);
+    if (sesionReal) { $("adminUser").value = simaUsuario.email; $("adminUser").readOnly = true; }
+    else { $("adminUser").readOnly = false; }
+  } catch (e) {}
 }
 function closeAdminLogin(){
   if(faceTimer){ clearInterval(faceTimer); faceTimer=null; }
@@ -3544,6 +3549,23 @@ $("adminForm").addEventListener("submit",function(e){
   if(!u||!p){ err.textContent="Escribe tu usuario y tu contraseña para continuar."; err.style.display="block"; return; }
   if(p.length<4){ err.textContent="La contraseña debe tener al menos 4 caracteres."; err.style.display="block"; return; }
   err.style.display="none";
+  /* En modo real la puerta sí revisa: sesión activa, correo de la sesión,
+     rol administrador en la base y contraseña revalidada en Supabase.
+     En modo demo se mantiene el comportamiento anterior. */
+  var esReal = (typeof window.SIMA_SUPABASE !== "undefined" && window.SIMA_SUPABASE.modo === "real" && typeof cliente !== "undefined" && cliente);
+  if (esReal) {
+    if (typeof simaUsuario === "undefined" || !simaUsuario) { err.textContent = "Inicia sesión con tu cuenta para entrar al modo administrador."; err.style.display = "block"; return; }
+    if (u.toLowerCase() !== String(simaUsuario.email).toLowerCase()) { err.textContent = "Usa el correo de tu sesión (" + simaUsuario.email + ")."; err.style.display = "block"; return; }
+    if (typeof simaRolDB !== "undefined" && simaRolDB && simaRolDB !== "administrador") { err.textContent = "Solo la cuenta administradora puede entrar. Tu rol es " + (window.sessionRole || "Reportero") + "."; err.style.display = "block"; return; }
+    cliente.auth.signInWithPassword({ email: simaUsuario.email, password: p }).then(function (res) {
+      if (res.error) { err.textContent = (res.error.message === "Invalid login credentials") ? "La contraseña no coincide." : "No se pudo verificar la contraseña. Revisa tu conexión."; err.style.display = "block"; return; }
+      err.style.display = "none";
+      $("adminForm").style.display = "none";
+      $("adminSuccess").classList.remove("show");
+      startFaceStep();
+    });
+    return;
+  }
   /* La contraseña sola no basta: sigue la verificación facial (simulada)
      y solo al confirmarla se activa el modo administrador. */
   $("adminForm").style.display="none";
@@ -4474,6 +4496,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
 
   /* ---------- Estado de la sesión real ---------- */
   var simaUsuario = null;          /* auth.users */
+  var simaRolDB = null;            /* rol crudo en public.usuarios */
   var simaPuntos = null;           /* usuarios.puntos_sima */
   var simaFotoArchivo = null;      /* File real de la foto */
   var simaCatalogos = { cultivos: [], puntos: [], refs: {} };
@@ -4694,6 +4717,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         if (q.data) {
           if (q.data.nombre) nombre = q.data.nombre;
           rol = rolTexto(q.data.rol);
+          simaRolDB = q.data.rol;
           simaPuntos = (q.data.puntos_sima == null) ? 0 : q.data.puntos_sima;
         }
       })
@@ -4702,6 +4726,22 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         try {
           window.sessionName = cap(String(nombre).split(" ")[0]);
           window.sessionRole = rol;
+        } catch (e) {}
+        /* Perfil real: nombre, iniciales, matrícula (con I mayúscula) y rol de la sesión */
+        try {
+          var mat = String(usuario.email.split("@")[0] || "").toUpperCase();
+          var ini = String(nombre).split(" ").filter(function (w) { return w; }).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase() || "SI";
+          var pn = document.getElementById("profName"); if (pn) pn.textContent = nombre;
+          var pa = document.getElementById("profAv"); if (pa) pa.textContent = ini;
+          var pm = document.getElementById("profMat"); if (pm) pm.textContent = "Matrícula " + mat + " · ISC 7.º \"B\"";
+          var pb = document.getElementById("profBadge"); if (pb) pb.textContent = "✓ Verificado";
+          var pi = document.getElementById("profIdent"); if (pi) pi.innerHTML = "✓ <b>Identidad confirmada</b> — matrícula " + mat + ", verificada por el Administrador";
+          if (typeof ROLES !== "undefined" && ROLES[rol]) {
+            var rp = document.getElementById("rolePill"); if (rp) rp.textContent = ROLES[rol].pill;
+            var rn = document.getElementById("roleNote"); if (rn) rn.textContent = ROLES[rol].note;
+          }
+          var chips = document.querySelectorAll("[data-role]");
+          for (var ci = 0; ci < chips.length; ci++) chips[ci].classList.toggle("on", chips[ci].getAttribute("data-role") === rol);
         } catch (e) {}
         insertarPuntosUI();
         actualizarPuntosUI();
