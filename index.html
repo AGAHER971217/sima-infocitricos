@@ -1088,6 +1088,8 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 /* VARIANTE A - FAB centrado exacto */
 .tabbar.normal .fab-wrap{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:31}
 .tabbar.normal button.fab{margin-top:0}
+/* Barra inferior uniforme: 4 botones + hueco central para el FAB (Mapa se entra desde "Ver mapa de demanda") */
+.tabbar.normal{grid-template-columns:1fr 1fr 76px 1fr 1fr}
 </style>
 </head>
 <body>
@@ -1695,9 +1697,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         </button>
         <span class="fab-lbl" aria-hidden="true">Reportar</span>
       </span>
-      <button data-go="mapa" id="tab-mapa">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Mapa
-      </button>
+      <span class="fab-gap" aria-hidden="true"></span>
       <button data-go="puntos" id="tab-puntos">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Puntos
       </button>
