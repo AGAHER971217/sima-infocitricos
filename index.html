@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Prototipo móvil de SIMA InfoCítricos · v1.9.1 OAuth</title>
+<title>SIMA InfoCítricos · v1.9.4</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1930,19 +1930,20 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
       <div id="adminFace" style="display:none">
         <div class="face-view" aria-hidden="true">
           <span class="face-corner tl"></span><span class="face-corner tr"></span><span class="face-corner bl"></span><span class="face-corner br"></span>
+          <video id="faceVideo" autoplay playsinline muted style="display:none;width:100%;height:100%;object-fit:cover"></video>
           <svg class="sil" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>
           <span class="face-scan" id="faceScan" style="display:none"></span>
         </div>
         <p class="face-status" id="faceStatus">Coloca tu rostro dentro del marco y toca «Iniciar verificación facial».</p>
         <div class="face-prog" role="progressbar" aria-label="Progreso de la verificación facial"><i id="faceProg"></i></div>
-        <p class="small muted" style="margin:11px 0 0;line-height:1.55"><b>Simulación del prototipo:</b> no se toma ninguna foto, no se enciende la cámara y no se guarda ni se envía ningún dato biométrico. En la app real, la verificación facial compararía tu rostro contra una plantilla <b>cifrada</b> y la imagen nunca saldría del proceso de verificación.</p>
+        <p class="small muted" id="faceNote" style="margin:11px 0 0;line-height:1.55"><b>Simulación del prototipo:</b> no se toma ninguna foto, no se enciende la cámara y no se guarda ni se envía ningún dato biométrico. En la app real, la verificación facial compararía tu rostro contra una plantilla <b>cifrada</b> y la imagen nunca saldría del proceso de verificación.</p>
         <button type="button" class="btn-primary" id="faceStartBtn" style="margin-top:16px">Iniciar verificación facial</button>
         <button type="button" class="am-cancel" id="faceCancelBtn">Cancelar</button>
       </div>
       <div class="admin-success" id="adminSuccess">
         <div class="big" style="width:64px;height:64px;margin:4px auto 12px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;color:var(--green)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m4.5 12.5 5 5 10-11"/></svg></div>
         <h3 style="margin:0 0 6px">Modo administrador activado</h3>
-        <p class="small muted" style="margin:0;line-height:1.55">Identidad confirmada con la verificación facial (simulada). Tu vista cambió al rol <b style="color:var(--ink)">Administrador</b> y la barra inferior ahora es: <b style="color:var(--ink)">Inicio · Precios · Reporte de mapa · Exportar datos · Administrar perfiles</b>. En «Reporte de mapa» verás el dinero exacto por centro de acopio, las coordenadas por fecha y hora y las tendencias comerciales precisas. Vista de demostración del prototipo, sin conexión a un servidor.</p>
+        <p class="small muted" id="adminSuccessNote" style="margin:0;line-height:1.55">Identidad confirmada con la verificación facial (simulada). Tu vista cambió al rol <b style="color:var(--ink)">Administrador</b> y la barra inferior ahora es: <b style="color:var(--ink)">Inicio · Precios · Reporte de mapa · Exportar datos · Administrar perfiles</b>. En «Reporte de mapa» verás el dinero exacto por centro de acopio, las coordenadas por fecha y hora y las tendencias comerciales precisas. Vista de demostración del prototipo, sin conexión a un servidor.</p>
         <button type="button" class="btn-primary" id="adminPanelBtn" style="margin-top:16px">Ver mapa de dinero</button>
         <button type="button" class="btn-ghost" id="adminExitBtn">Salir del modo administrador</button>
         <button type="button" class="am-cancel" id="adminCloseBtn">Cerrar</button>
@@ -3522,6 +3523,7 @@ function openAdminLogin(){
 }
 function closeAdminLogin(){
   if(faceTimer){ clearInterval(faceTimer); faceTimer=null; }
+  faceStopCamara();
   $("adminVeil").classList.remove("show"); $("adminModal").classList.remove("show");
   $("adminPass").value="";
 }
@@ -3572,40 +3574,196 @@ $("adminForm").addEventListener("submit",function(e){
   $("adminSuccess").classList.remove("show");
   startFaceStep();
 });
-/* ---------- Verificación facial (SIMULADA) ----------
-   No se usa la cámara ni se captura imagen alguna: es la demostración
-   del paso que en la app real compararía el rostro contra una plantilla
-   cifrada. Sin este paso aprobado no hay privilegios. */
+/* ---------- Verificación facial ----------
+   Modo real (sesión con Supabase): cámara de verdad con face-api.js.
+   La primera vez se registra el rostro (plantilla de 128 números guardada
+   SOLO en este teléfono, localStorage); después se compara contra ella.
+   La foto nunca se guarda ni se envía. Sin cámara, sin rostro o sin
+   coincidencia NO se entra: no hay pase silencioso.
+   Modo demo (sin sesión real): se mantiene la simulación anterior. */
+var faceStream=null, faceTimer2=null, faceModelsOk=false, faceModoReal=false, faceLibPromise=null;
+var FACE_LIB="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js";
+var FACE_WEIGHTS="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights";
+var FACE_TPL_KEY="simaFaceTemplate";
+var FACE_UMBRAL=0.6;
+function faceEsReal(){
+  try { return (typeof window.SIMA_SUPABASE !== "undefined" && window.SIMA_SUPABASE.modo === "real" && typeof simaUsuario !== "undefined" && simaUsuario); }
+  catch (e) { return false; }
+}
+function faceCerrarCamara(){
+  if (faceStream) { try { faceStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} faceStream = null; }
+  var v=$("faceVideo"); if (v) { try { v.pause(); } catch (e) {} v.srcObject=null; v.style.display="none"; }
+  var sil=document.querySelector("#adminFace .face-view .sil"); if (sil) sil.style.display="";
+}
+function faceStopCamara(){
+  faceCerrarCamara();
+  if (faceTimer2) { clearInterval(faceTimer2); faceTimer2=null; }
+  $("faceProg").style.width="0%";
+  $("faceScan").style.display="none";
+}
 function startFaceStep(){
+  faceStopCamara();
+  faceModoReal=false;
   $("adminFace").style.display="block";
   $("faceStatus").textContent="Coloca tu rostro dentro del marco y toca «Iniciar verificación facial».";
   $("faceProg").style.width="0%";
   $("faceScan").style.display="none";
-  var b=$("faceStartBtn"); b.disabled=false; b.textContent="Iniciar verificación facial";
+  var b=$("faceStartBtn"); b.disabled=false;
+  var nota=$("faceNote");
+  if (faceEsReal()) {
+    var tpl=null; try { tpl=localStorage.getItem(FACE_TPL_KEY); } catch (e) {}
+    if (tpl) {
+      b.textContent="Iniciar verificación facial";
+      if (nota) nota.innerHTML="<b>Verificación real con cámara:</b> se enciende la cámara y tu rostro se compara con la plantilla guardada en este teléfono. La imagen nunca sale del teléfono ni se guarda.";
+    } else {
+      $("faceStatus").textContent="Primera vez: registra tu rostro para poder verificarte después.";
+      b.textContent="Registrar mi rostro";
+      if (nota) nota.innerHTML="<b>Primer registro:</b> se enciende la cámara y se guarda una plantilla de tu rostro solo en este teléfono. La foto no se guarda ni se envía.";
+    }
+  } else {
+    b.textContent="Iniciar verificación facial";
+    if (nota) nota.innerHTML="<b>Simulación del prototipo:</b> no se toma ninguna foto, no se enciende la cámara y no se guarda ni se envía ningún dato biométrico. En la app real, la verificación facial compararía tu rostro contra una plantilla <b>cifrada</b> y la imagen nunca saldría del proceso de verificación.";
+  }
+}
+function faceCargarLib(){
+  if (window.faceapi) return Promise.resolve();
+  if (faceLibPromise) return faceLibPromise;
+  faceLibPromise=new Promise(function (res, rej) {
+    var sc=document.createElement("script");
+    sc.src=FACE_LIB;
+    sc.onload=function(){ res(); };
+    sc.onerror=function(){ faceLibPromise=null; rej(new Error("lib")); };
+    document.head.appendChild(sc);
+  });
+  return faceLibPromise;
+}
+function faceCargarModelos(){
+  if (faceModelsOk) return Promise.resolve();
+  return Promise.all([
+    faceapi.nets.tinyFaceDetector.loadFromUri(FACE_WEIGHTS),
+    faceapi.nets.faceLandmark68Net.loadFromUri(FACE_WEIGHTS),
+    faceapi.nets.faceRecognitionNet.loadFromUri(FACE_WEIGHTS)
+  ]).then(function(){ faceModelsOk=true; });
+}
+function faceAbrirCamara(){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject(new Error("nocam"));
+  return navigator.mediaDevices.getUserMedia({ video:{ facingMode:"user", width:{ ideal:640 }, height:{ ideal:480 } }, audio:false })
+    .then(function (stream) {
+      faceStream=stream;
+      var v=$("faceVideo");
+      v.srcObject=stream;
+      v.style.display="block";
+      var sil=document.querySelector("#adminFace .face-view .sil"); if (sil) sil.style.display="none";
+      return v.play();
+    });
+}
+function faceOk(enrolado){
+  if (faceTimer2) { clearInterval(faceTimer2); faceTimer2=null; }
+  faceModoReal=true;
+  faceCerrarCamara();
+  $("faceScan").style.display="none";
+  $("faceProg").style.width="100%";
+  $("faceStatus").textContent=enrolado ? "✓ Rostro registrado en este teléfono" : "✓ Rostro verificado";
+  setTimeout(enterAdminMode,600);
+}
+function faceError(msg, reenrolar){
+  if (faceTimer2) { clearInterval(faceTimer2); faceTimer2=null; }
+  faceCerrarCamara();
+  $("faceScan").style.display="none";
+  $("faceStatus").textContent=msg;
+  var b=$("faceStartBtn");
+  b.disabled=false;
+  if (reenrolar) {
+    try { localStorage.removeItem(FACE_TPL_KEY); } catch (e) {}
+    b.textContent="Registrar de nuevo mi rostro";
+  } else {
+    b.textContent="Intentar de nuevo";
+  }
+}
+function faceDetectar(){
+  var v=$("faceVideo");
+  if (!v || v.videoWidth===0) return Promise.resolve(null);
+  return faceapi.detectSingleFace(v, new faceapi.TinyFaceDetectorOptions({ inputSize:320, scoreThreshold:0.5 }))
+    .withFaceLandmarks().withFaceDescriptor();
+}
+function faceVerificar(tpl){
+  var tplDesc=null;
+  try { tplDesc=new Float32Array(JSON.parse(tpl)); } catch (e) {}
+  if (!tplDesc || tplDesc.length!==128) { faceError("La plantilla guardada no se pudo leer. Regístrala de nuevo.", true); return; }
+  $("faceStatus").textContent="Buscando tu rostro…";
+  $("faceScan").style.display="block";
+  var aciertos=0, inicio=Date.now();
+  faceTimer2=setInterval(function(){
+    faceDetectar().then(function(det){
+      if (!det) { $("faceStatus").textContent="No veo un rostro: colócate dentro del marco, con luz en la cara."; return; }
+      var d=faceapi.euclideanDistance(det.descriptor, tplDesc);
+      $("faceProg").style.width=Math.max(10, Math.min(90, Math.round((1-Math.min(d,1))*90)))+"%";
+      if (d < FACE_UMBRAL) {
+        aciertos++;
+        $("faceStatus").textContent="Rostro reconocido…";
+        if (aciertos>=2) faceOk(false);
+      } else {
+        aciertos=0;
+        $("faceStatus").textContent="Ese rostro no coincide con el registrado. Inténtalo de nuevo.";
+      }
+    }).catch(function(){});
+    if (Date.now()-inicio>20000) faceError("No se pudo confirmar tu rostro. Revisa la luz o registra tu rostro de nuevo.", true);
+  },700);
+}
+function faceEnrolar(){
+  $("faceStatus").textContent="Buscando tu rostro para registrarlo…";
+  $("faceScan").style.display="block";
+  var inicio=Date.now();
+  faceTimer2=setInterval(function(){
+    faceDetectar().then(function(det){
+      if (!det) { $("faceStatus").textContent="No veo un rostro: colócate dentro del marco, con luz en la cara."; return; }
+      try { localStorage.setItem(FACE_TPL_KEY, JSON.stringify(Array.from(det.descriptor))); } catch (e) {}
+      faceOk(true);
+    }).catch(function(){});
+    if (Date.now()-inicio>20000) faceError("No se pudo registrar tu rostro. Revisa la luz e inténtalo de nuevo.", false);
+  },700);
 }
 $("faceStartBtn").addEventListener("click",function(){
   var b=this; if(b.disabled) return;
-  b.disabled=true; b.textContent="Verificando…";
-  $("faceScan").style.display="block";
-  var steps=["Buscando el rostro…","Analizando rasgos faciales…","Comparando con la plantilla cifrada…","Identidad confirmada"];
-  var pct=0, si=0;
-  $("faceStatus").textContent=steps[0];
-  if(faceTimer) clearInterval(faceTimer);
-  faceTimer=setInterval(function(){
-    pct+=4; if(pct>100) pct=100;
-    $("faceProg").style.width=pct+"%";
-    var ni=Math.min(steps.length-1,Math.floor(pct/34));
-    if(ni!==si){ si=ni; $("faceStatus").textContent=steps[si]; }
-    if(pct>=100){
-      clearInterval(faceTimer); faceTimer=null;
-      $("faceScan").style.display="none";
-      $("faceStatus").textContent="✓ Rostro verificado (simulación)";
-      setTimeout(enterAdminMode,500);
-    }
-  },60);
+  /* Modo demo: simulación anterior, sin cámara. */
+  if (!faceEsReal()) {
+    b.disabled=true; b.textContent="Verificando…";
+    $("faceScan").style.display="block";
+    var steps=["Buscando el rostro…","Analizando rasgos faciales…","Comparando con la plantilla cifrada…","Identidad confirmada"];
+    var pct=0, si=0;
+    $("faceStatus").textContent=steps[0];
+    if(faceTimer) clearInterval(faceTimer);
+    faceTimer=setInterval(function(){
+      pct+=4; if(pct>100) pct=100;
+      $("faceProg").style.width=pct+"%";
+      var ni=Math.min(steps.length-1,Math.floor(pct/34));
+      if(ni!==si){ si=ni; $("faceStatus").textContent=steps[si]; }
+      if(pct>=100){
+        clearInterval(faceTimer); faceTimer=null;
+        $("faceScan").style.display="none";
+        $("faceStatus").textContent="✓ Rostro verificado (simulación)";
+        setTimeout(enterAdminMode,500);
+      }
+    },60);
+    return;
+  }
+  /* Modo real: cámara de verdad. */
+  b.disabled=true; b.textContent="Preparando cámara…";
+  $("faceStatus").textContent="Cargando la verificación facial…";
+  faceCargarLib().then(faceCargarModelos).then(faceAbrirCamara).then(function(){
+    var tpl=null; try { tpl=localStorage.getItem(FACE_TPL_KEY); } catch (e) {}
+    if (tpl) { b.textContent="Verificando…"; faceVerificar(tpl); }
+    else { b.textContent="Registrando…"; faceEnrolar(); }
+  }).catch(function(err){
+    var msg="No se pudo usar la cámara. Revisa el permiso de cámara del navegador e inténtalo de nuevo.";
+    if (err && err.message==="lib") msg="No se pudo cargar la verificación facial. Revisa tu conexión e inténtalo de nuevo.";
+    if (err && err.message==="nocam") msg="Este navegador no permite usar la cámara aquí. Abre la aplicación en Chrome o Brave.";
+    faceError(msg, false);
+  });
 });
 $("faceCancelBtn").addEventListener("click",function(){
   if(faceTimer){ clearInterval(faceTimer); faceTimer=null; }
+  faceStopCamara();
   $("adminFace").style.display="none";
   if(!adminMode) $("adminForm").style.display="block";
 });
@@ -3615,6 +3773,10 @@ function enterAdminMode(){
   $("adminFace").style.display="none";
   $("adminForm").style.display="none";
   $("adminSuccess").classList.add("show");
+  var sn=$("adminSuccessNote");
+  if (sn) sn.innerHTML = faceModoReal
+    ? "Identidad confirmada con la verificación facial (cámara). Tu vista cambió al rol <b style=\"color:var(--ink)\">Administrador</b> y la barra inferior ahora es: <b style=\"color:var(--ink)\">Inicio · Precios · Mapa · Exportar · Admin-perfiles</b>. En «Mapa» verás el dinero exacto por punto. Tu sesión está conectada a la base de datos real."
+    : "Identidad confirmada con la verificación facial (simulada). Tu vista cambió al rol <b style=\"color:var(--ink)\">Administrador</b> y la barra inferior ahora es: <b style=\"color:var(--ink)\">Inicio · Precios · Mapa · Exportar · Admin-perfiles</b>. En «Mapa» verás el dinero exacto por punto. Vista de demostración del prototipo.";
   $("phone").classList.add("admin-on");
   $("mapTitle").textContent="Mapa de dinero · Administrador";
   $("mapIntro").innerHTML="Solo administrador: el círculo es el <b>dinero exacto pagado o movido</b> en ese punto, con su total en $. Abajo: tendencias exactas y bitácora de coordenadas.";
