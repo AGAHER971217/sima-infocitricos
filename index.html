@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.5</title>
+<title>SIMA InfoCítricos · v1.9.6</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1094,7 +1094,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
       <button data-go="exportar"><span class="n">8</span><span>Exportar datos · Solo administrador<small>Descarga CSV y JSON con montos y coordenadas exactas</small></span></button>
       <button data-go="admin-perfiles"><span class="n">9</span><span>Administrar perfiles · Solo administrador<small>Usuarios por categoría: Administrador, Verificador, Reportero y Lector</small></span></button>
     </nav>
-    <p class="foot">Cifras de producción: SIAP, cierre 2024, verificadas para Martínez de la Torre (limón 275,077 t · toronja 97,147 t, 1.º nacional). Precios del día: valores de demostración del prototipo, con formato y estructura de la app final. Fuentes oficiales del sistema: SIAP y SNIIM.</p>
+    <p class="foot">Cifras de producción: SIAP, cierre 2024, verificadas para Martínez de la Torre (limón 275,077 t · toronja 97,147 t, 1.º nacional). Precios del día: aún no hay reportes; la app muestra datos reales cuando lleguen los primeros reportes verificados. Fuentes oficiales del sistema: SIAP y SNIIM.</p>
   </aside>
 
   <div class="phone" id="phone">
@@ -1144,7 +1144,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <div class="in">
             <span class="k">Capital mundial del limón persa</span>
             <h2>El mercado citrícola, hoy</h2>
-            <p>Miércoles 11 de noviembre de 2026 · Actualizado 08:15 h</p>
+            <p><span class="today-date"></span></p>
           </div>
         </div>
 
@@ -1171,8 +1171,8 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-          <button class="pts-pill" data-go="perfil">★ 340 Puntos SIMA · Nivel Plata ›</button>
-          <span class="pts-pill" style="background:var(--green-soft);color:var(--green);border-color:transparent">★ Reportero destacado · beneficio Plata</span>
+          <button class="pts-pill" data-go="perfil">★ 0 Puntos SIMA · Nivel Bronce ›</button>
+          
         </div>
 
         <div class="searchbar">
@@ -1212,7 +1212,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <div class="chips" id="trend30Chips"></div>
           <div id="trend30Chart" style="margin-top:14px"></div>
           <p class="small muted" id="trend30Meta" style="margin:10px 0 0;line-height:1.6"></p>
-          <details class="vm"><summary>¿Cómo se lee?</summary><p class="small" style="margin:8px 0 0;line-height:1.6">Cada línea es un cultivo y su altura es el precio por kilogramo ese día. La serie tiene 12 puntos, uno cada 3 días, de hace 30 días hasta hoy. Los precios del día son valores de demostración; la producción 2024 del SIAP está en las tarjetas de arriba.</p></details>
+          <details class="vm"><summary>¿Cómo se lee?</summary><p class="small" style="margin:8px 0 0;line-height:1.6">Cada línea es un cultivo y su altura es el precio por kilogramo ese día. La serie tiene 12 puntos, uno cada 3 días, de hace 30 días hasta hoy. Cuando haya reportes verificados, cada línea mostrará el precio por kilogramo de ese día; la producción 2024 del SIAP está en las tarjetas de arriba.</p></details>
         </div>
 
         <div class="sec-head"><h2>Feed del mercado</h2><button class="link" data-go="feed">Feed completo</button></div>
@@ -1228,22 +1228,22 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <div class="card">
           <p class="small" style="margin:0;line-height:1.6">Al cerrar la jornada: avance de los 5 puntos, precios destacados y registros con GPS.</p><details class="vm"><summary>¿Qué trae el reporte?</summary><p class="small" style="margin:8px 0 0;line-height:1.6">Avance de captura en los 5 puntos, precios destacados y registros con sello GPS. Al finalizarlo, la app agradece a la comunidad su uso y su retroalimentación.</p></details>
           <div class="stat-grid">
-            <div class="s"><b>14 de 20</b><span>reportes capturados hoy</span></div>
-            <div class="s"><b>3 de 5</b><span>puntos con captura completa</span></div>
-            <div class="s"><b>$24–26/kg</b><span>limón persa · mejor noviembre en 6 años</span></div>
-            <div class="s"><b id="dayGpsCount">10</b><span>registros con sello GPS hoy</span></div>
+            <div class="s"><b>0 de 20</b><span>reportes capturados hoy</span></div>
+            <div class="s"><b>0 de 5</b><span>puntos con captura completa</span></div>
+            <div class="s"><b>—</b><span>limón persa · sin precio del día todavía</span></div>
+            <div class="s"><b id="dayGpsCount">0</b><span>registros con sello GPS hoy</span></div>
             <div class="s"><b id="dayVolKg">—</b><span>kg netos de volumen en los registros con GPS</span></div>
           </div>
           <button type="button" class="btn-primary day-report-btn" style="margin-top:14px">Cerrar el día y ver el reporte general</button>
         </div>
 
-        <p class="source-note">Precios del día: valores de demostración. Producción: SIAP 2024, real.</p>
+        <p class="source-note">Precios del día: aún no hay reportes. Producción: SIAP 2024, real.</p>
       </section>
 
       <!-- ============ PRECIOS ============ -->
       <section class="screen" id="scr-precios" aria-label="Consultar precios">
         <h2 style="font-size:22px;margin:2px 0 4px">Consultar precios</h2>
-        <p class="muted small" style="margin:0 0 14px">Miércoles 11 de noviembre de 2026 · Precio por kilogramo</p>
+        <p class="muted small" style="margin:0 0 14px"><span class="today-date"></span> · Precio por kilogramo</p>
         <div class="chips" id="filterChips" role="group" aria-label="Filtrar por cultivo"></div>
 
         <div class="card" style="margin-top:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
@@ -1356,10 +1356,10 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
       <!-- ============ PUNTOS ============ -->
       <section class="screen" id="scr-puntos" aria-label="Puntos de captura">
         <h2 style="font-size:22px;margin:2px 0 4px">Puntos de captura</h2>
-        <p class="muted small" style="margin:0 0 6px">5 puntos, cada mañana. Hoy: <b style="color:var(--green)">3 de 5 completos</b>.</p>
+        <p class="muted small" style="margin:0 0 6px">5 puntos, cada mañana. Hoy: <b style="color:var(--muted)">sin capturas todavía</b>.</p>
         <div class="card" style="margin:12px 0 16px;padding:14px 16px">
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700"><span>Avance de hoy</span><span>14 de 20 reportes</span></div>
-          <div style="height:9px;border-radius:99px;background:var(--surface-2);margin-top:9px;overflow:hidden"><div style="height:100%;width:70%;background:var(--green);border-radius:99px"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700"><span>Avance de hoy</span><span>0 de 20 reportes</span></div>
+          <div style="height:9px;border-radius:99px;background:var(--surface-2);margin-top:9px;overflow:hidden"><div style="height:100%;width:0%;background:var(--green);border-radius:99px"></div></div>
         </div>
         <button class="btn-primary" data-go="mapa" style="margin-top:0;margin-bottom:14px">Ver mapa de demanda</button>
         <div id="pointList"></div>
@@ -1422,7 +1422,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
             <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#65A30D"></i> Demanda baja</span>
             <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#EA7B12"></i> Demanda media</span>
             <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#E4576B"></i> Demanda alta</span>
-            <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8A8A8A;border:2px dashed #fff"></i> Localidad de demostración</span>
+            <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#9AA0A6"></i> Sin datos todavía</span>
           </div>
         </div>
         <div class="securenote" role="note">
@@ -1438,7 +1438,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 
         <!-- ============ ZONA PRIVILEGIADA · SOLO ADMINISTRADOR ============ -->
         <div id="adminPrivZone">
-          <div class="admin-banner" role="note"><b>Vista de administrador:</b> el círculo SÍ es el dinero exacto por punto.<details class="vm"><summary>¿Qué incluye?</summary><p style="margin:8px 0 0">Totales, promedios y coordenadas precisas. <b>Nunca</b> se muestra a usuarios normales: ellos siguen viendo solo niveles de demanda, por seguridad. Cifras de dinero: valores de demostración del prototipo.</p></details></div>
+          <div class="admin-banner" role="note"><b>Vista de administrador:</b> el círculo SÍ es el dinero exacto por punto.<details class="vm"><summary>¿Qué incluye?</summary><p style="margin:8px 0 0">Totales, promedios y coordenadas precisas. <b>Nunca</b> se muestra a usuarios normales: ellos siguen viendo solo niveles de demanda, por seguridad. Cifras de dinero: solo aparecen con reportes reales verificados.</p></details></div>
           <div class="card" style="margin-top:14px;padding:12px">
             <div id="adminMapWrap"></div>
             <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:10px">
@@ -1498,7 +1498,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           </div>
         </div>
         <div class="card" style="margin-top:12px" id="natDetail"><p class="small muted" style="margin:0;line-height:1.55">Toca un estado para ver su producción, su cultivo principal y sus regiones.</p></div>
-        <p class="source-note">Mapa esquemático nacional, sin precisión real. Producción: Veracruz derivada de SIAP 2024 (Martínez de la Torre = 13.06% del estado); los demás estados son valores de demostración. Niveles de demanda de demostración.</p>
+        <p class="source-note">Mapa esquemático nacional, sin precisión real. Producción: Veracruz derivada de SIAP 2024 (Martínez de la Torre = 13.06% del estado); los demás estados aún no tienen datos verificados. Sin niveles de demanda todavía.</p>
       </section>
 
       
@@ -1549,7 +1549,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <p>Naranja $3,045 → $6,229/t (+104.6%); limón $7,409 → $5,917/t (−20.1%).</p>
           <span class="fsrc">Leer el análisis ›</span>
         </button>
-        <p class="source-note">SIAP y SERIE SIAP: cifras oficiales verificadas. HOY: precios de demostración del prototipo.</p>
+        <p class="source-note">SIAP y SERIE SIAP: cifras oficiales verificadas. HOY: aún no hay precios publicados.</p>
       </section>
 
       <!-- ============ PERFIL ============ -->
@@ -1561,15 +1561,15 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
             <span class="muted small" id="profMat">Matrícula 160I0241 · ISC 7.º "B"</span><br />
             <span class="role-pill" id="rolePill">Rol: Reportero</span>
             <span class="vbadge" id="profBadge" style="margin-top:5px">✓ Reportero verificado</span>
-            <span class="goldpill" style="margin-top:5px">★ Nivel Plata · 340 pts</span>
+            <span class="goldpill" style="margin-top:5px">★ Nivel Bronce · 0 pts</span>
           </div>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
 
         <div class="stats3">
-          <div class="s"><b id="statReports">12</b><span>reportes este mes</span></div>
-          <div class="s"><b>98%</b><span>verificados sin corrección</span></div>
-          <div class="s"><b>5</b><span>puntos visitados</span></div>
+          <div class="s"><b id="statReports">0</b><span>reportes este mes</span></div>
+          <div class="s"><b>—</b><span>sin reportes todavía</span></div>
+          <div class="s"><b>0</b><span>puntos visitados</span></div>
         </div>
 
         <div class="sec-head"><h2>Verificación</h2><span class="vbadge">✓ Verificado</span></div>
@@ -1578,19 +1578,19 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <div style="display:grid;gap:8px;font-size:13.5px;line-height:1.5">
             <div id="profIdent">✓ <b>Identidad confirmada</b> — matrícula 160I0241, verificada por el Administrador</div>
             <div>✓ <b>Afiliado a un punto de captura</b> — Báscula de San Manuel</div>
-            <div>✓ <b>Historial confiable</b> — 98% de reportes sin corrección</div>
+            <div>✓ <b>Historial confiable</b> — sin reportes todavía</div>
           </div>
           <p class="small muted" style="margin:12px 0 0;line-height:1.55"><b>Niveles:</b> Sin verificar → En revisión → Verificado.</p><details class="vm"><summary>¿Cómo me verifico?</summary><p class="small muted" style="margin:8px 0 0;line-height:1.55">Confirma tu identidad, afíliate a un punto de captura y mantén reportes correctos. <i>Demo del prototipo: aquí no se verifica identidad real.</i></p></details>
         </div>
 
-        <div class="sec-head"><h2>Recompensas · Puntos SIMA</h2><span class="vbadge">Nivel Plata</span></div>
+        <div class="sec-head"><h2>Recompensas · Puntos SIMA</h2><span class="vbadge">Nivel Bronce</span></div>
         <div class="pts-card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
-            <div><span style="font-size:12px;opacity:.88">Tu saldo de puntos</span><div class="pts-num">340 <small>pts</small></div></div>
-            <span class="lvlpill" style="background:#F6C445;color:#2A2000">★ Nivel Plata</span>
+            <div><span style="font-size:12px;opacity:.88">Tu saldo de puntos</span><div class="pts-num">0 <small>pts</small></div></div>
+            <span class="lvlpill" style="background:#D9A05B;color:#2A2000">★ Nivel Bronce</span>
           </div>
-          <div class="prog" role="img" aria-label="Progreso hacia el nivel Oro: 76 por ciento"><i style="width:76%"></i></div>
-          <p style="margin:9px 0 0;font-size:13px;line-height:1.55">Te faltan <b>60 pts</b> para el nivel <b>Oro · VIP</b>.</p><details class="vm"><summary>Niveles de puntos</summary><p style="margin:8px 0 0;font-size:13px;line-height:1.55">Bronce (0–149 pts) · Plata (150–399 pts) · Oro · VIP (400 pts o más).</p></details>
+          <div class="prog" role="img" aria-label="Progreso hacia el nivel Oro: 0 por ciento"><i style="width:0%"></i></div>
+          <p style="margin:9px 0 0;font-size:13px;line-height:1.55">Te faltan <b>400 pts</b> para el nivel <b>Oro · VIP</b>.</p><details class="vm"><summary>Niveles de puntos</summary><p style="margin:8px 0 0;font-size:13px;line-height:1.55">Bronce (0–149 pts) · Plata (150–399 pts) · Oro · VIP (400 pts o más).</p></details>
         </div>
 
         <div class="card" style="margin-top:12px">
@@ -1604,8 +1604,8 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <div class="card" style="margin-top:12px">
           <h3 style="margin:0 0 4px;font-size:15px">Funciones por nivel</h3>
           <div class="viprow"><span class="vi" style="background:var(--green-soft);color:var(--green)">✓</span><div style="flex:1"><b style="font-size:14px">Insignia de nivel en tu perfil</b><span class="vwhy">Nivel Bronce · <b style="color:var(--green)">Desbloqueada</b></span></div></div>
-          <div class="viprow"><span class="vi" style="background:var(--green-soft);color:var(--green)">✓</span><div style="flex:1"><b style="font-size:14px">Alertas de precio anticipadas</b><span class="vwhy">Nivel Plata · <b style="color:var(--green)">Desbloqueada</b></span></div></div>
-          <div class="viprow"><span class="vi" style="background:var(--green-soft);color:var(--green)">✓</span><div style="flex:1"><b style="font-size:14px">Reportero destacado en Inicio</b><span class="vwhy">Nivel Plata · <b style="color:var(--green)">Desbloqueada</b></span></div></div>
+          <div class="viprow"><span class="vi" style="background:var(--surface-2);color:var(--muted)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div style="flex:1"><b style="font-size:14px">Alertas de precio anticipadas</b><span class="vwhy">Nivel Plata · <b>Bloqueada</b></span></div></div>
+          <div class="viprow"><span class="vi" style="background:var(--surface-2);color:var(--muted)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div style="flex:1"><b style="font-size:14px">Reportero destacado en Inicio</b><span class="vwhy">Nivel Plata · <b>Bloqueada</b></span></div></div>
           <div class="viprow"><span class="vi" style="background:var(--surface-2);color:var(--muted)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div style="flex:1"><b style="font-size:14px">Gráficas avanzadas de 30 días</b><span class="vwhy">Nivel Oro · VIP · <b>Bloqueada</b></span></div></div>
           <div class="viprow"><span class="vi" style="background:var(--surface-2);color:var(--muted)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div style="flex:1"><b style="font-size:14px">Exportar precios en CSV</b><span class="vwhy">Nivel Oro · VIP · <b>Bloqueada</b></span></div></div>
           <div class="viprow"><span class="vi" style="background:var(--surface-2);color:var(--muted)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div style="flex:1"><b style="font-size:14px">Insignia VIP junto a tu nombre</b><span class="vwhy">Nivel Oro · VIP · <b>Bloqueada</b></span></div></div>
@@ -1613,11 +1613,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 
         <div class="card" style="margin-top:12px">
           <h3 style="margin:0 0 4px;font-size:15px">Movimientos recientes</h3>
-          <div class="histrow"><span>Hoy · Reporte de limón verificado por M. Torres</span><b>+10</b></div>
-          <div class="histrow"><span>Hoy · Reporte de naranja con foto</span><b>+15</b></div>
-          <div class="histrow"><span>Ayer · Verificación confirmada</span><b>+15</b></div>
-          <div class="histrow"><span>Hace 2 días · Racha de 5 reportes correctos</span><b>+25</b></div>
-          <div class="histrow"><span>Hace 3 días · Reporte en punto pendiente</span><b>+5</b></div>
+          <p class="small muted" style="margin:0;line-height:1.55">Aún no hay movimientos. Cuando tus reportes se verifiquen, aquí verás tus Puntos SIMA ganados.</p>
           <p class="small muted" style="margin:10px 0 0;line-height:1.55">Puntos SIMA: no son dinero, no se canjean. Reconocen a quien reporta bien.</p>
         </div>
 
@@ -1838,16 +1834,16 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
       <div class="day-step on" id="dayStepReport">
         <span class="vbadge">Cierre de jornada</span>
         <h3 id="dayTitle">Reporte general del día</h3>
-        <p class="small muted" style="margin:0;line-height:1.55">Miércoles 11 de noviembre de 2026 · Martínez de la Torre, Veracruz</p>
+        <p class="small muted" style="margin:0;line-height:1.55"><span class="today-date"></span> · Martínez de la Torre, Veracruz</p>
         <div class="stat-grid">
-          <div class="s"><b>14 de 20</b><span>reportes capturados · 70% de la meta</span></div>
-          <div class="s"><b>3 de 5</b><span>puntos con captura completa</span></div>
-          <div class="s"><b>98%</b><span>de reportes verificados sin corrección</span></div>
-          <div class="s"><b id="dayGpsCount2">10</b><span>registros con sello GPS guardados hoy</span></div>
+          <div class="s"><b>0 de 20</b><span>reportes capturados · 0% de la meta</span></div>
+          <div class="s"><b>0 de 5</b><span>puntos con captura completa</span></div>
+          <div class="s"><b>—</b><span>sin reportes todavía</span></div>
+          <div class="s"><b id="dayGpsCount2">0</b><span>registros con sello GPS guardados hoy</span></div>
           <div class="s"><b id="dayVolKg2">—</b><span>kg netos de volumen registrado</span></div>
         </div>
         <div class="card" style="margin-top:12px;padding:13px 14px">
-          <p class="small" style="margin:0;line-height:1.65"><b>Lo destacado:</b> el limón persa cerró en <b>$24–26/kg</b>, su mejor noviembre en 6 años. La toronja subió 3.4% y la naranja bajó 2.1%. Pendientes al cierre: 6 de Mayo y Lomas de San Ángel.</p><details class="vm"><summary>Retroalimentación de hoy</summary><p class="small" style="margin:8px 0 0;line-height:1.65">La comunidad reportó y verificó precios en 3 puntos, y sus comentarios ayudaron a corregir la tara estimada de las rejas de 28–30 kg.</p></details>
+          <p class="small" style="margin:0;line-height:1.65"><b>Lo destacado:</b> aún no hay reportes hoy. Cuando lleguen los primeros reportes verificados, aquí verás el precio destacado del día.</p><details class="vm"><summary>Retroalimentación de hoy</summary><p class="small" style="margin:8px 0 0;line-height:1.65">Aún no hay comentarios de la comunidad hoy.</p></details>
         </div>
         <button type="button" class="btn-primary" id="dayFinishBtn" style="margin-top:16px">Concluir el reporte del día</button>
         <button type="button" class="btn-ghost" id="dayCloseBtn">Cerrar sin concluir</button>
@@ -1945,7 +1941,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
       <div class="admin-success" id="adminSuccess">
         <div class="big" style="width:64px;height:64px;margin:4px auto 12px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;color:var(--green)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m4.5 12.5 5 5 10-11"/></svg></div>
         <h3 style="margin:0 0 6px">Modo administrador activado</h3>
-        <p class="small muted" id="adminSuccessNote" style="margin:0;line-height:1.55">Identidad confirmada con la verificación facial (simulada). Tu vista cambió al rol <b style="color:var(--ink)">Administrador</b> y la barra inferior ahora es: <b style="color:var(--ink)">Inicio · Precios · Reporte de mapa · Exportar datos · Administrar perfiles</b>. En «Reporte de mapa» verás el dinero exacto por centro de acopio, las coordenadas por fecha y hora y las tendencias comerciales precisas. Vista de demostración del prototipo, sin conexión a un servidor.</p>
+        <p class="small muted" id="adminSuccessNote" style="margin:0;line-height:1.55">Identidad confirmada con la verificación facial (simulada). Tu vista cambió al rol <b style="color:var(--ink)">Administrador</b> y la barra inferior ahora es: <b style="color:var(--ink)">Inicio · Precios · Reporte de mapa · Exportar datos · Administrar perfiles</b>. En «Reporte de mapa» verás el dinero exacto por centro de acopio, las coordenadas por fecha y hora y las tendencias comerciales precisas. Vista de administrador: los datos vienen de la base de datos.</p>
         <button type="button" class="btn-primary" id="adminPanelBtn" style="margin-top:16px">Ver mapa de dinero</button>
         <button type="button" class="btn-ghost" id="adminExitBtn">Salir del modo administrador</button>
         <button type="button" class="am-cancel" id="adminCloseBtn">Cerrar</button>
@@ -1960,48 +1956,39 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 var FRUITS = {
   limon: {
     name:"Limón", full:"Limón persa", color:"#65A30D", soft:"var(--lime-soft)",
-    price:25.00, change:8.2, varieties:["Persa (sin semilla)","Mexicano (con semilla)","Italiano"],
-    s7:[22.7,23.0,22.9,23.8,24.2,24.5,25.0],
-    s30:[21.0,21.6,21.2,22.1,22.9,22.4,23.2,24.1,23.5,24.4,24.2,25.0],
+    price:null, change:null, varieties:["Persa (sin semilla)","Mexicano (con semilla)","Italiano"],
+    s7:[], s30:[],
     prod:"275,077 t", rank:"2.º lugar nacional", share:"8.4% de la producción nacional", prodColor:"#4E7A0E"
   },
   naranja: {
     name:"Naranja", full:"Naranja Valencia", color:"#EA7B12", soft:"var(--orange-soft)",
-    price:9.60, change:-2.1, varieties:["Valencia tardía","Navel / ombligona","Agria"],
-    s7:[9.9,9.8,10.0,9.7,9.8,9.6,9.6],
-    s30:[10.4,10.1,10.3,9.9,10.0,9.8,10.1,9.7,9.9,9.6,9.8,9.6],
+    price:null, change:null, varieties:["Valencia tardía","Navel / ombligona","Agria"],
+    s7:[], s30:[],
     prod:"132,392 t", rank:"8.º lugar nacional", share:"Producción 2024 · SIAP", prodColor:"#C25E08"
   },
   toronja: {
     name:"Toronja", full:"Toronja Ruby Red", color:"#E4576B", soft:"var(--pink-soft)",
-    price:11.25, change:3.4, varieties:["Ruby Red","Doble Roja","Blanca / Marsh"],
-    s7:[10.7,10.8,11.0,10.9,11.1,11.0,11.25],
-    s30:[10.1,10.3,10.2,10.6,10.5,10.8,10.7,11.0,10.9,11.1,11.0,11.25],
+    price:null, change:null, varieties:["Ruby Red","Doble Roja","Blanca / Marsh"],
+    s7:[], s30:[],
     prod:"97,147 t", rank:"1.er lugar nacional", share:"20.2% de la producción nacional", prodColor:"#B93A4E"
   },
   mandarina: {
     name:"Mandarina", full:"Mandarina Fremont", color:"#D9A406", soft:"var(--yellow-soft)",
-    price:14.90, change:1.2, varieties:["Fremont","Dancy","Mónica"],
-    s7:[14.6,14.7,14.6,14.8,14.9,14.8,14.9],
-    s30:[14.0,14.2,14.1,14.4,14.3,14.6,14.5,14.7,14.6,14.9,14.8,14.9],
+    price:null, change:null, varieties:["Fremont","Dancy","Mónica"],
+    s7:[], s30:[],
     prod:"343 t", rank:"58.º lugar nacional", share:"Cultivo menor en el municipio", prodColor:"#96700A"
   }
 };
 var ORDER = ["limon","naranja","toronja","mandarina"];
 var POINTS = [
-  {n:1, name:"Báscula de San Manuel", zone:"Zona Centro", dist:"0.8 km", time:"Hoy · 07:42 h", done:true, reps:4, verif:"4 de 4 reportes verificados"},
-  {n:2, name:"Pompeya", zone:"Carretera Federal 130, salida a Tlapacoyan", dist:"3.2 km", time:"Hoy · 08:05 h", done:true, reps:4, verif:"4 de 4 reportes verificados"},
-  {n:3, name:"La Colmena", zone:"Loc. La Colmena", dist:"6.5 km", time:"Hoy · 08:15 h", done:true, reps:4, verif:"4 de 4 reportes verificados"},
-  {n:4, name:"6 de Mayo", zone:"Loc. 6 de Mayo", dist:"9.1 km", time:"Pendiente · sin captura hoy", done:false, reps:1, verif:"1 reporte en revisión"},
-  {n:5, name:"Lomas de San Ángel", zone:"Loc. Lomas de San Ángel", dist:"4.4 km", time:"Pendiente · captura parcial", done:false, reps:1, verif:"1 reporte en revisión"}
+  {n:1, name:"Báscula de San Manuel", zone:"Zona Centro", dist:"0.8 km", time:"Sin captura hoy", done:false, reps:0, verif:"Sin reportes todavía"},
+  {n:2, name:"Pompeya", zone:"Carretera Federal 130, salida a Tlapacoyan", dist:"3.2 km", time:"Sin captura hoy", done:false, reps:0, verif:"Sin reportes todavía"},
+  {n:3, name:"La Colmena", zone:"Loc. La Colmena", dist:"6.5 km", time:"Sin captura hoy", done:false, reps:0, verif:"Sin reportes todavía"},
+  {n:4, name:"6 de Mayo", zone:"Loc. 6 de Mayo", dist:"9.1 km", time:"Sin captura hoy", done:false, reps:0, verif:"Sin reportes todavía"},
+  {n:5, name:"Lomas de San Ángel", zone:"Loc. Lomas de San Ángel", dist:"4.4 km", time:"Sin captura hoy", done:false, reps:0, verif:"Sin reportes todavía"}
 ];
-var myReports = [
-  {fruit:"limon", label:"Limón persa · Primera", point:"Báscula de San Manuel", price:25.00, when:"Hoy 07:42", status:"ok", why:"Verificado por M. Torres (Verificador) · con foto de báscula"},
-  {fruit:"naranja", label:"Naranja Valencia · Primera", point:"Báscula de San Manuel", price:9.80, when:"Hoy 07:38", status:"ok", why:"Verificado por M. Torres (Verificador) · con foto del letrero"},
-  {fruit:"toronja", label:"Toronja Ruby Red · Primera", point:"Báscula de San Manuel", price:11.10, when:"Ayer 08:02", status:"pend", why:"En revisión por un Verificador · se confirma antes de publicar"},
-  {fruit:"mandarina", label:"Mandarina Fremont · Segunda", point:"Lomas de San Ángel", price:13.20, when:"Ayer 09:10", status:"unv", why:"Sin verificar · sin foto de evidencia; no entra al precio del día"}
-];
-var reportCount = 12;
+var myReports = [];;
+var reportCount = 0;
 
 /* ================= HELPERS ================= */
 function $(id){return document.getElementById(id)}
@@ -2056,8 +2043,14 @@ function trend30SVG(){
 function renderTrend30(){
   $("trend30Chips").innerHTML = ORDER.map(function(k){
     var f=FRUITS[k];
-    return '<span class="chip"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+f.color+'"></i>&nbsp;'+f.name+' · '+money(f.price)+'</span>';
+    return '<span class="chip"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+f.color+'"></i>&nbsp;'+f.name+(f.price!=null?' · '+money(f.price):'')+'</span>';
   }).join("");
+  var any=ORDER.some(function(k){return FRUITS[k].s30&&FRUITS[k].s30.length>0});
+  if(!any){
+    $("trend30Chart").innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Aún no hay serie de 30 días. Cuando haya reportes verificados varios días seguidos, aquí verás la tendencia de cada cultivo.</p>';
+    $("trend30Meta").innerHTML = 'Sin datos todavía: se necesitan reportes verificados.';
+    return;
+  }
   $("trend30Chart").innerHTML = trend30SVG();
   $("trend30Meta").innerHTML = ORDER.map(function(k){
     var f=FRUITS[k], a0=f.s30[0], b0=f.s30[11], d=(b0-a0)/a0*100;
@@ -2105,6 +2098,13 @@ document.addEventListener("click",function(e){
 function renderPriceGrid(){
   $("priceGrid").innerHTML = ORDER.map(function(k){
     var f=FRUITS[k];
+    if(f.price==null){
+      return '<button class="pcard" data-fruit="'+k+'" aria-label="Ver detalle de '+f.name+'">'+
+        '<span class="top"><span class="fruit-ic" style="background:'+f.soft+'">'+fruitSVG(f.color,24)+'</span>'+
+        '<span><b>'+f.name+'</b><span>'+f.varieties[0]+'</span></span></span>'+
+        '<span class="price" style="font-size:19px">Sin precio todavía</span>'+
+        '<span class="rowb"><span class="small muted">Sé el primero en reportar</span></span></button>';
+    }
     var up=f.change>=0;
     return '<button class="pcard" data-fruit="'+k+'" aria-label="Ver detalle de '+f.name+'">'+
       '<span class="top"><span class="fruit-ic" style="background:'+f.soft+'">'+fruitSVG(f.color,24)+'</span>'+
@@ -2124,6 +2124,15 @@ function renderTrend(k){
   }).join("");
   var ch=document.querySelectorAll("[data-trend]");
   for(var i=0;i<ch.length;i++) ch[i].addEventListener("click",function(){ renderTrend(this.getAttribute("data-trend")); });
+  if(!f.s7||f.s7.length===0){
+    $("trendChart").innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Aún no hay precios de los últimos 7 días. Cuando haya reportes verificados, aquí verás la tendencia de '+f.name+'.</p>';
+    $("trendMeta").innerHTML =
+      '<div><span>Promedio hoy</span><b>—</b></div>'+
+      '<div><span>Mín. 7 días</span><b>—</b></div>'+
+      '<div><span>Máx. 7 días</span><b>—</b></div>'+
+      '<div><span>Variación</span><b>—</b></div>';
+    return;
+  }
   $("trendChart").innerHTML = bigChartSVG(f.s7,f.color);
   var min=Math.min.apply(null,f.s7), max=Math.max.apply(null,f.s7);
   $("trendMeta").innerHTML =
@@ -2167,8 +2176,13 @@ function repHTML(r){
     '<span class="end"><b>'+money(r.price)+'</b><span class="st '+vs.cls+'">'+vs.lbl+'</span></span>'+repAbcHTML(r)+'</div>';
 }
 function renderReports(){
-  $("latestReports").innerHTML = myReports.slice(0,3).map(repHTML).join("");
-  $("myReports").innerHTML = myReports.map(repHTML).join("");
+  if(myReports.length===0){
+    $("latestReports").innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Aún no hay reportes. Cuando lleguen los primeros reportes verificados, aparecerán aquí.</p>';
+    $("myReports").innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Aún no tienes reportes. Cuando captures tu primer reporte, aparecerá aquí.</p>';
+  } else {
+    $("latestReports").innerHTML = myReports.slice(0,3).map(repHTML).join("");
+    $("myReports").innerHTML = myReports.map(repHTML).join("");
+  }
   $("statReports").textContent = reportCount;
 }
 
@@ -2188,11 +2202,16 @@ function renderVarieties(){
   ORDER.forEach(function(k){
     if(filter!=="todos"&&filter!==k) return;
     var f=FRUITS[k];
+    if(f.price==null) return;
     f.varieties.forEach(function(v,i){
       var p=f.price*(1+(i===0?0:i===1?-0.09:0.14));
       rows.push({k:k,v:v,p:p,min:p*0.94,max:p*1.07});
     });
   });
+  if(rows.length===0){
+    $("varietyList").innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Aún no hay precios publicados. Cuando haya reportes verificados, aquí verás el precio por variedad.</p>';
+    return;
+  }
   $("varietyList").innerHTML = rows.map(function(r){
     var f=FRUITS[r.k];
     return '<button class="vrow" data-vfruit="'+r.k+'"><span class="fruit-ic" style="background:'+f.soft+';width:40px;height:40px;border-radius:12px;display:grid;place-items:center">'+fruitSVG(f.color,24)+'</span>'+
@@ -2205,7 +2224,12 @@ function renderVarieties(){
 function renderBars(){
   var maxAbs=10;
   $("barsChart").innerHTML = ORDER.map(function(k){
-    var f=FRUITS[k]; var wpx=Math.abs(f.change)/maxAbs*50;
+    var f=FRUITS[k];
+    if(f.change==null){
+      return '<div style="display:flex;align-items:center;gap:10px;margin-bottom:11px"><span style="width:74px;font-size:12.5px;font-weight:700">'+f.name+'</span>'+
+        '<span class="small muted">Sin datos todavía</span></div>';
+    }
+    var wpx=Math.abs(f.change)/maxAbs*50;
     var bar = f.change>=0
       ? '<span style="position:absolute;left:50%;top:0;height:100%;width:'+wpx+'%;background:var(--lime);border-radius:0 5px 5px 0"></span>'
       : '<span style="position:absolute;right:50%;top:0;height:100%;width:'+wpx+'%;background:var(--pink);border-radius:5px 0 0 5px"></span>';
@@ -2231,6 +2255,28 @@ function renderRural(){
 /* ================= DETALLE ================= */
 function openDetail(k){
   var f=FRUITS[k];
+  if(f.price==null){
+    $("detailBody").innerHTML =
+      '<div class="detail-hero"><span class="fruit-ic" style="background:'+f.soft+'">'+fruitSVG(f.color,36)+'</span>'+
+      '<div><h2>'+f.full+'</h2><span class="muted small">Martínez de la Torre · hoy</span>'+
+      '<div class="price" style="font-size:20px">Sin precio todavía</div></div></div>'+
+      '<div class="sec-head"><h2>Últimos 30 días</h2></div>'+
+      '<div class="card"><p class="small muted" style="margin:0;line-height:1.55">Aún no hay serie de 30 días: se necesitan reportes verificados.</p></div>'+
+      '<div class="kv">'+
+      '<div class="k"><span>Producción 2024 (SIAP)</span><b>'+f.prod+'</b></div>'+
+      '<div class="k"><span>Posición nacional</span><b>'+f.rank+'</b></div>'+
+      '<div class="k"><span>Participación</span><b style="font-size:13.5px;line-height:1.4">'+f.share+'</b></div>'+
+      '<div class="k"><span>Variedades registradas</span><b style="font-size:13.5px;line-height:1.4">'+f.varieties.join(", ")+'</b></div></div>'+
+      '<div class="sec-head"><h2>Precios por variedad · hoy</h2></div>'+
+      '<div class="card" style="padding:6px 16px">'+ f.varieties.map(function(v){
+          return '<div class="vrow"><span class="mid"><b>'+v+'</b><span>Primera calidad</span></span><span class="end"><b>—</b><span>sin precio todavía</span></span></div>';
+        }).join("") +'</div>'+
+      '<button class="btn-primary" data-go="reportar">Reportar precio de '+f.name.toLowerCase()+'</button>';
+    go("detalle");
+    var segBtns=document.querySelectorAll("#fruitSeg button");
+    for(var i=0;i<segBtns.length;i++) if(segBtns[i].getAttribute("data-seg")===k) selectFruit(k);
+    return;
+  }
   var min=Math.min.apply(null,f.s30), max=Math.max.apply(null,f.s30);
   $("detailBody").innerHTML =
     '<div class="detail-hero"><span class="fruit-ic" style="background:'+f.soft+'">'+fruitSVG(f.color,36)+'</span>'+
@@ -2252,8 +2298,8 @@ function openDetail(k){
       }).join("") +'</div>'+
     '<button class="btn-primary" data-go="reportar">Reportar precio de '+f.name.toLowerCase()+'</button>';
   go("detalle");
-  var segBtns=document.querySelectorAll("#fruitSeg button");
-  for(var i=0;i<segBtns.length;i++) if(segBtns[i].getAttribute("data-seg")===k) selectFruit(k);
+  var segBtns2=document.querySelectorAll("#fruitSeg button");
+  for(var i=0;i<segBtns2.length;i++) if(segBtns2[i].getAttribute("data-seg")===k) selectFruit(k);
 }
 
 /* ================= REPORTAR ================= */
@@ -2296,6 +2342,7 @@ var TOLERANCIA=0.75;
 function netKg(pk){ var p=PRESENT[pk]; return Math.round((p.gross-p.tara)*100)/100; }
 function trendInfo(fruit,pk){
   var net=netKg(pk), f=FRUITS[fruit], ref, sales;
+  if(f.price==null){ return {ref:null, sales:[], min:null, max:null, net:net}; }
   if(fruit==="limon"&&pk!=="kg"){
     /* Ventas reales del ejemplo del registro: reja de 20 kg a $600 y $550.
        Las demás presentaciones se escalan por su peso neto. */
@@ -2316,22 +2363,34 @@ function validatePrice(){
   var state="empty", dyn="";
   if(val&&val>0){
     var perKg=val/ti.net;
-    var dev=Math.round((val-ti.ref)/ti.ref*100);
-    if(val>ti.max){
-      state="out";
-      dyn='<div class="tstat out">Tu precio: <b>'+money(val)+'</b> ('+(dev>0?"+":"")+dev+'% contra la tendencia). <b>Fuera del rango:</b> rebasa el límite de +75%. Un registro así no coincide con las ventas de este punto —por ejemplo, $1,000 por una reja que hoy se vende en '+money(ti.ref)+'— y <b>no se puede enviar</b>.</div>';
-    }else if(val<ti.min){
-      state="out";
-      dyn='<div class="tstat out">Tu precio: <b>'+money(val)+'</b> ('+dev+'% contra la tendencia). <b>Fuera del rango:</b> está más de 75% por debajo de la última venta verificada; revisa la captura antes de enviar.</div>';
-    }else{
+    if(ti.ref==null){
       state="ok";
-      dyn='<div class="tstat">Tu precio: <b>'+money(val)+'</b> ('+(dev>0?"+":"")+dev+'% vs. tendencia) · equivale a <b>'+money(perKg)+' / kg neto</b> ('+P.lbl.toLowerCase()+' − tara = '+ti.net+' kg). <b>Dentro del rango permitido.</b></div>';
+      dyn='<div class="tstat">Tu precio: <b>'+money(val)+'</b> · equivale a <b>'+money(perKg)+' / kg neto</b> ('+P.lbl.toLowerCase()+' − tara = '+ti.net+' kg). <b>Sin precio de referencia todavía:</b> es el primer reporte de este cultivo; un Verificador lo confirmará antes de publicarse.</div>';
+    } else {
+      var dev=Math.round((val-ti.ref)/ti.ref*100);
+      if(val>ti.max){
+        state="out";
+        dyn='<div class="tstat out">Tu precio: <b>'+money(val)+'</b> ('+(dev>0?"+":"")+dev+'% contra la tendencia). <b>Fuera del rango:</b> rebasa el límite de +75%. Un registro así no coincide con las ventas de este punto —por ejemplo, $1,000 por una reja que hoy se vende en '+money(ti.ref)+'— y <b>no se puede enviar</b>.</div>';
+      }else if(val<ti.min){
+        state="out";
+        dyn='<div class="tstat out">Tu precio: <b>'+money(val)+'</b> ('+dev+'% contra la tendencia). <b>Fuera del rango:</b> está más de 75% por debajo de la última venta verificada; revisa la captura antes de enviar.</div>';
+      }else{
+        state="ok";
+        dyn='<div class="tstat">Tu precio: <b>'+money(val)+'</b> ('+(dev>0?"+":"")+dev+'% vs. tendencia) · equivale a <b>'+money(perKg)+' / kg neto</b> ('+P.lbl.toLowerCase()+' − tara = '+ti.net+' kg). <b>Dentro del rango permitido.</b></div>';
+      }
     }
   }
-  $("trendBox").innerHTML='<b>Registro de tendencias · hoy</b><br>'+
-    f.name+' · '+P.lbl+': última venta verificada <b>'+money(ti.ref)+'</b> · ventas recientes: '+ti.sales.map(money).join(" y ")+'<br>'+
-    'Rango permitido: <b>'+money(ti.min)+' – '+money(ti.max)+'</b> (máximo ±75% contra la tendencia)'+dyn+
-    '<div class="tnote">Ventas de demostración; en la app real salen de los reportes verificados.</div>';
+  if(ti.ref==null){
+    $("trendBox").innerHTML='<b>Registro de tendencias · hoy</b><br>'+
+      f.name+' · '+P.lbl+': aún no hay última venta verificada.<br>'+
+      'Rango permitido: <b>precio mayor a $0</b> (la validación ±75% se activa cuando haya una venta verificada)'+dyn+
+      '<div class="tnote">Sin reportes verificados todavía; cuando haya, la tendencia sale de ellos.</div>';
+  } else {
+    $("trendBox").innerHTML='<b>Registro de tendencias · hoy</b><br>'+
+      f.name+' · '+P.lbl+': última venta verificada <b>'+money(ti.ref)+'</b> · ventas recientes: '+ti.sales.map(money).join(" y ")+'<br>'+
+      'Rango permitido: <b>'+money(ti.min)+' – '+money(ti.max)+'</b> (máximo ±75% contra la tendencia)'+dyn+
+      '<div class="tnote">La tendencia sale de los reportes verificados.</div>';
+  }
   var err=$("priceErr");
   if(state==="out"){
     err.textContent = val>ti.max
@@ -2606,10 +2665,6 @@ var FEED=[
    title:"Limón: misma producción, precio rural 20% menor",
    body:"Producción estable (272,931 → 280,078 t), pero su precio rural cayó de $7,409 a $5,917/t (−20.1%).",
    sheet:"valor-naranja",src:"SIAP, serie municipal 2020–2025 · CSV oficiales"},
-  {tag:"ops",tagLbl:"OPERATIVO · HOY",time:"08:15 h",
-   title:"Captura de hoy: 3 de 5 puntos completos",
-   body:"Báscula de San Manuel, Pompeya y La Colmena ya reportaron (14 de 20). Faltan 6 de Mayo y Lomas de San Ángel.",
-   sheet:null,src:"Avance de captura del sistema · ver pantalla Puntos"},
   {tag:"siap",tagLbl:"SIAP 2025",time:"Dato oficial",
    title:"Toronja 2025: 99,052 t y 21.0% nacional",
    body:"En 2025 la toronja llegó a 99,052 t: una quinta parte de la producción nacional.",
@@ -2630,7 +2685,7 @@ function feedCardHTML(item){
 }
 function renderFeed(){
   $("tickerTrack").innerHTML = (function(){
-    var items=["Limón persa <b>$24–26/kg</b> — mejor noviembre en 6 años","HLB en <b>352 municipios</b> · 23 estados","Subsidio PEUA <b>cierra 18 dic</b>","Toronja <b>1.º nacional</b> · 97,147 t (SIAP 2024)","Naranja: precio rural <b>+104.6%</b> 2020–2025","Captura de hoy: <b>3 de 5 puntos</b> completos","Limón: <b>275,077 t</b> · 2.º nacional (SIAP 2024)"];
+    var items=["Limón persa <b>$24–26/kg</b> — mejor noviembre en 6 años","HLB en <b>352 municipios</b> · 23 estados","Subsidio PEUA <b>cierra 18 dic</b>","Toronja <b>1.º nacional</b> · 97,147 t (SIAP 2024)","Naranja: precio rural <b>+104.6%</b> 2020–2025","Limón: <b>275,077 t</b> · 2.º nacional (SIAP 2024)"];
     var one=items.map(function(t){return "<span>"+t+" &nbsp;•&nbsp;</span>"}).join("");
     return one+one;
   })();
@@ -2643,10 +2698,10 @@ var SHEETS={
   fuentes:{t:"Fuentes de datos",h:"<ul><li><b>SIAP</b> — producción y precio medio rural. Cifras 2024 de Martínez de la Torre: limón 275,077 t (2.º nacional), naranja 132,392 t (8.º), toronja 97,147 t (1.º, 20.2% nacional), mandarina 343 t.</li><li><b>SNIIM</b> — precios mayoristas en centrales de abasto.</li><li><b>Captura en campo</b> — precios diarios de los 5 puntos del municipio, validados por un Verificador.</li></ul>"},
   acerca:{t:"Acerca de SIMA InfoCítricos",h:"<p><b>SIMA InfoCítricos</b> — Sistema de Información de Mercados Agrícolas para la producción citrícola de Martínez de la Torre, Veracruz.</p><p>Proyecto de Agustín García Hernández, ISC 7.º «B», Instituto Tecnológico Superior de Martínez de la Torre. Docente: Ing. Armando Hernández Basilio.</p><p>Su propósito: que productores, empacadores y compradores consulten el mismo precio del día, capturado en campo y contrastado con SIAP y SNIIM.</p>"},
   alertas:{t:"Alertas de precio",h:"<p>Alertas activas en este prototipo:</p><ul><li><b>Limón persa</b> — avisar si supera $18.00/kg o baja de $13.00/kg.</li><li><b>Toronja Ruby Red</b> — avisar con variación diaria mayor a 5%.</li><li>Resumen semanal cada lunes 07:00 h.</li></ul><p>En la app final se configuran por cultivo.</p>"},
-  novedades:{t:"Mejoras de esta versión",h:"<p>Mejoras ya aplicadas a este prototipo:</p><ul><li><b>Sugerir punto (v1.9.5):</b> ¿falta un punto de venta en el mapa? Desde «Puntos de captura» se sugiere con su nombre, foto y GPS del lugar. La sugerencia queda pendiente y no aparece en público: una persona verificadora va al lugar y, si es un punto real y activo, el administrador lo activa y aparece en la lista y en el mapa.</li><li><b>Instalable como app (v1.9.5):</b> ya se puede instalar en el teléfono o la tablet desde el navegador («Añadir a pantalla de inicio» o «Instalar app»): abre a pantalla completa, con su ícono, y sigue funcionando sin conexión.</li><li><b>ABC completo y mapa real (v1.9.4):</b> ya se pueden editar (precio y cantidad) y eliminar los reportes en revisión, en la app y en la base; el mapa local ahora es OpenStreetMap real y los 5 puntos aparecen con su GPS en cuanto tengan coordenadas de campo; los nombres de los puntos ya son los mismos de la base de datos (Báscula de San Manuel, Pompeya, La Colmena, 6 de Mayo, Lomas de San Ángel).</li><li><b>Mapa nacional (v1.8):</b> el mapa ahora tiene tres niveles —país, estado, región y punto— y se puede navegar: arrastrar para mover, botones + / − para acercar y «Centrar» para volver. El círculo crece con la producción y el color es el nivel de demanda, sin montos exactos. La app arranca con 0 reportes verificados: solo Veracruz muestra datos SIAP 2024 reales; los demás estados son valores de referencia del prototipo, hasta que cada región active sus puntos (mínimo 3 puntos, 1 verificador y sello GPS). Veracruz lleva ★ como piloto; Martínez de la Torre muestra sus 5 puntos según los documentos del proyecto.</li><li><b>Feed de la semana (v1.7):</b> precios actualizados a la semana del 16–22 nov 2026: limón persa $24–26/kg en Báscula de San Manuel (mejor noviembre en 6 años), alerta por HLB en 352 municipios de 23 estados y aviso del cierre del subsidio eléctrico PEUA el 18 dic. Mismos datos SIAP, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Tablero ordenado, la mitad de texto (v1.6):</b> la pantalla de Inicio es ahora un tablero —Hoy, Mercado, Precios, Mi día— y el texto explicativo se recortó a la mitad: las pantallas muestran el dato y lo secundario quedó detrás de «Ver más». Mismos datos, precios, temas, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Diseño Cítrico Vibrante:</b> fondo crema, banda cítrica en el encabezado y cada cultivo con su color propio; Inicio con el precio destacado del día en número gigante y su cambio ▲/▼; ticker «EN VIVO» más grande y Reportar más visible. Tres temas.</li><li><b>Diseño renovado:</b> según el libro <i>Refactoring UI</i>: el precio es el dato más grande de cada tarjeta; sombras suaves con borde fino; botones y campos de al menos 44 px con anillo de foco visible; barra inferior con la pantalla activa marcada; una sola escala de espaciado, radios y texto.</li><li><b>Brillo SIMA:</b> el brillo del inicio de sesión llega a los puntos clave: destello en el botón principal, brillo en Reportar, filo cítrico en las tarjetas y brillo suave en Verificado y Puntos SIMA. Respeta «reducir movimiento».</li><li><b>Login dinámico:</b> el logotipo gira, se descompone pétalo por pétalo y se rearma; iniciar sesión, registro y recuperación por código; tendencias al entrar y permisos de primer uso (cámara, ubicación y almacenamiento).</li><li><b>Todo pasa dentro de la app:</b> precios, reportes con validación ±75% y sello GPS, mapa, tendencia de precios de 30 días, administrador y exportación.</li><li><b>Inicio personalizado:</b> saludo con tu nombre, rol, punto asignado y Puntos SIMA.</li><li><b>Modo sin conexión:</b> sin señal, los reportes con foto y GPS se guardan y se sincronizan solos al volver el internet.</li><li><b>Notificaciones:</b> publicación de precios del día y verificación de tus reportes, en la campana del encabezado.</li><li><b>Cierre del día:</b> reporte general de la jornada y agradecimiento a la comunidad, con donación anónima y voluntaria para el desarrollo móvil.</li><li><b>Cantidad y volumen:</b> al reportar se captura cuántas rejas (o kg) se vendieron —botones rápidos de 5, 10, 20, 35 y 50— y la app calcula el total y el volumen en kg netos, sin datos personales. El mapa público sigue sin montos.</li><li><b>Accesibilidad:</b> temas Claro, Oscuro y Verde, botones grandes y animaciones que respetan «reducir movimiento».</li><li><b>Logotipo Fusión 1:</b> el establecido al inicio (dos hojas verdes sobre rebanadas amarilla, naranja y rosa). En el login sigue dinámico, pétalo por pétalo.</li><li><b>Lista para APK:</b> teléfono y tablet, con la interfaz adaptándose al ancho de cada pantalla.</li><li><b>Selectores anclados:</b> presentación, variedad, calidad, punto y categorías aparecen pegadas al botón, dentro de la app.</li><li><b>Gesto SIMA protegido:</b> el panel concentrado se abre una sola vez y después espera 15 minutos; si alguien toca de más o demasiado rápido, el intento se bloquea ese mismo tiempo.</li></ul>"},
-  verificacion:{t:"¿Cómo sabemos que un precio es real?",h:"<p>Un precio del día solo se publica si pasa 4 comprobaciones:</p><ul><li><b>1 · Dato oficial:</b> producción y precio medio rural del SIAP; mayoristas del SNIIM. Es la referencia de cada reporte.</li><li><b>2 · Reportero verificado:</b> identidad confirmada, afiliado a un punto, historial de reportes correctos (Agustín: 98% sin corrección).</li><li><b>3 · Verificador humano:</b> revisa precio, variedad, calidad y foto antes de publicar. Si algo no cuadra, queda «En revisión».</li><li><b>4 · Rango y sello GPS:</b> el precio no se sale más de ±75% de la última venta verificada (tara descontada: reja 20 kg, tara 0.74 kg; rejas 28–30 kg, tara 1.5–2.5 kg); la foto guarda latitud y longitud, que deben coincidir con el punto.</li></ul><p>La cantidad vendida se captura para calcular el total y el volumen en kg netos, sin datos personales. Cada reporte lleva su sello: ✓ Verificado, En revisión o Sin verificar. Los «Sin verificar» (p. ej., sin foto) no entran al precio del día.</p>"},
-  "valor-rural":{t:"Precio de campo vs. precio medio rural",h:"<p>Son dos precios distintos y se usan para cosas distintas:</p><ul><li><b>Precio de campo (diario):</b> el que se observa hoy en el mercado, por cultivo, variedad y calidad. Sirve para negociar hoy.</li><li><b>Precio medio rural (SIAP, anual):</b> el promedio de todo un año por tonelada, sin separar variedad ni calidad. Sirve para comparar años, no para cerrar el trato de hoy.</li></ul><p>Ejemplo: el precio medio rural del limón bajó 20.1% entre 2020 y 2025, aunque esta semana el precio diario está en su máximo de 30 días. Miden periodos distintos.</p>"},
-  "valor-vender":{t:"3 señales para decidir el día de venta",h:"<ul><li><b>1 · Tendencia de 7 días:</b> si el cultivo sube varios días seguidos (limón: +8.2% esta semana), el mercado paga la escasez; si cae, conviene esperar o mover volumen rápido.</li><li><b>2 · Máximo de 30 días:</b> hoy el limón está en su máximo ($24–26/kg). Vender en el máximo suele ser mejor que esperar un precio que quizá no llegue.</li><li><b>3 · Avance de captura:</b> con solo 3 de 5 puntos reportando, el precio aún puede moverse al cierre. Si faltan 6 de Mayo y Lomas de San Ángel, espera la confirmación de las 08:15 h.</li></ul><p>Las tres señales están en la pantalla de Inicio de esta app.</p>"},
+  novedades:{t:"Mejoras de esta versión",h:"<p>Mejoras ya aplicadas a este prototipo:</p><ul><li><b>App en blanco (v1.9.6):</b> se quitaron los datos de demostración; la app arranca vacía y solo muestra reportes reales verificados. El primer reporte real será el primer registro.</li><li><b>Sugerir punto (v1.9.5):</b> ¿falta un punto de venta en el mapa? Desde «Puntos de captura» se sugiere con su nombre, foto y GPS del lugar. La sugerencia queda pendiente y no aparece en público: una persona verificadora va al lugar y, si es un punto real y activo, el administrador lo activa y aparece en la lista y en el mapa.</li><li><b>Instalable como app (v1.9.5):</b> ya se puede instalar en el teléfono o la tablet desde el navegador («Añadir a pantalla de inicio» o «Instalar app»): abre a pantalla completa, con su ícono, y sigue funcionando sin conexión.</li><li><b>ABC completo y mapa real (v1.9.4):</b> ya se pueden editar (precio y cantidad) y eliminar los reportes en revisión, en la app y en la base; el mapa local ahora es OpenStreetMap real y los 5 puntos aparecen con su GPS en cuanto tengan coordenadas de campo; los nombres de los puntos ya son los mismos de la base de datos (Báscula de San Manuel, Pompeya, La Colmena, 6 de Mayo, Lomas de San Ángel).</li><li><b>Mapa nacional (v1.8):</b> el mapa ahora tiene tres niveles —país, estado, región y punto— y se puede navegar: arrastrar para mover, botones + / − para acercar y «Centrar» para volver. El círculo crece con la producción y el color es el nivel de demanda, sin montos exactos. La app arranca con 0 reportes verificados: solo Veracruz muestra datos SIAP 2024 reales; los demás estados aún no tienen datos verificados, hasta que cada región active sus puntos (mínimo 3 puntos, 1 verificador y sello GPS). Veracruz lleva ★ como piloto; Martínez de la Torre muestra sus 5 puntos según los documentos del proyecto.</li><li><b>Feed de la semana (v1.7):</b> precios actualizados a la semana del 16–22 nov 2026: limón persa $24–26/kg en Báscula de San Manuel (mejor noviembre en 6 años), alerta por HLB en 352 municipios de 23 estados y aviso del cierre del subsidio eléctrico PEUA el 18 dic. Mismos datos SIAP, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Tablero ordenado, la mitad de texto (v1.6):</b> la pantalla de Inicio es ahora un tablero —Hoy, Mercado, Precios, Mi día— y el texto explicativo se recortó a la mitad: las pantallas muestran el dato y lo secundario quedó detrás de «Ver más». Mismos datos, precios, temas, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Diseño Cítrico Vibrante:</b> fondo crema, banda cítrica en el encabezado y cada cultivo con su color propio; Inicio con el precio destacado del día en número gigante y su cambio ▲/▼; ticker «EN VIVO» más grande y Reportar más visible. Tres temas.</li><li><b>Diseño renovado:</b> según el libro <i>Refactoring UI</i>: el precio es el dato más grande de cada tarjeta; sombras suaves con borde fino; botones y campos de al menos 44 px con anillo de foco visible; barra inferior con la pantalla activa marcada; una sola escala de espaciado, radios y texto.</li><li><b>Brillo SIMA:</b> el brillo del inicio de sesión llega a los puntos clave: destello en el botón principal, brillo en Reportar, filo cítrico en las tarjetas y brillo suave en Verificado y Puntos SIMA. Respeta «reducir movimiento».</li><li><b>Login dinámico:</b> el logotipo gira, se descompone pétalo por pétalo y se rearma; iniciar sesión, registro y recuperación por código; tendencias al entrar y permisos de primer uso (cámara, ubicación y almacenamiento).</li><li><b>Todo pasa dentro de la app:</b> precios, reportes con validación ±75% y sello GPS, mapa, tendencia de precios de 30 días, administrador y exportación.</li><li><b>Inicio personalizado:</b> saludo con tu nombre, rol, punto asignado y Puntos SIMA.</li><li><b>Modo sin conexión:</b> sin señal, los reportes con foto y GPS se guardan y se sincronizan solos al volver el internet.</li><li><b>Notificaciones:</b> publicación de precios del día y verificación de tus reportes, en la campana del encabezado.</li><li><b>Cierre del día:</b> reporte general de la jornada y agradecimiento a la comunidad, con donación anónima y voluntaria para el desarrollo móvil.</li><li><b>Cantidad y volumen:</b> al reportar se captura cuántas rejas (o kg) se vendieron —botones rápidos de 5, 10, 20, 35 y 50— y la app calcula el total y el volumen en kg netos, sin datos personales. El mapa público sigue sin montos.</li><li><b>Accesibilidad:</b> temas Claro, Oscuro y Verde, botones grandes y animaciones que respetan «reducir movimiento».</li><li><b>Logotipo Fusión 1:</b> el establecido al inicio (dos hojas verdes sobre rebanadas amarilla, naranja y rosa). En el login sigue dinámico, pétalo por pétalo.</li><li><b>Lista para APK:</b> teléfono y tablet, con la interfaz adaptándose al ancho de cada pantalla.</li><li><b>Selectores anclados:</b> presentación, variedad, calidad, punto y categorías aparecen pegadas al botón, dentro de la app.</li><li><b>Gesto SIMA protegido:</b> el panel concentrado se abre una sola vez y después espera 15 minutos; si alguien toca de más o demasiado rápido, el intento se bloquea ese mismo tiempo.</li></ul>"},
+  verificacion:{t:"¿Cómo sabemos que un precio es real?",h:"<p>Un precio del día solo se publica si pasa 4 comprobaciones:</p><ul><li><b>1 · Dato oficial:</b> producción y precio medio rural del SIAP; mayoristas del SNIIM. Es la referencia de cada reporte.</li><li><b>2 · Reportero verificado:</b> identidad confirmada, afiliado a un punto, historial de reportes correctos (Agustín: sin reportes todavía).</li><li><b>3 · Verificador humano:</b> revisa precio, variedad, calidad y foto antes de publicar. Si algo no cuadra, queda «En revisión».</li><li><b>4 · Rango y sello GPS:</b> el precio no se sale más de ±75% de la última venta verificada (tara descontada: reja 20 kg, tara 0.74 kg; rejas 28–30 kg, tara 1.5–2.5 kg); la foto guarda latitud y longitud, que deben coincidir con el punto.</li></ul><p>La cantidad vendida se captura para calcular el total y el volumen en kg netos, sin datos personales. Cada reporte lleva su sello: ✓ Verificado, En revisión o Sin verificar. Los «Sin verificar» (p. ej., sin foto) no entran al precio del día.</p>"},
+  "valor-rural":{t:"Precio de campo vs. precio medio rural",h:"<p>Son dos precios distintos y se usan para cosas distintas:</p><ul><li><b>Precio de campo (diario):</b> el que se observa hoy en el mercado, por cultivo, variedad y calidad. Sirve para negociar hoy.</li><li><b>Precio medio rural (SIAP, anual):</b> el promedio de todo un año por tonelada, sin separar variedad ni calidad. Sirve para comparar años, no para cerrar el trato de hoy.</li></ul><p>Ejemplo: el precio medio rural del limón bajó 20.1% entre 2020 y 2025, aunque el precio diario de campo, cuando haya reportes, se compara contra esa serie. Miden periodos distintos.</p>"},
+  "valor-vender":{t:"3 señales para decidir el día de venta",h:"<ul><li><b>1 · Tendencia de 7 días:</b> si el cultivo sube varios días seguidos, el mercado paga la escasez; si cae, conviene esperar o mover volumen rápido. Aún no hay datos: se necesitan reportes verificados varios días seguidos.</li><li><b>2 · Máximo de 30 días:</b> cuando haya 30 días de reportes, vender en el máximo suele ser mejor que esperar un precio que quizá no llegue. Hoy todavía no hay serie de 30 días.</li><li><b>3 · Avance de captura:</b> aún no hay puntos reportando hoy; el precio del día se publica cuando lleguen los primeros reportes verificados.</li></ul><p>Las tres señales están en la pantalla de Inicio de esta app.</p>"},
   "valor-naranja":{t:"Naranja al doble, limón −20%: la serie 2020–2025",h:"<p>Cifras municipales verificadas del SIAP (precio medio rural, $/tonelada):</p><ul><li><b>Naranja:</b> $3,045 (2020) → $6,229 (2025), +104.6%. Producción estable, cerca de 130 mil t (132,392 t en 2024, 8.º nacional).</li><li><b>Limón:</b> $7,409 (2020) → $5,917 (2025), −20.1%. Producción estable: 272,931 t → 280,078 t (275,077 t en 2024, 2.º nacional, 8.4% del país).</li><li><b>Toronja:</b> 97,726 t (2020) → 99,052 t (2025); en 2024 fue 97,147 t, 1.º nacional con 20.2%; en 2025 llegó a 21.0%.</li></ul><p>La lectura: la región no produjo más limón, pero su precio anual bajó: la oferta nacional pesa más que el volumen local. La naranja se revalorizó al doble sin producir más. Sigue el precio diario de campo, no solo el promedio anual. Fuente: SIAP, Anuario y CSV oficiales, 2020–2025.</p>"}
 };
 function openSheet(key){ var s=SHEETS[key]; if(s) openSheetHTML("<h3>"+s.t+"</h3>"+s.h); }
@@ -2710,17 +2765,14 @@ document.addEventListener("click",function(e){
 /* ================= MAPA DE DEMANDA ================= */
 var MAP_DAYS=["Hoy","Ayer","Hace 2 días","Hace 3 días"];
 var MAP_POINTS=[
-  {id:1,name:"Báscula de San Manuel",x:180,y:140,crop:"limon",demo:false,vol:[42,38,45,36],verif:"4 de 4 reportes verificados"},
-  {id:2,name:"Pompeya",x:272,y:108,crop:"toronja",demo:false,vol:[55,61,48,52],verif:"4 de 4 reportes verificados"},
-  {id:3,name:"La Colmena",x:148,y:56,crop:"naranja",demo:false,vol:[28,25,30,22],verif:"4 de 4 reportes verificados"},
-  {id:4,name:"6 de Mayo",x:88,y:228,crop:"limon",demo:false,vol:[12,9,14,11],verif:"1 reporte en revisión"},
-  {id:5,name:"Lomas de San Ángel",x:212,y:236,crop:"mandarina",demo:false,vol:[18,21,16,19],verif:"1 reporte en revisión"},
-  {id:6,name:"Tlapacoyan",x:322,y:152,crop:"naranja",demo:true,vol:[33,29,35,27],verif:"Punto de demostración"},
-  {id:7,name:"San Rafael",x:302,y:42,crop:"limon",demo:true,vol:[24,26,21,23],verif:"Punto de demostración"},
-  {id:8,name:"Misantla",x:44,y:96,crop:"toronja",demo:true,vol:[15,13,17,12],verif:"Punto de demostración"}
+  {id:1,name:"Báscula de San Manuel",x:180,y:140,crop:"limon",demo:false,vol:[null,null,null,null],verif:"Sin reportes todavía"},
+  {id:2,name:"Pompeya",x:272,y:108,crop:"toronja",demo:false,vol:[null,null,null,null],verif:"Sin reportes todavía"},
+  {id:3,name:"La Colmena",x:148,y:56,crop:"naranja",demo:false,vol:[null,null,null,null],verif:"Sin reportes todavía"},
+  {id:4,name:"6 de Mayo",x:88,y:228,crop:"limon",demo:false,vol:[null,null,null,null],verif:"Sin reportes todavía"},
+  {id:5,name:"Lomas de San Ángel",x:212,y:236,crop:"mandarina",demo:false,vol:[null,null,null,null],verif:"Sin reportes todavía"}
 ];
 var mapDay=0, mapSel=null;
-function volLevel(v){return v>30?{lbl:"Alta",col:"#E4576B"}:v>=15?{lbl:"Media",col:"#EA7B12"}:{lbl:"Baja",col:"#65A30D"}}
+function volLevel(v){if(v==null) return {lbl:"Sin datos",col:"#9AA0A6"}; return v>30?{lbl:"Alta",col:"#E4576B"}:v>=15?{lbl:"Media",col:"#EA7B12"}:{lbl:"Baja",col:"#65A30D"}}
 function volColor(v){return volLevel(v).col}
 
 var mapaLeaflet=null;
@@ -2750,7 +2802,7 @@ function renderLeafletMap(){
 function renderMapSVG(svg){
   $("mapWrap").innerHTML=svg;
   var sn=document.querySelector("#scr-mapa .source-note");
-  if(sn) sn.textContent="Mapa esquemático, sin precisión real. Niveles con valores de demostración; producción SIAP 2024.";
+  if(sn) sn.textContent="Mapa esquemático, sin precisión real. Sin datos de demanda todavía; producción SIAP 2024.";
 }
 function renderMap(){
   $("mapDayChips").innerHTML=MAP_DAYS.map(function(d,i){
@@ -2766,7 +2818,7 @@ function renderMap(){
     '<text class="map-city" x="118" y="172">Martínez de la Torre</text>';
   MAP_POINTS.forEach(function(p){
     var v=p.vol[mapDay];
-    var r=9+Math.min(v,60)/3.2;
+    var r=9+(v==null?0:Math.min(v,60))/3.2;
     var col=volColor(v);
     var sel=mapSel===p.id;
     svg+='<g data-map-point="'+p.id+'" class="map-marker" transform="translate('+p.x+','+p.y+')">'+
@@ -2777,9 +2829,19 @@ function renderMap(){
   });
   svg+='</svg>';
   if(typeof L!=="undefined"){ if(!renderLeafletMap()){ renderMapSVG(svg); } } else { renderMapSVG(svg); }
-  var counts={Alta:0,Media:0,Baja:0};
+  var hasVol=MAP_POINTS.some(function(p){return p.vol[mapDay]!=null});
+  if(!hasVol){
+    $("mapSummary").innerHTML='<span class="small muted">Resumen · '+MAP_DAYS[mapDay]+' (solo niveles, sin totales)</span>'+
+      '<div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap">'+
+      '<span class="lvlpill" style="background:#9AA0A6">Sin datos · '+MAP_POINTS.length+' puntos</span></div>'+
+      '<p class="small" style="margin:11px 0 0">Aún no hay reportes: el nivel de demanda de cada punto aparece cuando lleguen los primeros reportes verificados.</p>'+
+      '<p class="small muted" style="margin:6px 0 0">'+MAP_POINTS.length+' puntos en el mapa: los 5 de captura en Martínez de la Torre.</p>';
+    if(mapSel) renderMapDetail();
+    return;
+  }
+  var counts={Alta:0,Media:0,Baja:0,"Sin datos":0};
   MAP_POINTS.forEach(function(p){counts[volLevel(p.vol[mapDay]).lbl]++});
-  var byCrop={}; MAP_POINTS.forEach(function(p){byCrop[p.crop]=(byCrop[p.crop]||0)+p.vol[mapDay]});
+  var byCrop={}; MAP_POINTS.forEach(function(p){byCrop[p.crop]=(byCrop[p.crop]||0)+(p.vol[mapDay]||0)});
   var topCrop=ORDER.reduce(function(a,b){return (byCrop[a]||0)>=(byCrop[b]||0)?a:b});
   $("mapSummary").innerHTML='<span class="small muted">Resumen · '+MAP_DAYS[mapDay]+' (solo niveles, sin totales)</span>'+
     '<div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap">'+
@@ -2787,13 +2849,23 @@ function renderMap(){
     '<span class="lvlpill" style="background:#EA7B12">Media · '+counts.Media+' punto(s)</span>'+
     '<span class="lvlpill" style="background:#65A30D">Baja · '+counts.Baja+' punto(s)</span></div>'+
     '<p class="small" style="margin:11px 0 0">Cultivo con más demanda: <b>'+FRUITS[topCrop].name+'</b></p>'+
-    '<p class="small muted" style="margin:6px 0 0">8 puntos en el mapa: 5 de captura en Martínez de la Torre y 3 localidades cercanas (valores de demostración).</p>';
+    '<p class="small muted" style="margin:6px 0 0">'+MAP_POINTS.length+' puntos en el mapa: los 5 de captura en Martínez de la Torre.</p>';
   if(mapSel) renderMapDetail();
 }
 function renderMapDetail(){
   var p=null; for(var i=0;i<MAP_POINTS.length;i++) if(MAP_POINTS[i].id===mapSel){p=MAP_POINTS[i];break;}
   if(!p) return;
   var v=p.vol[mapDay]; var lv=volLevel(v);
+  if(v==null){
+    $("mapDetail").innerHTML='<div style="display:flex;gap:12px;align-items:flex-start"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:'+lv.col+';color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:800">'+p.id+'</span><div style="flex:1;min-width:0">'+
+      '<h3 style="margin:1px 0 3px;font-size:15.5px">'+p.name+'</h3>'+
+      '<div style="margin:6px 0 2px"><span class="lvlpill" style="background:'+lv.col+'">Demanda '+lv.lbl+'</span> <span class="small muted">· '+MAP_DAYS[mapDay]+'</span></div>'+
+      '<p class="small muted" style="margin:10px 0 0;line-height:1.55">Aún no hay reportes en este punto. Cuando lleguen los primeros reportes verificados, aquí verás su nivel de demanda y su movimiento relativo.</p>'+
+      '<div class="small muted" style="margin-top:9px;line-height:1.55">Cultivo principal: <b style="color:var(--ink)">'+FRUITS[p.crop].name+'</b><br>'+p.verif+'</div>'+
+      '<p class="small muted" style="margin:8px 0 0">Sin cifras exactas por punto: por seguridad solo se muestran niveles y tendencias relativas.</p>'+
+      '</div></div>';
+    return;
+  }
   var maxDay=0; MAP_POINTS.forEach(function(q){ if(q.vol[mapDay]>maxDay) maxDay=q.vol[mapDay]; });
   var rel=Math.max(6,Math.round(v/maxDay*100));
   var chrono=[p.vol[3],p.vol[2],p.vol[1],p.vol[0]];
@@ -2842,77 +2914,77 @@ $("mapWrap").addEventListener("click",function(e){
    Veracruz derivada de SIAP 2024; los demás estados son valores de
    demostración del prototipo. */
 var NAT_STATES=[
-  {id:"VER",name:"Veracruz",x:275,y:175,prod:3866,crop:"Limón, naranja y toronja",dem:"Alta",pilot:true,regions:[
-    {name:"Martínez de la Torre",prod:505,crop:"Limón persa",dem:"Alta",pilot:true,points:["Báscula de San Manuel","Pompeya","La Colmena","6 de Mayo","Lomas de San Ángel"]},
-    {name:"Álamo Temapache",prod:420,crop:"Naranja Valencia",dem:"Media",points:["Álamo Centro","Estero del Ídolo","Chapopote"]},
-    {name:"Tlapacoyan",prod:180,crop:"Limón persa",dem:"Media",points:["Tlapacoyan Centro","Eytepequez","San Pedro"]},
-    {name:"San Rafael",prod:150,crop:"Naranja Valencia",dem:"Baja",points:["San Rafael Centro","Mentidero","El Pital"]},
-    {name:"Misantla",prod:120,crop:"Limón persa",dem:"Baja",points:["Misantla Centro","Pueblo Viejo","La Lima"]},
-    {name:"Papantla",prod:210,crop:"Naranja Valencia",dem:"Media",points:["Papantla Centro","El Chote","Agua Dulce"]}
+  {id:"VER",name:"Veracruz",x:275,y:175,prod:3866,crop:"Limón, naranja y toronja",dem:null,pilot:true,regions:[
+    {name:"Martínez de la Torre",prod:505,crop:"Limón persa",dem:null,pilot:true,points:["Báscula de San Manuel","Pompeya","La Colmena","6 de Mayo","Lomas de San Ángel"]},
+    {name:"Álamo Temapache",prod:null,crop:"Naranja Valencia",dem:null,points:["Álamo Centro","Estero del Ídolo","Chapopote"]},
+    {name:"Tlapacoyan",prod:null,crop:"Limón persa",dem:null,points:["Tlapacoyan Centro","Eytepequez","San Pedro"]},
+    {name:"San Rafael",prod:null,crop:"Naranja Valencia",dem:null,points:["San Rafael Centro","Mentidero","El Pital"]},
+    {name:"Misantla",prod:null,crop:"Limón persa",dem:null,points:["Misantla Centro","Pueblo Viejo","La Lima"]},
+    {name:"Papantla",prod:null,crop:"Naranja Valencia",dem:null,points:["Papantla Centro","El Chote","Agua Dulce"]}
   ]},
-  {id:"MICH",name:"Michoacán",x:165,y:195,prod:1150,crop:"Limón mexicano",dem:"Alta",regions:[
-    {name:"Apatzingán",prod:520,crop:"Limón mexicano",dem:"Alta",points:["Apatzingán Centro","El Alcalde","Chandio"]},
-    {name:"Buenavista",prod:380,crop:"Limón mexicano",dem:"Alta",points:["Buenavista Centro","Felipe Carrillo","Pinzándaro"]},
-    {name:"Parácuaro",prod:250,crop:"Limón mexicano",dem:"Media",points:["Parácuaro Centro","Antúnez","Úspero"]}
+  {id:"MICH",name:"Michoacán",x:165,y:195,prod:null,crop:"Limón mexicano",dem:null,regions:[
+    {name:"Apatzingán",prod:null,crop:"Limón mexicano",dem:null,points:["Apatzingán Centro","El Alcalde","Chandio"]},
+    {name:"Buenavista",prod:null,crop:"Limón mexicano",dem:null,points:["Buenavista Centro","Felipe Carrillo","Pinzándaro"]},
+    {name:"Parácuaro",prod:null,crop:"Limón mexicano",dem:null,points:["Parácuaro Centro","Antúnez","Úspero"]}
   ]},
-  {id:"TAM",name:"Tamaulipas",x:265,y:85,prod:980,crop:"Naranja Valencia",dem:"Media",regions:[
-    {name:"Mante",prod:430,crop:"Naranja Valencia",dem:"Media",points:["Mante Centro","El Abra","Quintero"]},
-    {name:"Llera",prod:300,crop:"Naranja Valencia",dem:"Media",points:["Llera Centro","La Angostura","Zaragoza"]},
-    {name:"Güémez",prod:250,crop:"Naranja Valencia",dem:"Baja",points:["Güémez Centro","El Carmen","San José"]}
+  {id:"TAM",name:"Tamaulipas",x:265,y:85,prod:null,crop:"Naranja Valencia",dem:null,regions:[
+    {name:"Mante",prod:null,crop:"Naranja Valencia",dem:null,points:["Mante Centro","El Abra","Quintero"]},
+    {name:"Llera",prod:null,crop:"Naranja Valencia",dem:null,points:["Llera Centro","La Angostura","Zaragoza"]},
+    {name:"Güémez",prod:null,crop:"Naranja Valencia",dem:null,points:["Güémez Centro","El Carmen","San José"]}
   ]},
-  {id:"SLP",name:"San Luis Potosí",x:225,y:135,prod:720,crop:"Naranja Valencia",dem:"Media",regions:[
-    {name:"Ciudad Valles",prod:380,crop:"Naranja Valencia",dem:"Media",points:["Valles Centro","El Pujal","Tantobal"]},
-    {name:"Rioverde",prod:340,crop:"Naranja Valencia",dem:"Baja",points:["Rioverde Centro","El Refugio","San Marcos"]}
+  {id:"SLP",name:"San Luis Potosí",x:225,y:135,prod:null,crop:"Naranja Valencia",dem:null,regions:[
+    {name:"Ciudad Valles",prod:null,crop:"Naranja Valencia",dem:null,points:["Valles Centro","El Pujal","Tantobal"]},
+    {name:"Rioverde",prod:null,crop:"Naranja Valencia",dem:null,points:["Rioverde Centro","El Refugio","San Marcos"]}
   ]},
-  {id:"PUE",name:"Puebla",x:235,y:195,prod:480,crop:"Naranja",dem:"Media",regions:[
-    {name:"Acatlán",prod:260,crop:"Naranja",dem:"Media",points:["Acatlán Centro","San Vicente","Tecomatlán"]},
-    {name:"Izúcar",prod:220,crop:"Naranja",dem:"Baja",points:["Izúcar Centro","Matzaco","Atencingo"]}
+  {id:"PUE",name:"Puebla",x:235,y:195,prod:null,crop:"Naranja",dem:null,regions:[
+    {name:"Acatlán",prod:null,crop:"Naranja",dem:null,points:["Acatlán Centro","San Vicente","Tecomatlán"]},
+    {name:"Izúcar",prod:null,crop:"Naranja",dem:null,points:["Izúcar Centro","Matzaco","Atencingo"]}
   ]},
-  {id:"YUC",name:"Yucatán",x:315,y:225,prod:420,crop:"Limón y naranja",dem:"Baja",regions:[
-    {name:"Oxkutzcab",prod:240,crop:"Limón",dem:"Baja",points:["Oxkutzcab Centro","Akil","Tekax"]},
-    {name:"Ticul",prod:180,crop:"Naranja",dem:"Baja",points:["Ticul Centro","Muna","Sacalum"]}
+  {id:"YUC",name:"Yucatán",x:315,y:225,prod:null,crop:"Limón y naranja",dem:null,regions:[
+    {name:"Oxkutzcab",prod:null,crop:"Limón",dem:null,points:["Oxkutzcab Centro","Akil","Tekax"]},
+    {name:"Ticul",prod:null,crop:"Naranja",dem:null,points:["Ticul Centro","Muna","Sacalum"]}
   ]},
-  {id:"OAX",name:"Oaxaca",x:245,y:235,prod:380,crop:"Limón y naranja",dem:"Baja",regions:[
-    {name:"Tuxtepec",prod:220,crop:"Limón",dem:"Baja",points:["Tuxtepec Centro","Loma Bonita","Jalapa de Díaz"]},
-    {name:"Loma Bonita",prod:160,crop:"Naranja",dem:"Baja",points:["Loma Bonita Centro","Arroyo Choápam","Mixtan"]}
+  {id:"OAX",name:"Oaxaca",x:245,y:235,prod:null,crop:"Limón y naranja",dem:null,regions:[
+    {name:"Tuxtepec",prod:null,crop:"Limón",dem:null,points:["Tuxtepec Centro","Loma Bonita","Jalapa de Díaz"]},
+    {name:"Loma Bonita",prod:null,crop:"Naranja",dem:null,points:["Loma Bonita Centro","Arroyo Choápam","Mixtan"]}
   ]},
-  {id:"COL",name:"Colima",x:135,y:215,prod:310,crop:"Limón mexicano",dem:"Media",regions:[
-    {name:"Tecomán",prod:190,crop:"Limón mexicano",dem:"Media",points:["Tecomán Centro","Madrid","Caleras"]},
-    {name:"Armería",prod:120,crop:"Limón mexicano",dem:"Baja",points:["Armería Centro","Cofradía","Rincón de López"]}
+  {id:"COL",name:"Colima",x:135,y:215,prod:null,crop:"Limón mexicano",dem:null,regions:[
+    {name:"Tecomán",prod:null,crop:"Limón mexicano",dem:null,points:["Tecomán Centro","Madrid","Caleras"]},
+    {name:"Armería",prod:null,crop:"Limón mexicano",dem:null,points:["Armería Centro","Cofradía","Rincón de López"]}
   ]},
-  {id:"SIN",name:"Sinaloa",x:95,y:105,prod:180,crop:"Naranja y limón",dem:"Baja",regions:[
-    {name:"Culiacán",prod:110,crop:"Naranja",dem:"Baja",points:["Culiacán Centro","El Dorado","Quilá"]},
-    {name:"Mazatlán",prod:70,crop:"Limón",dem:"Baja",points:["Mazatlán Centro","Villa Unión","El Roble"]}
+  {id:"SIN",name:"Sinaloa",x:95,y:105,prod:null,crop:"Naranja y limón",dem:null,regions:[
+    {name:"Culiacán",prod:null,crop:"Naranja",dem:null,points:["Culiacán Centro","El Dorado","Quilá"]},
+    {name:"Mazatlán",prod:null,crop:"Limón",dem:null,points:["Mazatlán Centro","Villa Unión","El Roble"]}
   ]},
-  {id:"CHIS",name:"Chiapas",x:275,y:265,prod:150,crop:"Naranja y limón",dem:"Baja",regions:[
-    {name:"Palenque",prod:90,crop:"Naranja",dem:"Baja",points:["Palenque Centro","Catazajá","Salto de Agua"]},
-    {name:"Tapachula",prod:60,crop:"Limón",dem:"Baja",points:["Tapachula Centro","Mazatán","Huehuetán"]}
+  {id:"CHIS",name:"Chiapas",x:275,y:265,prod:null,crop:"Naranja y limón",dem:null,regions:[
+    {name:"Palenque",prod:null,crop:"Naranja",dem:null,points:["Palenque Centro","Catazajá","Salto de Agua"]},
+    {name:"Tapachula",prod:null,crop:"Limón",dem:null,points:["Tapachula Centro","Mazatán","Huehuetán"]}
   ]},
-  {id:"SON",name:"Sonora",x:75,y:55,prod:90,crop:"Naranja",dem:"Baja",regions:[
-    {name:"Hermosillo",prod:60,crop:"Naranja",dem:"Baja",points:["Hermosillo Centro","La Costa","Bahía de Kino"]},
-    {name:"Caborca",prod:30,crop:"Naranja",dem:"Baja",points:["Caborca Centro","Plutarco Elías Calles","Altar"]}
+  {id:"SON",name:"Sonora",x:75,y:55,prod:null,crop:"Naranja",dem:null,regions:[
+    {name:"Hermosillo",prod:null,crop:"Naranja",dem:null,points:["Hermosillo Centro","La Costa","Bahía de Kino"]},
+    {name:"Caborca",prod:null,crop:"Naranja",dem:null,points:["Caborca Centro","Plutarco Elías Calles","Altar"]}
   ]},
-  {id:"BC",name:"Baja California",x:35,y:35,prod:40,crop:"Naranja",dem:"Baja",regions:[
-    {name:"Mexicali",prod:25,crop:"Naranja",dem:"Baja",points:["Mexicali Centro","Valle de Mexicali","San Felipe"]},
-    {name:"Ensenada",prod:15,crop:"Naranja",dem:"Baja",points:["Ensenada Centro","San Quintín","Vicente Guerrero"]}
+  {id:"BC",name:"Baja California",x:35,y:35,prod:null,crop:"Naranja",dem:null,regions:[
+    {name:"Mexicali",prod:null,crop:"Naranja",dem:null,points:["Mexicali Centro","Valle de Mexicali","San Felipe"]},
+    {name:"Ensenada",prod:null,crop:"Naranja",dem:null,points:["Ensenada Centro","San Quintín","Vicente Guerrero"]}
   ]}
 ];
 var natLevel=0, natState=null, natRegion=null;
 var natView={k:1,tx:0,ty:0};
 var natDrag=null, natDragged=false;
-function natDemCol(d){return d==="Alta"?"#E4576B":d==="Media"?"#EA7B12":"#65A30D"}
-function natR(prod){return 7+Math.sqrt(prod)*0.42}
+function natDemCol(d){return d==null?"#9AA0A6":d==="Alta"?"#E4576B":d==="Media"?"#EA7B12":"#65A30D"}
+function natR(prod){return prod==null?10:7+Math.sqrt(prod)*0.42}
 function renderNatMap(){
   var items=[], title="México";
   if(natLevel===0){
     items=NAT_STATES.map(function(s){
-      return {x:s.x,y:s.y,r:natR(s.prod),col:natDemCol(s.dem),label:s.name,sub:s.prod.toLocaleString("es-MX")+" mil t",star:!!s.pilot,attr:'data-nat-state="'+s.id+'"'};
+      return {x:s.x,y:s.y,r:natR(s.prod),col:natDemCol(s.dem),label:s.name,sub:s.prod==null?"Sin datos todavía":s.prod.toLocaleString("es-MX")+" mil t",star:!!s.pilot,attr:'data-nat-state="'+s.id+'"'};
     });
   } else if(natLevel===1){
     title="México › "+natState.name;
     items=natState.regions.map(function(rg,i){
       var x=70+(i%3)*110, y=110+Math.floor(i/3)*90;
-      return {x:x,y:y,r:natR(rg.prod),col:natDemCol(rg.dem),label:rg.name,sub:rg.prod+" mil t",star:!!rg.pilot,attr:'data-nat-region="'+i+'"'};
+      return {x:x,y:y,r:natR(rg.prod),col:natDemCol(rg.dem),label:rg.name,sub:rg.prod==null?"Sin datos todavía":rg.prod+" mil t",star:!!rg.pilot,attr:'data-nat-region="'+i+'"'};
     });
   } else {
     title="México › "+natState.name+" › "+natRegion.name;
@@ -2943,22 +3015,22 @@ function renderNatDetail(){
   if(natLevel===0){
     var total=0; NAT_STATES.forEach(function(s){total+=s.prod});
     el.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Toca un estado para ver su producción, su cultivo principal y sus regiones.</p>'+
-      '<p class="small" style="margin:10px 0 0">Producción nacional (4 cultivos): <b>'+total.toLocaleString("es-MX")+' mil t</b> · '+NAT_STATES.length+' estados citrícolas · <b>0 reportes verificados</b> aún.</p>'+
-      '<p class="small muted" style="margin:6px 0 0">El círculo crece con la producción del estado. Veracruz lleva ★ porque es el piloto: solo Veracruz es SIAP 2024 real (3,866 mil t); los demás estados son valores de referencia del prototipo.</p>';
+       '<p class="small" style="margin:10px 0 0">Producción verificada (SIAP 2024): <b>'+total.toLocaleString("es-MX")+' mil t</b> · '+NAT_STATES.length+' estados citrícolas · <b>0 reportes verificados</b> aún.</p>'+
+       '<p class="small muted" style="margin:6px 0 0">El círculo crece con la producción del estado. Veracruz lleva ★ porque es el piloto: solo Veracruz tiene producción SIAP 2024 real (3,866 mil t); los demás estados aún no tienen datos verificados.</p>';
   } else if(natLevel===1){
     var s=natState;
     el.innerHTML='<div style="display:flex;gap:12px;align-items:flex-start"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:'+natDemCol(s.dem)+';color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:800">'+(s.pilot?"★":"")+'</span><div style="flex:1;min-width:0">'+
       '<h3 style="margin:1px 0 3px;font-size:15.5px">'+s.name+(s.pilot?' <span class="small muted">(piloto)</span>':'')+'</h3>'+
-      '<div class="small muted">Producción: <b style="color:var(--ink)">'+s.prod.toLocaleString("es-MX")+' mil t</b> · Cultivo: <b style="color:var(--ink)">'+s.crop+'</b> · Demanda: <b style="color:var(--ink)">'+s.dem+'</b></div>'+
+       '<div class="small muted">Producción: <b style="color:var(--ink)">'+(s.prod==null?"Sin datos todavía":s.prod.toLocaleString("es-MX")+" mil t")+'</b> · Cultivo: <b style="color:var(--ink)">'+s.crop+'</b> · Demanda: <b style="color:var(--ink)">'+(s.dem||"Sin datos todavía")+'</b></div>'+
       '<div class="small" style="margin-top:10px">Regiones: <b>'+s.regions.length+'</b> · Para activar una región se necesitan mínimo 3 puntos de captura, 1 verificador y el sello GPS.</div>'+
-      '<p class="small muted" style="margin:8px 0 0">'+(s.pilot?'Dato SIAP 2024 real.':'Valor de referencia del prototipo: solo Veracruz es SIAP 2024 real.')+'</p>'+
+      '<p class="small muted" style="margin:8px 0 0">'+(s.pilot?'Dato SIAP 2024 real.':'Sin producción verificada todavía: solo Veracruz es SIAP 2024 real.')+'</p>'+
       '<p class="small muted" style="margin:8px 0 0">Toca una región para ver sus puntos de captura.</p></div></div>'+
       '<button type="button" class="btn-ghost" data-nat-back="0" style="margin-top:12px">← Volver a México</button>';
   } else {
     var r=natRegion;
     el.innerHTML='<h3 style="margin:1px 0 3px;font-size:15.5px">'+r.name+(r.pilot?' <span class="small muted">★ piloto</span>':'')+'</h3>'+
-      '<div class="small muted">Producción: <b style="color:var(--ink)">'+r.prod+' mil t</b> · Cultivo: <b style="color:var(--ink)">'+r.crop+'</b> · Demanda: <b style="color:var(--ink)">'+r.dem+'</b></div>'+
-      '<p class="small muted" style="margin:8px 0 0">'+(natState.pilot?'Dato SIAP 2024 real.':'Valor de referencia del prototipo: solo Veracruz es SIAP 2024 real.')+'</p>'+
+       '<div class="small muted">Producción: <b style="color:var(--ink)">'+(r.prod==null?"Sin datos todavía":r.prod+" mil t")+'</b> · Cultivo: <b style="color:var(--ink)">'+r.crop+'</b> · Demanda: <b style="color:var(--ink)">'+(r.dem||"Sin datos todavía")+'</b></div>'+
+      '<p class="small muted" style="margin:8px 0 0">'+(natState.pilot?'Dato SIAP 2024 real.':'Sin producción verificada todavía: solo Veracruz es SIAP 2024 real.')+'</p>'+
       '<div class="small" style="margin-top:10px">Puntos de captura ('+r.points.length+'):</div>'+
       '<ul class="small" style="margin:6px 0 0;padding-left:18px;line-height:1.7">'+r.points.map(function(p){return '<li>'+p+'</li>'}).join("")+'</ul>'+
       '<p class="small muted" style="margin:8px 0 0">Sin reportes verificados aún en esta región. Los reportes aparecen aquí cuando el piloto arranque.</p>'+
@@ -3027,36 +3099,18 @@ renderNatMap();
    esta sección es de demostración del prototipo; solo se RENDERIZA con
    adminMode activo (la vista normal jamás lo incluye). */
 var ADMIN_MONEY={
-  1:[186400,164200,201750,158900], 2:[243900,268300,214600,231400],
-  3:[118750,106400,127900,98400],  4:[28600,21400,33900,26750],
-  5:[47250,53900,41800,48300],     6:[86400,75800,91300,70600],
-  7:[61900,67200,54300,59800],     8:[38700,33400,43900,31200]
+  1:[0,0,0,0], 2:[0,0,0,0],
+  3:[0,0,0,0],  4:[0,0,0,0],
+  5:[0,0,0,0]
 };
 var ADMIN_REPS={
-  1:[14,12,15,11], 2:[18,20,16,17], 3:[9,8,10,7], 4:[3,2,4,3],
-  5:[5,6,4,5],     6:[7,6,8,6],     7:[5,5,4,5], 8:[4,3,4,3]
+  1:[0,0,0,0], 2:[0,0,0,0], 3:[0,0,0,0], 4:[0,0,0,0],
+  5:[0,0,0,0]
 };
-var COORD_LOGS=[
-  {fecha:"11 nov 2026",hora:"08:15",punto:"La Colmena",cultivo:"Naranja",pres:"Reja de 28 kg",precio:285,cant:35,lat:19.998512,lng:-97.089388,id:"L1",estado:"pend"},
-  {fecha:"11 nov 2026",hora:"08:05",punto:"Pompeya",cultivo:"Toronja",pres:"Reja de 30 kg",precio:338,cant:22,lat:20.024812,lng:-97.038188,id:"L2",estado:"pend"},
-  {fecha:"11 nov 2026",hora:"07:42",punto:"Báscula de San Manuel",cultivo:"Limón",pres:"Reja de 20 kg",precio:600,cant:10,lat:20.032248,lng:-97.061672,id:"L3",estado:"ok"},
-  {fecha:"11 nov 2026",hora:"07:38",punto:"Báscula de San Manuel",cultivo:"Limón",pres:"Reja de 20 kg",precio:550,cant:35,lat:20.032314,lng:-97.061588,id:"L4",estado:"ok"},
-  {fecha:"11 nov 2026",hora:"07:20",punto:"Lomas de San Ángel",cultivo:"Mandarina",pres:"Suelto · por kilogramo",precio:14.90,cant:480,lat:20.043792,lng:-97.078852,id:"L5",estado:"ok"},
-  {fecha:"10 nov 2026",hora:"09:10",punto:"Lomas de San Ángel",cultivo:"Mandarina",pres:"Reja de 20 kg",precio:298,cant:18,lat:20.043815,lng:-97.078905,id:"L6",estado:"ok"},
-  {fecha:"10 nov 2026",hora:"08:02",punto:"Báscula de San Manuel",cultivo:"Toronja",pres:"Reja de 30 kg",precio:330,cant:26,lat:20.032201,lng:-97.061701,id:"L7",estado:"ok"},
-  {fecha:"10 nov 2026",hora:"07:55",punto:"Pompeya",cultivo:"Limón",pres:"Reja de 20 kg",precio:575,cant:15,lat:20.024766,lng:-97.038244,id:"L8",estado:"ok"},
-  {fecha:"9 nov 2026",hora:"08:12",punto:"La Colmena",cultivo:"Naranja",pres:"Reja de 28 kg",precio:272,cant:40,lat:19.998468,lng:-97.089431,id:"L9",estado:"ok"},
-  {fecha:"9 nov 2026",hora:"07:47",punto:"6 de Mayo",cultivo:"Limón",pres:"Reja de 20 kg",precio:560,cant:12,lat:20.061188,lng:-97.105642,id:"L10",estado:"ok"}
-];
+var COORD_LOGS=[];;
 var ADMIN_USERS=[
   {name:"Agustín García Hernández",ini:"AG",role:"Administrador",detail:"Matrícula 160I0241 · Báscula de San Manuel",act:"Administra usuarios, puntos y publicación del precio del día"},
-  {name:"M. Torres",ini:"MT",role:"Verificador",detail:"Báscula de San Manuel",act:"34 verificaciones este mes · confirma reportes con foto y GPS"},
-  {name:"L. Hernández",ini:"LH",role:"Verificador",detail:"Pompeya",act:"27 verificaciones este mes"},
-  {name:"J. Ramírez",ini:"JR",role:"Reportero",detail:"La Colmena",act:"9 reportes este mes · 100% verificados"},
-  {name:"C. Méndez",ini:"CM",role:"Reportero",detail:"6 de Mayo",act:"6 reportes este mes · 1 en revisión"},
-  {name:"R. Ortiz",ini:"RO",role:"Reportero",detail:"Lomas de San Ángel",act:"8 reportes este mes · 96% verificados"},
-  {name:"P. Sánchez",ini:"PS",role:"Lector",detail:"Solo consulta",act:"Consulta precios e históricos; no captura ni verifica"},
-  {name:"D. Flores",ini:"DF",role:"Lector",detail:"Solo consulta",act:"Consulta precios e históricos; no captura ni verifica"}
+  {name:"Nayeli Saavedra Martínez",ini:"NS",role:"Verificador",detail:"Tlapacoyan",act:"Verifica reportes en campo"}
 ];
 var PROFILE_CATS=["Todos","Administrador","Verificador","Reportero","Lector"];
 var profileCat="Todos", adminSel=null;
@@ -3080,7 +3134,7 @@ function renderAdminMap(){
     '<text class="map-city" x="118" y="172">Martínez de la Torre</text>';
   MAP_POINTS.forEach(function(p){
     var m=ADMIN_MONEY[p.id][mapDay];
-    var r=10+(m/maxM)*17;
+    var r=10+(maxM>0?(m/maxM)*17:0);
     var sel=adminSel===p.id;
     svg+='<g data-admin-point="'+p.id+'" class="map-marker" transform="translate('+p.x+','+p.y+')">'+
       (sel?'<circle r="'+(r+6).toFixed(1)+'" fill="none" stroke="#175C33" stroke-width="2"/>':'')+
@@ -3092,13 +3146,22 @@ function renderAdminMap(){
   $("adminMapWrap").innerHTML=svg;
   var core=adminDayTotal([1,2,3,4,5]);
   var topP=MAP_POINTS[0]; MAP_POINTS.forEach(function(p){ if(ADMIN_MONEY[p.id][mapDay]>ADMIN_MONEY[topP.id][mapDay]) topP=p; });
-  $("adminMapSummary").innerHTML='<span class="small muted">Resumen exacto · '+MAP_DAYS[mapDay]+' · solo administrador</span>'+
-    '<div class="stat-grid" style="margin-top:9px">'+
-    '<div class="s"><b>'+moneyFull(core.total)+'</b><span>total pagado/movido hoy en los 5 puntos de captura</span></div>'+
-    '<div class="s"><b>'+core.reps+'</b><span>reportes registrados ese día en los 5 puntos</span></div>'+
-    '<div class="s"><b>'+moneyFull(core.total/core.reps)+'</b><span>promedio por reporte (5 puntos)</span></div>'+
-    '<div class="s"><b>'+topP.name+'</b><span>punto con más dinero: '+moneyFull(ADMIN_MONEY[topP.id][mapDay])+'</span></div></div>'+
-    '<p class="small muted" style="margin:10px 0 0">Las 3 localidades cercanas (6–8) también traen su total exacto en el mapa; son puntos de demostración y no entran al total de los 5 puntos de captura.</p>';
+  if(core.total===0&&core.reps===0){
+    $("adminMapSummary").innerHTML='<span class="small muted">Resumen exacto · '+MAP_DAYS[mapDay]+' · solo administrador</span>'+
+      '<div class="stat-grid" style="margin-top:9px">'+
+      '<div class="s"><b>$0</b><span>total pagado/movido hoy en los 5 puntos de captura</span></div>'+
+      '<div class="s"><b>0</b><span>reportes registrados ese día en los 5 puntos</span></div>'+
+      '<div class="s"><b>—</b><span>promedio por reporte (5 puntos)</span></div>'+
+      '<div class="s"><b>Sin datos todavía</b><span>punto con más dinero</span></div></div>'+
+      '<p class="small muted" style="margin:10px 0 0">Aún no hay dinero registrado hoy: los totales aparecen cuando lleguen los primeros reportes verificados.</p>';
+  } else {
+    $("adminMapSummary").innerHTML='<span class="small muted">Resumen exacto · '+MAP_DAYS[mapDay]+' · solo administrador</span>'+
+      '<div class="stat-grid" style="margin-top:9px">'+
+      '<div class="s"><b>'+moneyFull(core.total)+'</b><span>total pagado/movido hoy en los 5 puntos de captura</span></div>'+
+      '<div class="s"><b>'+core.reps+'</b><span>reportes registrados ese día en los 5 puntos</span></div>'+
+      '<div class="s"><b>'+(core.reps>0?moneyFull(core.total/core.reps):'—')+'</b><span>promedio por reporte (5 puntos)</span></div>'+
+      '<div class="s"><b>'+topP.name+'</b><span>punto con más dinero: '+moneyFull(ADMIN_MONEY[topP.id][mapDay])+'</span></div></div>';
+  }
   if(adminSel) renderAdminMapDetail();
 }
 function renderAdminMapDetail(){
@@ -3113,7 +3176,7 @@ function renderAdminMapDetail(){
     '<div class="stat-grid">'+
     '<div class="s"><b>'+moneyFull(m)+'</b><span>total pagado / movido este día</span></div>'+
     '<div class="s"><b>'+reps+'</b><span>reportes registrados</span></div>'+
-    '<div class="s"><b>'+moneyFull(m/reps)+'</b><span>promedio por reporte</span></div>'+
+     '<div class="s"><b>'+(reps>0?moneyFull(m/reps):'—')+'</b><span>promedio por reporte</span></div>'+
     '<div class="s"><b>'+FRUITS[p.crop].name+'</b><span>cultivo principal del punto</span></div></div>'+
     '<div class="small muted" style="margin-top:11px">Dinero movido · últimos 4 días (exacto)</div>'+
     sparkSVG(chrono,"#175C33",150,32)+
@@ -3125,6 +3188,12 @@ function renderAdminMapDetail(){
 function renderAdminTrends(){
   if(!$("adminTrends")) return;
   var core=adminDayTotal([1,2,3,4,5]);
+  var any7=ORDER.some(function(k){return FRUITS[k].s7&&FRUITS[k].s7.length>0});
+  if(!any7){
+    $("adminTrends").innerHTML='<div class="card"><p class="small" style="margin:0;line-height:1.55"><b>Movimiento comercial de hoy (exacto):</b> '+moneyFull(core.total)+' pagados/movidos en los 5 puntos de captura, con '+core.reps+' reportes (promedio '+(core.reps>0?moneyFull(core.total/core.reps):'—')+' por reporte). Aún no hay precios publicados.</p></div>'+
+      '<p class="small muted" style="margin:10px 2px 0;line-height:1.55">Cuando haya reportes verificados, aquí verás los precios exactos por cultivo con su mínimo, máximo y promedio de 7 días.</p>';
+    return;
+  }
   var rows=ORDER.map(function(k){
     var f=FRUITS[k];
     var min=Math.min.apply(null,f.s7), max=Math.max.apply(null,f.s7);
@@ -3133,7 +3202,7 @@ function renderAdminTrends(){
       '<span class="mid"><b>'+f.full+'</b><span>Mín 7 d '+money(min)+' · Máx 7 d '+money(max)+' · Prom. 7 d '+money(avg)+'</span></span>'+
       '<span class="end"><b>'+money(f.price)+'</b><span>/ kg · '+(f.change>=0?"+":"")+f.change.toFixed(1)+'% semana</span></span></div>';
   }).join("");
-  $("adminTrends").innerHTML='<div class="card"><p class="small" style="margin:0;line-height:1.55"><b>Movimiento comercial de hoy (exacto):</b> '+moneyFull(core.total)+' pagados/movidos en los 5 puntos de captura, con '+core.reps+' reportes (promedio '+moneyFull(core.total/core.reps)+' por reporte). El limón persa concentra la mayor demanda y está en su máximo de 30 días ('+money(FRUITS.limon.price)+'/kg, +8.2%).</p></div>'+
+  $("adminTrends").innerHTML='<div class="card"><p class="small" style="margin:0;line-height:1.55"><b>Movimiento comercial de hoy (exacto):</b> '+moneyFull(core.total)+' pagados/movidos en los 5 puntos de captura, con '+core.reps+' reportes (promedio '+(core.reps>0?moneyFull(core.total/core.reps):"—")+' por reporte).'+(FRUITS.limon.price!=null?' El limón persa concentra la mayor demanda y está en su máximo de 30 días ('+money(FRUITS.limon.price)+'/kg, +'+FRUITS.limon.change.toFixed(1)+'%).':'')+'</p></div>'+
     '<div class="card" style="margin-top:12px;padding:6px 16px">'+rows+'</div>'+
     '<p class="small muted" style="margin:10px 2px 0;line-height:1.55">Precios exactos por cultivo con su mínimo, máximo y promedio de 7 días. En la vista normal estas cifras se resumen en niveles y tendencias relativas cuando se trata de dinero por punto.</p>';
 }
@@ -3222,7 +3291,7 @@ function buildJSON(){
   var trends={}; ORDER.forEach(function(k){ var f=FRUITS[k]; trends[k]={cultivo:f.full,precio_kg:f.price,cambio_semana_pct:f.change,min_7d:Math.min.apply(null,f.s7),max_7d:Math.max.apply(null,f.s7)}; });
   return JSON.stringify({
     sistema:"SIMA InfoCítricos",exportado_por:"Administrador",
-    nota:"Datos del prototipo: montos y conteos de demostración; producción SIAP 2024 verificada.",
+    nota:"Sin reportes todavía; producción SIAP 2024 verificada.",
     dinero_por_punto:MAP_POINTS.map(function(p){return {id:p.id,punto:p.name,totales_por_dia:ADMIN_MONEY[p.id],reportes_por_dia:ADMIN_REPS[p.id],dias:MAP_DAYS}}),
     registros_coordenadas:COORD_LOGS,
     tendencias:trends,
@@ -3504,7 +3573,7 @@ function enterAdminMode(){
   var sn=$("adminSuccessNote");
   if (sn) sn.innerHTML = faceModoReal
     ? "Identidad confirmada con la verificación facial (cámara). Tu vista cambió al rol <b style=\"color:var(--ink)\">Administrador</b> y la barra inferior ahora es: <b style=\"color:var(--ink)\">Inicio · Precios · Mapa · Exportar · Admin-perfiles</b>. En «Mapa» verás el dinero exacto por punto. Tu sesión está conectada a la base de datos real."
-    : "Identidad confirmada con la verificación facial (simulada). Tu vista cambió al rol <b style=\"color:var(--ink)\">Administrador</b> y la barra inferior ahora es: <b style=\"color:var(--ink)\">Inicio · Precios · Mapa · Exportar · Admin-perfiles</b>. En «Mapa» verás el dinero exacto por punto. Vista de demostración del prototipo.";
+    : "Identidad confirmada con la verificación facial (simulada). Tu vista cambió al rol <b style=\"color:var(--ink)\">Administrador</b> y la barra inferior ahora es: <b style=\"color:var(--ink)\">Inicio · Precios · Mapa · Exportar · Admin-perfiles</b>. En «Mapa» verás el dinero exacto por punto.";
   $("phone").classList.add("admin-on");
   $("mapTitle").textContent="Mapa de dinero · Administrador";
   $("mapIntro").innerHTML="Solo administrador: el círculo es el <b>dinero exacto pagado o movido</b> en ese punto, con su total en $. Abajo: tendencias exactas y bitácora de coordenadas.";
@@ -3608,10 +3677,13 @@ var offlineMode=false, pendingSync=0;
 /* --- Tendencias visibles en el login --- */
 function renderLoginTrends(){
   $("loginTrends").innerHTML=["limon","naranja","toronja"].map(function(k){
-    var f=FRUITS[k]; var up=f.change>=0;
+    var f=FRUITS[k];
+    var right = f.price!=null
+      ? '<span style="text-align:right"><b>'+money(f.price)+'</b><br><span class="chg '+(f.change>=0?"up":"down")+'" style="font-size:11px">'+(f.change>=0?"▲ +":"▼ ")+f.change.toFixed(1)+'%</span></span>'
+      : '<span style="text-align:right"><b style="font-size:12.5px;color:var(--muted)">Sin precio todavía</b></span>';
     return '<div class="lt-row"><span class="fruit-ic" style="background:'+f.soft+';width:34px;height:34px;border-radius:10px;display:grid;place-items:center">'+fruitSVG(f.color,20)+'</span>'+
       '<span style="flex:1;min-width:0"><b style="font-size:13.5px;display:block">'+f.full+'</b><span class="small muted">Producción 2024: '+f.prod+'</span></span>'+
-      '<span style="text-align:right"><b>'+money(f.price)+'</b><br><span class="chg '+(up?"up":"down")+'" style="font-size:11px">'+(up?"▲ +":"▼ ")+f.change.toFixed(1)+'%</span></span></div>';
+      right+'</div>';
   }).join("");
 }
 
@@ -3829,19 +3901,38 @@ function simaTap(el){
   }
 }
 function renderTopPanel(){
-  var fr=ORDER.map(function(k){return FRUITS[k]}).sort(function(a,b){return b.price-a.price});
+  var anyPrice=ORDER.some(function(k){return FRUITS[k].price!=null});
+  var anyMoney=MAP_POINTS.some(function(p){return ADMIN_MONEY[p.id][0]>0});
+  var anyReps=MAP_POINTS.some(function(p){return ADMIN_REPS[p.id][0]>0});
+  $("topWhen").textContent=MAP_DAYS[0]+" · "+MAP_POINTS.length+" puntos en el mapa";
+  if(!anyPrice&&!anyMoney&&!anyReps){
+    $("topKpis").innerHTML=
+      '<div class="s"><b>—</b><span>Sin precio del día todavía</span></div>'+
+      '<div class="s"><b>$0</b><span>dinero movido hoy en los '+MAP_POINTS.length+' puntos del mapa</span></div>'+
+      '<div class="s"><b>0 entradas</b><span>reportes registrados hoy en el mapa</span></div>'+
+      '<div class="s"><b style="font-size:14.5px;line-height:1.3">Sin datos todavía</b><span>Top 1 en ventas/compras</span></div>';
+    $("topFruitTable").innerHTML='<tr><th>#</th><th>Cultivo</th><th class="num">Precio/kg</th><th class="num">Var.</th></tr>'+
+      '<tr><td colspan="4" class="small muted" style="padding:10px 0">Aún no hay precios publicados.</td></tr>';
+    $("topPointTable").innerHTML='<tr><th>#</th><th>Punto</th><th class="num">Entradas</th><th class="num">$ movido</th></tr>'+
+      '<tr><td colspan="4" class="small muted" style="padding:10px 0">Sin reportes todavía.</td></tr>';
+    $("topMapWrap").innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Aún no hay dinero movido hoy: el mapa se llena con los primeros reportes verificados.</p>';
+    $("topMapNote").innerHTML='Sin datos todavía.';
+    $("topLatest").innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Aún no hay registros.</p>';
+    return;
+  }
+  var fr=ORDER.map(function(k){return FRUITS[k]}).sort(function(a,b){return (b.price||0)-(a.price||0)});
   var pr=MAP_POINTS.map(function(p){return {p:p,money:ADMIN_MONEY[p.id][0],reps:ADMIN_REPS[p.id][0]};}).sort(function(a,b){return b.money-a.money});
   var totMoney=0, totReps=0;
   pr.forEach(function(r){ totMoney+=r.money; totReps+=r.reps; });
   $("topWhen").textContent=MAP_DAYS[0]+" · "+MAP_POINTS.length+" puntos en el mapa";
   $("topKpis").innerHTML=
-    '<div class="s"><b>'+money(fr[0].price)+'/kg</b><span>Top 1 en precio: '+fr[0].full+' ('+(fr[0].change>=0?"+":"")+fr[0].change.toFixed(1)+'% en la semana)</span></div>'+
+    '<div class="s"><b>'+(fr[0].price!=null?money(fr[0].price)+'/kg':'Sin precio')+'</b><span>Top 1 en precio: '+fr[0].full+(fr[0].change!=null?' ('+(fr[0].change>=0?"+":"")+fr[0].change.toFixed(1)+'% en la semana)':' · sin variación registrada')+'</span></div>'+
     '<div class="s"><b>'+moneyFull(totMoney)+'</b><span>dinero movido hoy en los '+MAP_POINTS.length+' puntos del mapa</span></div>'+
     '<div class="s"><b>'+totReps+' entradas</b><span>reportes registrados hoy en el mapa</span></div>'+
     '<div class="s"><b style="font-size:14.5px;line-height:1.3">'+pr[0].p.name+'</b><span>Top 1 en ventas/compras: '+moneyFull(pr[0].money)+' · '+pr[0].reps+' entradas</span></div>';
   $("topFruitTable").innerHTML='<tr><th>#</th><th>Cultivo</th><th class="num">Precio/kg</th><th class="num">Var.</th></tr>'+
     fr.map(function(f,i){
-      return '<tr><td><span class="rank-n'+(i===0?" r1":"")+'">'+(i+1)+'</span></td><td><b>'+f.full+'</b>'+(i===0?'<span class="top1-tag">TOP 1</span>':'')+'</td><td class="num">'+money(f.price)+'</td><td class="num" style="color:'+(f.change>=0?"var(--lime)":"var(--red)")+'">'+(f.change>=0?"+":"")+f.change.toFixed(1)+'%</td></tr>';
+      return '<tr><td><span class="rank-n'+(i===0?" r1":"")+'">'+(i+1)+'</span></td><td><b>'+f.full+'</b>'+(i===0?'<span class="top1-tag">TOP 1</span>':'')+'</td><td class="num">'+(f.price!=null?money(f.price):'—')+'</td><td class="num" style="color:'+((f.change!=null&&f.change>=0)?"var(--lime)":"var(--red)")+'">'+(f.change!=null?(f.change>=0?"+":"")+f.change.toFixed(1)+'%':'—')+'</td></tr>';
     }).join("");
   $("topPointTable").innerHTML='<tr><th>#</th><th>Punto</th><th class="num">Entradas</th><th class="num">$ movido</th></tr>'+
     pr.map(function(r,i){
@@ -3857,7 +3948,7 @@ function renderTopPanel(){
     '<text class="map-city" x="118" y="172">Martínez de la Torre</text>';
   MAP_POINTS.forEach(function(p){
     var m=ADMIN_MONEY[p.id][0];
-    var r=9+(m/maxM)*17;
+    var r=9+(maxM>0?(m/maxM)*17:0);
     var isTop=p.id===pr[0].p.id;
     var col=isTop?"#D9A406":FRUITS[p.crop].color;
     svg+='<g transform="translate('+p.x+','+p.y+')">'+
@@ -4023,6 +4114,15 @@ renderFeed(); renderTrend30();
 renderFilterChips(); renderVarieties(); renderBars(); renderRural();
 renderSeg(); selectFruit("limon"); renderPointOptions(1);
 renderPoints(); renderRoles(); renderMap(); renderAdminAll(); setTheme(currentTheme());
+
+/* v1.9.6: fecha de hoy en los encabezados (antes fija en 11 nov 2026). */
+(function(){
+  var d=new Date();
+  var txt=d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  txt=txt.charAt(0).toUpperCase()+txt.slice(1).replace(",","");
+  var els=document.querySelectorAll(".today-date");
+  for(var i=0;i<els.length;i++) els[i].textContent=txt;
+})();
 </script>
 
 <script>
@@ -4236,7 +4336,7 @@ function uxActualizarHero(){ /* héroe de Inicio = precio del día seleccionado 
   var precio=$("uxHeroPrecio"), chip=$("uxHeroChip"), barras=$("uxHeroBarras"), nota=$("uxHeroNota");
   var f=novFuentes(x), pct=f===2?100:(f===1?50:0);
   $("uxHeroRing").innerHTML=uxRing(pct);
-  var pub=FRUITS.limon.price; /* precio publicado en la app (simulado, del prototipo) */
+  var pub=FRUITS.limon.price; /* precio publicado en la app: aún no hay precio publicado */
   var rep=null, repTxt="";
   if(x.ic&&x.ic.p1a){ rep=novMid(x.ic.p1a); repTxt=x.ic.p1a; }
   else if(x.lp&&x.lp.p1a){ rep=novMid(x.lp.p1a); repTxt=x.lp.p1a; }
@@ -4263,12 +4363,16 @@ function uxActualizarHero(){ /* héroe de Inicio = precio del día seleccionado 
     precio.innerHTML=repTxt+' <small>/ kg</small>';
     precio.style.fontSize="";
     var max=30;
-    var wPub=Math.min(100,Math.round(pub/max*100)), wRep=Math.min(100,Math.round(rep/max*100));
+    var wRep=Math.min(100,Math.round(rep/max*100));
     var cdmxNota=(x.ic&&x.ic.cdmx)?" · Precio en Central de Abasto CDMX, no en Báscula":"";
-    barras.innerHTML=
-      '<div class="ux-bar-row"><span class="ux-bar-lbl">Publicado en la app</span><span class="ux-bar-val">$'+pub.toFixed(2)+' / kg</span><div class="ux-bar-track"><div class="ux-bar-fill pub" style="width:'+wPub+'%"></div></div></div>'
+    var pubRow="";
+    if(pub!=null){
+      var wPub=Math.min(100,Math.round(pub/max*100));
+      pubRow='<div class="ux-bar-row"><span class="ux-bar-lbl">Publicado en la app</span><span class="ux-bar-val">$'+pub.toFixed(2)+' / kg</span><div class="ux-bar-track"><div class="ux-bar-fill pub" style="width:'+wPub+'%"></div></div></div>';
+    }
+    barras.innerHTML=pubRow
       +'<div class="ux-bar-row"><span class="ux-bar-lbl">Reportado en campo · '+d+' nov</span><span class="ux-bar-val">'+repTxt+' / kg</span><div class="ux-bar-track"><div class="ux-bar-fill" style="width:'+wRep+'%"></div></div></div>';
-    nota.textContent="Precio de referencia publicado en la app vs precio real reportado en campo"+cdmxNota+".";
+    nota.textContent=(pub!=null?"Precio de referencia publicado en la app vs precio real reportado en campo":"Precio real reportado en campo en noviembre de 2026")+cdmxNota+".";
   }
 }
 function novRender(){
@@ -4347,7 +4451,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   }
   var MODO_REAL = configurado && !!cliente;
   /* Estado visible para verificar en el navegador (consola: SIMA_SUPABASE). */
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "demo", version: "1.9.5" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "demo", version: "1.9.6" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -5007,16 +5111,25 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       app y carga los registros en memoria en esta sesión.
    No toca login, OAuth ni la lógica Supabase existente.
    ========================================================================== */
-var puntosDemo = 340; /* saldo de demostración del perfil; +10 por aprobado propio */
+var puntosDemo = 0; /* saldo de puntos; +10 por aprobado propio */
 function renderPuntosDemo(){
   var n=document.querySelector("#scr-perfil .pts-num");
   if(n) n.innerHTML=puntosDemo+" <small>pts</small>";
+  var lvl=puntosDemo>=400?"Nivel Oro · VIP":puntosDemo>=150?"Nivel Plata":"Nivel Bronce";
   var pill=document.querySelector("button.pts-pill");
-  if(pill) pill.textContent="★ "+puntosDemo+" Puntos SIMA · "+(puntosDemo>=400?"Nivel Oro · VIP":"Nivel Plata")+" ›";
+  if(pill) pill.textContent="★ "+puntosDemo+" Puntos SIMA · "+lvl+" ›";
   var falta=document.querySelector("#scr-perfil .pts-card p b");
   if(falta && puntosDemo<400) falta.textContent=(400-puntosDemo)+" pts";
   var prog=document.querySelector("#scr-perfil .pts-card .prog i");
   if(prog) prog.style.width=Math.min(100,Math.round(puntosDemo/400*100))+"%";
+  var progBox=document.querySelector("#scr-perfil .pts-card .prog");
+  if(progBox) progBox.setAttribute("aria-label","Progreso hacia el nivel Oro: "+Math.min(100,Math.round(puntosDemo/400*100))+" por ciento");
+  var lp=document.querySelector("#scr-perfil .pts-card .lvlpill");
+  if(lp){ lp.textContent="★ "+lvl; lp.style.background=puntosDemo>=400?"#D9A406":puntosDemo>=150?"#F6C445":"#D9A05B"; lp.style.color=puntosDemo>=400?"#fff":"#2A2000"; }
+  var badges=document.querySelectorAll("#scr-perfil .vbadge");
+  for(var bi=0;bi<badges.length;bi++){ if(badges[bi].textContent.indexOf("Nivel")===0) badges[bi].textContent=lvl; }
+  var gp=document.querySelector("#scr-perfil .goldpill");
+  if(gp) gp.textContent="★ "+lvl+" · "+puntosDemo+" pts";
 }
 function logPorId(id){ for(var i=0;i<COORD_LOGS.length;i++) if(COORD_LOGS[i].id===id) return COORD_LOGS[i]; return null; }
 function verifHTML(r){
@@ -5029,10 +5142,10 @@ function verifHTML(r){
 function aplicarVerificacionLocal(r,accion,motivo){
   r._rechazando=false;
   if(accion==="aprobar"){
-    r.estado="ok"; r.verificadoPor="M. Torres (Verificador)";
+    r.estado="ok"; r.verificadoPor="Verificador";
     if(r.mio){ puntosDemo+=10; renderPuntosDemo(); }
     for(var i=0;i<myReports.length;i++){
-      if(myReports[i].logId===r.id){ myReports[i].status="ok"; myReports[i].why="Verificado por M. Torres (Verificador) · +10 Puntos SIMA"; break; }
+      if(myReports[i].logId===r.id){ myReports[i].status="ok"; myReports[i].why="Verificado · +10 Puntos SIMA"; break; }
     }
   }else{
     r.estado="rech"; r.motivo=motivo||"Sin motivo indicado";
@@ -5299,7 +5412,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.5";
+window.SIMA_VERSION="1.9.6";
 </script>
 
 <script>
