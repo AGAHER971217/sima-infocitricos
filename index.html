@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.9</title>
+<title>SIMA InfoCítricos · v1.9.10</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1677,7 +1677,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <div id="profCounts"></div>
         <div class="card" style="margin-top:12px" id="profList"></div>
         <button type="button" class="btn-ghost exit-admin-btn">Salir del modo administrador</button>
-        <p class="source-note">Demo. Solo el Administrador cambia categorías.</p>
+        <p class="source-note">Lista real de la base de datos. Solo el Administrador cambia los roles; los cambios se guardan en la base.</p>
       </section>
     </div>
 
@@ -2084,6 +2084,9 @@ function go(name){
   /* El mapa se dibuja de nuevo al abrirlo: en el arranque Leaflet aún no
      había cargado y la primera pintura era el esquema SVG. */
   if(name==="mapa"&&typeof renderMap==="function") renderMap();
+  /* v1.9.10: al abrir Administrar perfiles, la lista se vuelve a leer
+     de la base para que siempre esté al día. */
+  if(name==="admin-perfiles"&&typeof cargarPerfilesReales==="function") cargarPerfilesReales();
   closeSheet();
 }
 document.addEventListener("click",function(e){
@@ -2780,7 +2783,7 @@ var SHEETS={
   fuentes:{t:"Fuentes de datos",h:"<ul><li><b>SIAP</b> — producción y precio medio rural. Cifras 2024 de Martínez de la Torre: limón 275,077 t (2.º nacional), naranja 132,392 t (8.º), toronja 97,147 t (1.º, 20.2% nacional), mandarina 343 t.</li><li><b>SNIIM</b> — precios mayoristas en centrales de abasto.</li><li><b>Captura en campo</b> — precios diarios de los 5 puntos del municipio, validados por un Verificador.</li></ul>"},
   acerca:{t:"Acerca de SIMA InfoCítricos",h:"<p><b>SIMA InfoCítricos</b> — Sistema de Información de Mercados Agrícolas para la producción citrícola de Martínez de la Torre, Veracruz.</p><p>Proyecto de Agustín García Hernández, ISC 7.º «B», Instituto Tecnológico Superior de Martínez de la Torre. Docente: Ing. Armando Hernández Basilio.</p><p>Su propósito: que productores, empacadores y compradores consulten el mismo precio del día, capturado en campo y contrastado con SIAP y SNIIM.</p>"},
   alertas:{t:"Alertas de precio",h:"<p>Alertas activas en este prototipo:</p><ul><li><b>Limón persa</b> — avisar si supera $18.00/kg o baja de $13.00/kg.</li><li><b>Toronja Ruby Red</b> — avisar con variación diaria mayor a 5%.</li><li>Resumen semanal cada lunes 07:00 h.</li></ul><p>En la app final se configuran por cultivo.</p>"},
-  novedades:{t:"Mejoras de esta versión",h:"<p>Mejoras ya aplicadas a este prototipo:</p><ul><li><b>Sugerencias que sí llegan a la base (v1.9.9):</b> antes las sugerencias de puntos nuevos se quedaban solo en el teléfono si la sesión había vencido (dura 1 hora): la subida de la foto se rechazaba y el error se tragaba en silencio. Ahora, antes de subir, la app revisa la sesión viva y si venció avisa que hay que volver a entrar con Google; las sugerencias pendientes se envían solas al reentrar. Si un envío falla, ya avisa el motivo en vez de fallar en silencio.</li><li><b>Sesión viva antes de enviar (v1.9.8):</b> la sesión dura 1 hora y antes la app intentaba guardar con el token ya vencido, así que la base rechazaba el reporte. Ahora, antes de subir la foto y guardar, revisa la sesión viva (y la refresca si se puede); si venció, avisa que hay que volver a entrar con Google y reenviar. Lo mismo al actualizar las coordenadas de un punto. Si un envío falla, el mensaje ya muestra el detalle técnico del error para diagnosticarlo.</li><li><b>Sello GPS con coordenadas de la base (v1.9.7):</b> el sello GPS ahora compara tu ubicación con las coordenadas reales de campo de la base de datos, no con las de muestra del prototipo. Y el botón «Actualizar ubicación del punto», parado en el punto, sí corrige las coordenadas del punto en la base (o las guarda en el teléfono si todavía no tienes permiso).</li><li><b>App en blanco (v1.9.6):</b> se quitaron los datos de demostración; la app arranca vacía y solo muestra reportes reales verificados. El primer reporte real será el primer registro.</li><li><b>Sugerir punto (v1.9.5):</b> ¿falta un punto de venta en el mapa? Desde «Puntos de captura» se sugiere con su nombre, foto y GPS del lugar. La sugerencia queda pendiente y no aparece en público: una persona verificadora va al lugar y, si es un punto real y activo, el administrador lo activa y aparece en la lista y en el mapa.</li><li><b>Instalable como app (v1.9.5):</b> ya se puede instalar en el teléfono o la tablet desde el navegador («Añadir a pantalla de inicio» o «Instalar app»): abre a pantalla completa, con su ícono, y sigue funcionando sin conexión.</li><li><b>ABC completo y mapa real (v1.9.4):</b> ya se pueden editar (precio y cantidad) y eliminar los reportes en revisión, en la app y en la base; el mapa local ahora es OpenStreetMap real y los 5 puntos aparecen con su GPS en cuanto tengan coordenadas de campo; los nombres de los puntos ya son los mismos de la base de datos (Báscula de San Manuel, Pompeya, La Colmena, 6 de Mayo, Lomas de San Ángel).</li><li><b>Mapa nacional (v1.8):</b> el mapa ahora tiene tres niveles —país, estado, región y punto— y se puede navegar: arrastrar para mover, botones + / − para acercar y «Centrar» para volver. El círculo crece con la producción y el color es el nivel de demanda, sin montos exactos. La app arranca con 0 reportes verificados: solo Veracruz muestra datos SIAP 2024 reales; los demás estados aún no tienen datos verificados, hasta que cada región active sus puntos (mínimo 3 puntos, 1 verificador y sello GPS). Veracruz lleva ★ como piloto; Martínez de la Torre muestra sus 5 puntos según los documentos del proyecto.</li><li><b>Feed de la semana (v1.7):</b> precios actualizados a la semana del 16–22 nov 2026: limón persa $24–26/kg en Báscula de San Manuel (mejor noviembre en 6 años), alerta por HLB en 352 municipios de 23 estados y aviso del cierre del subsidio eléctrico PEUA el 18 dic. Mismos datos SIAP, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Tablero ordenado, la mitad de texto (v1.6):</b> la pantalla de Inicio es ahora un tablero —Hoy, Mercado, Precios, Mi día— y el texto explicativo se recortó a la mitad: las pantallas muestran el dato y lo secundario quedó detrás de «Ver más». Mismos datos, precios, temas, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Diseño Cítrico Vibrante:</b> fondo crema, banda cítrica en el encabezado y cada cultivo con su color propio; Inicio con el precio destacado del día en número gigante y su cambio ▲/▼; ticker «EN VIVO» más grande y Reportar más visible. Tres temas.</li><li><b>Diseño renovado:</b> según el libro <i>Refactoring UI</i>: el precio es el dato más grande de cada tarjeta; sombras suaves con borde fino; botones y campos de al menos 44 px con anillo de foco visible; barra inferior con la pantalla activa marcada; una sola escala de espaciado, radios y texto.</li><li><b>Brillo SIMA:</b> el brillo del inicio de sesión llega a los puntos clave: destello en el botón principal, brillo en Reportar, filo cítrico en las tarjetas y brillo suave en Verificado y Puntos SIMA. Respeta «reducir movimiento».</li><li><b>Login dinámico:</b> iniciar sesión, registro y recuperación por código; tendencias al entrar y permisos de primer uso (cámara, ubicación y almacenamiento).</li><li><b>Todo pasa dentro de la app:</b> precios, reportes con validación ±75% y sello GPS, mapa, tendencia de precios de 30 días, administrador y exportación.</li><li><b>Inicio personalizado:</b> saludo con tu nombre, rol, punto asignado y Puntos SIMA.</li><li><b>Modo sin conexión:</b> sin señal, los reportes con foto y GPS se guardan y se sincronizan solos al volver el internet.</li><li><b>Notificaciones:</b> publicación de precios del día y verificación de tus reportes, en la campana del encabezado.</li><li><b>Cierre del día:</b> reporte general de la jornada y agradecimiento a la comunidad, con donación anónima y voluntaria para el desarrollo móvil.</li><li><b>Cantidad y volumen:</b> al reportar se captura cuántas rejas (o kg) se vendieron —botones rápidos de 5, 10, 20, 35 y 50— y la app calcula el total y el volumen en kg netos, sin datos personales. El mapa público sigue sin montos.</li><li><b>Accesibilidad:</b> temas Claro, Oscuro y Verde, botones grandes y animaciones que respetan «reducir movimiento».</li><li><b>Logotipo Fusión 1:</b> el establecido al inicio (dos hojas verdes sobre rebanadas amarilla, naranja y rosa).</li><li><b>Lista para APK:</b> teléfono y tablet, con la interfaz adaptándose al ancho de cada pantalla.</li><li><b>Selectores anclados:</b> presentación, variedad, calidad, punto y categorías aparecen pegadas al botón, dentro de la app.</li><li><b>Gesto SIMA protegido:</b> el panel concentrado se abre una sola vez y después espera 15 minutos; si alguien toca de más o demasiado rápido, el intento se bloquea ese mismo tiempo.</li></ul>"},
+  novedades:{t:"Mejoras de esta versión",h:"<p>Mejoras ya aplicadas a este prototipo:</p><ul><li><b>Administrar perfiles reales (v1.9.10):</b> el panel de administrador ya muestra los usuarios reales de la base de datos (antes eran dos perfiles de demostración). El administrador puede cambiar el rol de un usuario —lector, reportero, verificador o administrador— desde el teléfono, sin entrar a Supabase; el cambio se guarda en la base. Los nuevos registros siguen entrando como lectores.</li><li><b>Sugerencias que sí llegan a la base (v1.9.9):</b> antes las sugerencias de puntos nuevos se quedaban solo en el teléfono si la sesión había vencido (dura 1 hora): la subida de la foto se rechazaba y el error se tragaba en silencio. Ahora, antes de subir, la app revisa la sesión viva y si venció avisa que hay que volver a entrar con Google; las sugerencias pendientes se envían solas al reentrar. Si un envío falla, ya avisa el motivo en vez de fallar en silencio.</li><li><b>Sesión viva antes de enviar (v1.9.8):</b> la sesión dura 1 hora y antes la app intentaba guardar con el token ya vencido, así que la base rechazaba el reporte. Ahora, antes de subir la foto y guardar, revisa la sesión viva (y la refresca si se puede); si venció, avisa que hay que volver a entrar con Google y reenviar. Lo mismo al actualizar las coordenadas de un punto. Si un envío falla, el mensaje ya muestra el detalle técnico del error para diagnosticarlo.</li><li><b>Sello GPS con coordenadas de la base (v1.9.7):</b> el sello GPS ahora compara tu ubicación con las coordenadas reales de campo de la base de datos, no con las de muestra del prototipo. Y el botón «Actualizar ubicación del punto», parado en el punto, sí corrige las coordenadas del punto en la base (o las guarda en el teléfono si todavía no tienes permiso).</li><li><b>App en blanco (v1.9.6):</b> se quitaron los datos de demostración; la app arranca vacía y solo muestra reportes reales verificados. El primer reporte real será el primer registro.</li><li><b>Sugerir punto (v1.9.5):</b> ¿falta un punto de venta en el mapa? Desde «Puntos de captura» se sugiere con su nombre, foto y GPS del lugar. La sugerencia queda pendiente y no aparece en público: una persona verificadora va al lugar y, si es un punto real y activo, el administrador lo activa y aparece en la lista y en el mapa.</li><li><b>Instalable como app (v1.9.5):</b> ya se puede instalar en el teléfono o la tablet desde el navegador («Añadir a pantalla de inicio» o «Instalar app»): abre a pantalla completa, con su ícono, y sigue funcionando sin conexión.</li><li><b>ABC completo y mapa real (v1.9.4):</b> ya se pueden editar (precio y cantidad) y eliminar los reportes en revisión, en la app y en la base; el mapa local ahora es OpenStreetMap real y los 5 puntos aparecen con su GPS en cuanto tengan coordenadas de campo; los nombres de los puntos ya son los mismos de la base de datos (Báscula de San Manuel, Pompeya, La Colmena, 6 de Mayo, Lomas de San Ángel).</li><li><b>Mapa nacional (v1.8):</b> el mapa ahora tiene tres niveles —país, estado, región y punto— y se puede navegar: arrastrar para mover, botones + / − para acercar y «Centrar» para volver. El círculo crece con la producción y el color es el nivel de demanda, sin montos exactos. La app arranca con 0 reportes verificados: solo Veracruz muestra datos SIAP 2024 reales; los demás estados aún no tienen datos verificados, hasta que cada región active sus puntos (mínimo 3 puntos, 1 verificador y sello GPS). Veracruz lleva ★ como piloto; Martínez de la Torre muestra sus 5 puntos según los documentos del proyecto.</li><li><b>Feed de la semana (v1.7):</b> precios actualizados a la semana del 16–22 nov 2026: limón persa $24–26/kg en Báscula de San Manuel (mejor noviembre en 6 años), alerta por HLB en 352 municipios de 23 estados y aviso del cierre del subsidio eléctrico PEUA el 18 dic. Mismos datos SIAP, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Tablero ordenado, la mitad de texto (v1.6):</b> la pantalla de Inicio es ahora un tablero —Hoy, Mercado, Precios, Mi día— y el texto explicativo se recortó a la mitad: las pantallas muestran el dato y lo secundario quedó detrás de «Ver más». Mismos datos, precios, temas, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Diseño Cítrico Vibrante:</b> fondo crema, banda cítrica en el encabezado y cada cultivo con su color propio; Inicio con el precio destacado del día en número gigante y su cambio ▲/▼; ticker «EN VIVO» más grande y Reportar más visible. Tres temas.</li><li><b>Diseño renovado:</b> según el libro <i>Refactoring UI</i>: el precio es el dato más grande de cada tarjeta; sombras suaves con borde fino; botones y campos de al menos 44 px con anillo de foco visible; barra inferior con la pantalla activa marcada; una sola escala de espaciado, radios y texto.</li><li><b>Brillo SIMA:</b> el brillo del inicio de sesión llega a los puntos clave: destello en el botón principal, brillo en Reportar, filo cítrico en las tarjetas y brillo suave en Verificado y Puntos SIMA. Respeta «reducir movimiento».</li><li><b>Login dinámico:</b> iniciar sesión, registro y recuperación por código; tendencias al entrar y permisos de primer uso (cámara, ubicación y almacenamiento).</li><li><b>Todo pasa dentro de la app:</b> precios, reportes con validación ±75% y sello GPS, mapa, tendencia de precios de 30 días, administrador y exportación.</li><li><b>Inicio personalizado:</b> saludo con tu nombre, rol, punto asignado y Puntos SIMA.</li><li><b>Modo sin conexión:</b> sin señal, los reportes con foto y GPS se guardan y se sincronizan solos al volver el internet.</li><li><b>Notificaciones:</b> publicación de precios del día y verificación de tus reportes, en la campana del encabezado.</li><li><b>Cierre del día:</b> reporte general de la jornada y agradecimiento a la comunidad, con donación anónima y voluntaria para el desarrollo móvil.</li><li><b>Cantidad y volumen:</b> al reportar se captura cuántas rejas (o kg) se vendieron —botones rápidos de 5, 10, 20, 35 y 50— y la app calcula el total y el volumen en kg netos, sin datos personales. El mapa público sigue sin montos.</li><li><b>Accesibilidad:</b> temas Claro, Oscuro y Verde, botones grandes y animaciones que respetan «reducir movimiento».</li><li><b>Logotipo Fusión 1:</b> el establecido al inicio (dos hojas verdes sobre rebanadas amarilla, naranja y rosa).</li><li><b>Lista para APK:</b> teléfono y tablet, con la interfaz adaptándose al ancho de cada pantalla.</li><li><b>Selectores anclados:</b> presentación, variedad, calidad, punto y categorías aparecen pegadas al botón, dentro de la app.</li><li><b>Gesto SIMA protegido:</b> el panel concentrado se abre una sola vez y después espera 15 minutos; si alguien toca de más o demasiado rápido, el intento se bloquea ese mismo tiempo.</li></ul>"},
   verificacion:{t:"¿Cómo sabemos que un precio es real?",h:"<p>Un precio del día solo se publica si pasa 4 comprobaciones:</p><ul><li><b>1 · Dato oficial:</b> producción y precio medio rural del SIAP; mayoristas del SNIIM. Es la referencia de cada reporte.</li><li><b>2 · Reportero verificado:</b> identidad confirmada, afiliado a un punto, historial de reportes correctos (Agustín: sin reportes todavía).</li><li><b>3 · Verificador humano:</b> revisa precio, variedad, calidad y foto antes de publicar. Si algo no cuadra, queda «En revisión».</li><li><b>4 · Rango y sello GPS:</b> el precio no se sale más de ±75% de la última venta verificada (tara descontada: reja 20 kg, tara 0.74 kg; rejas 28–30 kg, tara 1.5–2.5 kg); la foto guarda latitud y longitud, que deben coincidir con el punto.</li></ul><p>La cantidad vendida se captura para calcular el total y el volumen en kg netos, sin datos personales. Cada reporte lleva su sello: ✓ Verificado, En revisión o Sin verificar. Los «Sin verificar» (p. ej., sin foto) no entran al precio del día.</p>"},
   "valor-rural":{t:"Precio de campo vs. precio medio rural",h:"<p>Son dos precios distintos y se usan para cosas distintas:</p><ul><li><b>Precio de campo (diario):</b> el que se observa hoy en el mercado, por cultivo, variedad y calidad. Sirve para negociar hoy.</li><li><b>Precio medio rural (SIAP, anual):</b> el promedio de todo un año por tonelada, sin separar variedad ni calidad. Sirve para comparar años, no para cerrar el trato de hoy.</li></ul><p>Ejemplo: el precio medio rural del limón bajó 20.1% entre 2020 y 2025, aunque el precio diario de campo, cuando haya reportes, se compara contra esa serie. Miden periodos distintos.</p>"},
   "valor-vender":{t:"3 señales para decidir el día de venta",h:"<ul><li><b>1 · Tendencia de 7 días:</b> si el cultivo sube varios días seguidos, el mercado paga la escasez; si cae, conviene esperar o mover volumen rápido. Aún no hay datos: se necesitan reportes verificados varios días seguidos.</li><li><b>2 · Máximo de 30 días:</b> cuando haya 30 días de reportes, vender en el máximo suele ser mejor que esperar un precio que quizá no llegue. Hoy todavía no hay serie de 30 días.</li><li><b>3 · Avance de captura:</b> aún no hay puntos reportando hoy; el precio del día se publica cuando lleguen los primeros reportes verificados.</li></ul><p>Las tres señales están en la pantalla de Inicio de esta app.</p>"},
@@ -3312,11 +3315,73 @@ function renderCoordLog(){
   if($("dayVolKg")) $("dayVolKg").textContent=fmtNum(totalVolKg());
   if($("dayVolKg2")) $("dayVolKg2").textContent=fmtNum(totalVolKg());
 }
+/* v1.9.10: perfiles REALES de la base (antes lista demo ADMIN_USERS).
+   La lista se lee de public.usuarios y el cambio de rol llama a la
+   función segura cambiar_rol_usuario (solo administrador). Nunca se
+   vuelve a la lista demo: sin sesión real o sin conexión se muestra
+   el aviso, no usuarios de muestra. */
+var PERFILES_REAL=[];
+var PERFILES_CARGADOS=false;
+var PERFILES_CARGANDO=false;
+var PERFILES_ERROR=null;
+var ROL_TEXTO={administrador:"Administrador",verificador:"Verificador",reportero:"Reportero",lector:"Lector"};
+var ROL_ACT={administrador:"Administra usuarios, puntos y publicación del precio del día",verificador:"Verifica reportes en campo",reportero:"Captura precios en campo",lector:"Solo consulta"};
+function perfilesCliente(){
+  try{
+    if(typeof window.SIMA_SUPABASE!=="undefined"&&window.SIMA_SUPABASE.modo==="real"&&typeof window.SIMA_cliente==="function"){
+      var c=window.SIMA_cliente(); if(c) return c;
+    }
+  }catch(e){}
+  return null;
+}
+function perfilesIniciales(nombre){
+  try{
+    var p=String(nombre||"").split(" ").filter(function(w){return w;});
+    return (p.slice(0,2).map(function(w){return w.charAt(0);}).join("")||"SI").toUpperCase();
+  }catch(e){ return "SI"; }
+}
+function cargarPerfilesReales(){
+  if(PERFILES_CARGANDO) return;
+  var cliente=perfilesCliente();
+  if(!cliente) return;
+  PERFILES_CARGANDO=true; PERFILES_ERROR=null;
+  cliente.from("usuarios").select("id_usuario,nombre,rol,puntos_sima").order("nombre").then(function(q){
+    PERFILES_CARGANDO=false;
+    if(q.error) throw q.error;
+    PERFILES_REAL=q.data||[];
+    PERFILES_CARGADOS=true; PERFILES_ERROR=null;
+    renderAdminProfiles();
+  }).catch(function(){
+    PERFILES_CARGANDO=false;
+    PERFILES_ERROR="No se pudo cargar la lista de usuarios. Revisa tu conexión y vuelve a intentar.";
+    renderAdminProfiles();
+  });
+}
 function renderAdminProfiles(){
   if(!$("profCatChips")) return;
+  if(!PERFILES_CARGADOS){
+    var cliente=perfilesCliente();
+    $("profCatChips").innerHTML="";
+    $("profCounts").innerHTML="";
+    if(!cliente){
+      if(typeof window.SIMA_SUPABASE!=="undefined"&&window.SIMA_SUPABASE.modo==="demo"){
+        $("profList").innerHTML='<p class="small" style="margin:0;line-height:1.55">La lista de usuarios solo se ve con sesión real. Entra con Google para administrar perfiles.</p>';
+      }else{
+        $("profList").innerHTML='<p class="small muted" style="margin:0">Cargando perfiles…</p>';
+      }
+      return;
+    }
+    if(PERFILES_ERROR){
+      $("profList").innerHTML='<p class="small" style="margin:0;line-height:1.55">'+PERFILES_ERROR+'</p><button type="button" class="btn-ghost" data-prof-retry style="margin-top:10px">Volver a intentar</button>';
+      return;
+    }
+    $("profList").innerHTML='<p class="small muted" style="margin:0">Cargando perfiles…</p>';
+    cargarPerfilesReales();
+    return;
+  }
   var counts={}; PROFILE_CATS.forEach(function(c){counts[c]=0});
-  counts["Todos"]=ADMIN_USERS.length;
-  ADMIN_USERS.forEach(function(u){counts[u.role]++});
+  counts["Todos"]=PERFILES_REAL.length;
+  PERFILES_REAL.forEach(function(u){ var r=ROL_TEXTO[u.rol]||"Lector"; counts[r]=(counts[r]||0)+1; });
   $("profCatChips").innerHTML=PROFILE_CATS.map(function(c){
     return '<button class="chip'+(profileCat===c?" on":"")+'" data-prof-cat="'+c+'">'+c+' · '+counts[c]+'</button>';
   }).join("");
@@ -3325,13 +3390,16 @@ function renderAdminProfiles(){
     '<div class="s"><b>'+counts["Verificador"]+'</b><span>Verificadores · confirman reportes</span></div>'+
     '<div class="s"><b>'+counts["Reportero"]+'</b><span>Reporteros · capturan en campo</span></div>'+
     '<div class="s"><b>'+counts["Lector"]+'</b><span>Lectores · solo consulta</span></div></div>';
-  var list=ADMIN_USERS.filter(function(u){return profileCat==="Todos"||u.role===profileCat});
+  var list=PERFILES_REAL.filter(function(u){return profileCat==="Todos"||(ROL_TEXTO[u.rol]||"Lector")===profileCat});
   $("profList").innerHTML=(list.length?list.map(function(u){
-    var idx=ADMIN_USERS.indexOf(u);
-    return '<div class="userrow"><span class="uav">'+u.ini+'</span><div style="flex:1;min-width:0"><b style="font-size:14px;display:block">'+u.name+'</b><span class="rolepill2">'+u.role+'</span> <span class="small muted">'+u.detail+'</span><span class="vwhy">'+u.act+'</span></div>'+
-      '<button type="button" class="picker-btn" data-user-role-btn="'+idx+'" aria-haspopup="listbox" aria-expanded="false" aria-label="Cambiar categoría de '+u.name+'"><span class="picker-lbl">'+u.role+'</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>';
+    var idx=PERFILES_REAL.indexOf(u);
+    var r=ROL_TEXTO[u.rol]||"Lector";
+    var pts=(u.puntos_sima==null)?0:u.puntos_sima;
+    var idcorto=String(u.id_usuario||"").slice(0,8);
+    return '<div class="userrow"><span class="uav">'+perfilesIniciales(u.nombre)+'</span><div style="flex:1;min-width:0"><b style="font-size:14px;display:block">'+u.nombre+'</b><span class="rolepill2">'+r+'</span> <span class="small muted">'+pts+' Puntos SIMA · id '+idcorto+'</span><span class="vwhy">'+(ROL_ACT[u.rol]||"Solo consulta")+'</span></div>'+
+      '<button type="button" class="picker-btn" data-user-role-btn="'+idx+'" aria-haspopup="listbox" aria-expanded="false" aria-label="Cambiar categoría de '+u.nombre+'"><span class="picker-lbl">'+r+'</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>';
   }).join(""):'<p class="small muted" style="margin:0">Sin perfiles en esta categoría.</p>')+
-  '<p class="small muted" style="margin:10px 0 0;line-height:1.55">Categoría mostrada: <b>'+profileCat+'</b> ('+list.length+' de '+ADMIN_USERS.length+' perfiles). Cambiar la categoría de un perfil cambia lo que puede ver: solo Administrador accede a montos, coordenadas y estadísticas precisas.</p>';
+  '<p class="small muted" style="margin:10px 0 0;line-height:1.55">Categoría mostrada: <b>'+profileCat+'</b> ('+list.length+' de '+PERFILES_REAL.length+' perfiles). Cambiar la categoría de un perfil cambia lo que puede ver: solo Administrador accede a montos, coordenadas y estadísticas precisas.</p>';
 }
 function renderExport(){
   if(!$("expSummary")) return;
@@ -3687,6 +3755,12 @@ document.addEventListener("click",function(e){
   if(am){ adminSel=parseInt(am.getAttribute("data-admin-point"),10); renderAdminMap(); }
   var pc=e.target.closest("[data-prof-cat]");
   if(pc){ profileCat=pc.getAttribute("data-prof-cat"); renderAdminProfiles(); }
+});
+document.addEventListener("click",function(e){
+  var r=e.target.closest("[data-prof-retry]");
+  if(!r) return;
+  PERFILES_ERROR=null;
+  renderAdminProfiles();
 });
 /* El cambio de categoría de un perfil se hace con el popover anclado
    (data-user-role-btn); su manejo vive en el bloque de selectores
@@ -4159,16 +4233,32 @@ $("pickerVeil").addEventListener("click",function(){ closePicker(true); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closePicker(true); });
 $("screens").addEventListener("scroll",function(){ if(_pkAnchor) closePicker(false); },{passive:true});
 $("loginGate").addEventListener("scroll",function(){ if(_pkAnchor) closePicker(false); },{passive:true});
-/* Categoría de perfiles (administrador): mismo popover anclado. */
+/* Categoría de perfiles (administrador): mismo popover anclado. v1.9.10:
+   el cambio ya no es local: llama a la función segura de la base. */
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-user-role-btn]");
   if(!b) return;
-  var u=ADMIN_USERS[parseInt(b.getAttribute("data-user-role-btn"),10)];
+  var u=PERFILES_REAL[parseInt(b.getAttribute("data-user-role-btn"),10)];
   if(!u) return;
   if(_pkAnchor===b){ closePicker(false); return; }
-  openPicker(b, ["Administrador","Verificador","Reportero","Lector"].map(function(r){return {value:r,label:r}}), u.role, function(v){
-    u.role=v; renderAdminProfiles(); renderExport();
-    toast(u.name+" ahora es "+v+" (solo en esta sesión)");
+  openPicker(b, ["Administrador","Verificador","Reportero","Lector"].map(function(r){return {value:r,label:r}}), ROL_TEXTO[u.rol]||"Lector", function(v){
+    var nuevoRol=String(v).toLowerCase();
+    if(nuevoRol===u.rol) return;
+    var yo=null;
+    try{ yo=(typeof window.SIMA_usuario==="function")?window.SIMA_usuario():null; }catch(err){}
+    if(yo&&yo.id&&yo.id===u.id_usuario){ toast("No puedes cambiar tu propio rol."); return; }
+    var cliente=perfilesCliente();
+    if(!cliente){ toast("Sin sesión real. Entra con Google para cambiar roles."); return; }
+    cliente.rpc("cambiar_rol_usuario",{p_id_usuario:u.id_usuario,p_rol:nuevoRol}).then(function(r){
+      if(r.error) throw r.error;
+      toast("Rol actualizado");
+      PERFILES_CARGADOS=false;
+      cargarPerfilesReales();
+    }).catch(function(err){
+      var m="No se pudo cambiar el rol. Revisa tu conexión y vuelve a intentar.";
+      try{ if(err&&err.message) m=err.message; }catch(e){}
+      toast(m);
+    });
   });
 });
 /* Opciones fijas de los selectores que antes eran <select> en el HTML. */
@@ -4533,7 +4623,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   }
   var MODO_REAL = configurado && !!cliente;
   /* Estado visible para verificar en el navegador (consola: SIMA_SUPABASE). */
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "demo", version: "1.9.9" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "demo", version: "1.9.10" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -5603,7 +5693,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.9";
+window.SIMA_VERSION="1.9.10";
 </script>
 
 <script>
