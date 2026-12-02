@@ -2504,11 +2504,23 @@ function aplicarCoordsPendientesEnMemoria(){
     }
   }
 }
+/* v1.9.9: mensaje de error de GPS según el motivo. Si el permiso fue
+   denegado (código 1), el navegador ya no vuelve a preguntar: hay que
+   permitirlo de nuevo en los ajustes del sitio. Función global para que
+   la usen también la foto del reporte y el formulario de sugerir punto. */
+function mensajeErrorGps(err){
+  var c = err && err.code;
+  if (c === 1) return "El navegador bloqueó el permiso de ubicación. Para permitirlo de nuevo, en Chrome en Android toca el candado junto a la dirección \u2192 Permisos del sitio \u2192 Ubicación \u2192 Permitir (o Ajustes del navegador \u2192 Configuración de sitios \u2192 Ubicación). Hasta hacerlo, el reintento no volverá a preguntar.";
+  if (c === 2 || c === 3) return "No se pudo leer tu ubicación. Prende la ubicación del teléfono, sal a cielo abierto y vuelve a intentar.";
+  return "No se pudo leer tu ubicación. Prende la ubicación del teléfono e inténtalo de nuevo.";
+}
+
 function actualizarUbicacionPunto(){
   var pn=parseInt($("fPunto").value,10);
   var nombre=(POINTS[pn-1]?POINTS[pn-1].name:"");
   function conGpsReal(lat,lng){
     gpsData={lat:Math.round(lat*1e6)/1e6,lng:Math.round(lng*1e6)/1e6,real:true,when:new Date()};
+    var _ge=$("gpsErr"); if(_ge) _ge.style.display="none"; /* v1.9.9: la ubicación ya se leyó bien: se quita el aviso con el botón de reintento */
     renderStamp();
     if(typeof window.SIMA_actualizarCoordsPunto==="function"){
       window.SIMA_actualizarCoordsPunto(nombre,gpsData.lat,gpsData.lng,pn);
@@ -2528,8 +2540,20 @@ function actualizarUbicacionPunto(){
   if(window.SIMA_SUPABASE&&window.SIMA_SUPABASE.modo==="real"&&navigator.geolocation){
     navigator.geolocation.getCurrentPosition(function(pos){
       conGpsReal(pos.coords.latitude,pos.coords.longitude);
-    },function(){
-      toast("No se pudo leer tu ubicación. Prende la ubicación del teléfono e inténtalo de nuevo.");
+    },function(err){
+      /* v1.9.9: antes solo salía un toast fugaz y el usuario se quedaba
+         atorado. Ahora el error queda fijo en #gpsErr con un botón
+         «Volver a intentar» que vuelve a ejecutar esta misma lectura. */
+      var ge=$("gpsErr");
+      if(ge){
+        ge.innerHTML = mensajeErrorGps(err) + '<br><button type="button" class="gps-btn" id="gpsRetryBtn" style="margin-top:10px">Volver a intentar</button>';
+        ge.style.display="block";
+        var rb=document.getElementById("gpsRetryBtn");
+        if(rb) rb.addEventListener("click",function(){
+          rb.disabled=true; rb.textContent="Leyendo tu ubicación…";
+          actualizarUbicacionPunto();
+        });
+      }else if(typeof toast==="function"){ toast(mensajeErrorGps(err)); }
     },{timeout:8000,enableHighAccuracy:true,maximumAge:0});
   }else{
     captureGPS();
@@ -4772,9 +4796,13 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
           if (typeof window.renderStamp === "function") window.renderStamp();
         } catch (e) {}
         if (typeof window.toast === "function") window.toast("Foto con ubicación real lista");
-      }, function () {
+      }, function (err) {
         var g2 = document.getElementById("gpsErr");
-        if (g2) { g2.textContent = "No se pudo leer tu ubicación. Prende la ubicación del teléfono y vuelve a tomar la foto."; g2.style.display = "block"; }
+        /* v1.9.9: mismo mensaje según el motivo (permiso denegado, sin
+           señal o tiempo agotado); la acción sigue siendo volver a tomar
+           la foto estando en el punto. */
+        var m = (typeof mensajeErrorGps === "function") ? mensajeErrorGps(err) : "No se pudo leer tu ubicación. Prende la ubicación del teléfono e inténtalo de nuevo.";
+        if (g2) { g2.textContent = m + " Vuelve a tomar la foto estando en el punto."; g2.style.display = "block"; }
       }, { timeout: 8000, enableHighAccuracy: true, maximumAge: 0 });
     }
   });
@@ -5672,13 +5700,15 @@ window.SIMA_VERSION="1.9.9";
   }
 
   function pedirGps(ok, mal){
-    if (!navigator.geolocation) { if (mal) mal("este teléfono no puede leer la ubicación"); return; }
+    if (!navigator.geolocation) { if (mal) mal("Este teléfono no puede leer la ubicación.", null); return; }
     navigator.geolocation.getCurrentPosition(function(pos){
       sugGps = { lat: Math.round(pos.coords.latitude * 1e6) / 1e6, lng: Math.round(pos.coords.longitude * 1e6) / 1e6 };
       renderSugGps();
       if (ok) ok();
-    }, function(){
-      if (mal) mal("no se pudo leer tu ubicación");
+    }, function(err){
+      /* v1.9.9: se pasa el mensaje ya distinguido por motivo (y el error)
+         para que el formulario diga qué pasó y qué hacer. */
+      if (mal) mal((typeof mensajeErrorGps === "function") ? mensajeErrorGps(err) : "No se pudo leer tu ubicación. Prende la ubicación del teléfono e inténtalo de nuevo.", err);
     }, { timeout: 10000, enableHighAccuracy: true, maximumAge: 0 });
   }
   function renderSugGps(){
@@ -5702,9 +5732,11 @@ window.SIMA_VERSION="1.9.9";
       var fe = document.getElementById("sugFotoErr");
       if (fe) fe.style.display = "none";
       /* La foto también toma el GPS, como en el reporte real. */
-      if (!sugGps) pedirGps(null, function(msg){
+      if (!sugGps) pedirGps(null, function(msg, err){
         var ge = document.getElementById("sugGpsErr");
-        if (ge) { ge.textContent = "Foto lista, pero falta la ubicación: prende la ubicación del teléfono y toca «Usar mi ubicación aquí»."; ge.style.display = "block"; }
+        /* v1.9.9: el mensaje ya distingue el motivo; si no fue el permiso,
+           se recuerda que el botón «Usar mi ubicación aquí» es el reintento. */
+        if (ge) { ge.textContent = "Foto lista, pero falta la ubicación. " + msg + ((err && err.code !== 1) ? " Toca «Usar mi ubicación aquí»." : ""); ge.style.display = "block"; }
       });
     });
   });
@@ -5722,7 +5754,8 @@ window.SIMA_VERSION="1.9.9";
     }, function(msg){
       sugGpsBtn.disabled = false;
       sugGpsBtn.textContent = "Usar mi ubicación aquí";
-      if (ge) { ge.textContent = "No se pudo leer tu ubicación (" + msg + "). Prende la ubicación del teléfono y vuelve a intentar."; ge.style.display = "block"; }
+      /* v1.9.9: msg ya trae el motivo distinguido; el botón mismo es el reintento. */
+      if (ge) { ge.textContent = msg; ge.style.display = "block"; }
     });
   });
 
