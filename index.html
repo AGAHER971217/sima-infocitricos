@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.11</title>
+<title>SIMA InfoCítricos · v1.9.12</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1763,7 +1763,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 
         <form class="login-view on" id="viewLogin" novalidate>
           <label class="fl" for="liUser">Usuario o correo</label>
-          <input class="inp" id="liUser" type="text" autocomplete="username" placeholder="Ej. agustin.garcia" />
+          <input class="inp" id="liUser" type="text" autocomplete="username" placeholder="Ej. juan.perez" />
           <label class="fl" for="liPass">Contraseña</label>
           <input class="inp" id="liPass" type="password" autocomplete="current-password" placeholder="Tu contraseña" />
           <p class="login-err" id="liErr" role="alert"></p>
@@ -1776,7 +1776,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <label class="fl" for="rgName">Nombre completo</label>
           <input class="inp" id="rgName" type="text" autocomplete="name" placeholder="Ej. Juan Pérez" />
           <label class="fl" for="rgUser">Usuario o correo</label>
-          <input class="inp" id="rgUser" type="text" autocomplete="email" placeholder="Ej. agustin.garcia" />
+          <input class="inp" id="rgUser" type="text" autocomplete="email" placeholder="Ej. juan.perez" />
           <label class="fl" for="rgRole">¿Cómo vas a usar la app?</label>
           <button type="button" class="picker-btn" id="rgRole" aria-haspopup="listbox" aria-expanded="false"><span class="picker-lbl">Reportero</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <label class="fl" for="rgPass">Contraseña</label>
@@ -1792,7 +1792,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <h3 style="margin:2px 0 6px;font-size:16.5px">Recuperar contraseña</h3>
           <p class="small muted" style="margin:0;line-height:1.55">Te enviaremos un código por mensaje de texto.</p>
           <label class="fl" for="fgUser">Usuario o correo</label>
-          <input class="inp" id="fgUser" type="text" autocomplete="username" placeholder="Ej. agustin.garcia" />
+          <input class="inp" id="fgUser" type="text" autocomplete="username" placeholder="Ej. juan.perez" />
           <p class="login-err" id="fgErr" role="alert"></p>
           <button type="submit" class="btn-primary" style="margin-top:16px" id="fgSendBtn">Enviar código</button>
           <div id="fgCodeZone" style="display:none">
@@ -1917,7 +1917,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
       <p class="am-sub">Acceso restringido. Confirma tu identidad con la verificación facial para ver los datos precisos.</p>
       <form id="adminForm" novalidate>
         <label class="fl" for="adminUser">Usuario o correo</label>
-        <input class="inp" id="adminUser" type="text" autocomplete="username" placeholder="Ej. agustin.garcia" />
+        <input class="inp" id="adminUser" type="text" autocomplete="username" placeholder="Ej. juan.perez" />
         <label class="fl" for="adminPass">Contraseña</label>
         <input class="inp" id="adminPass" type="password" autocomplete="current-password" placeholder="Tu contraseña" />
         <p class="am-err" id="adminErr" role="alert"></p>
@@ -4623,7 +4623,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   }
   var MODO_REAL = configurado && !!cliente;
   /* Estado visible para verificar en el navegador (consola: SIMA_SUPABASE). */
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "demo", version: "1.9.11" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "demo", version: "1.9.12" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -5693,7 +5693,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.11";
+window.SIMA_VERSION="1.9.12";
 </script>
 
 <script>
