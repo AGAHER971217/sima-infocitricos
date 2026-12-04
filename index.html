@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.19</title>
+<title>SIMA InfoCítricos · v1.9.20</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1759,6 +1759,14 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <input class="inp" id="liPass" type="password" autocomplete="current-password" placeholder="Tu contraseña" />
           <p class="login-err" id="liErr" role="alert"></p>
           <button type="submit" class="btn-primary" style="margin-top:18px">Iniciar sesión</button>
+          <button type="button" id="liForgotBtn" class="link" style="display:block;margin:12px auto 0">¿Olvidaste tu contraseña?</button>
+          <div id="liForgotBox" style="display:none;margin-top:12px">
+            <label class="fl" for="liForgotEmail">Correo para recuperar</label>
+            <input class="inp" id="liForgotEmail" type="text" autocomplete="email" placeholder="Ej. juan.perez@correo.com" />
+            <p class="login-err" id="liForgotErr" role="alert"></p>
+            <p class="small" id="liForgotOk" style="display:none;margin:8px 0 0;line-height:1.55">Te enviamos un enlace para crear una contraseña nueva. Revisa tu correo (también la carpeta de spam).</p>
+            <button type="button" id="liForgotSend" class="btn-primary" style="margin-top:10px">Enviar enlace</button>
+          </div>
                   </form>
 
         <form class="login-view" id="viewRegister" novalidate>
@@ -1773,6 +1781,16 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <p class="login-err" id="rgErr" role="alert"></p>
           <button type="submit" class="btn-primary" style="margin-top:18px">Crear mi cuenta</button>
           <p class="small muted" style="margin:10px 0 0;text-align:center;line-height:1.55">Al registrarte aceptas los Términos y Condiciones de SIMA InfoCítricos. Proyecto académico y gratuito.</p>
+        </form>
+
+        <form class="login-view" id="viewRecovery" novalidate>
+          <h3 style="margin:0 0 10px;font-size:17px">Crea tu contraseña nueva</h3>
+          <label class="fl" for="rcPass">Contraseña nueva</label>
+          <input class="inp" id="rcPass" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" />
+          <label class="fl" for="rcPass2">Confirmar contraseña</label>
+          <input class="inp" id="rcPass2" type="password" autocomplete="new-password" placeholder="Repite tu contraseña" />
+          <p class="login-err" id="rcErr" role="alert"></p>
+          <button type="submit" class="btn-primary" style="margin-top:18px">Guardar contraseña nueva</button>
         </form>
 
         
@@ -2022,12 +2040,20 @@ function go(name){
   }
   var side=document.querySelectorAll("#sideNav button");
   for(var k=0;k<side.length;k++) side[k].classList.toggle("active", side[k].getAttribute("data-go")===name);
+  /* v1.9.20: al abrir Puntos o Reportar se pide la ubicación (una sola
+     vez por sesión) para ordenar por cercanía; al llegar, se repintan. */
+  if(name==="puntos"||name==="reportar"){
+    if(typeof pedirGpsParaPuntos==="function") pedirGpsParaPuntos();
+    if(name==="puntos"&&typeof renderPoints==="function") renderPoints();
+  }
   /* El mapa se dibuja de nuevo al abrirlo: en el arranque Leaflet aún no
      había cargado y la primera pintura era el esquema SVG. */
   if(name==="mapa"&&typeof renderMap==="function") renderMap();
   /* v1.9.10: al abrir Administrar perfiles, la lista se vuelve a leer
      de la base para que siempre esté al día. */
   if(name==="admin-perfiles"&&typeof cargarPerfilesReales==="function") cargarPerfilesReales();
+  /* v1.9.20: al abrir el Perfil, "Mis reportes" se vuelve a leer de la base. */
+  if(name==="perfil"&&typeof window.SIMA_cargarMisReportes==="function") window.SIMA_cargarMisReportes();
   closeSheet();
 }
 document.addEventListener("click",function(e){
@@ -2405,6 +2431,44 @@ function haversineM(lat1,lng1,lat2,lng2){
   var a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
   return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
+/* v1.9.20: municipio por GPS (sin internet) y distancia a cada punto.
+   Centros de referencia: Tlapacoyan (19.945946, -97.219087) y
+   Martínez de la Torre (20.060, -97.055). Gana el centro más cercano.
+   puntosGps es la ubicación pedida para ordenar los puntos; es aparte
+   de gpsData (foto/sello) para no tocar el sello de 300 m. */
+var MUN_TLAPACOYAN = { nombre: "Tlapacoyan", lat: 19.945946, lng: -97.219087 };
+var MUN_MARTINEZ = { nombre: "Martínez de la Torre", lat: 20.060, lng: -97.055 };
+var puntosGps = null, puntosGpsPedido = false;
+function municipioDe(lat, lng) {
+  if (lat == null || lng == null || isNaN(Number(lat)) || isNaN(Number(lng))) return "Sin ubicación";
+  var dT = haversineM(Number(lat), Number(lng), MUN_TLAPACOYAN.lat, MUN_TLAPACOYAN.lng);
+  var dM = haversineM(Number(lat), Number(lng), MUN_MARTINEZ.lat, MUN_MARTINEZ.lng);
+  return dT <= dM ? MUN_TLAPACOYAN.nombre : MUN_MARTINEZ.nombre;
+}
+function gpsBasePuntos() {
+  if (typeof puntosGps !== "undefined" && puntosGps) return puntosGps;
+  if (typeof gpsData !== "undefined" && gpsData) return gpsData;
+  return null;
+}
+function kmDeTi(lat, lng) {
+  var base = gpsBasePuntos();
+  if (!base || lat == null || lng == null) return null;
+  return haversineM(base.lat, base.lng, Number(lat), Number(lng)) / 1000;
+}
+function grupoOrdenPuntos(mun, miMun) {
+  if (mun === miMun) return 0;
+  if (mun === "Sin ubicación") return 2;
+  return 1;
+}
+function pedirGpsParaPuntos() {
+  if (gpsBasePuntos() || puntosGpsPedido || !navigator.geolocation) return;
+  puntosGpsPedido = true;
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    puntosGps = { lat: Math.round(pos.coords.latitude * 1e6) / 1e6, lng: Math.round(pos.coords.longitude * 1e6) / 1e6 };
+    if (typeof renderPoints === "function") { try { renderPoints(); } catch (e) {} }
+    if (typeof window.SIMA_poblarPuntosReales === "function") { try { window.SIMA_poblarPuntosReales(); } catch (e) {} }
+  }, function () { /* sin permiso o sin señal: se queda el orden actual con el aviso */ }, { timeout: 8000, enableHighAccuracy: true, maximumAge: 60000 });
+}
 function gpsDistToSelected(){
   if(!gpsData) return null;
   var base=POINT_COORDS[parseInt($("fPunto").value,10)];
@@ -2547,17 +2611,47 @@ $("againBtn").addEventListener("click",function(){
 
 /* ================= PUNTOS ================= */
 function renderPoints(){
-  $("pointList").innerHTML = POINTS.map(function(p){
-    var pct=Math.round(p.reps/4*100);
-    return '<div class="point ux-trade"><div class="ph"><span class="num">'+p.n+'</span><div style="flex:1">'+
-      '<h3>'+p.name+'</h3><div class="meta">'+p.zone+' · '+p.dist+'<br>'+p.time+'</div></div>'+
+  /* v1.9.20: orden por cercanía y grupos por municipio. Sin GPS del
+     usuario se conserva el orden actual y se avisa que active la
+     ubicación para ver primero los puntos más cercanos. */
+  var base = (typeof gpsBasePuntos === "function") ? gpsBasePuntos() : null;
+  var miMun = (base && typeof municipioDe === "function") ? municipioDe(base.lat, base.lng) : null;
+  var items = POINTS.map(function (p) {
+    var km = (typeof kmDeTi === "function") ? kmDeTi(p.lat, p.lng) : null;
+    return { p: p, km: km };
+  });
+  var hayGps = !!base && items.some(function (x) { return x.km !== null; });
+  if (hayGps) {
+    items.sort(function (a, b) {
+      var ga = grupoOrdenPuntos(a.p.municipio, miMun), gb = grupoOrdenPuntos(b.p.municipio, miMun);
+      if (ga !== gb) return ga - gb;
+      if (a.km === null && b.km === null) return 0;
+      if (a.km === null) return 1;
+      if (b.km === null) return -1;
+      return a.km - b.km;
+    });
+  }
+  var html = hayGps ? "" : '<p class="small muted" style="margin:0 0 12px;line-height:1.55">Activa la ubicación de este teléfono para ver primero los puntos más cercanos a ti.</p>';
+  var grupoActual = null;
+  items.forEach(function (x) {
+    var p = x.p;
+    var mun = p.municipio || "Sin ubicación";
+    if (hayGps && mun !== grupoActual) {
+      grupoActual = mun;
+      html += '<h3 style="font-size:16px;margin:14px 0 8px">' + mun + '</h3>';
+    }
+    var pct = Math.round(p.reps / 4 * 100);
+    var distTxt = (x.km !== null) ? ("a " + x.km.toFixed(1) + " km de ti") : p.dist;
+    html += '<div class="point ux-trade"><div class="ph"><span class="num">'+p.n+'</span><div style="flex:1">'+
+      '<h3>'+p.name+'</h3><div class="meta">'+p.zone+' · '+distTxt+'<br>'+p.time+'</div></div>'+
       '<span class="ux-pct">'+pct+'%</span></div>'+
       '<div class="ux-bar-track"><div class="ux-bar-fill'+(p.done?'':' pend')+'" style="width:'+pct+'%"></div></div>'+
       '<div class="meta" style="margin-top:7px">'+p.reps+' de 4 reportes hoy · '+p.verif+'</div>'+
       '<div class="pf"><button class="go" data-report-at="'+p.n+'">Reportar aquí</button>'+
       '<button class="det" data-point-info="'+p.n+'">Ver reportes</button>'+
       '<span class="st '+(p.done?"ok":"pend")+'">'+(p.done?"Capturado":"Pendiente")+'</span></div></div>';
-  }).join("");
+  });
+  $("pointList").innerHTML = html;
   var g=document.querySelectorAll("[data-report-at]");
   for(var i=0;i<g.length;i++) g[i].addEventListener("click",function(){
     renderPointOptions(parseInt(this.getAttribute("data-report-at"),10)); go("reportar");
@@ -2565,7 +2659,9 @@ function renderPoints(){
   var d=document.querySelectorAll("[data-point-info]");
   for(var j=0;j<d.length;j++) d[j].addEventListener("click",function(){
     var p=POINTS[parseInt(this.getAttribute("data-point-info"),10)-1];
-    openSheetHTML("<h3>Punto "+p.n+" · "+p.name+"</h3><p>"+p.zone+(p.dist&&p.dist!=="—"?" — a "+p.dist+" del centro":"")+".<br>Estado de hoy: <b>"+(p.done?"captura completa ("+p.time+").":"captura pendiente o parcial.")+"</b><br>Reportes de hoy: "+p.reps+" de 4 cultivos.<br>Verificación: <b>"+p.verif+".</b><br>Reportero asignado: equipo SIMA InfoCítricos.</p>");
+    var kmInfo=(typeof kmDeTi==="function")?kmDeTi(p.lat,p.lng):null;
+    var distInfo=(kmInfo!==null)?(" — a "+kmInfo.toFixed(1)+" km de ti"):((p.dist&&p.dist!=="—")?" — a "+p.dist+" del centro":"");
+    openSheetHTML("<h3>Punto "+p.n+" · "+p.name+"</h3><p>"+p.zone+distInfo+".<br>Estado de hoy: <b>"+(p.done?"captura completa ("+p.time+").":"captura pendiente o parcial.")+"</b><br>Reportes de hoy: "+p.reps+" de 4 cultivos.<br>Verificación: <b>"+p.verif+".</b><br>Reportero asignado: equipo SIMA InfoCítricos.</p>");
   });
 }
 
@@ -2649,7 +2745,7 @@ var SHEETS={
   fuentes:{t:"Fuentes de datos",h:"<ul><li><b>SIAP</b> — producción y precio medio rural. Cifras 2024 de Martínez de la Torre: limón 275,077 t (2.º nacional), naranja 132,392 t (8.º), toronja 97,147 t (1.º, 20.2% nacional), mandarina 343 t.</li><li><b>SNIIM</b> — precios mayoristas en centrales de abasto.</li><li><b>Captura en campo</b> — precios diarios de los puntos del municipio, validados por un Verificador.</li></ul>"},
   acerca:{t:"Acerca de SIMA InfoCítricos",h:"<p><b>SIMA InfoCítricos</b> — Sistema de Información de Mercados Agrícolas para la producción citrícola de Martínez de la Torre, Veracruz.</p><p>Proyecto de Agustín García Hernández, ISC 7.º «B», Instituto Tecnológico Superior de Martínez de la Torre. Docente: Ing. Armando Hernández Basilio.</p><p>Su propósito: que productores, empacadores y compradores consulten el mismo precio del día, capturado en campo y contrastado con SIAP y SNIIM.</p>"},
   alertas:{t:"Alertas de precio",h:"<p>Alertas activas en este prototipo:</p><ul><li><b>Limón persa</b> — avisar si supera $18.00/kg o baja de $13.00/kg.</li><li><b>Toronja Ruby Red</b> — avisar con variación diaria mayor a 5%.</li><li>Resumen semanal cada lunes 07:00 h.</li></ul><p>En la app final se configuran por cultivo.</p>"},
-  novedades:{t:"Mejoras de esta versión",h:"<p>Mejoras ya aplicadas a este prototipo:</p><ul><li><b>Sin modo demo (v1.9.16):</b> la app solo funciona con cuenta real (Google o correo y contraseña). Sin conexión a la base no se entra: se muestra el error y nada se inventa. La verificación facial es con cámara de verdad y la cola de reportes sin conexión es real.</li><li><b>Nombre de ejemplo genérico en Registrarme (v1.9.11):</b> el campo «Nombre completo» ya no trae tu nombre como ejemplo; ahora dice «Ej. Juan Pérez».</li><li><b>Administrar perfiles reales (v1.9.10):</b> el panel de administrador ya muestra los usuarios reales de la base de datos (antes eran dos perfiles de demostración). El administrador puede cambiar el rol de un usuario —lector, reportero, verificador o administrador— desde el teléfono, sin entrar a Supabase; el cambio se guarda en la base. Los nuevos registros siguen entrando como lectores.</li><li><b>Sugerencias que sí llegan a la base (v1.9.9):</b> antes las sugerencias de puntos nuevos se quedaban solo en el teléfono si la sesión había vencido (dura 1 hora): la subida de la foto se rechazaba y el error se tragaba en silencio. Ahora, antes de subir, la app revisa la sesión viva y si venció avisa que hay que volver a entrar con Google; las sugerencias pendientes se envían solas al reentrar. Si un envío falla, ya avisa el motivo en vez de fallar en silencio.</li><li><b>Sesión viva antes de enviar (v1.9.8):</b> la sesión dura 1 hora y antes la app intentaba guardar con el token ya vencido, así que la base rechazaba el reporte. Ahora, antes de subir la foto y guardar, revisa la sesión viva (y la refresca si se puede); si venció, avisa que hay que volver a entrar con Google y reenviar. Lo mismo al actualizar las coordenadas de un punto. Si un envío falla, el mensaje ya muestra el detalle técnico del error para diagnosticarlo.</li><li><b>Sello GPS con coordenadas de la base (v1.9.7):</b> el sello GPS ahora compara tu ubicación con las coordenadas reales de campo de la base de datos, no con las de muestra del prototipo. Y el botón «Actualizar ubicación del punto», parado en el punto, sí corrige las coordenadas del punto en la base (o las guarda en el teléfono si todavía no tienes permiso).</li><li><b>App en blanco (v1.9.6):</b> se quitaron los datos de demostración; la app arranca vacía y solo muestra reportes reales verificados. El primer reporte real será el primer registro.</li><li><b>Sugerir punto (v1.9.5):</b> ¿falta un punto de venta en el mapa? Desde «Puntos de captura» se sugiere con su nombre, foto y GPS del lugar. La sugerencia queda pendiente y no aparece en público: una persona verificadora va al lugar y, si es un punto real y activo, el administrador lo activa y aparece en la lista y en el mapa.</li><li><b>Instalable como app (v1.9.5):</b> ya se puede instalar en el teléfono o la tablet desde el navegador («Añadir a pantalla de inicio» o «Instalar app»): abre a pantalla completa, con su ícono, y sigue funcionando sin conexión.</li><li><b>ABC completo y mapa real (v1.9.4):</b> ya se pueden editar (precio y cantidad) y eliminar los reportes en revisión, en la app y en la base; el mapa local ahora es OpenStreetMap real y los puntos aparecen con su GPS en cuanto tengan coordenadas de campo; los nombres de los puntos ya son los mismos de la base de datos (Báscula de San Manuel, Pompeya, La Colmena, 6 de Mayo, Lomas de San Ángel).</li><li><b>Mapa nacional (v1.8):</b> el mapa ahora tiene tres niveles —país, estado, región y punto— y se puede navegar: arrastrar para mover, botones + / − para acercar y «Centrar» para volver. El círculo crece con la producción y el color es el nivel de demanda, sin montos exactos. La app arranca con 0 reportes verificados: solo Veracruz muestra datos SIAP 2024 reales; los demás estados aún no tienen datos verificados, hasta que cada región active sus puntos (mínimo 3 puntos, 1 verificador y sello GPS). Veracruz lleva ★ como piloto; Martínez de la Torre muestra sus puntos según los documentos del proyecto.</li><li><b>Feed de la semana (v1.7):</b> precios actualizados a la semana del 16–22 nov 2026: limón persa $24–26/kg en Báscula de San Manuel (mejor noviembre en 6 años), alerta por HLB en 352 municipios de 23 estados y aviso del cierre del subsidio eléctrico PEUA el 18 dic. Mismos datos SIAP, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Tablero ordenado, la mitad de texto (v1.6):</b> la pantalla de Inicio es ahora un tablero —Hoy, Mercado, Precios, Mi día— y el texto explicativo se recortó a la mitad: las pantallas muestran el dato y lo secundario quedó detrás de «Ver más». Mismos datos, precios, temas, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Diseño Cítrico Vibrante:</b> fondo crema, banda cítrica en el encabezado y cada cultivo con su color propio; Inicio con el precio destacado del día en número gigante y su cambio ▲/▼; ticker «EN VIVO» más grande y Reportar más visible. Tres temas.</li><li><b>Diseño renovado:</b> según el libro <i>Refactoring UI</i>: el precio es el dato más grande de cada tarjeta; sombras suaves con borde fino; botones y campos de al menos 44 px con anillo de foco visible; barra inferior con la pantalla activa marcada; una sola escala de espaciado, radios y texto.</li><li><b>Brillo SIMA:</b> el brillo del inicio de sesión llega a los puntos clave: destello en el botón principal, brillo en Reportar, filo cítrico en las tarjetas y brillo suave en Verificado y Puntos SIMA. Respeta «reducir movimiento».</li><li><b>Login dinámico:</b> iniciar sesión y registro con correo; tendencias al entrar y permisos de primer uso (cámara, ubicación y almacenamiento).</li><li><b>Todo pasa dentro de la app:</b> precios, reportes con validación ±75% y sello GPS, mapa, tendencia de precios de 30 días, administrador y exportación.</li><li><b>Inicio personalizado:</b> saludo con tu nombre, rol, punto asignado y Puntos SIMA.</li><li><b>Modo sin conexión:</b> sin señal, los reportes con foto y GPS se guardan y se sincronizan solos al volver el internet.</li><li><b>Notificaciones:</b> publicación de precios del día y verificación de tus reportes, en la campana del encabezado.</li><li><b>Cierre del día:</b> reporte general de la jornada y agradecimiento a la comunidad.</li><li><b>Cantidad y volumen:</b> al reportar se captura cuántas rejas (o kg) se vendieron —botones rápidos de 5, 10, 20, 35 y 50— y la app calcula el total y el volumen en kg netos, sin datos personales. El mapa público sigue sin montos.</li><li><b>Accesibilidad:</b> temas Claro, Oscuro y Verde, botones grandes y animaciones que respetan «reducir movimiento».</li><li><b>Logotipo Fusión 1:</b> el establecido al inicio (dos hojas verdes sobre rebanadas amarilla, naranja y rosa).</li><li><b>Lista para APK:</b> teléfono y tablet, con la interfaz adaptándose al ancho de cada pantalla.</li><li><b>Selectores anclados:</b> presentación, variedad, calidad, punto y categorías aparecen pegadas al botón, dentro de la app.</li><li><b>Gesto SIMA protegido:</b> el panel concentrado se abre una sola vez y después espera 15 minutos; si alguien toca de más o demasiado rápido, el intento se bloquea ese mismo tiempo.</li></ul>"},
+  novedades:{t:"Mejoras de esta versión",h:"<p>Mejoras ya aplicadas a este prototipo:</p><ul><li><b>Puntos por municipio y cercanía (v1.9.20):</b> la lista de puntos y el selector al reportar se ordenan por distancia a ti, con encabezado de municipio (Tlapacoyan o Martínez de la Torre); las sugerencias del panel también se agrupan por municipio y al activar un punto queda con su municipio. Cada tarjeta muestra su distancia («a X.X km de ti»).</li><li><b>Recuperar contraseña (v1.9.20):</b> en el inicio de sesión hay un enlace «¿Olvidaste tu contraseña?» que te manda un correo para crear una clave nueva.</li><li><b>Mis reportes con estado (v1.9.20):</b> en tu Perfil, «Mis reportes recientes» ahora se lee de la base y muestra si cada reporte está en revisión, aprobado o rechazado.</li><li><b>Sin modo demo (v1.9.16):</b> la app solo funciona con cuenta real (Google o correo y contraseña). Sin conexión a la base no se entra: se muestra el error y nada se inventa. La verificación facial es con cámara de verdad y la cola de reportes sin conexión es real.</li><li><b>Nombre de ejemplo genérico en Registrarme (v1.9.11):</b> el campo «Nombre completo» ya no trae tu nombre como ejemplo; ahora dice «Ej. Juan Pérez».</li><li><b>Administrar perfiles reales (v1.9.10):</b> el panel de administrador ya muestra los usuarios reales de la base de datos (antes eran dos perfiles de demostración). El administrador puede cambiar el rol de un usuario —lector, reportero, verificador o administrador— desde el teléfono, sin entrar a Supabase; el cambio se guarda en la base. Los nuevos registros siguen entrando como lectores.</li><li><b>Sugerencias que sí llegan a la base (v1.9.9):</b> antes las sugerencias de puntos nuevos se quedaban solo en el teléfono si la sesión había vencido (dura 1 hora): la subida de la foto se rechazaba y el error se tragaba en silencio. Ahora, antes de subir, la app revisa la sesión viva y si venció avisa que hay que volver a entrar con Google; las sugerencias pendientes se envían solas al reentrar. Si un envío falla, ya avisa el motivo en vez de fallar en silencio.</li><li><b>Sesión viva antes de enviar (v1.9.8):</b> la sesión dura 1 hora y antes la app intentaba guardar con el token ya vencido, así que la base rechazaba el reporte. Ahora, antes de subir la foto y guardar, revisa la sesión viva (y la refresca si se puede); si venció, avisa que hay que volver a entrar con Google y reenviar. Lo mismo al actualizar las coordenadas de un punto. Si un envío falla, el mensaje ya muestra el detalle técnico del error para diagnosticarlo.</li><li><b>Sello GPS con coordenadas de la base (v1.9.7):</b> el sello GPS ahora compara tu ubicación con las coordenadas reales de campo de la base de datos, no con las de muestra del prototipo. Y el botón «Actualizar ubicación del punto», parado en el punto, sí corrige las coordenadas del punto en la base (o las guarda en el teléfono si todavía no tienes permiso).</li><li><b>App en blanco (v1.9.6):</b> se quitaron los datos de demostración; la app arranca vacía y solo muestra reportes reales verificados. El primer reporte real será el primer registro.</li><li><b>Sugerir punto (v1.9.5):</b> ¿falta un punto de venta en el mapa? Desde «Puntos de captura» se sugiere con su nombre, foto y GPS del lugar. La sugerencia queda pendiente y no aparece en público: una persona verificadora va al lugar y, si es un punto real y activo, el administrador lo activa y aparece en la lista y en el mapa.</li><li><b>Instalable como app (v1.9.5):</b> ya se puede instalar en el teléfono o la tablet desde el navegador («Añadir a pantalla de inicio» o «Instalar app»): abre a pantalla completa, con su ícono, y sigue funcionando sin conexión.</li><li><b>ABC completo y mapa real (v1.9.4):</b> ya se pueden editar (precio y cantidad) y eliminar los reportes en revisión, en la app y en la base; el mapa local ahora es OpenStreetMap real y los puntos aparecen con su GPS en cuanto tengan coordenadas de campo; los nombres de los puntos ya son los mismos de la base de datos (Báscula de San Manuel, Pompeya, La Colmena, 6 de Mayo, Lomas de San Ángel).</li><li><b>Mapa nacional (v1.8):</b> el mapa ahora tiene tres niveles —país, estado, región y punto— y se puede navegar: arrastrar para mover, botones + / − para acercar y «Centrar» para volver. El círculo crece con la producción y el color es el nivel de demanda, sin montos exactos. La app arranca con 0 reportes verificados: solo Veracruz muestra datos SIAP 2024 reales; los demás estados aún no tienen datos verificados, hasta que cada región active sus puntos (mínimo 3 puntos, 1 verificador y sello GPS). Veracruz lleva ★ como piloto; Martínez de la Torre muestra sus puntos según los documentos del proyecto.</li><li><b>Feed de la semana (v1.7):</b> precios actualizados a la semana del 16–22 nov 2026: limón persa $24–26/kg en Báscula de San Manuel (mejor noviembre en 6 años), alerta por HLB en 352 municipios de 23 estados y aviso del cierre del subsidio eléctrico PEUA el 18 dic. Mismos datos SIAP, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Tablero ordenado, la mitad de texto (v1.6):</b> la pantalla de Inicio es ahora un tablero —Hoy, Mercado, Precios, Mi día— y el texto explicativo se recortó a la mitad: las pantallas muestran el dato y lo secundario quedó detrás de «Ver más». Mismos datos, precios, temas, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Diseño Cítrico Vibrante:</b> fondo crema, banda cítrica en el encabezado y cada cultivo con su color propio; Inicio con el precio destacado del día en número gigante y su cambio ▲/▼; ticker «EN VIVO» más grande y Reportar más visible. Tres temas.</li><li><b>Diseño renovado:</b> según el libro <i>Refactoring UI</i>: el precio es el dato más grande de cada tarjeta; sombras suaves con borde fino; botones y campos de al menos 44 px con anillo de foco visible; barra inferior con la pantalla activa marcada; una sola escala de espaciado, radios y texto.</li><li><b>Brillo SIMA:</b> el brillo del inicio de sesión llega a los puntos clave: destello en el botón principal, brillo en Reportar, filo cítrico en las tarjetas y brillo suave en Verificado y Puntos SIMA. Respeta «reducir movimiento».</li><li><b>Login dinámico:</b> iniciar sesión y registro con correo; tendencias al entrar y permisos de primer uso (cámara, ubicación y almacenamiento).</li><li><b>Todo pasa dentro de la app:</b> precios, reportes con validación ±75% y sello GPS, mapa, tendencia de precios de 30 días, administrador y exportación.</li><li><b>Inicio personalizado:</b> saludo con tu nombre, rol, punto asignado y Puntos SIMA.</li><li><b>Modo sin conexión:</b> sin señal, los reportes con foto y GPS se guardan y se sincronizan solos al volver el internet.</li><li><b>Notificaciones:</b> publicación de precios del día y verificación de tus reportes, en la campana del encabezado.</li><li><b>Cierre del día:</b> reporte general de la jornada y agradecimiento a la comunidad.</li><li><b>Cantidad y volumen:</b> al reportar se captura cuántas rejas (o kg) se vendieron —botones rápidos de 5, 10, 20, 35 y 50— y la app calcula el total y el volumen en kg netos, sin datos personales. El mapa público sigue sin montos.</li><li><b>Accesibilidad:</b> temas Claro, Oscuro y Verde, botones grandes y animaciones que respetan «reducir movimiento».</li><li><b>Logotipo Fusión 1:</b> el establecido al inicio (dos hojas verdes sobre rebanadas amarilla, naranja y rosa).</li><li><b>Lista para APK:</b> teléfono y tablet, con la interfaz adaptándose al ancho de cada pantalla.</li><li><b>Selectores anclados:</b> presentación, variedad, calidad, punto y categorías aparecen pegadas al botón, dentro de la app.</li></ul>"},
   verificacion:{t:"¿Cómo sabemos que un precio es real?",h:"<p>Un precio del día solo se publica si pasa 4 comprobaciones:</p><ul><li><b>1 · Dato oficial:</b> producción y precio medio rural del SIAP; mayoristas del SNIIM. Es la referencia de cada reporte.</li><li><b>2 · Reportero verificado:</b> identidad confirmada, afiliado a un punto, historial de reportes correctos (Agustín: sin reportes todavía).</li><li><b>3 · Verificador humano:</b> revisa precio, variedad, calidad y foto antes de publicar. Si algo no cuadra, queda «En revisión».</li><li><b>4 · Rango y sello GPS:</b> el precio no se sale más de ±75% de la última venta verificada (tara descontada: reja 20 kg, tara 0.74 kg; rejas 28–30 kg, tara 1.5–2.5 kg); la foto guarda latitud y longitud, que deben coincidir con el punto.</li></ul><p>La cantidad vendida se captura para calcular el total y el volumen en kg netos, sin datos personales. Cada reporte lleva su sello: ✓ Verificado, En revisión o Sin verificar. Los «Sin verificar» (p. ej., sin foto) no entran al precio del día.</p>"},
   "valor-rural":{t:"Precio de campo vs. precio medio rural",h:"<p>Son dos precios distintos y se usan para cosas distintas:</p><ul><li><b>Precio de campo (diario):</b> el que se observa hoy en el mercado, por cultivo, variedad y calidad. Sirve para negociar hoy.</li><li><b>Precio medio rural (SIAP, anual):</b> el promedio de todo un año por tonelada, sin separar variedad ni calidad. Sirve para comparar años, no para cerrar el trato de hoy.</li></ul><p>Ejemplo: el precio medio rural del limón bajó 20.1% entre 2020 y 2025, aunque el precio diario de campo, cuando haya reportes, se compara contra esa serie. Miden periodos distintos.</p>"},
   "valor-vender":{t:"3 señales para decidir el día de venta",h:"<ul><li><b>1 · Tendencia de 7 días:</b> si el cultivo sube varios días seguidos, el mercado paga la escasez; si cae, conviene esperar o mover volumen rápido. Aún no hay datos: se necesitan reportes verificados varios días seguidos.</li><li><b>2 · Máximo de 30 días:</b> cuando haya 30 días de reportes, vender en el máximo suele ser mejor que esperar un precio que quizá no llegue. Hoy todavía no hay serie de 30 días.</li><li><b>3 · Avance de captura:</b> aún no hay puntos reportando hoy; el precio del día se publica cuando lleguen los primeros reportes verificados.</li></ul><p>Las tres señales están en la pantalla de Inicio de esta app.</p>"},
@@ -4436,7 +4532,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.19" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.20" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -4553,8 +4649,14 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     window.POINTS.forEach(function (p) { if (p && p.name) vivos[p.name] = p; });
     var lista = PUNTOS_FIJOS_1918.map(function (f, i) {
       var v = vivos[f.name];
+      var db = null;
+      cat.forEach(function (pp) { if (pp && pp.nombre === f.name) db = pp; });
+      var la = (db && db.latitud != null) ? Number(db.latitud) : ((typeof POINT_COORDS !== "undefined" && POINT_COORDS[i + 1]) ? POINT_COORDS[i + 1][0] : null);
+      var ln = (db && db.longitud != null) ? Number(db.longitud) : ((typeof POINT_COORDS !== "undefined" && POINT_COORDS[i + 1]) ? POINT_COORDS[i + 1][1] : null);
       return {
         n: i + 1, name: f.name, zone: f.zone, dist: f.dist,
+        lat: la, lng: ln,
+        municipio: (typeof window.municipioDe === "function") ? window.municipioDe(la, ln) : "Martínez de la Torre",
         time: (v && v.time) || "Sin captura hoy",
         done: !!(v && v.done),
         reps: (v && typeof v.reps === "number") ? v.reps : 0,
@@ -4570,7 +4672,11 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       lista.push({
         n: lista.length + 1, name: pp.nombre,
         zone: pp.municipio || "Martínez de la Torre",
-        dist: "—", time: (v && v.time) || "Sin captura hoy",
+        dist: "—",
+        lat: (pp.latitud != null) ? Number(pp.latitud) : null,
+        lng: (pp.longitud != null) ? Number(pp.longitud) : null,
+        municipio: (typeof window.municipioDe === "function") ? window.municipioDe(pp.latitud, pp.longitud) : (pp.municipio || "Martínez de la Torre"),
+        time: (v && v.time) || "Sin captura hoy",
         done: !!(v && v.done),
         reps: (v && typeof v.reps === "number") ? v.reps : 0,
         verif: (v && v.verif) || "Sin reportes todavía"
@@ -4706,14 +4812,49 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (cat) {
       /* v1.9.18: el selector lista todos los puntos activos del
          catálogo (Juanico y los que se activen luego), no solo los 5
-         del documento. value = id_punto, como antes. */
-      cat.forEach(function (pp) {
-        if (!pp || !pp.nombre) return;
-        var o = document.createElement("option");
-        o.value = pp.id_punto || "";
-        o.textContent = pp.nombre;
-        sel.appendChild(o);
-      });
+         del documento. value = id_punto, como antes.
+         v1.9.20: con GPS del usuario, orden por cercanía y grupos
+         <optgroup> por municipio (primero el municipio donde estás);
+         sin GPS, el orden del catálogo. */
+      var listaPuntos = cat.filter(function (pp) { return pp && pp.nombre; });
+      var basePts = (typeof window.gpsBasePuntos === "function") ? window.gpsBasePuntos() : null;
+      if (basePts) {
+        var miMunPts = (typeof window.municipioDe === "function") ? window.municipioDe(basePts.lat, basePts.lng) : null;
+        listaPuntos = listaPuntos.slice().sort(function (a, b) {
+          var ma = (typeof window.municipioDe === "function") ? window.municipioDe(a.latitud, a.longitud) : "Sin ubicación";
+          var mb = (typeof window.municipioDe === "function") ? window.municipioDe(b.latitud, b.longitud) : "Sin ubicación";
+          var ga = (typeof window.grupoOrdenPuntos === "function") ? window.grupoOrdenPuntos(ma, miMunPts) : 0;
+          var gb = (typeof window.grupoOrdenPuntos === "function") ? window.grupoOrdenPuntos(mb, miMunPts) : 0;
+          if (ga !== gb) return ga - gb;
+          var ka = (typeof window.kmDeTi === "function") ? window.kmDeTi(a.latitud, a.longitud) : null;
+          var kb = (typeof window.kmDeTi === "function") ? window.kmDeTi(b.latitud, b.longitud) : null;
+          if (ka === null && kb === null) return 0;
+          if (ka === null) return 1;
+          if (kb === null) return -1;
+          return ka - kb;
+        });
+        var grupoActualPts = null, grupoElPts = null;
+        listaPuntos.forEach(function (pp) {
+          var munPts = (typeof window.municipioDe === "function") ? window.municipioDe(pp.latitud, pp.longitud) : "Sin ubicación";
+          if (munPts !== grupoActualPts) {
+            grupoActualPts = munPts;
+            grupoElPts = document.createElement("optgroup");
+            grupoElPts.label = munPts;
+            sel.appendChild(grupoElPts);
+          }
+          var o = document.createElement("option");
+          o.value = pp.id_punto || "";
+          o.textContent = pp.nombre;
+          grupoElPts.appendChild(o);
+        });
+      } else {
+        listaPuntos.forEach(function (pp) {
+          var o = document.createElement("option");
+          o.value = pp.id_punto || "";
+          o.textContent = pp.nombre;
+          sel.appendChild(o);
+        });
+      }
     } else {
       /* Sin catálogo (sin conexión): respaldo con los 5 del documento,
          para que el selector nunca salga vacío. */
@@ -5005,6 +5146,8 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
             .then(function (rc) { try { pintarVerificacionPerfil(rol, (!rc.error && typeof rc.count === "number") ? rc.count : 0); } catch (e) {} })
             .catch(function () { try { pintarVerificacionPerfil(rol, 0); } catch (e) {} });
         } catch (e) {}
+        /* v1.9.20: "Mis reportes" desde la base. */
+        if (typeof cargarMisReportes === "function") { try { cargarMisReportes(); } catch (e) {} }
         insertarPuntosUI();
         actualizarPuntosUI();
         if (typeof window.renderPuntos === "function") { try { window.renderPuntos(); } catch (e) {} }
@@ -5014,6 +5157,79 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         sincronizarReportesPendientes();
         if (typeof window.afterAuth === "function") window.afterAuth();
       });
+  }
+  /* v1.9.20: recuperar contraseña por correo (no toca el login normal). */
+  function mostrarRecuperar() {
+    ["viewLogin", "viewRegister", "viewRecovery"].forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.remove("on"); });
+    var f = document.getElementById("viewRecovery"); if (f) f.classList.add("on");
+    var t = document.getElementById("tabLoginBtn"); if (t) t.classList.remove("on");
+    var t2 = document.getElementById("tabRegisterBtn"); if (t2) t2.classList.remove("on");
+    var g = document.getElementById("loginGate"); if (g) g.scrollTop = 0;
+  }
+  function enviarRecuperar() {
+    var emEl = document.getElementById("liForgotEmail");
+    var em = emEl ? (emEl.value || "").trim() : "";
+    var err = document.getElementById("liForgotErr"), ok = document.getElementById("liForgotOk");
+    if (err) err.style.display = "none";
+    if (ok) ok.style.display = "none";
+    if (!em || em.indexOf("@") === -1) { if (err) { err.textContent = "Escribe tu correo completo, con @."; err.style.display = "block"; } return; }
+    cliente.auth.resetPasswordForEmail(em, { redirectTo: window.location.origin + window.location.pathname }).then(function (r) {
+      if (r.error) throw r.error;
+      if (ok) ok.style.display = "block";
+    }).catch(function (e) {
+      if (err) { err.textContent = (typeof mensajeLlano === "function") ? mensajeLlano(e) : "No se pudo enviar el enlace. Revisa tu correo e inténtalo de nuevo."; err.style.display = "block"; }
+    });
+  }
+  function guardarClaveNueva() {
+    var p1El = document.getElementById("rcPass"), p2El = document.getElementById("rcPass2");
+    var p1 = p1El ? p1El.value : "", p2 = p2El ? p2El.value : "";
+    var err = document.getElementById("rcErr");
+    if (err) err.style.display = "none";
+    if (!p1 || p1.length < 8) { if (err) { err.textContent = "La contraseña nueva debe tener al menos 8 caracteres."; err.style.display = "block"; } return; }
+    if (p1 !== p2) { if (err) { err.textContent = "Las contraseñas no coinciden."; err.style.display = "block"; } return; }
+    cliente.auth.updateUser({ password: p1 }).then(function (r) {
+      if (r.error) throw r.error;
+      try { window.history.replaceState(null, "", window.location.pathname); } catch (e) {}
+      var f = document.getElementById("viewRecovery"); if (f) f.classList.remove("on");
+      var v = document.getElementById("viewLogin"); if (v) v.classList.add("on");
+      var t = document.getElementById("tabLoginBtn"); if (t) t.classList.add("on");
+      var liErr = document.getElementById("liErr");
+      if (liErr) { liErr.textContent = "Contraseña actualizada. Entra con tu contraseña nueva."; liErr.style.display = "block"; }
+    }).catch(function (e) {
+      if (err) { err.textContent = (typeof mensajeLlano === "function") ? mensajeLlano(e) : "No se pudo guardar la contraseña nueva. Pide otro enlace e inténtalo de nuevo."; err.style.display = "block"; }
+    });
+  }
+  /* v1.9.20: "Mis reportes" desde la base. La RLS "ver reportes" permite
+     ver las filas propias (id_usuario = auth.uid()); si la consulta
+     falla o no hay filas, se queda el contenido local. */
+  function cargarMisReportes() {
+    var box = document.getElementById("myReports");
+    if (!box || !simaUsuario) return;
+    cliente.from("reportes_precio")
+      .select("id,folio,fecha_corte,precio_kg,kilos,estado,id_punto,created_at")
+      .eq("id_usuario", simaUsuario.id)
+      .order("created_at", { ascending: false }).limit(20)
+      .then(function (r) {
+        if (r.error || !r.data || !r.data.length) return;
+        function escTxt(x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+        var estadoTxt = { en_revision: "En revisión", aprobado: "Aprobado", rechazado: "Rechazado" };
+        var estadoCls = { en_revision: "pend", aprobado: "ok", rechazado: "rej" };
+        var meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+        box.innerHTML = r.data.map(function (row) {
+          var pto = null;
+          if (typeof simaCatalogos !== "undefined" && simaCatalogos.puntos) simaCatalogos.puntos.forEach(function (pp) { if (pp.id_punto === row.id_punto) pto = pp; });
+          var nombrePunto = pto ? pto.nombre : "Punto";
+          var fecha = "";
+          var fp = String(row.fecha_corte || "").split("T")[0].split("-");
+          if (fp.length === 3 && meses[parseInt(fp[1], 10) - 1]) fecha = parseInt(fp[2], 10) + " " + meses[parseInt(fp[1], 10) - 1] + " " + fp[0];
+          else { try { fecha = new Date(row.created_at).toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { fecha = String(row.fecha_corte || ""); } }
+          var precio = (typeof row.precio_kg === "number") ? ("$" + row.precio_kg.toFixed(2) + " / kg") : "—";
+          var est = estadoTxt[row.estado] || row.estado;
+          var cls = estadoCls[row.estado] || "pend";
+          var extra = (row.folio ? "Folio " + escTxt(row.folio) : "") + ((row.kilos != null) ? (" · " + row.kilos + " kg") : "");
+          return '<div class="rep"><span class="mid"><b>' + precio + '</b><span>' + escTxt(nombrePunto) + ' · ' + escTxt(fecha) + '</span><span class="vwhy">' + extra + '</span></span><span class="end"><span class="st ' + cls + '">' + est + '</span></span></div>';
+        }).join("");
+      }).catch(function () {});
   }
   function loginReal() {
     var u = document.getElementById("liUser").value.trim();
@@ -5448,6 +5664,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (!t || !t.id) return;
     if (t.id === "viewLogin") { e.preventDefault(); e.stopPropagation(); loginReal(); }
     else if (t.id === "viewRegister") { e.preventDefault(); e.stopPropagation(); registroReal(); }
+  else if (t.id === "viewRecovery") { e.preventDefault(); e.stopPropagation(); guardarClaveNueva(); }
     else if (t.id === "reportForm") { e.preventDefault(); e.stopPropagation(); enviarReal(); }
   }, true);
 
@@ -5480,15 +5697,35 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
 
   /* ---------- Arranque real ---------- */
   insertarSelectorPuntoReal();
+  window.SIMA_poblarPuntosReales = poblarPuntosReales;
+  window.SIMA_cargarMisReportes = cargarMisReportes;
   insertarPreciosUI();
   cargarCatalogos().then(function () { cargarPreciosPublicos(); });
+  /* v1.9.20: recuperar contraseña. Si la página se abrió con el enlace
+     del correo (type=recovery en el hash), no se entra directo a la app:
+     se muestra el formulario de clave nueva. */
+  var esRecuperacion1920 = (window.location.hash || "").indexOf("type=recovery") !== -1;
   cliente.auth.getSession().then(function (r) {
+    if (esRecuperacion1920) { mostrarRecuperar(); return; }
     if (r.data && r.data.session && r.data.session.user) aplicarSesion(r.data.session.user);
-  }).catch(function () {});
+  }).catch(function () { if (esRecuperacion1920) mostrarRecuperar(); });
   cliente.auth.onAuthStateChange(function (evento, sesion) {
     if (evento === "SIGNED_OUT") { simaUsuario = null; simaPuntos = null; }
+    if (evento === "PASSWORD_RECOVERY") { mostrarRecuperar(); return; }
     if (evento === "SIGNED_IN" && sesion && sesion.user && !simaUsuario) aplicarSesion(sesion.user);
   });
+  /* v1.9.20: enlace «¿Olvidaste tu contraseña?» del login. */
+  (function () {
+    var b = document.getElementById("liForgotBtn");
+    if (b) b.addEventListener("click", function () {
+      var box = document.getElementById("liForgotBox");
+      if (box) box.style.display = (box.style.display === "none" || !box.style.display) ? "block" : "none";
+      var em = document.getElementById("liForgotEmail");
+      if (em && !em.value) { var u = document.getElementById("liUser"); if (u && u.value) em.value = u.value; }
+    });
+    var s2 = document.getElementById("liForgotSend");
+    if (s2) s2.addEventListener("click", enviarRecuperar);
+  })();
   /* v1.9.16: reintentar los reportes guardados sin conexión. */
   window.addEventListener("online", function () { sincronizarReportesPendientes(); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) sincronizarReportesPendientes(); });
@@ -5987,7 +6224,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.19";
+window.SIMA_VERSION="1.9.20";
 </script>
 
 <script>
@@ -6447,7 +6684,23 @@ window.SIMA_VERSION="1.9.19";
     if (!pendientes.length) {
       box.innerHTML = notaTabla + '<p class="small muted" style="margin:0;line-height:1.55">No hay sugerencias pendientes. Cuando alguien sugiera un punto nuevo, aparecerá aquí con su nombre, su GPS y su foto.</p>';
     } else {
-      box.innerHTML = notaTabla + pendientes.map(sugItemHTML).join("");
+      /* v1.9.20: grupos por municipio según el GPS de cada sugerencia. */
+      var porMun = {};
+      pendientes.forEach(function (s) {
+        var mun = (typeof window.municipioDe === "function") ? window.municipioDe(s.lat, s.lng) : "Sin ubicación";
+        (porMun[mun] = porMun[mun] || []).push(s);
+      });
+      var ordenMun = ["Martínez de la Torre", "Tlapacoyan", "Sin ubicación"];
+      var htmlSug = "";
+      ordenMun.forEach(function (mun) {
+        if (!porMun[mun] || !porMun[mun].length) return;
+        htmlSug += '<h3 style="font-size:15px;margin:14px 0 8px">' + mun + '</h3>' + porMun[mun].map(sugItemHTML).join("");
+      });
+      Object.keys(porMun).forEach(function (mun) {
+        if (ordenMun.indexOf(mun) !== -1) return;
+        htmlSug += '<h3 style="font-size:15px;margin:14px 0 8px">' + mun + '</h3>' + porMun[mun].map(sugItemHTML).join("");
+      });
+      box.innerHTML = notaTabla + htmlSug;
     }
     if (!sugAdminWired) {
       sugAdminWired = true;
@@ -6600,12 +6853,15 @@ window.SIMA_VERSION="1.9.19";
          existe, reutilizar su n y su id de mapa. */
       var yaPunto = null;
       POINTS.forEach(function(pp){ if (pp.name === s.nombre) yaPunto = pp; });
+      var munAct = (typeof window.municipioDe === "function") ? window.municipioDe(s.lat, s.lng) : "Martínez de la Torre";
       if (yaPunto) {
         n = yaPunto.n;
         yaPunto.time = "Recién activado";
         yaPunto.verif = "Verificado en campo · activado por el administrador";
+        yaPunto.lat = s.lat; yaPunto.lng = s.lng; yaPunto.municipio = munAct;
       } else {
         POINTS.push({ n: n, name: s.nombre, zone: "Punto sugerido por la comunidad", dist: "—",
+          lat: s.lat, lng: s.lng, municipio: munAct,
           time: "Recién activado", done: false, reps: 0, verif: "Verificado en campo · activado por el administrador" });
       }
       POINT_COORDS[n] = [s.lat, s.lng];
@@ -6634,7 +6890,11 @@ window.SIMA_VERSION="1.9.19";
     /* En modo real, el punto entra primero al catálogo oficial de la base. */
     function activarEnBase(){
       var cliente = window.SIMA_cliente();
-      cliente.from("puntos_captura").insert({ nombre: s.nombre, latitud: s.lat, longitud: s.lng })
+      var insPunto = { nombre: s.nombre, latitud: s.lat, longitud: s.lng };
+      /* v1.9.20: el municipio queda según el GPS, no el default de la base. */
+      var munIns = (typeof window.municipioDe === "function") ? window.municipioDe(s.lat, s.lng) : null;
+      if (munIns && munIns !== "Sin ubicación") insPunto.municipio = munIns;
+      cliente.from("puntos_captura").insert(insPunto)
         .select("id_punto").single().then(function(r){
           if (r.error) throw r.error;
           return cliente.from("puntos_sugeridos").update({ estado: "activado" }).eq("id", s.remotoId);
