@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.12</title>
+<title>SIMA InfoCítricos · v1.9.13</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4623,7 +4623,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   }
   var MODO_REAL = configurado && !!cliente;
   /* Estado visible para verificar en el navegador (consola: SIMA_SUPABASE). */
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "demo", version: "1.9.12" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "demo", version: "1.9.13" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -5693,7 +5693,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.12";
+window.SIMA_VERSION="1.9.13";
 </script>
 
 <script>
@@ -6199,7 +6199,7 @@ window.SIMA_VERSION="1.9.12";
       if (typeof toast === "function") toast("Punto activado: " + s.nombre + " ya está en la lista y en el mapa.");
     }
     /* En modo real, el punto entra primero al catálogo oficial de la base. */
-    if (modoReal() && s.remotoId) {
+    function activarEnBase(){
       var cliente = window.SIMA_cliente();
       cliente.from("puntos_captura").insert({ nombre: s.nombre, latitud: s.lat, longitud: s.lng })
         .select("id_punto").single().then(function(r){
@@ -6212,10 +6212,45 @@ window.SIMA_VERSION="1.9.12";
         }).catch(function(e){
           if (typeof toast === "function") toast("No se pudo activar en la base. Revisa tu conexión o tu rol de administrador.");
         });
-    } else {
-      if (modoReal() && window.SIMA_SUG_SIN_TABLA && typeof toast === "function") {
-        toast("Punto activado solo en este teléfono: falta crear la tabla puntos_sugeridos para que quede en la base.");
+    }
+    if (modoReal()) {
+      if (!s.remotoId) {
+        /* v1.9.13: sin remotoId la sugerencia nunca llegó a la base (típico:
+           sesión de Google de 1 h vencida o sin conexión al sugerir). Antes
+           la activación seguía en local y el aviso "Punto activado" engañaba:
+           el punto no aparecía en ningún otro dispositivo. Ahora se sube
+           primero a la base; si no se puede, NO se activa y se avisa claro.
+           La sugerencia queda pendiente. */
+        if (!navigator.onLine) {
+          if (typeof toast === "function") toast("No se pudo activar \u00ab" + s.nombre + "\u00bb: no hay conexión. Vuelve a intentarlo con internet. El punto sigue pendiente.");
+          return;
+        }
+        var clienteSync = window.SIMA_cliente();
+        sesionVivaSugerencias(clienteSync).then(function(viva){
+          if (!viva) {
+            if (typeof toast === "function") toast("No se pudo activar \u00ab" + s.nombre + "\u00bb: tu sesión venció. Entra de nuevo con Google y vuelve a intentarlo. El punto sigue pendiente.");
+            return;
+          }
+          return subirSugerencia(clienteSync, s).then(function(remotoId){
+            if (!remotoId) throw new Error("sin id remoto");
+            s.sincronizado = true;
+            s.remotoId = remotoId;
+            if (!hallado.remoto) guardarCambioLocal(s);
+            activarEnBase();
+          });
+        }).catch(function(err){
+          if (err && err.code === "SIMA_SIN_TABLA") {
+            window.SIMA_SUG_SIN_TABLA = true;
+            if (typeof toast === "function") toast("No se pudo activar \u00ab" + s.nombre + "\u00bb: falta crear la tabla puntos_sugeridos para que quede en la base. El punto sigue pendiente.");
+            return;
+          }
+          if (typeof toast === "function") toast("No se pudo activar \u00ab" + s.nombre + "\u00bb: no se subió a la base (sesión vencida o sin conexión). Entra de nuevo con Google y vuelve a intentarlo. El punto sigue pendiente.");
+        });
+        return;
       }
+      activarEnBase();
+    } else {
+      /* Modo demo: la activación local es lo correcto; no hay base. */
       activarAqui();
     }
   }
