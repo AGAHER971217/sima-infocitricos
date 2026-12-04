@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.13</title>
+<title>SIMA InfoCítricos · v1.9.14</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1121,7 +1121,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9ZM10 20a2.2 2.2 0 0 0 4 0"/></svg>
         <span class="dot"></span>
       </button>
-      <button class="avatar" data-go="perfil" aria-label="Ir a mi perfil">AG</button>
+      <button class="avatar" data-go="perfil" aria-label="Ir a mi perfil">SI</button>
     </header>
 
     <div class="screens" id="screens">
@@ -1149,7 +1149,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         </div>
 
         <div class="hero-price ux" role="note" aria-label="Precio destacado del día" id="uxHero">
-          <div class="ux-hero-top"><span class="hp-k">Limón persa · Primera</span><span id="uxHeroRing"></span></div>
+          <div class="ux-hero-top"><span class="hp-k">Referencia histórica · Limón persa · Primera</span><span id="uxHeroRing"></span></div>
           <span class="hp-name" id="uxHeroFecha">Miércoles 18 de noviembre de 2026</span>
           <span class="hp-row"><span class="hp-price" id="uxHeroPrecio">$26–27.50 <small>/ kg</small></span><span class="hp-chg" id="uxHeroChip">▲ +$1.75 vs 17 nov</span></span>
           <div class="ux-bars" id="uxHeroBarras"></div>
@@ -1157,7 +1157,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         </div>
 
         <div class="greet">
-          <h2 id="greetTitle">Hola, Agustín 👋</h2>
+          <h2 id="greetTitle">Hola 👋</h2>
           <p class="muted small" style="margin:0">Rol: <b id="greetRole">Reportero</b> · Tu punto asignado hoy: Báscula de San Manuel</p>
         </div>
 
@@ -1198,7 +1198,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 
         <div class="sec-head"><h2>Precios</h2><button class="link" data-go="precios">Ver todos</button></div>
         <div class="grid2" id="priceGrid"></div>
-        <p class="small muted" style="margin:10px 2px 0">Precio promedio por kg · Primera calidad.</p>
+        <p class="small muted" id="priceCaption" style="margin:10px 2px 0">Precio promedio por kg · Primera calidad.</p>
 
         <div class="sec-head"><h2>Mercado · 7 días</h2></div>
         <div class="card">
@@ -1555,12 +1555,12 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
       <!-- ============ PERFIL ============ -->
       <section class="screen" id="scr-perfil" aria-label="Perfil">
         <div class="prof-head">
-          <div class="big-av" id="profAv">AG</div>
+          <div class="big-av" id="profAv">SI</div>
           <div>
-            <h2 id="profName">Agustín García Hernández</h2>
-            <span class="muted small" id="profMat">Matrícula 160I0241 · ISC 7.º "B"</span><br />
+            <h2 id="profName">Mi perfil</h2>
+            <span class="muted small" id="profMat"></span><br />
             <span class="role-pill" id="rolePill">Rol: Reportero</span>
-            <span class="vbadge" id="profBadge" style="margin-top:5px">✓ Reportero verificado</span>
+            <span class="vbadge" id="profBadge" style="margin-top:5px">Cuenta activa</span>
             <span class="goldpill" style="margin-top:5px">★ Nivel Bronce · 0 pts</span>
           </div>
         </div>
@@ -1576,7 +1576,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <div class="card">
           <p class="small" style="margin:0 0 12px;line-height:1.55">Verificada como Reportero: tus precios se publican con tu sello de confianza.</p>
           <div style="display:grid;gap:8px;font-size:13.5px;line-height:1.5">
-            <div id="profIdent">✓ <b>Identidad confirmada</b> — matrícula 160I0241, verificada por el Administrador</div>
+            <div id="profIdent">Inicia sesión para ver el estado de tu cuenta.</div>
             <div>✓ <b>Afiliado a un punto de captura</b> — Báscula de San Manuel</div>
             <div>✓ <b>Historial confiable</b> — sin reportes todavía</div>
           </div>
@@ -1769,7 +1769,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <p class="login-err" id="liErr" role="alert"></p>
           <button type="submit" class="btn-primary" style="margin-top:18px">Iniciar sesión</button>
           <button type="button" class="login-link" id="forgotLink">¿Olvidaste tu contraseña?</button>
-          <p class="small muted" style="margin:2px 0 0;text-align:center;line-height:1.55">Demo: cualquier usuario y contraseña de 4 caracteres o más.</p>
+          <p class="small muted" id="liDemoNote" style="margin:2px 0 0;text-align:center;line-height:1.55">Demo: cualquier usuario y contraseña de 4 caracteres o más.</p>
         </form>
 
         <form class="login-view" id="viewRegister" novalidate>
@@ -2542,7 +2542,7 @@ function actualizarUbicacionPunto(){
      posición de demostración del prototipo. */
   if(window.SIMA_SUPABASE&&window.SIMA_SUPABASE.modo==="real"&&navigator.geolocation){
     navigator.geolocation.getCurrentPosition(function(pos){
-      conGpsReal(pos.coords.latitude,pos.coords.longitude);
+      window.simaGpsAcc=pos.coords.accuracy; conGpsReal(pos.coords.latitude,pos.coords.longitude);
     },function(err){
       /* v1.9.9: antes solo salía un toast fugaz y el usuario se quedaba
          atorado. Ahora el error queda fijo en #gpsErr con un botón
@@ -3194,7 +3194,7 @@ var ADMIN_REPS={
 };
 var COORD_LOGS=[];;
 var ADMIN_USERS=[
-  {name:"Agustín García Hernández",ini:"AG",role:"Administrador",detail:"Matrícula 160I0241 · Báscula de San Manuel",act:"Administra usuarios, puntos y publicación del precio del día"},
+  {name:"Administrador (demo)",ini:"AD",role:"Administrador",detail:"Báscula de San Manuel",act:"Administra usuarios, puntos y publicación del precio del día"},
   {name:"Nayeli Saavedra Martínez",ini:"NS",role:"Verificador",detail:"Tlapacoyan",act:"Verifica reportes en campo"}
 ];
 var PROFILE_CATS=["Todos","Administrador","Verificador","Reportero","Lector"];
@@ -3796,7 +3796,7 @@ $("adminExitBtn").addEventListener("click",exitAdminMode);
    donación anónima y voluntaria para desarrollo móvil. El modo sin
    conexión (offline-first) guarda los reportes y los sincroniza al
    volver la señal. Todo vive solo en la memoria de esta sesión. */
-var permsDone=false, sessionName="Agustín", sessionRole="Reportero", forgotCode=null;
+var permsDone=false, sessionName="", sessionRole="Reportero", forgotCode=null;
 var offlineMode=false, pendingSync=0;
 
 /* --- Logo dinámico: cae pétalo por pétalo y se rearma ---
@@ -3857,7 +3857,7 @@ $("forgotLink").addEventListener("click",function(){ loginView("viewForgot"); })
 $("forgotBack").addEventListener("click",function(){ loginView("viewLogin"); });
 
 function applySession(){
-  $("greetTitle").textContent="Hola, "+sessionName+" 👋";
+  $("greetTitle").textContent=sessionName?("Hola, "+sessionName+" 👋"):"Hola 👋";
   $("greetRole").textContent=sessionRole;
   document.querySelector(".apphead .avatar").textContent=sessionName.split(" ").map(function(w){return w.charAt(0)}).slice(0,2).join("").toUpperCase();
 }
@@ -3881,7 +3881,7 @@ $("viewLogin").addEventListener("submit",function(e){
   if(!u||!p){ err.textContent="Escribe tu usuario y tu contraseña para entrar."; err.style.display="block"; return; }
   if(p.length<4){ err.textContent="La contraseña debe tener al menos 4 caracteres."; err.style.display="block"; return; }
   err.style.display="none";
-  if(/agustin/i.test(u)||!u) sessionName="Agustín";
+  if(!u) sessionName="";
   else sessionName=u.split("@")[0].split(".")[0]; sessionName=sessionName.charAt(0).toUpperCase()+sessionName.slice(1);
   sessionRole="Reportero";
   afterAuth();
@@ -4543,8 +4543,8 @@ function uxActualizarHero(){ /* héroe de Inicio = precio del día seleccionado 
       pubRow='<div class="ux-bar-row"><span class="ux-bar-lbl">Publicado en la app</span><span class="ux-bar-val">$'+pub.toFixed(2)+' / kg</span><div class="ux-bar-track"><div class="ux-bar-fill pub" style="width:'+wPub+'%"></div></div></div>';
     }
     barras.innerHTML=pubRow
-      +'<div class="ux-bar-row"><span class="ux-bar-lbl">Reportado en campo · '+d+' nov</span><span class="ux-bar-val">'+repTxt+' / kg</span><div class="ux-bar-track"><div class="ux-bar-fill" style="width:'+wRep+'%"></div></div></div>';
-    nota.textContent=(pub!=null?"Precio de referencia publicado en la app vs precio real reportado en campo":"Precio real reportado en campo en noviembre de 2026")+cdmxNota+".";
+      +'<div class="ux-bar-row"><span class="ux-bar-lbl">Referencia externa · '+d+' nov</span><span class="ux-bar-val">'+repTxt+' / kg</span><div class="ux-bar-track"><div class="ux-bar-fill" style="width:'+wRep+'%"></div></div></div>';
+    nota.textContent=(pub!=null?"Precio publicado en la app vs referencia externa de noviembre de 2026 (no verificada por SIMA)":"Referencia histórica de noviembre de 2026 (Info Cítricos y La Perla): no es el precio de hoy ni está verificada por SIMA")+cdmxNota+".";
   }
 }
 function novRender(){
@@ -4623,7 +4623,22 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   }
   var MODO_REAL = configurado && !!cliente;
   /* Estado visible para verificar en el navegador (consola: SIMA_SUPABASE). */
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "demo", version: "1.9.13" };
+  /* v1.9.14: en modo real se ocultan los restos del prototipo (login demo,
+     recuperación con código 0000, simulador de conexión y donación). */
+  function simaLimpiarDemo() {
+    if (!MODO_REAL) return;
+    function ocultar(el) { if (el) el.style.display = "none"; }
+    ocultar(document.getElementById("liDemoNote"));
+    ocultar(document.getElementById("forgotLink"));
+    var oc = document.getElementById("offlineTxt");
+    ocultar(oc && oc.closest ? oc.closest(".offline-card") : null);
+    var cap = document.getElementById("priceCaption");
+    if (cap) cap.textContent = "Valores de demostración. Los precios verificados aparecen en «Precios» cuando haya reportes aprobados.";
+    var dn = document.querySelectorAll(".donate-box");
+    for (var i = 0; i < dn.length; i++) dn[i].style.display = "none";
+  }
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "demo", version: "1.9.14" };
+  try { simaLimpiarDemo(); } catch (e) {}
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -4656,6 +4671,27 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   var simaUsuario = null;          /* auth.users */
   var simaRolDB = null;            /* rol crudo en public.usuarios */
   var simaPuntos = null;           /* usuarios.puntos_sima */
+  /* v1.9.14: la foto se reduce a 1600 px y JPEG 80 % antes de subirla. */
+  function simaComprimirFoto(file, cb) {
+    try {
+      if (!file || !file.type || file.type.indexOf("image/") !== 0 || file.size < 400 * 1024) return cb(null);
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, 1600 / Math.max(w, h));
+          var cv = document.createElement("canvas"); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+          cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+          cv.toBlob(function (b) {
+            URL.revokeObjectURL(url);
+            if (!b || b.size >= file.size) return cb(null);
+            try { cb(new File([b], "foto.jpg", { type: "image/jpeg", lastModified: Date.now() })); } catch (e) { cb(null); }
+          }, "image/jpeg", 0.8);
+        } catch (e) { cb(null); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); cb(null); };
+      img.src = url;
+    } catch (e) { cb(null); }
+  }
   var simaFotoArchivo = null;      /* File real de la foto */
   var simaCatalogos = { cultivos: [], puntos: [], refs: {} };
   var simaCatalogosListos = false;
@@ -4872,7 +4908,8 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   fotoInput.addEventListener("change", function () {
     var f = fotoInput.files && fotoInput.files[0];
     if (!f) return;
-    simaFotoArchivo = f;
+    simaFotoArchivo = f; window.simaGpsAcc = null;
+    simaComprimirFoto(f, function (g) { if (g && simaFotoArchivo === f) simaFotoArchivo = g; });
     try { window.photoAttached = true; } catch (e) {}
     var lbl = document.getElementById("photoLbl");
     if (lbl) lbl.textContent = "Foto agregada · " + f.name;
@@ -4882,7 +4919,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(function (pos) {
         try {
-          window.gpsData = { lat: Math.round(pos.coords.latitude * 1e6) / 1e6, lng: Math.round(pos.coords.longitude * 1e6) / 1e6, real: true, when: new Date() };
+          window.gpsData = { lat: Math.round(pos.coords.latitude * 1e6) / 1e6, lng: Math.round(pos.coords.longitude * 1e6) / 1e6, real: true, acc: pos.coords.accuracy, when: new Date() }; window.simaGpsAcc = pos.coords.accuracy;
           if (typeof window.renderStamp === "function") window.renderStamp();
         } catch (e) {}
         if (typeof window.toast === "function") window.toast("Foto con ubicación real lista");
@@ -4989,9 +5026,9 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
           var ini = String(nombre).split(" ").filter(function (w) { return w; }).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase() || "SI";
           var pn = document.getElementById("profName"); if (pn) pn.textContent = nombre;
           var pa = document.getElementById("profAv"); if (pa) pa.textContent = ini;
-          var pm = document.getElementById("profMat"); if (pm) pm.textContent = "Matrícula " + mat + " · ISC 7.º \"B\"";
-          var pb = document.getElementById("profBadge"); if (pb) pb.textContent = "✓ Verificado";
-          var pi = document.getElementById("profIdent"); if (pi) pi.innerHTML = "✓ <b>Identidad confirmada</b> — matrícula " + mat + ", verificada por el Administrador";
+          var pm = document.getElementById("profMat"); if (pm) pm.textContent = "Usuario " + mat;
+          var pb = document.getElementById("profBadge"); if (pb) pb.textContent = (rol === "Administrador" || rol === "Verificador") ? "✓ Verificado" : "Cuenta activa";
+          var pi = document.getElementById("profIdent"); if (pi) pi.textContent = "Cuenta activa como " + rol + ".";
           if (typeof ROLES !== "undefined" && ROLES[rol]) {
             var rp = document.getElementById("rolePill"); if (rp) rp.textContent = ROLES[rol].pill;
             var rn = document.getElementById("roleNote"); if (rn) rn.textContent = ROLES[rol].note;
@@ -5098,6 +5135,10 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (!simaFotoArchivo) return error("Toma la foto del precio con el botón de la cámara. Sin foto real el reporte no se puede guardar.");
     var gps = window.gpsData;
     if (!gps || gps.real !== true) return error("La ubicación de prueba no sirve para un reporte real. Prende la ubicación del teléfono y vuelve a tomar la foto estando en el punto.");
+    /* v1.9.14: no se acepta una ubicación imprecisa (> 100 m). */
+    var acc = window.simaGpsAcc;
+    if (typeof acc === "number" && acc > 100)
+      return error("La ubicación del teléfono es poco precisa (±" + Math.round(acc) + " m). Sal a un lugar abierto, espera unos segundos y vuelve a tomar la foto.");
     /* 4. Distancia al punto: solo si la base ya tiene sus coordenadas reales. */
     if (punto.latitud == null || punto.longitud == null)
       return error("A este punto todavía le faltan sus coordenadas reales de campo. Se cargan con la primera ronda de campo; mientras tanto el reporte no se puede guardar como real.");
