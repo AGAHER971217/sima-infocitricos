@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.17</title>
+<title>SIMA InfoCítricos · v1.9.18</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2566,7 +2566,7 @@ function renderPoints(){
   var d=document.querySelectorAll("[data-point-info]");
   for(var j=0;j<d.length;j++) d[j].addEventListener("click",function(){
     var p=POINTS[parseInt(this.getAttribute("data-point-info"),10)-1];
-    openSheetHTML("<h3>Punto "+p.n+" · "+p.name+"</h3><p>"+p.zone+" — a "+p.dist+" del centro.<br>Estado de hoy: <b>"+(p.done?"captura completa ("+p.time+").":"captura pendiente o parcial.")+"</b><br>Reportes de hoy: "+p.reps+" de 4 cultivos.<br>Verificación: <b>"+p.verif+".</b><br>Reportero asignado: equipo SIMA InfoCítricos.</p>");
+    openSheetHTML("<h3>Punto "+p.n+" · "+p.name+"</h3><p>"+p.zone+(p.dist&&p.dist!=="—"?" — a "+p.dist+" del centro":"")+".<br>Estado de hoy: <b>"+(p.done?"captura completa ("+p.time+").":"captura pendiente o parcial.")+"</b><br>Reportes de hoy: "+p.reps+" de 4 cultivos.<br>Verificación: <b>"+p.verif+".</b><br>Reportero asignado: equipo SIMA InfoCítricos.</p>");
   });
 }
 
@@ -4437,7 +4437,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.17" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.18" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -4526,10 +4526,68 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   }
 
   /* ---------- Catálogos (lectura pública según el esquema §4) ---------- */
+  /* v1.9.18: los puntos de la pantalla Puntos y del selector de reporte
+     salen del catálogo vivo (puntos_captura), no de la lista fija de 5.
+     Los 5 originales se conservan primeros, con su n, nombre, zona y
+     distancia escritos; los demás puntos del catálogo se agregan después
+     en el orden de la base (Juanico y los que se activen luego). Sin
+     catálogo (sin conexión en el primer arranque), se quedan los 5 fijos
+     para que la pantalla nunca salga en blanco. Los contadores del día
+     (done/reps/time/verif) se conservan por nombre para no borrar el
+     avance al refrescar. */
+  var PUNTOS_FIJOS_1918 = [
+    {n:1, name:"Báscula de San Manuel", zone:"Zona Centro", dist:"0.8 km"},
+    {n:2, name:"Pompeya", zone:"Carretera Federal 130, salida a Tlapacoyan", dist:"3.2 km"},
+    {n:3, name:"La Colmena", zone:"Loc. La Colmena", dist:"6.5 km"},
+    {n:4, name:"6 de Mayo", zone:"Loc. 6 de Mayo", dist:"9.1 km"},
+    {n:5, name:"Lomas de San Ángel", zone:"Loc. Lomas de San Ángel", dist:"4.4 km"}
+  ];
+  function reconstruirPointsDesdeCatalogo() {
+    if (typeof window.POINTS === "undefined" || !window.POINTS) return;
+    var cat = (typeof simaCatalogos !== "undefined" && simaCatalogos.puntos) ? simaCatalogos.puntos : [];
+    if (!cat.length) return; /* sin catálogo: se quedan los 5 fijos */
+    var vivos = {};
+    window.POINTS.forEach(function (p) { if (p && p.name) vivos[p.name] = p; });
+    var lista = PUNTOS_FIJOS_1918.map(function (f, i) {
+      var v = vivos[f.name];
+      return {
+        n: i + 1, name: f.name, zone: f.zone, dist: f.dist,
+        time: (v && v.time) || "Sin captura hoy",
+        done: !!(v && v.done),
+        reps: (v && typeof v.reps === "number") ? v.reps : 0,
+        verif: (v && v.verif) || "Sin reportes todavía"
+      };
+    });
+    var vistos = {};
+    PUNTOS_FIJOS_1918.forEach(function (f) { vistos[f.name] = true; });
+    cat.forEach(function (pp) {
+      if (!pp || !pp.nombre || vistos[pp.nombre]) return;
+      vistos[pp.nombre] = true;
+      var v = vivos[pp.nombre];
+      lista.push({
+        n: lista.length + 1, name: pp.nombre,
+        zone: pp.municipio || "Martínez de la Torre",
+        dist: "—", time: (v && v.time) || "Sin captura hoy",
+        done: !!(v && v.done),
+        reps: (v && typeof v.reps === "number") ? v.reps : 0,
+        verif: (v && v.verif) || "Sin reportes todavía"
+      });
+    });
+    window.POINTS = lista;
+  }
+  /* Repinta la lista de Puntos y el selector de punto del reporte,
+     conservando el punto elegido en el reporte. */
+  function repintarPuntos() {
+    if (typeof renderPoints === "function") { try { renderPoints(); } catch (e) {} }
+    var fp = document.getElementById("fPunto");
+    var sel = (fp && fp.value) ? parseInt(fp.value, 10) : 1;
+    if (!sel || isNaN(sel)) sel = 1;
+    if (typeof renderPointOptions === "function") { try { renderPointOptions(sel); } catch (e) {} }
+  }
   function cargarCatalogos() {
     return Promise.all([
       cliente.from("cultivos").select("id_cultivo,nombre,variedad"),
-      cliente.from("puntos_captura").select("id_punto,nombre,latitud,longitud"),
+      cliente.from("puntos_captura").select("id_punto,nombre,municipio,latitud,longitud"),
       cliente.from("precios_referencia").select("id_cultivo,variedad,precio_promedio,fecha").order("fecha", { ascending: false })
     ]).then(function (r) {
       var cultivos = r[0], puntos = r[1], refs = r[2];
@@ -4548,8 +4606,10 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       }
       simaCatalogos.refs = refsPorCultivo;
       simaCatalogosListos = true;
+      reconstruirPointsDesdeCatalogo();
       poblarPuntosReales();
       aplicarCoordsBase();
+      repintarPuntos();
     }).catch(function () { /* sin catálogos: el envío real se bloquea con aviso, no se inventa nada */ });
   }
   function buscarCultivo(nombre, variedad) {
@@ -4580,16 +4640,30 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var actual = sel.value;
     sel.innerHTML = "";
     var opt0 = document.createElement("option");
-    opt0.value = ""; opt0.textContent = "Elige uno de los 5 puntos";
+    opt0.value = ""; opt0.textContent = "Elige un punto";
     sel.appendChild(opt0);
-    SIMA_PUNTOS_DOCUMENTO.forEach(function (nombre) {
-      var db = null;
-      simaCatalogos.puntos.forEach(function (pp) { if (pp.nombre === nombre) db = pp; });
-      var o = document.createElement("option");
-      o.value = db ? db.id_punto : "";
-      o.textContent = nombre + (db ? "" : " (todavía no está en la base)");
-      sel.appendChild(o);
-    });
+    var cat = (simaCatalogos.puntos && simaCatalogos.puntos.length) ? simaCatalogos.puntos : null;
+    if (cat) {
+      /* v1.9.18: el selector lista todos los puntos activos del
+         catálogo (Juanico y los que se activen luego), no solo los 5
+         del documento. value = id_punto, como antes. */
+      cat.forEach(function (pp) {
+        if (!pp || !pp.nombre) return;
+        var o = document.createElement("option");
+        o.value = pp.id_punto || "";
+        o.textContent = pp.nombre;
+        sel.appendChild(o);
+      });
+    } else {
+      /* Sin catálogo (sin conexión): respaldo con los 5 del documento,
+         para que el selector nunca salga vacío. */
+      SIMA_PUNTOS_DOCUMENTO.forEach(function (nombre) {
+        var o = document.createElement("option");
+        o.value = "";
+        o.textContent = nombre + " (todavía no está en la base)";
+        sel.appendChild(o);
+      });
+    }
     if (actual) sel.value = actual;
   }
   /* ---------- v1.9.7: coordenadas reales de la base para el sello GPS ----------
@@ -5813,7 +5887,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.17";
+window.SIMA_VERSION="1.9.18";
 </script>
 
 <script>
@@ -6440,6 +6514,7 @@ window.SIMA_VERSION="1.9.17";
     sugRefreshBtn.textContent = "Actualizando…";
     function terminarRefresco(){
       renderSugerenciasAdmin();
+      if (typeof repintarPuntos === "function") { try { repintarPuntos(); } catch (e) {} }
       sincronizarSugerencias();
       sugRefreshBtn.disabled = false;
       sugRefreshBtn.textContent = "↻ Refrescar";
