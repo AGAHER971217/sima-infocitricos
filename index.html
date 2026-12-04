@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.16</title>
+<title>SIMA InfoCítricos · v1.9.17</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1448,7 +1448,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <div class="card" style="margin-top:10px" id="coordLog"></div>
           <button type="button" class="btn-ghost" id="coordPrintBtn" style="margin-top:10px">Imprimir bitácora de reportes</button>
 
-          <div class="sec-head"><h2>Puntos sugeridos · pendientes de verificación</h2></div>
+          <div class="sec-head"><h2>Puntos sugeridos · pendientes de verificación</h2><button type="button" class="link" id="sugRefreshBtn">↻ Refrescar</button></div>
           <p class="small muted" style="margin:0 0 4px;line-height:1.55">Sugerencias de la comunidad. <b>Nada de esto es público:</b> solo se ve aquí. La persona verificadora confirma en campo (nombre + GPS) y el administrador activa el punto.</p>
           <div class="card" style="margin-top:10px" id="sugAdminList"></div>
 
@@ -4437,7 +4437,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.16" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.17" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -5813,7 +5813,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.16";
+window.SIMA_VERSION="1.9.17";
 </script>
 
 <script>
@@ -5929,6 +5929,28 @@ window.SIMA_VERSION="1.9.16";
       : "";
   }
 
+  /* v1.9.17: semáforo del botón «Usar mi ubicación aquí». Verde = la
+     ubicación se leyó bien; amarillo = el permiso está bloqueado (cómo
+     reactivarlo se explica en #sugGpsErr); rojo = no se pudo leer por
+     otro motivo. Neutro = estado original del botón. */
+  function pintarSugGps(estado){
+    var b = document.getElementById("sugGpsBtn");
+    if (!b) return;
+    if (estado === "ok") {
+      b.style.background = "#16A34A"; b.style.borderColor = "#16A34A"; b.style.color = "#FFFFFF";
+      b.textContent = "Ubicación lista ✓";
+    } else if (estado === "permiso") {
+      b.style.background = "#EAB308"; b.style.borderColor = "#EAB308"; b.style.color = "#2A2000";
+      b.textContent = "Permiso bloqueado";
+    } else if (estado === "error") {
+      b.style.background = "#DC2626"; b.style.borderColor = "#DC2626"; b.style.color = "#FFFFFF";
+      b.textContent = "Sin ubicación";
+    } else {
+      b.style.background = ""; b.style.borderColor = ""; b.style.color = "";
+      b.textContent = "Usar mi ubicación aquí";
+    }
+  }
+
   sugFotoInput.addEventListener("change", function(){
     var f = sugFotoInput.files && sugFotoInput.files[0];
     if (!f) return;
@@ -5942,11 +5964,12 @@ window.SIMA_VERSION="1.9.16";
       var fe = document.getElementById("sugFotoErr");
       if (fe) fe.style.display = "none";
       /* La foto también toma el GPS, como en el reporte real. */
-      if (!sugGps) pedirGps(null, function(msg, err){
+      if (!sugGps) pedirGps(function(){ pintarSugGps("ok"); }, function(msg, err){
         var ge = document.getElementById("sugGpsErr");
         /* v1.9.9: el mensaje ya distingue el motivo; si no fue el permiso,
            se recuerda que el botón «Usar mi ubicación aquí» es el reintento. */
         if (ge) { ge.textContent = "Foto lista, pero falta la ubicación. " + msg + ((err && err.code !== 1) ? " Toca «Usar mi ubicación aquí»." : ""); ge.style.display = "block"; }
+        pintarSugGps(err && err.code === 1 ? "permiso" : "error");
       });
     });
   });
@@ -5956,14 +5979,15 @@ window.SIMA_VERSION="1.9.16";
     var ge = document.getElementById("sugGpsErr");
     if (ge) ge.style.display = "none";
     sugGpsBtn.disabled = true;
+    pintarSugGps("neutro");
     sugGpsBtn.textContent = "Leyendo tu ubicación…";
     pedirGps(function(){
       sugGpsBtn.disabled = false;
-      sugGpsBtn.textContent = "Usar mi ubicación aquí";
+      pintarSugGps("ok");
       if (typeof toast === "function") toast("Ubicación lista");
-    }, function(msg){
+    }, function(msg, err){
       sugGpsBtn.disabled = false;
-      sugGpsBtn.textContent = "Usar mi ubicación aquí";
+      pintarSugGps(err && err.code === 1 ? "permiso" : "error");
       /* v1.9.9: msg ya trae el motivo distinguido; el botón mismo es el reintento. */
       if (ge) { ge.textContent = msg; ge.style.display = "block"; }
     });
@@ -5986,7 +6010,13 @@ window.SIMA_VERSION="1.9.16";
     ["sugNombreErr","sugGpsErr","sugFotoErr"].forEach(function(id){
       var el = document.getElementById(id); if (el) el.style.display = "none";
     });
+    pintarSugGps("neutro");
+    sugUltimaId = null;
   }
+
+  /* v1.9.17: id local de la última sugerencia enviada, para mostrar su
+     folio en la pantalla de éxito cuando la sincronización lo devuelva. */
+  var sugUltimaId = null;
 
   var sugForm = document.getElementById("sugForm");
   if (sugForm) sugForm.addEventListener("submit", function(e){
@@ -6021,15 +6051,18 @@ window.SIMA_VERSION="1.9.16";
       estado: "pendiente",
       sincronizado: false,
       remotoId: null,
+      folio: null,
       usuario: (u && u.id) || null
     };
     var lista = cargarSugerencias();
     lista.unshift(sug);
+    sugUltimaId = sug.id;
     if (!guardarSugerencias(lista) && typeof toast === "function") toast("No se pudo guardar en este teléfono: el almacenamiento está lleno.");
 
     document.getElementById("sugSuccessTxt").innerHTML =
       "Sugeriste <b>" + esc(nombre) + "</b> (" + sugGps.lat.toFixed(6) + ", " + sugGps.lng.toFixed(6) + ").<br><br>"
-      + "Quedó <b>pendiente</b>: no aparece en el mapa ni en la lista. Una persona verificadora irá al lugar y, si es un punto de venta real, aparecerá en la app.";
+      + "Quedó <b>pendiente</b>: no aparece en el mapa ni en la lista. Una persona verificadora irá al lugar y, si es un punto de venta real, aparecerá en la app."
+      + "<br><br>Folio pendiente: se asigna al sincronizar.";
     document.getElementById("sugFormWrap").style.display = "none";
     document.getElementById("sugSuccess").classList.add("show");
     document.getElementById("screens").scrollTop = 0;
@@ -6072,7 +6105,7 @@ window.SIMA_VERSION="1.9.16";
       return cliente.from("puntos_sugeridos").insert({
         nombre: s.nombre, latitud: s.lat, longitud: s.lng, foto_url: url,
         estado: "pendiente", id_usuario: s.usuario || null
-      }).select("id").single();
+      }).select("id, folio").single();
     }).then(function(ins){
       if (ins.error) {
         var msg = String((ins.error && ins.error.message) || "");
@@ -6083,6 +6116,10 @@ window.SIMA_VERSION="1.9.16";
         }
         throw ins.error;
       }
+      /* v1.9.17: el folio lo asigna la base (SUG-0001…); se guarda en el
+         objeto local para mostrarlo en la pantalla de éxito y en el panel.
+         El valor que se devuelve sigue siendo el id remoto. */
+      s.folio = (ins.data && ins.data.folio) || null;
       return ins.data && ins.data.id;
     });
   }
@@ -6131,6 +6168,15 @@ window.SIMA_VERSION="1.9.16";
         s.sincronizado = true;
         s.remotoId = remotoId;
         cambio = true;
+        /* v1.9.17: si la pantalla de éxito de esta sugerencia sigue visible,
+           mostrar su folio ya asignado. */
+        if (s.folio && s.id === sugUltimaId) {
+          var txt = document.getElementById("sugSuccessTxt");
+          var ok = document.getElementById("sugSuccess");
+          if (txt && ok && ok.classList.contains("show") && txt.innerHTML.indexOf("Folio pendiente") !== -1) {
+            txt.innerHTML = txt.innerHTML.replace("Folio pendiente: se asigna al sincronizar.", "Folio <b>" + esc(s.folio) + "</b> · guárdalo para preguntar por tu punto.");
+          }
+        }
         siguiente();
       }).catch(function(err){
         if (err && err.code === "SIMA_SIN_TABLA") window.SIMA_SUG_SIN_TABLA = true;
@@ -6170,7 +6216,8 @@ window.SIMA_VERSION="1.9.16";
       + '<span class="st ' + (s.estado === "verificado" ? "ok" : "pend") + '">' + (s.estado === "verificado" ? "Verificado en campo" : "Pendiente") + '</span>'
       + '</div>'
       + '<div class="meta" style="margin-top:4px">' + fechaCorta(s.fecha) + ' · GPS ' + Number(s.lat).toFixed(6) + ', ' + Number(s.lng).toFixed(6)
-      + ' · <a href="https://www.openstreetmap.org/?mlat=' + s.lat + '&mlon=' + s.lng + '#map=16/' + s.lat + '/' + s.lng + '" target="_blank" rel="noopener">ver en el mapa</a></div>';
+      + ' · <a href="https://www.openstreetmap.org/?mlat=' + s.lat + '&mlon=' + s.lng + '#map=16/' + s.lat + '/' + s.lng + '" target="_blank" rel="noopener">ver en el mapa</a>'
+      + ' · Folio ' + (s.folio ? '<b>' + esc(s.folio) + '</b>' : 'pendiente') + '</div>';
     if (foto) h += '<img src="' + foto + '" alt="Foto del punto sugerido ' + esc(s.nombre) + '" style="width:100%;max-width:340px;border-radius:12px;display:block;margin-top:10px" />';
     if (s.estado === "verificado" && s.constancia) {
       h += '<p class="small" style="margin:10px 0 0;line-height:1.55"><b>Constancia de campo:</b> ' + esc(s.constancia.nota || "Nombre y GPS confirmados en el lugar.") + ' (' + fechaCorta(s.constancia.fecha) + ').</p>';
@@ -6223,13 +6270,13 @@ window.SIMA_VERSION="1.9.16";
     /* En modo real, traer también las de la base (otros teléfonos). */
     if (modoReal()) {
       var cliente = window.SIMA_cliente();
-      cliente.from("puntos_sugeridos").select("id,nombre,latitud,longitud,foto_url,estado,created_at,observaciones")
+      cliente.from("puntos_sugeridos").select("id,nombre,latitud,longitud,foto_url,estado,created_at,observaciones,folio")
         .in("estado", ["pendiente", "verificado"]).order("created_at", { ascending: false }).limit(50)
         .then(function(r){
           if (r.error || !r.data) return;
           sugAdminCache = r.data.map(function(row){
             return { id: "R" + row.id, remotoId: row.id, nombre: row.nombre, lat: Number(row.latitud), lng: Number(row.longitud),
-              fotoUrl: row.foto_url, fotoDataUrl: null, fecha: row.created_at, estado: row.estado,
+              fotoUrl: row.foto_url, fotoDataUrl: null, fecha: row.created_at, estado: row.estado, folio: row.folio || null,
               sincronizado: true, usuario: null, remoto: true,
               constancia: row.estado === "verificado" ? { fecha: row.created_at, nota: row.observaciones || "Nombre y GPS confirmados en el lugar." } : null };
           });
@@ -6383,6 +6430,30 @@ window.SIMA_VERSION="1.9.16";
   }
   if (typeof adminMode !== "undefined" && adminMode) renderSugerenciasAdmin();
   window.SIMA_renderSugerenciasAdmin = renderSugerenciasAdmin;
+
+  /* v1.9.17: botón «Refrescar» del panel admin. Vuelve a traer los
+     catálogos de la base (puntos incluidos), repinta la lista de
+     sugerencias y reintenta subir las pendientes, sin salir de la sesión. */
+  var sugRefreshBtn = document.getElementById("sugRefreshBtn");
+  if (sugRefreshBtn) sugRefreshBtn.addEventListener("click", function(){
+    sugRefreshBtn.disabled = true;
+    sugRefreshBtn.textContent = "Actualizando…";
+    function terminarRefresco(){
+      renderSugerenciasAdmin();
+      sincronizarSugerencias();
+      sugRefreshBtn.disabled = false;
+      sugRefreshBtn.textContent = "↻ Refrescar";
+      if (typeof toast === "function") toast("Lista actualizada");
+    }
+    if (typeof window.SIMA_recargarCatalogos === "function") {
+      var pr = null;
+      try { pr = window.SIMA_recargarCatalogos(); } catch (e) { pr = null; }
+      if (pr && typeof pr.then === "function") pr.then(terminarRefresco, terminarRefresco);
+      else terminarRefresco();
+    } else {
+      terminarRefresco();
+    }
+  });
   window.SIMA_cargarSugerencias = cargarSugerencias;
 
   /* Arranque: reintentar lo pendiente que quedó guardado. */
