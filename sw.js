@@ -1,25 +1,34 @@
 /* ==========================================================================
-   SIMA InfoCítricos · v1.9.15 — Service Worker
+   SIMA InfoCítricos · v1.9.16 — Service Worker
    --------------------------------------------------------------------------
    Guarda el shell de la app (página, manifiesto e íconos) para que SIMA
    abra también sin conexión. Solo cachea archivos del mismo origen; los
    mapas de OpenStreetMap, las fuentes y Supabase siempre van a la red.
-   Al publicar una versión nueva, cambia el nombre del caché (sima-v1915…)
+   Al publicar una versión nueva, cambia el nombre del caché (sima-v1916…)
    para que el teléfono tome los archivos nuevos.
    ========================================================================== */
-var CACHE = "sima-v1915";
+var CACHE = "sima-v1916";
 var SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  /* v1.9.16: las librerías viven en el proyecto (./vendor/) y se cachean
+     con el shell, para que la app arranque sin depender del CDN. */
+  "./vendor/supabase-js.min.js",
+  "./vendor/leaflet.js",
+  "./vendor/leaflet.css"
 ];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
-      return c.addAll(SHELL);
+      /* v1.9.16: se cachea archivo por archivo y se tolera que uno falte
+         (antes, un solo archivo ausente tumbaba toda la instalación). */
+      return Promise.all(SHELL.map(function (url) {
+        return c.add(url).catch(function () { return null; });
+      }));
     }).then(function () {
       return self.skipWaiting();
     })

@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.15</title>
+<title>SIMA InfoCítricos · v1.9.16</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -574,7 +574,7 @@ select.inp:focus,input.inp:focus,textarea.inp:focus{border-color:var(--green)}
 .sima-lock-note.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion: reduce){.sima-lock-note{transition:none}}
 .rolepill2{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--green-soft);color:var(--green)}
-/* Verificación facial (simulada) */
+/* Verificación facial */
 .face-view{position:relative;height:188px;border-radius:18px;background:var(--surface-2);overflow:hidden;display:grid;place-items:center;margin-top:14px}
 .face-view .sil{color:var(--muted);opacity:.75}
 .face-corner{position:absolute;width:26px;height:26px;border:3px solid var(--lime);border-radius:4px}
@@ -634,11 +634,6 @@ select.inp:focus,input.inp:focus,textarea.inp:focus{border-color:var(--green)}
 .login-view.on{display:block}
 .login-link{display:block;margin:14px auto 0;background:none;border:0;color:var(--green);font-weight:700;font-size:13.5px;padding:8px;min-height:40px}
 .login-err{display:none;color:var(--red);font-size:12.5px;font-weight:600;margin-top:9px;line-height:1.45}
-.sms-note{display:none;margin-top:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:13px 14px;text-align:left;width:100%;color:var(--ink)}
-.sms-note.show{display:block}
-.sms-note .sms-app{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
-.sms-note p{margin:5px 0 0;font-size:13.5px;line-height:1.5}
-.sms-note .sms-code{font-family:"Sora";font-size:20px;font-weight:800;letter-spacing:.18em;color:var(--green)}
 .perm-veil{position:absolute;inset:0;background:rgba(10,20,10,.55);z-index:85;display:none}
 .perm-veil.show{display:block}
 .perm-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:86;width:calc(100% - 44px);max-width:330px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:20px;display:none;max-height:88%;overflow-y:auto}
@@ -658,12 +653,6 @@ select.inp:focus,input.inp:focus,textarea.inp:focus{border-color:var(--green)}
 .day-modal h3{margin:4px 0 6px;font-size:18px}
 .day-step{display:none}
 .day-step.on{display:block}
-.donate-box{background:var(--yellow-soft);border-radius:16px;padding:14px;margin-top:12px}
-.donate-box h4{margin:0 0 6px;font-size:15px}
-.donate-box p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink)}
-.amt-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.amt-chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:9px 15px;font-weight:800;font-size:14px;min-height:42px}
-.amt-chips button.on{background:var(--green);border-color:var(--green);color:#fff}
 .thanks-big{width:72px;height:72px;margin:2px auto 12px;border-radius:50%;background:var(--pink-soft);display:grid;place-items:center;color:var(--pink)}
 .folio-box{background:var(--surface-2);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:13px;line-height:1.6}
 .folio-box b{font-family:ui-monospace,Menlo,Consolas,monospace}
@@ -807,7 +796,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .toast{box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .sheet{border-radius:var(--r-lg) var(--r-lg) 0 0}
 .login-card{border-radius:var(--r-lg)}
-.rep,.alert,.donate-box,.sms-note,.face-view{border-radius:var(--r-lg)}
+.rep,.alert,.face-view{border-radius:var(--r-lg)}
 .searchbar,.seg button,.photo-up,.trendbox,.gpsstamp,.folio-box{border-radius:var(--r-md)}
 select.inp,input.inp,textarea.inp,.price-inp,.picker-btn,.btn-primary,.btn-ghost,
 .sheet .close{border-radius:var(--r-md)}
@@ -820,7 +809,7 @@ select.inp,input.inp,textarea.inp,.price-inp,.picker-btn,.btn-primary,.btn-ghost
 .btn-ghost{min-height:52px}
 .chip{min-height:44px}
 .iconbtn,.avatar,.logo{width:44px;height:44px}
-.offline-toggle,.gps-btn,.amt-chips button{min-height:44px}
+.offline-toggle,.gps-btn{min-height:44px}
 button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 
 /* 7. Formularios: etiquetas visibles, anillo de foco, validación visible */
@@ -1161,13 +1150,15 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <p class="muted small" style="margin:0">Rol: <b id="greetRole">Reportero</b> · Tu punto asignado hoy: Báscula de San Manuel</p>
         </div>
 
+        
+
         <div class="offline-card" role="note">
-          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.4" r="1.3" fill="currentColor" stroke="none"/><path id="offlineSlash" d="M4 4l16 16" stroke="var(--orange)" stroke-width="2.4" style="display:none"/></svg></span>
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.4" r="1.3" fill="currentColor" stroke="none"/></svg></span>
           <div style="flex:1;min-width:0">
-            <p><b>Modo sin conexión</b> <span class="muted">(mejora offline-first)</span></p>
+            <p><b>Conexión</b></p>
             <p class="muted" id="offlineTxt" style="margin-top:2px">Estás en línea. Sin internet, tus reportes se guardan y se envían solos al volver la señal.</p>
           </div>
-          <button type="button" class="offline-toggle" id="offlineToggle" aria-pressed="false">Activar</button>
+          <button type="button" class="offline-toggle" id="offlineRetryBtn" style="display:none">Reintentar envío</button>
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
@@ -1433,7 +1424,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <div class="card" style="margin-top:12px" id="mapDetail"><p class="small muted" style="margin:0;line-height:1.55">Toca un punto para ver su detalle: nivel, volumen y tendencia. Sin cifras exactas.</p></div>
         <button type="button" class="btn-primary" data-go="mapa-nacional" style="margin-top:12px">Ver mapa nacional · México</button>
         <p class="small" style="margin:12px 2px 0;line-height:1.55">¿Falta un punto en el mapa? <button type="button" data-go="sugerir" style="background:none;border:0;color:var(--green);font-weight:700;font-size:13px;padding:4px 2px;min-height:32px">Sugiere un punto nuevo ›</button></p>
-        <p class="source-note">Mapa esquemático, sin precisión real. Niveles con valores de demostración; producción SIAP 2024.</p>
+        <p class="source-note">Mapa esquemático, sin precisión real. Niveles según los reportes aprobados; producción SIAP 2024.</p>
         </div><!-- /map-normal-zone -->
 
         <!-- ============ ZONA PRIVILEGIADA · SOLO ADMINISTRADOR ============ -->
@@ -1462,7 +1453,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <div class="card" style="margin-top:10px" id="sugAdminList"></div>
 
           <button type="button" class="btn-ghost exit-admin-btn">Salir del modo administrador</button>
-          <p class="source-note">Solo Administrador, tras verificación facial. Valores de demostración (producción SIAP 2024, verificada).</p>
+          <p class="source-note">Solo Administrador, tras verificación facial. Producción SIAP 2024, verificada.</p>
         </div>
       </section>
 
@@ -1476,7 +1467,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
             <span style="font-family:Sora;font-weight:800;font-size:22px">0</span>
             <div style="flex:1;min-width:180px">
               <b style="font-size:13.5px">Reportes verificados en el país: 0</b>
-              <p class="small muted" style="margin:2px 0 0;line-height:1.5">La app arranca sin registros: solo Veracruz muestra datos SIAP 2024 reales; los demás estados son valores de referencia del prototipo. Los reportes en vivo aparecen cuando cada región active sus puntos.</p>
+              <p class="small muted" style="margin:2px 0 0;line-height:1.5">La app arranca sin registros: solo Veracruz muestra datos SIAP 2024 reales; los demás estados aún no tienen datos verificados. Los reportes en vivo aparecen cuando cada región active sus puntos.</p>
             </div>
           </div>
         </div>
@@ -1580,7 +1571,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
             <div>✓ <b>Afiliado a un punto de captura</b> — Báscula de San Manuel</div>
             <div>✓ <b>Historial confiable</b> — sin reportes todavía</div>
           </div>
-          <p class="small muted" style="margin:12px 0 0;line-height:1.55"><b>Niveles:</b> Sin verificar → En revisión → Verificado.</p><details class="vm"><summary>¿Cómo me verifico?</summary><p class="small muted" style="margin:8px 0 0;line-height:1.55">Confirma tu identidad, afíliate a un punto de captura y mantén reportes correctos. <i>Demo del prototipo: aquí no se verifica identidad real.</i></p></details>
+          <p class="small muted" style="margin:12px 0 0;line-height:1.55"><b>Niveles:</b> Sin verificar → En revisión → Verificado.</p><details class="vm"><summary>¿Cómo me verifico?</summary><p class="small muted" style="margin:8px 0 0;line-height:1.55">Confirma tu identidad, afíliate a un punto de captura y mantén reportes correctos.</p></details>
         </div>
 
         <div class="sec-head"><h2>Recompensas · Puntos SIMA</h2><span class="vbadge">Nivel Bronce</span></div>
@@ -1642,6 +1633,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <button data-sheet="acerca"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>Acerca de SIMA InfoCítricos<span class="chev">›</span></button>
           <button type="button" class="day-report-btn"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M8 7h8M8 11h5"/></svg></span>Reporte general del día y cierre<span class="chev">›</span></button>
           <button data-sheet="novedades"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4Z"/><path d="M18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z"/></svg></span>Mejoras de esta versión<span class="chev">›</span></button>
+          <button id="adminPanelBtn" style="display:none"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6Z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span>Panel de administración<span class="chev">›</span></button>
           <button id="logoutBtn"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span>Cerrar sesión<span class="chev">›</span></button>
         </div>
         <p class="source-note">SIMA InfoCítricos · Proyecto académico, sin costo.</p>
@@ -1666,7 +1658,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <div class="sec-head"><h2>Vista previa · últimos registros</h2></div>
         <div class="card" id="expPreview"></div>
         <button type="button" class="btn-ghost exit-admin-btn">Salir del modo administrador</button>
-        <p class="source-note">Demo: los archivos se crean con los datos de la sesión. En la app real, quedaría en bitácora.</p>
+        <p class="source-note">Los archivos se crean con los datos de tu sesión y quedan en bitácora.</p>
       </section>
 
       <!-- ============ ADMINISTRAR PERFILES · SOLO ADMINISTRADOR ============ -->
@@ -1752,7 +1744,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
       <div class="login-trends" aria-label="Tendencias del mercado de hoy">
         <h3>Tendencias de hoy · Martínez de la Torre</h3>
         <div id="loginTrends"></div>
-        <p class="small muted" style="margin:8px 0 0">Precios de demostración del prototipo; producción verificada SIAP 2024.</p>
+        <p class="small muted" style="margin:8px 0 0">Producción verificada SIAP 2024; los precios publicados aparecen cuando haya reportes aprobados.</p>
       </div>
 
       <div class="login-card">
@@ -1762,25 +1754,21 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         </div>
 
         <form class="login-view on" id="viewLogin" novalidate>
-          <label class="fl" for="liUser">Usuario o correo</label>
-          <input class="inp" id="liUser" type="text" autocomplete="username" placeholder="Ej. juan.perez" />
+          <label class="fl" for="liUser">Correo</label>
+          <input class="inp" id="liUser" type="text" autocomplete="username" placeholder="Ej. juan.perez@correo.com" />
           <label class="fl" for="liPass">Contraseña</label>
           <input class="inp" id="liPass" type="password" autocomplete="current-password" placeholder="Tu contraseña" />
           <p class="login-err" id="liErr" role="alert"></p>
           <button type="submit" class="btn-primary" style="margin-top:18px">Iniciar sesión</button>
-          <button type="button" class="login-link" id="forgotLink">¿Olvidaste tu contraseña?</button>
-          <p class="small muted" id="liDemoNote" style="margin:2px 0 0;text-align:center;line-height:1.55">Demo: cualquier usuario y contraseña de 4 caracteres o más.</p>
-        </form>
+                  </form>
 
         <form class="login-view" id="viewRegister" novalidate>
           <label class="fl" for="rgName">Nombre completo</label>
           <input class="inp" id="rgName" type="text" autocomplete="name" placeholder="Ej. Juan Pérez" />
-          <label class="fl" for="rgUser">Usuario o correo</label>
-          <input class="inp" id="rgUser" type="text" autocomplete="email" placeholder="Ej. juan.perez" />
-          <label class="fl" for="rgRole">¿Cómo vas a usar la app?</label>
-          <button type="button" class="picker-btn" id="rgRole" aria-haspopup="listbox" aria-expanded="false"><span class="picker-lbl">Reportero</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <label class="fl" for="rgPass">Contraseña</label>
-          <input class="inp" id="rgPass" type="password" autocomplete="new-password" placeholder="Mínimo 4 caracteres" />
+          <label class="fl" for="rgUser">Correo</label>
+          <input class="inp" id="rgUser" type="text" autocomplete="email" placeholder="Ej. juan.perez@correo.com" />
+                    <label class="fl" for="rgPass">Contraseña</label>
+          <input class="inp" id="rgPass" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" />
           <label class="fl" for="rgPass2">Confirmar contraseña</label>
           <input class="inp" id="rgPass2" type="password" autocomplete="new-password" placeholder="Repite tu contraseña" />
           <p class="login-err" id="rgErr" role="alert"></p>
@@ -1788,27 +1776,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <p class="small muted" style="margin:10px 0 0;text-align:center;line-height:1.55">Al registrarte aceptas los Términos y Condiciones de SIMA InfoCítricos. Proyecto académico y gratuito.</p>
         </form>
 
-        <form class="login-view" id="viewForgot" novalidate>
-          <h3 style="margin:2px 0 6px;font-size:16.5px">Recuperar contraseña</h3>
-          <p class="small muted" style="margin:0;line-height:1.55">Te enviaremos un código por mensaje de texto.</p>
-          <label class="fl" for="fgUser">Usuario o correo</label>
-          <input class="inp" id="fgUser" type="text" autocomplete="username" placeholder="Ej. juan.perez" />
-          <p class="login-err" id="fgErr" role="alert"></p>
-          <button type="submit" class="btn-primary" style="margin-top:16px" id="fgSendBtn">Enviar código</button>
-          <div id="fgCodeZone" style="display:none">
-            <button type="button" class="sms-note" id="smsNote">
-              <span class="sms-app">Mensajes · ahora mismo · toca para copiar el código</span>
-              <p>SIMA InfoCítricos: tu código de recuperación es <span class="sms-code" id="smsCode">0000</span>. No lo compartas con nadie.</p>
-            </button>
-            <label class="fl" for="fgCode">Código de 4 dígitos</label>
-            <input class="inp" id="fgCode" type="number" inputmode="numeric" placeholder="Ej. 1234" />
-            <label class="fl" for="fgNewPass">Nueva contraseña</label>
-            <input class="inp" id="fgNewPass" type="password" autocomplete="new-password" placeholder="Mínimo 4 caracteres" />
-            <p class="login-err" id="fgErr2" role="alert"></p>
-            <button type="button" class="btn-primary" id="fgVerifyBtn" style="margin-top:16px">Restablecer contraseña</button>
-          </div>
-          <button type="button" class="login-link" id="forgotBack">← Volver a iniciar sesión</button>
-        </form>
+        
       </div>
 
       <p class="small muted" style="text-align:center;margin:16px 6px 0;line-height:1.6">SIMA InfoCítricos · Martínez de la Torre, Veracruz.</p>
@@ -1823,7 +1791,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <div class="perm-row"><span class="pi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg></span><div><b>Almacenamiento</b><span>Guardar reportes sin conexión y sincronizarlos después.</span></div></div>
         <button type="button" class="btn-primary" id="permAllowBtn" style="margin-top:16px">Permitir y entrar</button>
         <button type="button" class="btn-ghost" id="permLaterBtn">Ahora no</button>
-        <p class="small muted" style="margin:10px 0 0;line-height:1.55;text-align:center">Demo: ningún permiso real se solicita aquí.</p>
+        <p class="small muted" style="margin:10px 0 0;line-height:1.55;text-align:center">La app te pedirá cámara, ubicación y almacenamiento cuando reportes.</p>
       </div>
     </div>
 
@@ -1848,33 +1816,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <button type="button" class="btn-ghost" id="dayCloseBtn">Cerrar sin concluir</button>
       </div>
 
-      <div class="day-step" id="dayStepThanks">
-        <div class="thanks-big"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></div>
-        <h3 style="text-align:center">¡Gracias por usar SIMA InfoCítricos!</h3>
-        <p class="small" style="margin:0;line-height:1.65;text-align:center">Gracias a quienes consultan, reportan y nos escriben: cada reporte hace los precios más justos y confiables.</p>
-        <div class="donate-box">
-          <h4>¿Te gustaría apoyar el desarrollo de la app?</h4>
-          <p>Si la app te sirvió, puedes hacer una <b>donación anónima y voluntaria</b>, solo para el desarrollo móvil. <b>Donar nunca es requisito</b>: la app seguirá siendo gratuita.</p>
-          <div class="amt-chips" role="group" aria-label="Elegir monto de donación">
-            <button type="button" data-amt="20">$20</button>
-            <button type="button" data-amt="50" class="on">$50</button>
-            <button type="button" data-amt="100">$100</button>
-          </div>
-          <label class="fl" for="donateCustom" style="margin-top:12px">Otra cantidad (MXN, opcional)</label>
-          <input class="inp" id="donateCustom" type="number" inputmode="decimal" min="1" step="1" placeholder="Ej. 75" />
-          <button type="button" class="btn-primary" id="donateBtn" style="margin-top:14px">Donar anónimamente</button>
-          <button type="button" class="login-link" id="donateSkip" style="color:var(--muted)">Ahora no, gracias</button>
-          <p class="small muted" style="margin:4px 0 0;line-height:1.55">Demo: aquí no se cobra nada ni se guardan datos de pago.</p><details class="vm"><summary>¿Cómo funciona la donación?</summary><p class="small muted" style="margin:8px 0 0;line-height:1.55">No pedimos tu nombre, tu correo ni tu cuenta: solo se genera un folio anónimo. La respuesta honesta a «¿se debe donar?» es: <b>solo si quieres y puedes</b>.</p></details>
-        </div>
-      </div>
 
-      <div class="day-step" id="dayStepDone">
-        <div class="thanks-big" style="background:var(--green-soft);color:var(--green)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m4.5 12.5 5 5 10-11"/></svg></div>
-        <h3 style="text-align:center">¡Mil gracias por tu apoyo!</h3>
-        <p class="small" style="margin:0;line-height:1.65;text-align:center">Tu donación anónima de <b id="donateAmountTxt">$50.00</b> quedaría destinada únicamente al desarrollo móvil de SIMA InfoCítricos.</p>
-        <div class="folio-box">Folio anónimo de la donación:<br><b id="donateFolio">DON-000000</b><br><span class="muted">Sin nombre, sin correo, sin cuenta. No se hizo ningún cargo.</span></div>
-        <button type="button" class="btn-primary" id="dayDoneBtn" style="margin-top:16px">Listo, cerrar</button>
-      </div>
     </div>
 
     <div class="sheet-veil" id="veil"></div>
@@ -1900,7 +1842,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
       <div class="sec-head" style="margin:17px 0 4px"><h2 style="font-size:14.5px">Últimas entradas registradas</h2></div>
       <div id="topLatest"></div>
       <button type="button" class="btn-primary" id="topCloseBtn" style="margin-top:16px">Cerrar panel</button>
-      <p class="source-note" style="margin-top:12px">Precios, entradas y montos: valores de demostración. Producción SIAP 2024, verificada.</p>
+      <p class="source-note" style="margin-top:12px">Precios, entradas y montos: solo promedios de reportes aprobados. Producción SIAP 2024, verificada.</p>
     </div>
 
     <!-- Popover anclado de los selectores (se pega al botón que lo abre) -->
@@ -1933,14 +1875,14 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         </div>
         <p class="face-status" id="faceStatus">Coloca tu rostro dentro del marco y toca «Iniciar verificación facial».</p>
         <div class="face-prog" role="progressbar" aria-label="Progreso de la verificación facial"><i id="faceProg"></i></div>
-        <p class="small muted" id="faceNote" style="margin:11px 0 0;line-height:1.55"><b>Simulación del prototipo:</b> no se toma ninguna foto, no se enciende la cámara y no se guarda ni se envía ningún dato biométrico. En la app real, la verificación facial compararía tu rostro contra una plantilla <b>cifrada</b> y la imagen nunca saldría del proceso de verificación.</p>
+        <p class="small muted" id="faceNote" style="margin:11px 0 0;line-height:1.55"><b>Verificación real con cámara:</b> se enciende la cámara y tu rostro se compara con la plantilla guardada en este teléfono. La imagen nunca sale del teléfono ni se guarda.</p>
         <button type="button" class="btn-primary" id="faceStartBtn" style="margin-top:16px">Iniciar verificación facial</button>
         <button type="button" class="am-cancel" id="faceCancelBtn">Cancelar</button>
       </div>
       <div class="admin-success" id="adminSuccess">
         <div class="big" style="width:64px;height:64px;margin:4px auto 12px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;color:var(--green)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m4.5 12.5 5 5 10-11"/></svg></div>
         <h3 style="margin:0 0 6px">Modo administrador activado</h3>
-        <p class="small muted" id="adminSuccessNote" style="margin:0;line-height:1.55">Identidad confirmada con la verificación facial (simulada). Tu vista cambió al rol <b style="color:var(--ink)">Administrador</b> y la barra inferior ahora es: <b style="color:var(--ink)">Inicio · Precios · Reporte de mapa · Exportar datos · Administrar perfiles</b>. En «Reporte de mapa» verás el dinero exacto por centro de acopio, las coordenadas por fecha y hora y las tendencias comerciales precisas. Vista de administrador: los datos vienen de la base de datos.</p>
+        <p class="small muted" id="adminSuccessNote" style="margin:0;line-height:1.55">Identidad confirmada con la verificación facial. Tu vista cambió al rol <b style="color:var(--ink)">Administrador</b> y la barra inferior ahora es: <b style="color:var(--ink)">Inicio · Precios · Reporte de mapa · Exportar datos · Administrar perfiles</b>. En «Reporte de mapa» verás el dinero exacto por centro de acopio, las coordenadas por fecha y hora y las tendencias comerciales precisas. Vista de administrador: los datos vienen de la base de datos.</p>
         <button type="button" class="btn-primary" id="adminPanelBtn" style="margin-top:16px">Ver mapa de dinero</button>
         <button type="button" class="btn-ghost" id="adminExitBtn">Salir del modo administrador</button>
         <button type="button" class="am-cancel" id="adminCloseBtn">Cerrar</button>
@@ -2470,26 +2412,24 @@ function gpsDistToSelected(){
   return haversineM(gpsData.lat,gpsData.lng,base[0],base[1]);
 }
 function captureGPS(){
-  var pn=parseInt($("fPunto").value,10), base=POINT_COORDS[pn];
   function setCoords(lat,lng,real){
     gpsData={lat:lat,lng:lng,real:real,when:new Date()};
     renderStamp();
   }
-  /* Posición de demostración junto al punto elegido, mientras el GPS
-     real del dispositivo responde (en el prototipo casi siempre se usa
-     esta, marcada como demostración). */
-  var j1=(Math.random()-0.5)*0.0016, j2=(Math.random()-0.5)*0.0016;
-  setCoords(Math.round((base[0]+j1)*1e6)/1e6, Math.round((base[1]+j2)*1e6)/1e6, false);
+  /* v1.9.16: sin demo. No se inventa ninguna posición: solo el GPS real
+     del dispositivo. Si no hay GPS (sin permiso o sin señal), gpsData queda
+     en null, el sello se oculta y el envío real avisa que hay que prender
+     la ubicación y volver a tomar la foto. */
   if(navigator.geolocation){
     navigator.geolocation.getCurrentPosition(function(pos){
       setCoords(Math.round(pos.coords.latitude*1e6)/1e6, Math.round(pos.coords.longitude*1e6)/1e6, true);
-    }, function(){ /* sin GPS real: se queda la posición de demostración */ }, {timeout:2500, maximumAge:60000});
+    }, function(){ /* sin GPS real: no se inventa posición */ }, {timeout:2500, maximumAge:60000});
   }
 }
 /* v1.9.7: correcciones de coordenadas de campo.
    «Actualizar ubicación» parado en el punto también corrige las
    coordenadas del punto. Solo se escribe el GPS REAL del teléfono
-   (nunca la posición de demostración). Sin sesión o sin permiso, la
+   (nunca una posición inventada). Sin sesión o sin permiso, la
    corrección queda guardada en este teléfono y se sube al entrar. */
 var SIMA_COORDS_PENDIENTES="simaCoordsPendientes";
 function cargarCoordsPendientes(){
@@ -2538,8 +2478,7 @@ function actualizarUbicacionPunto(){
       toast("Coordenadas de "+nombre+" actualizadas en este teléfono. Se subirán a la base cuando entres con tu cuenta.");
     }
   }
-  /* En modo real se pide el GPS del teléfono directo, sin pasar por la
-     posición de demostración del prototipo. */
+  /* En modo real se pide el GPS del teléfono directo. */
   if(window.SIMA_SUPABASE&&window.SIMA_SUPABASE.modo==="real"&&navigator.geolocation){
     navigator.geolocation.getCurrentPosition(function(pos){
       window.simaGpsAcc=pos.coords.accuracy; conGpsReal(pos.coords.latitude,pos.coords.longitude);
@@ -2583,7 +2522,7 @@ function renderStamp(){
     '<div><span>Punto de captura</span><b>Punto '+pn+' · '+POINTS[pn-1].name+'</b></div>'+
     '<div><span>Distancia al punto</span><b>'+(d>=1000?(d/1000).toFixed(2)+" km":Math.round(d)+" m")+'</b></div>'+
     '<div><span>Fecha y hora</span><b>'+fecha+' · '+hora+' h</b></div>'+
-    '<div><span>Origen</span><b>'+(gpsData.real?"GPS del dispositivo":"GPS de demostración")+'</b></div></div>'+
+    '<div><span>Origen</span><b>GPS del dispositivo</b></div></div>'+
     '<p class="gps-note">Estas coordenadas se guardan con tu reporte y actualizan el mapa de demanda de este punto.'+(match?"":" <b>El registro debe hacerse en el centro de acopio: actualiza la ubicación estando en el punto o elige el punto correcto.</b>")+'<br>Si estás parado en el punto, el botón de abajo también corrige las coordenadas del punto en la base.</p>'+
     '<button type="button" class="gps-btn" id="gpsRefresh">Actualizar ubicación del punto</button>';
   $("gpsRefresh").addEventListener("click",function(){ actualizarUbicacionPunto(); });
@@ -2595,78 +2534,6 @@ $("photoBtn").addEventListener("click",function(){
   $("gpsErr").style.display="none";
   captureGPS();
   toast("Evidencia adjunta con sello GPS");
-});
-$("reportForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  var state=validatePrice();
-  var val=parseFloat($("fPrecio").value);
-  if(!val||val<=0){ $("priceErr").textContent="Precio mayor a $0."; $("priceErr").style.display="block"; $("fPrecio").focus(); return; }
-  if(state==="out"){ $("fPrecio").focus(); return; }
-  /* La cantidad es el único dato extra del reporte: sin ella no se puede
-     calcular ni el total de la venta ni el volumen movido en el punto. */
-  var _P0=PRESENT[$("fPresent").value], cant=cantValue(), ce=$("cantErr");
-  if(cant===null){
-    ce.textContent="Escribe cuántas "+(_P0.unit==="reja"?"rejas":"kg")+" se vendieron, o toca una cantidad rápida.";
-    ce.style.display="block"; $("fCantidad").focus(); return;
-  }
-  if(cant>CANT_MAX[_P0.unit]){
-    ce.textContent="Cantidad fuera de lo plausible para una captura de campo (máximo "+CANT_MAX[_P0.unit].toLocaleString("es-MX")+" "+(_P0.unit==="reja"?"rejas":"kg")+"). Revisa la captura.";
-    ce.style.display="block"; $("fCantidad").focus(); return;
-  }
-  ce.style.display="none";
-  /* El sello GPS debe coincidir con el centro de acopio elegido */
-  if(gpsData){
-    var d=gpsDistToSelected();
-    if(d!==null&&d>300){
-      var ge=$("gpsErr");
-      ge.textContent="Las coordenadas del registro ("+gpsData.lat.toFixed(6)+", "+gpsData.lng.toFixed(6)+") no coinciden con el punto de acopio elegido: están a "+(d>=1000?(d/1000).toFixed(2)+" km":" "+Math.round(d)+" m")+". Actualiza la ubicación estando en el punto o elige el punto correcto.";
-      ge.style.display="block";
-      $("gpsStamp").scrollIntoView({block:"center"});
-      return;
-    }
-  }
-  $("gpsErr").style.display="none";
-  var pk=$("fPresent").value, P=PRESENT[pk], ti=trendInfo(selFruit,pk);
-  var f=FRUITS[selFruit];
-  var punto=POINTS[parseInt($("fPunto").value,10)-1];
-  var label=f.name+" "+$("fVariedad").value.split(" (")[0]+" · "+$("fCalidad").value;
-  var why="En revisión por un Verificador · "+P.lbl+" · "+ti.net+" kg netos · "+fmtNum(cant)+" "+(P.unit==="reja"?"rejas":"kg")+" · total "+moneyFull(val*cant);
-  if(gpsData) why+=" · con foto y sello GPS ("+gpsData.lat.toFixed(6)+", "+gpsData.lng.toFixed(6)+")";
-  else if(photoAttached) why+=" · con foto de evidencia";
-  if(typeof offlineMode!=="undefined"&&offlineMode){ why+=" · guardado sin conexión, pendiente de sincronización"; pendingSync++; if(typeof updateOfflineUI==="function") updateOfflineUI(); }
-  var _logId="L"+Date.now();
-  myReports.unshift({fruit:selFruit,label:label,point:punto.name,price:val,when:"Ahora mismo",status:"pend",why:why,logId:_logId});
-  reportCount++;
-  renderReports();
-  /* El registro alimenta el mapa de demanda: sube el nivel relativo del
-     punto y guarda el último registro con GPS (sin montos, por seguridad) */
-  var mp=null; for(var i=0;i<MAP_POINTS.length;i++) if(MAP_POINTS[i].id===punto.n){ mp=MAP_POINTS[i]; break; }
-  if(mp){
-    mp.vol[0]=Math.min(60,mp.vol[0]+6);
-    mp.lastReg={fruit:selFruit,pres:P.lbl,lat:gpsData?gpsData.lat:null,lng:gpsData?gpsData.lng:null};
-    renderMap();
-  }
-  /* El registro también entra a la bitácora privilegiada del administrador:
-     coordenadas ordenadas por fecha y hora, y su monto suma al total exacto
-     de su punto en el mapa de dinero (solo visible como administrador). */
-  if(typeof COORD_LOGS!=="undefined"&&typeof ADMIN_MONEY!=="undefined"){
-    var _now=new Date();
-    COORD_LOGS.unshift({fecha:_now.toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"}),hora:("0"+_now.getHours()).slice(-2)+":"+("0"+_now.getMinutes()).slice(-2),punto:punto.name,cultivo:f.name,pres:P.lbl,precio:val,cant:cant,lat:gpsData?gpsData.lat:POINT_COORDS[punto.n][0],lng:gpsData?gpsData.lng:POINT_COORDS[punto.n][1],id:_logId,estado:"pend",mio:true,sumado:true,puntoN:punto.n});
-    ADMIN_MONEY[punto.n][0]+=val*cant;
-    if(punto.n>=1&&punto.n<=5&&typeof ADMIN_REPS!=="undefined") ADMIN_REPS[punto.n][0]++;
-    if(adminMode&&typeof renderAdminAll==="function") renderAdminAll();
-  }
-  punto.reps++; renderPoints();
-  var cantTxt=fmtNum(cant)+" "+(P.unit==="reja"?"rejas":"kg");
-  var priceTxt = P.unit==="reja"
-    ? "<b>"+cantTxt+" a "+money(val)+" por "+P.lbl.toLowerCase()+"</b> = <b>"+moneyFull(val*cant)+"</b> de venta total (equivale a "+money(val/ti.net)+"/kg neto · volumen de "+fmtNum(cant*ti.net)+" kg netos)"
-    : "<b>"+cantTxt+" a "+money(val)+"/kg</b> = <b>"+moneyFull(val*cant)+"</b> de venta total";
-  $("successTxt").innerHTML="Registraste <b>"+f.name+" — "+$("fVariedad").value+"</b> a "+priceTxt+" en <b>"+punto.name+"</b>."+
-    (gpsData?"<br><br>Coordenadas guardadas: <b>"+gpsData.lat.toFixed(6)+", "+gpsData.lng.toFixed(6)+"</b>. El <b>mapa de demanda</b> ya lo toma en cuenta (solo nivel, sin montos).":"")+
-    "<br><br>Quedó <b>en revisión</b>: un Verificador lo confirmará antes de publicarse. Al verificarse ganarás <b>+10 Puntos SIMA</b>.";
-  $("reportFormWrap").style.display="none";
-  $("reportSuccess").classList.add("show");
-  $("screens").scrollTop=0;
 });
 $("againBtn").addEventListener("click",function(){
   $("reportSuccess").classList.remove("show");
@@ -2783,7 +2650,7 @@ var SHEETS={
   fuentes:{t:"Fuentes de datos",h:"<ul><li><b>SIAP</b> — producción y precio medio rural. Cifras 2024 de Martínez de la Torre: limón 275,077 t (2.º nacional), naranja 132,392 t (8.º), toronja 97,147 t (1.º, 20.2% nacional), mandarina 343 t.</li><li><b>SNIIM</b> — precios mayoristas en centrales de abasto.</li><li><b>Captura en campo</b> — precios diarios de los 5 puntos del municipio, validados por un Verificador.</li></ul>"},
   acerca:{t:"Acerca de SIMA InfoCítricos",h:"<p><b>SIMA InfoCítricos</b> — Sistema de Información de Mercados Agrícolas para la producción citrícola de Martínez de la Torre, Veracruz.</p><p>Proyecto de Agustín García Hernández, ISC 7.º «B», Instituto Tecnológico Superior de Martínez de la Torre. Docente: Ing. Armando Hernández Basilio.</p><p>Su propósito: que productores, empacadores y compradores consulten el mismo precio del día, capturado en campo y contrastado con SIAP y SNIIM.</p>"},
   alertas:{t:"Alertas de precio",h:"<p>Alertas activas en este prototipo:</p><ul><li><b>Limón persa</b> — avisar si supera $18.00/kg o baja de $13.00/kg.</li><li><b>Toronja Ruby Red</b> — avisar con variación diaria mayor a 5%.</li><li>Resumen semanal cada lunes 07:00 h.</li></ul><p>En la app final se configuran por cultivo.</p>"},
-  novedades:{t:"Mejoras de esta versión",h:"<p>Mejoras ya aplicadas a este prototipo:</p><ul><li><b>Nombre de ejemplo genérico en Registrarme (v1.9.11):</b> el campo «Nombre completo» ya no trae tu nombre como ejemplo; ahora dice «Ej. Juan Pérez».</li><li><b>Administrar perfiles reales (v1.9.10):</b> el panel de administrador ya muestra los usuarios reales de la base de datos (antes eran dos perfiles de demostración). El administrador puede cambiar el rol de un usuario —lector, reportero, verificador o administrador— desde el teléfono, sin entrar a Supabase; el cambio se guarda en la base. Los nuevos registros siguen entrando como lectores.</li><li><b>Sugerencias que sí llegan a la base (v1.9.9):</b> antes las sugerencias de puntos nuevos se quedaban solo en el teléfono si la sesión había vencido (dura 1 hora): la subida de la foto se rechazaba y el error se tragaba en silencio. Ahora, antes de subir, la app revisa la sesión viva y si venció avisa que hay que volver a entrar con Google; las sugerencias pendientes se envían solas al reentrar. Si un envío falla, ya avisa el motivo en vez de fallar en silencio.</li><li><b>Sesión viva antes de enviar (v1.9.8):</b> la sesión dura 1 hora y antes la app intentaba guardar con el token ya vencido, así que la base rechazaba el reporte. Ahora, antes de subir la foto y guardar, revisa la sesión viva (y la refresca si se puede); si venció, avisa que hay que volver a entrar con Google y reenviar. Lo mismo al actualizar las coordenadas de un punto. Si un envío falla, el mensaje ya muestra el detalle técnico del error para diagnosticarlo.</li><li><b>Sello GPS con coordenadas de la base (v1.9.7):</b> el sello GPS ahora compara tu ubicación con las coordenadas reales de campo de la base de datos, no con las de muestra del prototipo. Y el botón «Actualizar ubicación del punto», parado en el punto, sí corrige las coordenadas del punto en la base (o las guarda en el teléfono si todavía no tienes permiso).</li><li><b>App en blanco (v1.9.6):</b> se quitaron los datos de demostración; la app arranca vacía y solo muestra reportes reales verificados. El primer reporte real será el primer registro.</li><li><b>Sugerir punto (v1.9.5):</b> ¿falta un punto de venta en el mapa? Desde «Puntos de captura» se sugiere con su nombre, foto y GPS del lugar. La sugerencia queda pendiente y no aparece en público: una persona verificadora va al lugar y, si es un punto real y activo, el administrador lo activa y aparece en la lista y en el mapa.</li><li><b>Instalable como app (v1.9.5):</b> ya se puede instalar en el teléfono o la tablet desde el navegador («Añadir a pantalla de inicio» o «Instalar app»): abre a pantalla completa, con su ícono, y sigue funcionando sin conexión.</li><li><b>ABC completo y mapa real (v1.9.4):</b> ya se pueden editar (precio y cantidad) y eliminar los reportes en revisión, en la app y en la base; el mapa local ahora es OpenStreetMap real y los 5 puntos aparecen con su GPS en cuanto tengan coordenadas de campo; los nombres de los puntos ya son los mismos de la base de datos (Báscula de San Manuel, Pompeya, La Colmena, 6 de Mayo, Lomas de San Ángel).</li><li><b>Mapa nacional (v1.8):</b> el mapa ahora tiene tres niveles —país, estado, región y punto— y se puede navegar: arrastrar para mover, botones + / − para acercar y «Centrar» para volver. El círculo crece con la producción y el color es el nivel de demanda, sin montos exactos. La app arranca con 0 reportes verificados: solo Veracruz muestra datos SIAP 2024 reales; los demás estados aún no tienen datos verificados, hasta que cada región active sus puntos (mínimo 3 puntos, 1 verificador y sello GPS). Veracruz lleva ★ como piloto; Martínez de la Torre muestra sus 5 puntos según los documentos del proyecto.</li><li><b>Feed de la semana (v1.7):</b> precios actualizados a la semana del 16–22 nov 2026: limón persa $24–26/kg en Báscula de San Manuel (mejor noviembre en 6 años), alerta por HLB en 352 municipios de 23 estados y aviso del cierre del subsidio eléctrico PEUA el 18 dic. Mismos datos SIAP, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Tablero ordenado, la mitad de texto (v1.6):</b> la pantalla de Inicio es ahora un tablero —Hoy, Mercado, Precios, Mi día— y el texto explicativo se recortó a la mitad: las pantallas muestran el dato y lo secundario quedó detrás de «Ver más». Mismos datos, precios, temas, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Diseño Cítrico Vibrante:</b> fondo crema, banda cítrica en el encabezado y cada cultivo con su color propio; Inicio con el precio destacado del día en número gigante y su cambio ▲/▼; ticker «EN VIVO» más grande y Reportar más visible. Tres temas.</li><li><b>Diseño renovado:</b> según el libro <i>Refactoring UI</i>: el precio es el dato más grande de cada tarjeta; sombras suaves con borde fino; botones y campos de al menos 44 px con anillo de foco visible; barra inferior con la pantalla activa marcada; una sola escala de espaciado, radios y texto.</li><li><b>Brillo SIMA:</b> el brillo del inicio de sesión llega a los puntos clave: destello en el botón principal, brillo en Reportar, filo cítrico en las tarjetas y brillo suave en Verificado y Puntos SIMA. Respeta «reducir movimiento».</li><li><b>Login dinámico:</b> iniciar sesión, registro y recuperación por código; tendencias al entrar y permisos de primer uso (cámara, ubicación y almacenamiento).</li><li><b>Todo pasa dentro de la app:</b> precios, reportes con validación ±75% y sello GPS, mapa, tendencia de precios de 30 días, administrador y exportación.</li><li><b>Inicio personalizado:</b> saludo con tu nombre, rol, punto asignado y Puntos SIMA.</li><li><b>Modo sin conexión:</b> sin señal, los reportes con foto y GPS se guardan y se sincronizan solos al volver el internet.</li><li><b>Notificaciones:</b> publicación de precios del día y verificación de tus reportes, en la campana del encabezado.</li><li><b>Cierre del día:</b> reporte general de la jornada y agradecimiento a la comunidad, con donación anónima y voluntaria para el desarrollo móvil.</li><li><b>Cantidad y volumen:</b> al reportar se captura cuántas rejas (o kg) se vendieron —botones rápidos de 5, 10, 20, 35 y 50— y la app calcula el total y el volumen en kg netos, sin datos personales. El mapa público sigue sin montos.</li><li><b>Accesibilidad:</b> temas Claro, Oscuro y Verde, botones grandes y animaciones que respetan «reducir movimiento».</li><li><b>Logotipo Fusión 1:</b> el establecido al inicio (dos hojas verdes sobre rebanadas amarilla, naranja y rosa).</li><li><b>Lista para APK:</b> teléfono y tablet, con la interfaz adaptándose al ancho de cada pantalla.</li><li><b>Selectores anclados:</b> presentación, variedad, calidad, punto y categorías aparecen pegadas al botón, dentro de la app.</li><li><b>Gesto SIMA protegido:</b> el panel concentrado se abre una sola vez y después espera 15 minutos; si alguien toca de más o demasiado rápido, el intento se bloquea ese mismo tiempo.</li></ul>"},
+  novedades:{t:"Mejoras de esta versión",h:"<p>Mejoras ya aplicadas a este prototipo:</p><ul><li><b>Sin modo demo (v1.9.16):</b> la app solo funciona con cuenta real (Google o correo y contraseña). Sin conexión a la base no se entra: se muestra el error y nada se inventa. La verificación facial es con cámara de verdad y la cola de reportes sin conexión es real.</li><li><b>Nombre de ejemplo genérico en Registrarme (v1.9.11):</b> el campo «Nombre completo» ya no trae tu nombre como ejemplo; ahora dice «Ej. Juan Pérez».</li><li><b>Administrar perfiles reales (v1.9.10):</b> el panel de administrador ya muestra los usuarios reales de la base de datos (antes eran dos perfiles de demostración). El administrador puede cambiar el rol de un usuario —lector, reportero, verificador o administrador— desde el teléfono, sin entrar a Supabase; el cambio se guarda en la base. Los nuevos registros siguen entrando como lectores.</li><li><b>Sugerencias que sí llegan a la base (v1.9.9):</b> antes las sugerencias de puntos nuevos se quedaban solo en el teléfono si la sesión había vencido (dura 1 hora): la subida de la foto se rechazaba y el error se tragaba en silencio. Ahora, antes de subir, la app revisa la sesión viva y si venció avisa que hay que volver a entrar con Google; las sugerencias pendientes se envían solas al reentrar. Si un envío falla, ya avisa el motivo en vez de fallar en silencio.</li><li><b>Sesión viva antes de enviar (v1.9.8):</b> la sesión dura 1 hora y antes la app intentaba guardar con el token ya vencido, así que la base rechazaba el reporte. Ahora, antes de subir la foto y guardar, revisa la sesión viva (y la refresca si se puede); si venció, avisa que hay que volver a entrar con Google y reenviar. Lo mismo al actualizar las coordenadas de un punto. Si un envío falla, el mensaje ya muestra el detalle técnico del error para diagnosticarlo.</li><li><b>Sello GPS con coordenadas de la base (v1.9.7):</b> el sello GPS ahora compara tu ubicación con las coordenadas reales de campo de la base de datos, no con las de muestra del prototipo. Y el botón «Actualizar ubicación del punto», parado en el punto, sí corrige las coordenadas del punto en la base (o las guarda en el teléfono si todavía no tienes permiso).</li><li><b>App en blanco (v1.9.6):</b> se quitaron los datos de demostración; la app arranca vacía y solo muestra reportes reales verificados. El primer reporte real será el primer registro.</li><li><b>Sugerir punto (v1.9.5):</b> ¿falta un punto de venta en el mapa? Desde «Puntos de captura» se sugiere con su nombre, foto y GPS del lugar. La sugerencia queda pendiente y no aparece en público: una persona verificadora va al lugar y, si es un punto real y activo, el administrador lo activa y aparece en la lista y en el mapa.</li><li><b>Instalable como app (v1.9.5):</b> ya se puede instalar en el teléfono o la tablet desde el navegador («Añadir a pantalla de inicio» o «Instalar app»): abre a pantalla completa, con su ícono, y sigue funcionando sin conexión.</li><li><b>ABC completo y mapa real (v1.9.4):</b> ya se pueden editar (precio y cantidad) y eliminar los reportes en revisión, en la app y en la base; el mapa local ahora es OpenStreetMap real y los 5 puntos aparecen con su GPS en cuanto tengan coordenadas de campo; los nombres de los puntos ya son los mismos de la base de datos (Báscula de San Manuel, Pompeya, La Colmena, 6 de Mayo, Lomas de San Ángel).</li><li><b>Mapa nacional (v1.8):</b> el mapa ahora tiene tres niveles —país, estado, región y punto— y se puede navegar: arrastrar para mover, botones + / − para acercar y «Centrar» para volver. El círculo crece con la producción y el color es el nivel de demanda, sin montos exactos. La app arranca con 0 reportes verificados: solo Veracruz muestra datos SIAP 2024 reales; los demás estados aún no tienen datos verificados, hasta que cada región active sus puntos (mínimo 3 puntos, 1 verificador y sello GPS). Veracruz lleva ★ como piloto; Martínez de la Torre muestra sus 5 puntos según los documentos del proyecto.</li><li><b>Feed de la semana (v1.7):</b> precios actualizados a la semana del 16–22 nov 2026: limón persa $24–26/kg en Báscula de San Manuel (mejor noviembre en 6 años), alerta por HLB en 352 municipios de 23 estados y aviso del cierre del subsidio eléctrico PEUA el 18 dic. Mismos datos SIAP, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Tablero ordenado, la mitad de texto (v1.6):</b> la pantalla de Inicio es ahora un tablero —Hoy, Mercado, Precios, Mi día— y el texto explicativo se recortó a la mitad: las pantallas muestran el dato y lo secundario quedó detrás de «Ver más». Mismos datos, precios, temas, validación ±75%, sello GPS, Puntos SIMA y gestos secretos.</li><li><b>Diseño Cítrico Vibrante:</b> fondo crema, banda cítrica en el encabezado y cada cultivo con su color propio; Inicio con el precio destacado del día en número gigante y su cambio ▲/▼; ticker «EN VIVO» más grande y Reportar más visible. Tres temas.</li><li><b>Diseño renovado:</b> según el libro <i>Refactoring UI</i>: el precio es el dato más grande de cada tarjeta; sombras suaves con borde fino; botones y campos de al menos 44 px con anillo de foco visible; barra inferior con la pantalla activa marcada; una sola escala de espaciado, radios y texto.</li><li><b>Brillo SIMA:</b> el brillo del inicio de sesión llega a los puntos clave: destello en el botón principal, brillo en Reportar, filo cítrico en las tarjetas y brillo suave en Verificado y Puntos SIMA. Respeta «reducir movimiento».</li><li><b>Login dinámico:</b> iniciar sesión y registro con correo; tendencias al entrar y permisos de primer uso (cámara, ubicación y almacenamiento).</li><li><b>Todo pasa dentro de la app:</b> precios, reportes con validación ±75% y sello GPS, mapa, tendencia de precios de 30 días, administrador y exportación.</li><li><b>Inicio personalizado:</b> saludo con tu nombre, rol, punto asignado y Puntos SIMA.</li><li><b>Modo sin conexión:</b> sin señal, los reportes con foto y GPS se guardan y se sincronizan solos al volver el internet.</li><li><b>Notificaciones:</b> publicación de precios del día y verificación de tus reportes, en la campana del encabezado.</li><li><b>Cierre del día:</b> reporte general de la jornada y agradecimiento a la comunidad.</li><li><b>Cantidad y volumen:</b> al reportar se captura cuántas rejas (o kg) se vendieron —botones rápidos de 5, 10, 20, 35 y 50— y la app calcula el total y el volumen en kg netos, sin datos personales. El mapa público sigue sin montos.</li><li><b>Accesibilidad:</b> temas Claro, Oscuro y Verde, botones grandes y animaciones que respetan «reducir movimiento».</li><li><b>Logotipo Fusión 1:</b> el establecido al inicio (dos hojas verdes sobre rebanadas amarilla, naranja y rosa).</li><li><b>Lista para APK:</b> teléfono y tablet, con la interfaz adaptándose al ancho de cada pantalla.</li><li><b>Selectores anclados:</b> presentación, variedad, calidad, punto y categorías aparecen pegadas al botón, dentro de la app.</li><li><b>Gesto SIMA protegido:</b> el panel concentrado se abre una sola vez y después espera 15 minutos; si alguien toca de más o demasiado rápido, el intento se bloquea ese mismo tiempo.</li></ul>"},
   verificacion:{t:"¿Cómo sabemos que un precio es real?",h:"<p>Un precio del día solo se publica si pasa 4 comprobaciones:</p><ul><li><b>1 · Dato oficial:</b> producción y precio medio rural del SIAP; mayoristas del SNIIM. Es la referencia de cada reporte.</li><li><b>2 · Reportero verificado:</b> identidad confirmada, afiliado a un punto, historial de reportes correctos (Agustín: sin reportes todavía).</li><li><b>3 · Verificador humano:</b> revisa precio, variedad, calidad y foto antes de publicar. Si algo no cuadra, queda «En revisión».</li><li><b>4 · Rango y sello GPS:</b> el precio no se sale más de ±75% de la última venta verificada (tara descontada: reja 20 kg, tara 0.74 kg; rejas 28–30 kg, tara 1.5–2.5 kg); la foto guarda latitud y longitud, que deben coincidir con el punto.</li></ul><p>La cantidad vendida se captura para calcular el total y el volumen en kg netos, sin datos personales. Cada reporte lleva su sello: ✓ Verificado, En revisión o Sin verificar. Los «Sin verificar» (p. ej., sin foto) no entran al precio del día.</p>"},
   "valor-rural":{t:"Precio de campo vs. precio medio rural",h:"<p>Son dos precios distintos y se usan para cosas distintas:</p><ul><li><b>Precio de campo (diario):</b> el que se observa hoy en el mercado, por cultivo, variedad y calidad. Sirve para negociar hoy.</li><li><b>Precio medio rural (SIAP, anual):</b> el promedio de todo un año por tonelada, sin separar variedad ni calidad. Sirve para comparar años, no para cerrar el trato de hoy.</li></ul><p>Ejemplo: el precio medio rural del limón bajó 20.1% entre 2020 y 2025, aunque el precio diario de campo, cuando haya reportes, se compara contra esa serie. Miden periodos distintos.</p>"},
   "valor-vender":{t:"3 señales para decidir el día de venta",h:"<ul><li><b>1 · Tendencia de 7 días:</b> si el cultivo sube varios días seguidos, el mercado paga la escasez; si cae, conviene esperar o mover volumen rápido. Aún no hay datos: se necesitan reportes verificados varios días seguidos.</li><li><b>2 · Máximo de 30 días:</b> cuando haya 30 días de reportes, vender en el máximo suele ser mejor que esperar un precio que quizá no llegue. Hoy todavía no hay serie de 30 días.</li><li><b>3 · Avance de captura:</b> aún no hay puntos reportando hoy; el precio del día se publica cuando lleguen los primeros reportes verificados.</li></ul><p>Las tres señales están en la pantalla de Inicio de esta app.</p>"},
@@ -2850,11 +2717,11 @@ document.addEventListener("click",function(e){
 /* ================= MAPA DE DEMANDA ================= */
 var MAP_DAYS=["Hoy","Ayer","Hace 2 días","Hace 3 días"];
 var MAP_POINTS=[
-  {id:1,name:"Báscula de San Manuel",x:180,y:140,crop:"limon",demo:false,vol:[null,null,null,null],verif:"Sin reportes todavía"},
-  {id:2,name:"Pompeya",x:272,y:108,crop:"toronja",demo:false,vol:[null,null,null,null],verif:"Sin reportes todavía"},
-  {id:3,name:"La Colmena",x:148,y:56,crop:"naranja",demo:false,vol:[null,null,null,null],verif:"Sin reportes todavía"},
-  {id:4,name:"6 de Mayo",x:88,y:228,crop:"limon",demo:false,vol:[null,null,null,null],verif:"Sin reportes todavía"},
-  {id:5,name:"Lomas de San Ángel",x:212,y:236,crop:"mandarina",demo:false,vol:[null,null,null,null],verif:"Sin reportes todavía"}
+  {id:1,name:"Báscula de San Manuel",x:180,y:140,crop:"limon",vol:[null,null,null,null],verif:"Sin reportes todavía"},
+  {id:2,name:"Pompeya",x:272,y:108,crop:"toronja",vol:[null,null,null,null],verif:"Sin reportes todavía"},
+  {id:3,name:"La Colmena",x:148,y:56,crop:"naranja",vol:[null,null,null,null],verif:"Sin reportes todavía"},
+  {id:4,name:"6 de Mayo",x:88,y:228,crop:"limon",vol:[null,null,null,null],verif:"Sin reportes todavía"},
+  {id:5,name:"Lomas de San Ángel",x:212,y:236,crop:"mandarina",vol:[null,null,null,null],verif:"Sin reportes todavía"}
 ];
 var mapDay=0, mapSel=null;
 function volLevel(v){if(v==null) return {lbl:"Sin datos",col:"#9AA0A6"}; return v>30?{lbl:"Alta",col:"#E4576B"}:v>=15?{lbl:"Media",col:"#EA7B12"}:{lbl:"Baja",col:"#65A30D"}}
@@ -2908,7 +2775,7 @@ function renderMap(){
     var sel=mapSel===p.id;
     svg+='<g data-map-point="'+p.id+'" class="map-marker" transform="translate('+p.x+','+p.y+')">'+
       (sel?'<circle r="'+(r+6).toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="2"/>':'')+
-      '<circle r="'+r.toFixed(1)+'" fill="'+col+'" fill-opacity=".92" stroke="#fff" stroke-width="2" stroke-dasharray="'+(p.demo?"4 3":"none")+'"/>'+
+      '<circle r="'+r.toFixed(1)+'" fill="'+col+'" fill-opacity=".92" stroke="#fff" stroke-width="2" stroke-dasharray="none"/>'+
       '<text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">'+p.id+'</text>'+
       '<text class="map-vol" y="'+(r+13).toFixed(1)+'" text-anchor="middle">'+volLevel(v).lbl+'</text></g>';
   });
@@ -2963,7 +2830,7 @@ function renderMapDetail(){
     ? '<span class="chg" style="background:var(--surface-2);color:var(--muted)">'+tArrow+' Promedio de 3 días: estable</span>'
     : '<span class="chg '+(tend==="Sube"?"up":"down")+'">'+tArrow+' Promedio de 3 días: '+tend.toLowerCase()+'</span>';
   $("mapDetail").innerHTML='<div style="display:flex;gap:12px;align-items:flex-start"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:'+lv.col+';color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:800">'+p.id+'</span><div style="flex:1;min-width:0">'+
-    '<h3 style="margin:1px 0 3px;font-size:15.5px">'+p.name+(p.demo?' <span class="small muted">(demo)</span>':'')+'</h3>'+
+    '<h3 style="margin:1px 0 3px;font-size:15.5px">'+p.name+'</h3>'+
     '<div style="margin:6px 0 2px"><span class="lvlpill" style="background:'+lv.col+'">Demanda '+lv.lbl+'</span> <span class="small muted">· '+MAP_DAYS[mapDay]+'</span></div>'+
     '<div class="small muted" style="margin-top:10px">Volumen relativo al punto con más demanda del día</div>'+
     '<div class="relbar"><i style="width:'+rel+'%;background:'+lv.col+'"></i></div>'+
@@ -2972,7 +2839,7 @@ function renderMapDetail(){
     '<div style="margin-top:9px">'+tendHtml+'</div>'+
     '<div class="small muted" style="margin-top:9px;line-height:1.55">Cultivo principal: <b style="color:var(--ink)">'+FRUITS[p.crop].name+'</b><br>'+p.verif+'</div>'+
     (p.lastReg?'<div class="small" style="margin-top:9px;line-height:1.55"><b>Último registro con sello GPS:</b> '+FRUITS[p.lastReg.fruit].name+' · '+p.lastReg.pres+(p.lastReg.lat!==null?'<br>Lat '+p.lastReg.lat.toFixed(6)+' · Lng '+p.lastReg.lng.toFixed(6):'')+'<br><span class="muted">Guardado al capturar la foto de evidencia; el nivel de demanda de hoy ya lo toma en cuenta. Sin monto, por seguridad.</span></div>':'')+
-    (p.demo?'<p class="small muted" style="margin:8px 0 0">Localidad cercana agregada como demostración; sus niveles son valores de ejemplo del prototipo.</p>':'')+
+    
     '<p class="small muted" style="margin:8px 0 0">Sin cifras exactas por punto: por seguridad solo se muestran niveles y tendencias relativas.</p>'+
     '</div></div>';
 }
@@ -2996,8 +2863,8 @@ $("mapWrap").addEventListener("click",function(e){
    proporcional) y el color es el nivel de demanda. Para activar una
    región se necesitan mínimo 3 puntos de captura, 1 verificador y el
    sello GPS. Producción en miles de t (4 cultivos del proyecto):
-   Veracruz derivada de SIAP 2024; los demás estados son valores de
-   demostración del prototipo. */
+   Veracruz derivada de SIAP 2024; los demás estados aún no tienen
+   datos verificados. */
 var NAT_STATES=[
   {id:"VER",name:"Veracruz",x:275,y:175,prod:3866,crop:"Limón, naranja y toronja",dem:null,pilot:true,regions:[
     {name:"Martínez de la Torre",prod:505,crop:"Limón persa",dem:null,pilot:true,points:["Báscula de San Manuel","Pompeya","La Colmena","6 de Mayo","Lomas de San Ángel"]},
@@ -3180,9 +3047,10 @@ renderNatMap();
 
 /* ================= DATOS PRIVILEGIADOS · SOLO ADMINISTRADOR =================
    Dinero exacto por punto y día, conteos de reportes, bitácora de
-   coordenadas y perfiles por categoría. Todo valor de dinero y conteo de
-   esta sección es de demostración del prototipo; solo se RENDERIZA con
-   adminMode activo (la vista normal jamás lo incluye). */
+   coordenadas y perfiles por categoría. Los montos y conteos de esta
+   sección empiezan en 0 (todavía no se alimentan de los reportes reales
+   de la sesión); solo se RENDERIZA con adminMode activo (la vista normal
+   jamás lo incluye). */
 var ADMIN_MONEY={
   1:[0,0,0,0], 2:[0,0,0,0],
   3:[0,0,0,0],  4:[0,0,0,0],
@@ -3193,10 +3061,6 @@ var ADMIN_REPS={
   5:[0,0,0,0]
 };
 var COORD_LOGS=[];;
-var ADMIN_USERS=[
-  {name:"Administrador (demo)",ini:"AD",role:"Administrador",detail:"Báscula de San Manuel",act:"Administra usuarios, puntos y publicación del precio del día"},
-  {name:"Nayeli Saavedra Martínez",ini:"NS",role:"Verificador",detail:"Tlapacoyan",act:"Verifica reportes en campo"}
-];
 var PROFILE_CATS=["Todos","Administrador","Verificador","Reportero","Lector"];
 var profileCat="Todos", adminSel=null;
 function moneyFull(v){return "$"+Math.round(v).toLocaleString("es-MX")}
@@ -3223,7 +3087,7 @@ function renderAdminMap(){
     var sel=adminSel===p.id;
     svg+='<g data-admin-point="'+p.id+'" class="map-marker" transform="translate('+p.x+','+p.y+')">'+
       (sel?'<circle r="'+(r+6).toFixed(1)+'" fill="none" stroke="#175C33" stroke-width="2"/>':'')+
-      '<circle r="'+r.toFixed(1)+'" fill="#175C33" fill-opacity=".9" stroke="#fff" stroke-width="2" stroke-dasharray="'+(p.demo?"4 3":"none")+'"/>'+
+      '<circle r="'+r.toFixed(1)+'" fill="#175C33" fill-opacity=".9" stroke="#fff" stroke-width="2" stroke-dasharray="none"/>'+
       '<text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">'+p.id+'</text>'+
       '<text class="money-lbl" y="'+(r+13).toFixed(1)+'" text-anchor="middle">'+moneyShort(m)+'</text></g>';
   });
@@ -3256,7 +3120,7 @@ function renderAdminMapDetail(){
   var chrono=[3,2,1,0].map(function(d){return ADMIN_MONEY[p.id][d]});
   var coord=(typeof POINT_COORDS!=="undefined"&&POINT_COORDS[p.id])?POINT_COORDS[p.id]:null;
   $("adminMapDetail").innerHTML='<div style="display:flex;gap:12px;align-items:flex-start"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:800">'+p.id+'</span><div style="flex:1;min-width:0">'+
-    '<h3 style="margin:1px 0 3px;font-size:15.5px">'+p.name+(p.demo?' <span class="small muted">(demo)</span>':'')+'</h3>'+
+    '<h3 style="margin:1px 0 3px;font-size:15.5px">'+p.name+'</h3>'+
     '<div class="small muted">'+MAP_DAYS[mapDay]+' · cifras exactas de administrador</div>'+
     '<div class="stat-grid">'+
     '<div class="s"><b>'+moneyFull(m)+'</b><span>total pagado / movido este día</span></div>'+
@@ -3315,11 +3179,10 @@ function renderCoordLog(){
   if($("dayVolKg")) $("dayVolKg").textContent=fmtNum(totalVolKg());
   if($("dayVolKg2")) $("dayVolKg2").textContent=fmtNum(totalVolKg());
 }
-/* v1.9.10: perfiles REALES de la base (antes lista demo ADMIN_USERS).
+/* v1.9.10: perfiles REALES de la base.
    La lista se lee de public.usuarios y el cambio de rol llama a la
-   función segura cambiar_rol_usuario (solo administrador). Nunca se
-   vuelve a la lista demo: sin sesión real o sin conexión se muestra
-   el aviso, no usuarios de muestra. */
+   función segura cambiar_rol_usuario (solo administrador). Sin sesión real
+   o sin conexión se muestra el aviso, no usuarios de muestra. */
 var PERFILES_REAL=[];
 var PERFILES_CARGADOS=false;
 var PERFILES_CARGANDO=false;
@@ -3364,11 +3227,7 @@ function renderAdminProfiles(){
     $("profCatChips").innerHTML="";
     $("profCounts").innerHTML="";
     if(!cliente){
-      if(typeof window.SIMA_SUPABASE!=="undefined"&&window.SIMA_SUPABASE.modo==="demo"){
-        $("profList").innerHTML='<p class="small" style="margin:0;line-height:1.55">La lista de usuarios solo se ve con sesión real. Entra con Google para administrar perfiles.</p>';
-      }else{
-        $("profList").innerHTML='<p class="small muted" style="margin:0">Cargando perfiles…</p>';
-      }
+      $("profList").innerHTML='<p class="small muted" style="margin:0">Cargando perfiles…</p>';
       return;
     }
     if(PERFILES_ERROR){
@@ -3407,7 +3266,7 @@ function renderExport(){
   $("expSummary").innerHTML='<div class="stat-grid">'+
     '<div class="s"><b>'+moneyFull(core.total)+'</b><span>dinero movido hoy · 5 puntos (exacto)</span></div>'+
     '<div class="s"><b>'+COORD_LOGS.length+'</b><span>registros con coordenadas en bitácora</span></div>'+
-    '<div class="s"><b>'+ADMIN_USERS.length+'</b><span>perfiles en el sistema</span></div>'+
+    '<div class="s"><b>'+(typeof PERFILES_CARGADOS!=="undefined"&&PERFILES_CARGADOS?PERFILES_REAL.length:"—")+'</b><span>perfiles en el sistema</span></div>'+
     '<div class="s"><b>'+core.reps+'</b><span>reportes de hoy · 5 puntos</span></div></div>';
   $("expPreview").innerHTML=COORD_LOGS.slice(0,5).map(coordRowHTML).join("");
 }
@@ -3445,7 +3304,7 @@ function buildJSON(){
     dinero_por_punto:MAP_POINTS.map(function(p){return {id:p.id,punto:p.name,totales_por_dia:ADMIN_MONEY[p.id],reportes_por_dia:ADMIN_REPS[p.id],dias:MAP_DAYS}}),
     registros_coordenadas:COORD_LOGS,
     tendencias:trends,
-    perfiles:ADMIN_USERS
+    perfiles:PERFILES_REAL
   },null,2);
 }
 /* ================= ACCESO DE ADMINISTRADOR · 6 TOQUES AL LOGOTIPO =================
@@ -3500,9 +3359,8 @@ $("adminForm").addEventListener("submit",function(e){
   if(!u||!p){ err.textContent="Escribe tu usuario y tu contraseña para continuar."; err.style.display="block"; return; }
   if(p.length<4){ err.textContent="La contraseña debe tener al menos 4 caracteres."; err.style.display="block"; return; }
   err.style.display="none";
-  /* En modo real la puerta sí revisa: sesión activa, correo de la sesión,
-     rol administrador en la base y contraseña revalidada en Supabase.
-     En modo demo se mantiene el comportamiento anterior. */
+  /* La puerta revisa: sesión activa, correo de la sesión,
+     rol administrador en la base y contraseña revalidada en Supabase. */
   var esReal = simaEsReal();
   if (esReal) {
     /* v1.9.15: falla cerrada. Sin sesión real o sin rol administrador en la base, no se entra. */
@@ -3519,27 +3377,31 @@ $("adminForm").addEventListener("submit",function(e){
     });
     return;
   }
-  /* La contraseña sola no basta: sigue la verificación facial (simulada)
-     y solo al confirmarla se activa el modo administrador. */
-  $("adminForm").style.display="none";
-  $("adminSuccess").classList.remove("show");
-  startFaceStep();
+  /* v1.9.16: sin demo. Sin sesión real no hay puerta: falla cerrada. */
+  err.textContent = "Inicia sesión con tu cuenta para entrar al modo administrador.";
+  err.style.display = "block";
+  return;
 });
 /* ---------- Verificación facial ----------
-   Modo real (sesión con Supabase): cámara de verdad con face-api.js.
+   Cámara de verdad con face-api.js (sesión con Supabase).
    La primera vez se registra el rostro (plantilla de 128 números guardada
    SOLO en este teléfono, localStorage); después se compara contra ella.
    La foto nunca se guarda ni se envía. Sin cámara, sin rostro o sin
-   coincidencia NO se entra: no hay pase silencioso.
-   Modo demo (sin sesión real): se mantiene la simulación anterior. */
+   coincidencia NO se entra: no hay pase silencioso. */
 var faceStream=null, faceTimer2=null, faceModelsOk=false, faceModoReal=false, faceLibPromise=null;
 var FACE_LIB="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js";
 var FACE_WEIGHTS="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights";
 var FACE_TPL_KEY="simaFaceTemplate";
 var FACE_UMBRAL=0.6;
 function faceEsReal(){
-  try { return (typeof window.SIMA_SUPABASE !== "undefined" && window.SIMA_SUPABASE.modo === "real" && typeof simaUsuario !== "undefined" && simaUsuario); }
-  catch (e) { return false; }
+  /* v1.9.16: sin demo. La verificación facial es la real (cámara) y exige
+     sesión real: simaUsuario vive dentro del IIFE de Supabase y desde aquí
+     no se ve (el mismo hueco de alcance que tenía la puerta del admin en
+     v1.9.15); se lee por window.SIMA_sesion(). */
+  try {
+    var s = (typeof window.SIMA_sesion === "function") ? window.SIMA_sesion() : null;
+    return !!(window.SIMA_SUPABASE && window.SIMA_SUPABASE.modo === "real" && s && s.usuario);
+  } catch (e) { return false; }
 }
 function faceCerrarCamara(){
   if (faceStream) { try { faceStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} faceStream = null; }
@@ -3561,19 +3423,14 @@ function startFaceStep(){
   $("faceScan").style.display="none";
   var b=$("faceStartBtn"); b.disabled=false;
   var nota=$("faceNote");
-  if (faceEsReal()) {
-    var tpl=null; try { tpl=localStorage.getItem(FACE_TPL_KEY); } catch (e) {}
-    if (tpl) {
-      b.textContent="Iniciar verificación facial";
-      if (nota) nota.innerHTML="<b>Verificación real con cámara:</b> se enciende la cámara y tu rostro se compara con la plantilla guardada en este teléfono. La imagen nunca sale del teléfono ni se guarda.";
-    } else {
-      $("faceStatus").textContent="Primera vez: registra tu rostro para poder verificarte después.";
-      b.textContent="Registrar mi rostro";
-      if (nota) nota.innerHTML="<b>Primer registro:</b> se enciende la cámara y se guarda una plantilla de tu rostro solo en este teléfono. La foto no se guarda ni se envía.";
-    }
-  } else {
+  var tpl=null; try { tpl=localStorage.getItem(FACE_TPL_KEY); } catch (e) {}
+  if (tpl) {
     b.textContent="Iniciar verificación facial";
-    if (nota) nota.innerHTML="<b>Simulación del prototipo:</b> no se toma ninguna foto, no se enciende la cámara y no se guarda ni se envía ningún dato biométrico. En la app real, la verificación facial compararía tu rostro contra una plantilla <b>cifrada</b> y la imagen nunca saldría del proceso de verificación.";
+    if (nota) nota.innerHTML="<b>Verificación real con cámara:</b> se enciende la cámara y tu rostro se compara con la plantilla guardada en este teléfono. La imagen nunca sale del teléfono ni se guarda.";
+  } else {
+    $("faceStatus").textContent="Primera vez: registra tu rostro para poder verificarte después.";
+    b.textContent="Registrar mi rostro";
+    if (nota) nota.innerHTML="<b>Primer registro:</b> se enciende la cámara y se guarda una plantilla de tu rostro solo en este teléfono. La foto no se guarda ni se envía.";
   }
 }
 function faceCargarLib(){
@@ -3676,26 +3533,10 @@ function faceEnrolar(){
 }
 $("faceStartBtn").addEventListener("click",function(){
   var b=this; if(b.disabled) return;
-  /* Modo demo: simulación anterior, sin cámara. */
+  /* v1.9.16: sin demo, la verificación facial es siempre la real (cámara).
+     Sin sesión real no se puede verificar: se avisa con un error. */
   if (!faceEsReal()) {
-    b.disabled=true; b.textContent="Verificando…";
-    $("faceScan").style.display="block";
-    var steps=["Buscando el rostro…","Analizando rasgos faciales…","Comparando con la plantilla cifrada…","Identidad confirmada"];
-    var pct=0, si=0;
-    $("faceStatus").textContent=steps[0];
-    if(faceTimer) clearInterval(faceTimer);
-    faceTimer=setInterval(function(){
-      pct+=4; if(pct>100) pct=100;
-      $("faceProg").style.width=pct+"%";
-      var ni=Math.min(steps.length-1,Math.floor(pct/34));
-      if(ni!==si){ si=ni; $("faceStatus").textContent=steps[si]; }
-      if(pct>=100){
-        clearInterval(faceTimer); faceTimer=null;
-        $("faceScan").style.display="none";
-        $("faceStatus").textContent="✓ Rostro verificado (simulación)";
-        setTimeout(enterAdminMode,500);
-      }
-    },60);
+    faceError("Inicia sesión con tu cuenta real para usar la verificación facial.", false);
     return;
   }
   /* Modo real: cámara de verdad. */
@@ -3726,19 +3567,38 @@ function enterAdminMode(){
   $("adminForm").style.display="none";
   $("adminSuccess").classList.add("show");
   var sn=$("adminSuccessNote");
-  if (sn) sn.innerHTML = faceModoReal
-    ? "Identidad confirmada con la verificación facial (cámara). Tu vista cambió al rol <b style=\"color:var(--ink)\">Administrador</b> y la barra inferior ahora es: <b style=\"color:var(--ink)\">Inicio · Precios · Mapa · Exportar · Admin-perfiles</b>. En «Mapa» verás el dinero exacto por punto. Tu sesión está conectada a la base de datos real."
-    : "Identidad confirmada con la verificación facial (simulada). Tu vista cambió al rol <b style=\"color:var(--ink)\">Administrador</b> y la barra inferior ahora es: <b style=\"color:var(--ink)\">Inicio · Precios · Mapa · Exportar · Admin-perfiles</b>. En «Mapa» verás el dinero exacto por punto.";
+  if (sn) sn.innerHTML = "Identidad confirmada con la verificación facial (cámara). Tu vista cambió al rol <b style=\"color:var(--ink)\">Administrador</b> y la barra inferior ahora es: <b style=\"color:var(--ink)\">Inicio · Precios · Mapa · Exportar · Admin-perfiles</b>. En «Mapa» verás el dinero exacto por punto. Tu sesión está conectada a la base de datos real.";
   $("phone").classList.add("admin-on");
   $("mapTitle").textContent="Mapa de dinero · Administrador";
   $("mapIntro").innerHTML="Solo administrador: el círculo es el <b>dinero exacto pagado o movido</b> en ese punto, con su total en $. Abajo: tendencias exactas y bitácora de coordenadas.";
   $("rolePill").textContent="Rol: Administrador";
-  $("roleNote").textContent=ROLES["Administrador"].note+" (Activado con el acceso oculto del logotipo y la verificación facial simulada; tu rol base sigue siendo Reportero.)";
+  $("roleNote").textContent=ROLES["Administrador"].note+" (Activado con el acceso del logotipo y la verificación facial; tu rol base sigue siendo Reportero.)";
   var chips=document.querySelectorAll("[data-role]");
   for(var i=0;i<chips.length;i++) chips[i].classList.toggle("on", chips[i].getAttribute("data-role")==="Administrador");
   renderAdminAll();
   toast("Modo administrador activado");
 }
+/* v1.9.16: entrada «Panel de administración» en el menú del perfil. Solo se
+   muestra cuando el rol cargado de la base es administrador. Es un atajo:
+   al tocarla se abre la misma ventana de acceso (contraseña + verificación
+   facial) y el candado v1.9.15 sigue exigiendo sesión real y rol
+   administrador estricto. El gesto de 6 toques al logo se conserva como vía
+   secundaria (el botón solo aparece para el administrador). */
+window.actualizarMenuAdmin = function () {
+  var b = document.getElementById("adminPanelBtn");
+  if (!b) return;
+  var esAdmin = false;
+  try {
+    var ses = (typeof window.SIMA_sesion === "function") ? window.SIMA_sesion() : null;
+    esAdmin = !!(ses && ses.rolDB === "administrador");
+  } catch (e) {}
+  b.style.display = esAdmin ? "" : "none";
+};
+(function () {
+  var b = document.getElementById("adminPanelBtn");
+  if (b) b.addEventListener("click", function () { openAdminLogin(); });
+  try { window.actualizarMenuAdmin(); } catch (e) {}
+})();
 function exitAdminMode(){
   adminMode=false; adminSel=null;
   $("phone").classList.remove("admin-on");
@@ -3795,14 +3655,12 @@ $("adminExitBtn").addEventListener("click",exitAdminMode);
 /* ================= LOGIN DINÁMICO · CIERRE DEL DÍA · OFFLINE =================
    La app ahora ARRANCA en el login dinámico, como al instalarla: logo
    grande que gira y se descompone en piezas sin perder la forma,
-   tendencias visibles, login / registro / recuperación por código y
-   hoja de permisos de primer uso. El cierre del día abre el reporte
-   general y, al concluirlo, la ventana de agradecimiento con la
-   donación anónima y voluntaria para desarrollo móvil. El modo sin
-   conexión (offline-first) guarda los reportes y los sincroniza al
-   volver la señal. Todo vive solo en la memoria de esta sesión. */
-var permsDone=false, sessionName="", sessionRole="Reportero", forgotCode=null;
-var offlineMode=false, pendingSync=0;
+   tendencias visibles, login / registro y hoja de permisos de primer
+   uso. El cierre del día abre el reporte general de la sesión. Sin
+   conexión, los reportes se guardan en la cola real (IndexedDB) y se
+   envían solos al volver la señal. Todo vive solo en la memoria de
+   esta sesión. */
+var permsDone=false, sessionName="", sessionRole="Reportero";
 
 /* --- Logo dinámico: cae pétalo por pétalo y se rearma ---
    Logotipo anterior, el establecido al inicio (Fusión 1): NO es una
@@ -3848,9 +3706,9 @@ function renderLoginTrends(){
   }).join("");
 }
 
-/* --- Vistas del login: entrar / registrarse / recuperar --- */
+/* --- Vistas del login: entrar / registrarse --- */
 function loginView(name){
-  ["viewLogin","viewRegister","viewForgot"].forEach(function(id){ $(id).classList.remove("on"); });
+  ["viewLogin","viewRegister"].forEach(function(id){ $(id).classList.remove("on"); });
   $(name).classList.add("on");
   $("tabLoginBtn").classList.toggle("on",name==="viewLogin");
   $("tabRegisterBtn").classList.toggle("on",name==="viewRegister");
@@ -3858,8 +3716,6 @@ function loginView(name){
 }
 $("tabLoginBtn").addEventListener("click",function(){ loginView("viewLogin"); });
 $("tabRegisterBtn").addEventListener("click",function(){ loginView("viewRegister"); });
-$("forgotLink").addEventListener("click",function(){ loginView("viewForgot"); });
-$("forgotBack").addEventListener("click",function(){ loginView("viewLogin"); });
 
 function applySession(){
   $("greetTitle").textContent=sessionName?("Hola, "+sessionName+" 👋"):"Hola 👋";
@@ -3877,57 +3733,9 @@ function enterApp(){
   go("inicio");
   toast("Bienvenido, "+sessionName+" · rol "+sessionRole);
 }
-$("permAllowBtn").addEventListener("click",function(){ permsDone=true; enterApp(); toast("Permisos concedidos: cámara, ubicación y almacenamiento"); });
+$("permAllowBtn").addEventListener("click",function(){ permsDone=true; enterApp(); toast("Listo. La app te pedirá cámara, ubicación y almacenamiento cuando reportes"); });
 $("permLaterBtn").addEventListener("click",function(){ permsDone=true; enterApp(); toast("Entraste sin conceder permisos; la app te los pedirá al reportar"); });
 
-$("viewLogin").addEventListener("submit",function(e){
-  e.preventDefault();
-  var u=$("liUser").value.trim(), p=$("liPass").value, err=$("liErr");
-  if(!u||!p){ err.textContent="Escribe tu usuario y tu contraseña para entrar."; err.style.display="block"; return; }
-  if(p.length<4){ err.textContent="La contraseña debe tener al menos 4 caracteres."; err.style.display="block"; return; }
-  err.style.display="none";
-  if(!u) sessionName="";
-  else sessionName=u.split("@")[0].split(".")[0]; sessionName=sessionName.charAt(0).toUpperCase()+sessionName.slice(1);
-  sessionRole="Reportero";
-  afterAuth();
-});
-$("viewRegister").addEventListener("submit",function(e){
-  e.preventDefault();
-  var err=$("rgErr");
-  var name=$("rgName").value.trim(), user=$("rgUser").value.trim(), p1=$("rgPass").value, p2=$("rgPass2").value;
-  if(!name||!user){ err.textContent="Completa tu nombre y tu usuario o correo."; err.style.display="block"; return; }
-  if(p1.length<4){ err.textContent="La contraseña debe tener al menos 4 caracteres."; err.style.display="block"; return; }
-  if(p1!==p2){ err.textContent="Las contraseñas no coinciden; revísalas."; err.style.display="block"; return; }
-  err.style.display="none";
-  sessionName=name.split(" ")[0];
-  sessionRole=$("rgRole").value;
-  toast("Cuenta creada para "+name);
-  afterAuth();
-});
-$("viewForgot").addEventListener("submit",function(e){
-  e.preventDefault();
-  var u=$("fgUser").value.trim(), err=$("fgErr");
-  if(!u){ err.textContent="Escribe tu usuario o correo para enviarte el código."; err.style.display="block"; return; }
-  err.style.display="none";
-  forgotCode=String(1000+Math.floor(Math.random()*9000));
-  $("smsCode").textContent=forgotCode;
-  $("fgCodeZone").style.display="block";
-  $("smsNote").classList.add("show");
-  $("fgSendBtn").textContent="Reenviar código";
-  toast("Código enviado por SMS (simulación: tócalo en el mensaje)");
-});
-$("smsNote").addEventListener("click",function(){
-  if(forgotCode){ $("fgCode").value=forgotCode; toast("Código copiado del mensaje"); }
-});
-$("fgVerifyBtn").addEventListener("click",function(){
-  var err=$("fgErr2");
-  if(!forgotCode||$("fgCode").value.trim()!==forgotCode){ err.textContent="El código no coincide. Toca el mensaje de texto para copiarlo tal cual."; err.style.display="block"; return; }
-  if($("fgNewPass").value.length<4){ err.textContent="La nueva contraseña debe tener al menos 4 caracteres."; err.style.display="block"; return; }
-  err.style.display="none"; forgotCode=null;
-  $("fgCodeZone").style.display="none"; $("smsNote").classList.remove("show");
-  loginView("viewLogin");
-  toast("Contraseña restablecida (simulación). Ya puedes iniciar sesión");
-});
 function showLoginGate(){
   if(adminMode) exitAdminMode();
   loginView("viewLogin");
@@ -3936,66 +3744,44 @@ function showLoginGate(){
 }
 
 /* --- Modo sin conexión (offline-first) --- */
+/* --- Estado de conexión real ---
+   Antes había un botón «Activar» que fingía estar sin conexión. Ahora la
+   tarjeta muestra la conexión real (navigator.onLine) y cuántos reportes
+   hay pendientes de envío en la cola real (IndexedDB). El botón reintenta
+   el envío de la cola; si no hay pendientes, se oculta. */
 function updateOfflineUI(){
-  var t=$("offlineToggle"); if(!t) return;
-  t.classList.toggle("on",offlineMode);
-  t.setAttribute("aria-pressed",offlineMode?"true":"false");
-  t.textContent=offlineMode?"Sin conexión":"Activar";
-  var slash=$("offlineSlash"); if(slash) slash.style.display=offlineMode?"block":"none";
-  $("offlineTxt").innerHTML=offlineMode
-    ? "<b>Sin conexión.</b> Todo sigue funcionando: tus reportes se guardan en este dispositivo"+(pendingSync>0?" · <b>"+pendingSync+" pendiente(s) de sincronización</b>":"")+" y se envían solos cuando vuelva la señal."
-    : "Estás en línea. Sin internet, tus reportes se guardan y se envían solos al volver la señal."+(pendingSync>0?" Quedan <b>"+pendingSync+" pendiente(s)</b>.":"");
-}
-$("offlineToggle").addEventListener("click",function(){
-  offlineMode=!offlineMode;
-  if(!offlineMode&&pendingSync>0){
-    var n=pendingSync; pendingSync=0;
-    toast("Conexión restablecida: "+n+" reporte(s) sincronizado(s) automáticamente");
-    var whys=document.querySelectorAll("#myReports .vwhy, #latestReports .vwhy");
-    for(var i=0;i<whys.length;i++) whys[i].textContent=whys[i].textContent.replace(" · guardado sin conexión, pendiente de sincronización","");
-  }else{
-    toast(offlineMode?"Modo sin conexión activado: la app sigue funcionando":"Conexión restablecida");
+  var txt=$("offlineTxt"); if(!txt) return;
+  function pintar(pend){
+    var enLinea = navigator.onLine !== false;
+    txt.innerHTML = enLinea
+      ? "Estás en línea."+(pend>0?" Quedan <b>"+pend+" reporte(s) pendiente(s) de envío</b>; se envían solos.":" Sin internet, tus reportes se guardan en este dispositivo y se envían solos al volver la señal.")
+      : "<b>Sin conexión.</b> Tus reportes se guardan en este dispositivo"+(pend>0?" · <b>"+pend+" pendiente(s) de envío</b>":"")+" y se envían solos cuando vuelva la señal.";
+    var rb=$("offlineRetryBtn"); if(rb) rb.style.display=(pend>0 && enLinea)?"":"none";
   }
-  updateOfflineUI();
-});
-
-/* --- Cierre del día: reporte general → gracias → donación anónima --- */
-var donateAmt=50;
-function dayStep(name){
-  ["dayStepReport","dayStepThanks","dayStepDone"].forEach(function(id){ $(id).classList.toggle("on",id===name); });
-  $("dayModal").scrollTop=0;
+  if (typeof window.SIMA_colaPendientesCount === "function") { try { window.SIMA_colaPendientesCount().then(pintar).catch(function(){ pintar(0); }); } catch (e) { pintar(0); } }
+  else pintar(0);
 }
+var _orb=$("offlineRetryBtn");
+if(_orb) _orb.addEventListener("click",function(){
+  if (typeof window.SIMA_sincronizarReportes === "function") {
+    window.SIMA_sincronizarReportes().then(function(ok){ toast(ok?"Reportes pendientes enviados.":"No había reportes pendientes o sigue sin conexión."); updateOfflineUI(); });
+  } else updateOfflineUI();
+});
+window.addEventListener("online",updateOfflineUI);
+window.addEventListener("offline",updateOfflineUI);
+updateOfflineUI();
+
+/* --- Cierre del día: reporte general de la sesión --- */
 function openDayReport(){
   if(typeof COORD_LOGS!=="undefined"){ $("dayGpsCount").textContent=COORD_LOGS.length; $("dayGpsCount2").textContent=COORD_LOGS.length; if(typeof totalVolKg==="function"){ var v=fmtNum(totalVolKg()); if($("dayVolKg")) $("dayVolKg").textContent=v; if($("dayVolKg2")) $("dayVolKg2").textContent=v; } }
-  dayStep("dayStepReport");
+  $("dayStepReport").classList.add("on");
   $("dayVeil").classList.add("show"); $("dayModal").classList.add("show");
 }
 function closeDayReport(){ $("dayVeil").classList.remove("show"); $("dayModal").classList.remove("show"); }
 document.addEventListener("click",function(e){ if(e.target.closest(".day-report-btn")) openDayReport(); });
 $("dayVeil").addEventListener("click",closeDayReport);
 $("dayCloseBtn").addEventListener("click",closeDayReport);
-$("dayFinishBtn").addEventListener("click",function(){ dayStep("dayStepThanks"); toast("Reporte del día concluido"); });
-document.addEventListener("click",function(e){
-  var b=e.target.closest("[data-amt]");
-  if(!b) return;
-  donateAmt=parseInt(b.getAttribute("data-amt"),10);
-  $("donateCustom").value="";
-  var chips=document.querySelectorAll("[data-amt]");
-  for(var i=0;i<chips.length;i++) chips[i].classList.toggle("on",chips[i]===b);
-});
-$("donateCustom").addEventListener("input",function(){
-  var chips=document.querySelectorAll("[data-amt]");
-  for(var i=0;i<chips.length;i++) chips[i].classList.remove("on");
-});
-$("donateBtn").addEventListener("click",function(){
-  var custom=parseFloat($("donateCustom").value);
-  var amt=(custom&&custom>0)?custom:donateAmt;
-  $("donateAmountTxt").textContent=money(amt);
-  $("donateFolio").textContent="DON-"+Math.floor(100000+Math.random()*900000);
-  dayStep("dayStepDone");
-});
-$("donateSkip").addEventListener("click",function(){ closeDayReport(); toast("Sin donación. ¡Gracias de todos modos por usar la app!"); });
-$("dayDoneBtn").addEventListener("click",function(){ closeDayReport(); toast("Cierre del día terminado. ¡Gracias!"); });
+$("dayFinishBtn").addEventListener("click",function(){ closeDayReport(); toast("Cierre del día terminado. ¡Gracias!"); });
 
 /* ================= PANEL CONCENTRADO · GESTO PROTEGIDO EN «SIMA» =================
    Al tocar 12 veces seguidas la palabra SIMA (en el login o en el
@@ -4097,7 +3883,7 @@ function renderTopPanel(){
     }).join("");
   $("topPointTable").innerHTML='<tr><th>#</th><th>Punto</th><th class="num">Entradas</th><th class="num">$ movido</th></tr>'+
     pr.map(function(r,i){
-      return '<tr><td><span class="rank-n'+(i===0?" r1":"")+'">'+(i+1)+'</span></td><td><b>'+r.p.name+'</b>'+(i===0?'<span class="top1-tag">TOP 1</span>':'')+(r.p.demo?' <span class="muted">(demo)</span>':'')+'</td><td class="num">'+r.reps+'</td><td class="num">'+moneyFull(r.money)+'</td></tr>';
+      return '<tr><td><span class="rank-n'+(i===0?" r1":"")+'">'+(i+1)+'</span></td><td><b>'+r.p.name+'</b>'+(i===0?'<span class="top1-tag">TOP 1</span>':'')+'</td><td class="num">'+r.reps+'</td><td class="num">'+moneyFull(r.money)+'</td></tr>';
     }).join("");
   var maxM=pr[0].money;
   var svg='<svg class="map-svg" viewBox="0 0 360 300" role="img" aria-label="Mapa visual de ventas y compras de hoy: el círculo dorado y más grande es el punto donde más dinero se ha movido">'+
@@ -4114,7 +3900,7 @@ function renderTopPanel(){
     var col=isTop?"#D9A406":FRUITS[p.crop].color;
     svg+='<g transform="translate('+p.x+','+p.y+')">'+
       (isTop?'<circle r="'+(r+7).toFixed(1)+'" fill="none" stroke="#F6C445" stroke-width="2.5"/><circle r="'+(r+12).toFixed(1)+'" fill="none" stroke="#F6C445" stroke-width="1.2" opacity=".55"/>':'')+
-      '<circle r="'+r.toFixed(1)+'" fill="'+col+'" fill-opacity=".92" stroke="#fff" stroke-width="2" stroke-dasharray="'+(p.demo?"4 3":"none")+'"/>'+
+      '<circle r="'+r.toFixed(1)+'" fill="'+col+'" fill-opacity=".92" stroke="#fff" stroke-width="2" stroke-dasharray="none"/>'+
       '<text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">'+p.id+'</text>'+
       '<text class="money-lbl" y="'+(r+13).toFixed(1)+'" text-anchor="middle">'+moneyShort(m)+'</text></g>';
   });
@@ -4278,11 +4064,7 @@ pickerInit("fCalidad",[
   {value:"Segunda",label:"Segunda"},
   {value:"Tercera / juguera",label:"Tercera / juguera"}
 ],"Primera");
-pickerInit("rgRole",[
-  {value:"Reportero",label:"Reportero"},
-  {value:"Lector",label:"Lector"},
-  {value:"Verificador",label:"Verificador"}
-],"Reportero");
+
 
 /* init */
 renderLoginTrends(); updateOfflineUI();
@@ -4578,14 +4360,17 @@ document.addEventListener("click",function(e){
 </script>
 
 
-<!-- SIMA v1.9 — Integración con Supabase (demo seguro por defecto; ver patch_v19_supabase.py) -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- SIMA v1.9.16 — Integración con Supabase (solo modo real) -->
+<!-- v1.9.16: Supabase y Leaflet ya no vienen del CDN: viven en ./vendor/ y el
+     service worker los guarda en caché, para que la app no dependa de la red
+     para arrancar. Versiones: supabase-js 2.120.0 (UMD), Leaflet 1.9.4. -->
+<script src="./vendor/supabase-js.min.js"></script>
+<link rel="stylesheet" href="./vendor/leaflet.css">
+<script src="./vendor/leaflet.js"></script>
 <style>#leafletMap{height:320px;border-radius:14px;z-index:0;background:#e8f0e4}.leaflet-container{font-family:inherit;z-index:0}</style>
 <script>
 /* ==========================================================================
-   SIMA InfoCítricos · v1.9 — Integración con Supabase (demo seguro)
+   SIMA InfoCítricos · v1.9.16 — Integración con Supabase (solo modo real)
    --------------------------------------------------------------------------
    CÓMO CONECTARLO (1 minuto, ver Guia-Supabase-SIMA.md paso 4):
    1. Crea el proyecto en Supabase y corre sima_supabase_schema.sql.
@@ -4597,9 +4382,9 @@ document.addEventListener("click",function(e){
    NUNCA pegues aquí la service_role key (la llave maestra): esa solo
    vive en el servidor, nunca en la app.
    --------------------------------------------------------------------------
-   SIN ESOS DOS DATOS la app funciona EXACTAMENTE como la v1.8 (datos de
-   noviembre simulados, login de prueba) y solo muestra el aviso
-   "Modo demo — conecta Supabase para guardar reportes reales".
+   SIN ESOS DOS DATOS (o si la librería no carga) la app NO deja entrar:
+   muestra el error "No se pudo conectar a Supabase. Revisa tu conexión".
+   Nunca se inventan datos ni se entra sin cuenta.
    ========================================================================== */
 var SIMA_SUPABASE_URL = "https://etmxcsesrkmaqeqoarcs.supabase.co";
 var SIMA_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV0bXhjc2VzcmttYXFlcW9hcmNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDE1OTksImV4cCI6MjExMTQxNzU5OX0.iL_M2NOafDbXBS2aOpi2kWl5ykJvTQlQktLIYWI8XE8";
@@ -4626,31 +4411,40 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { cliente = window.supabase.createClient(SIMA_SUPABASE_URL, SIMA_SUPABASE_ANON_KEY); }
     catch (e) { cliente = null; }
   }
-  var MODO_REAL = configurado && !!cliente;
+  /* v1.9.16: sin modo demo. La app solo funciona en modo real: si no está
+     configurada, si la librería no cargó o si el cliente no se pudo crear,
+     se muestra el error de conexión y NO se deja entrar. Nada de caída
+     silenciosa ni datos inventados. */
+  var MODO_REAL = configurado && cdnOk && !!cliente;
   /* Estado visible para verificar en el navegador (consola: SIMA_SUPABASE). */
-  /* v1.9.14: en modo real se ocultan los restos del prototipo (login demo,
-     recuperación con código 0000, simulador de conexión y donación). */
-  function simaLimpiarDemo() {
-    if (!MODO_REAL) return;
-    function ocultar(el) { if (el) el.style.display = "none"; }
-    ocultar(document.getElementById("liDemoNote"));
-    ocultar(document.getElementById("forgotLink"));
-    var oc = document.getElementById("offlineTxt");
-    ocultar(oc && oc.closest ? oc.closest(".offline-card") : null);
-    var cap = document.getElementById("priceCaption");
-    if (cap) cap.textContent = "Valores de demostración. Los precios verificados aparecen en «Precios» cuando haya reportes aprobados.";
-    var dn = document.querySelectorAll(".donate-box");
-    for (var i = 0; i < dn.length; i++) dn[i].style.display = "none";
+  /* v1.9.16: sin demo. Si no hay conexión a Supabase (sin configurar o
+     librería no cargada), la app muestra este error y bloquea la entrada:
+     sin cliente no hay sesión real ni reportes reales. */
+  function mostrarErrorConexion(motivo) {
+    try { window.SIMA_CDN_FALLIDO = true; } catch (e) {}
+    var v = document.createElement("div");
+    v.id = "simaCdnVeil";
+    v.style.cssText = "position:fixed;inset:0;z-index:10002;background:rgba(20,16,8,.97);display:flex;align-items:center;justify-content:center;padding:20px;";
+    var detalle = (motivo === "config")
+      ? "La app no está configurada para conectarse a la base de datos."
+      : "La librería de la base de datos no se descargó.";
+    v.innerHTML = "<div style=\"max-width:380px;background:#fff8e1;color:#3a2c00;border-radius:16px;padding:22px 20px;font:14.5px/1.6 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5)\">"
+      + "<b style=\"font-size:17px\">No se pudo conectar a Supabase</b>"
+      + "<p style=\"margin:10px 0 0\">" + detalle + " Sin conexión no se puede entrar con cuenta real ni guardar reportes. Revisa tu conexión e inténtalo de nuevo.</p>"
+      + "<button type=\"button\" id=\"simaCdnRetry\" style=\"width:100%;margin-top:16px;min-height:48px;border:0;border-radius:12px;background:#175C33;color:#fff;font-weight:700;font-size:15px;cursor:pointer\">Reintentar conexión</button>"
+      + "</div>";
+    document.body.appendChild(v);
+    var r = document.getElementById("simaCdnRetry");
+    if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "demo", version: "1.9.15" };
-  try { simaLimpiarDemo(); } catch (e) {}
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.16" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
   window.SIMA_usuario = function(){ return simaUsuario; };
   window.SIMA_recargarCatalogos = function(){ return cargarCatalogos(); };
 
-  /* ---------- Aviso discreto (demo / real / CDN caído) ---------- */
+  /* ---------- Aviso discreto (conexión a Supabase) ---------- */
   function aviso(texto, fondo, color) {
     var bar = document.createElement("div");
     bar.id = "simaSupabaseBar";
@@ -4666,17 +4460,16 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     bar.appendChild(x);
     document.body.appendChild(bar);
   }
-  if (!configurado) aviso("Modo demo — conecta Supabase para guardar reportes reales", "#4a3b00", "#ffe082");
-  else if (!cliente) aviso("No se pudo cargar la conexión a Supabase — sigues en modo demo", "#4a3b00", "#ffe082");
+  if (!MODO_REAL) mostrarErrorConexion(!configurado ? "config" : "cdn");
   else aviso("Conectado a Supabase · los reportes se guardan de verdad", "#1b4d1b", "#c8f7c5");
 
-  if (!MODO_REAL) return; /* En modo demo no se toca nada más. */
+  if (!MODO_REAL) return; /* Sin conexión no se toca nada más. */
 
   /* ---------- Estado de la sesión real ---------- */
   var simaUsuario = null;          /* auth.users */
   var simaRolDB = null;            /* rol crudo en public.usuarios */
   /* v1.9.15: la puerta de administrador vive en otro script y no veía estas variables. */
-  window.SIMA_sesion = function () { return { usuario: simaUsuario, rolDB: simaRolDB, cliente: cliente }; };
+  window.SIMA_sesion = function () { return { usuario: simaUsuario, rolDB: simaRolDB, cliente: cliente, puntos: simaPuntos }; };
   var simaPuntos = null;           /* usuarios.puntos_sima */
   /* v1.9.14: la foto se reduce a 1600 px y JPEG 80 % antes de subirla. */
   function simaComprimirFoto(file, cb) {
@@ -4922,7 +4715,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (lbl) lbl.textContent = "Foto agregada · " + f.name;
     var ge = document.getElementById("gpsErr");
     if (ge) ge.style.display = "none";
-    /* GPS real del teléfono, sin la posición de demostración del prototipo. */
+    /* GPS real del teléfono. */
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(function (pos) {
         try {
@@ -5005,7 +4798,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var t = (e.target && e.target.closest) ? e.target.closest('[data-go="precios"], #tab-precios') : null;
     if (t) setTimeout(cargarPreciosPublicos, 60);
     var p = (e.target && e.target.closest) ? e.target.closest('[data-go="perfil"], #tab-perfil') : null;
-    if (p) { insertarPuntosUI(); actualizarPuntosUI(); }
+    if (p) { insertarPuntosUI(); actualizarPuntosUI(); if (typeof window.renderPuntos === "function") { try { window.renderPuntos(); } catch (e) {} } if (typeof window.actualizarMenuAdmin === "function") window.actualizarMenuAdmin(); }
   });
 
   /* ---------- Sesión real ---------- */
@@ -5045,7 +4838,11 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         } catch (e) {}
         insertarPuntosUI();
         actualizarPuntosUI();
+        if (typeof window.renderPuntos === "function") { try { window.renderPuntos(); } catch (e) {} }
+        if (typeof window.updateOfflineUI === "function") { try { window.updateOfflineUI(); } catch (e) {} }
+        if (typeof window.actualizarMenuAdmin === "function") window.actualizarMenuAdmin();
         sincronizarCoordsPendientes();
+        sincronizarReportesPendientes();
         if (typeof window.afterAuth === "function") window.afterAuth();
       });
   }
@@ -5070,7 +4867,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var err = document.getElementById("rgErr");
     if (!nombre || !u) { err.textContent = "Completa tu nombre y tu correo."; err.style.display = "block"; return; }
     if (u.indexOf("@") === -1) { err.textContent = "Escribe tu correo completo, con @."; err.style.display = "block"; return; }
-    if (p1.length < 4) { err.textContent = "La contraseña debe tener al menos 4 caracteres."; err.style.display = "block"; return; }
+    if (p1.length < 8) { err.textContent = "La contraseña debe tener al menos 8 caracteres."; err.style.display = "block"; return; }
     if (p1 !== p2) { err.textContent = "Las contraseñas no coinciden; revísalas."; err.style.display = "block"; return; }
     err.style.display = "none";
     cliente.auth.signUp({ email: u, password: p1, options: { data: { nombre: nombre } } }).then(function (r) {
@@ -5090,7 +4887,240 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   });
 
   /* ---------- Envío real del reporte ---------- */
+  /* v1.9.16 — COLA OFFLINE DE REPORTES.
+     Antes: sin conexión el reporte fallaba y se perdía (solo las sugerencias
+     de puntos se reintentaban solas). Ahora el reporte se guarda en
+     IndexedDB con un UUID generado en el teléfono y se reintenta solo al
+     volver la señal, al arrancar la app y al volver a primer plano.
+     La foto (Blob) se guarda tal cual; la fecha de corte y las coordenadas
+     son las de la captura, no las del reintento. La llave de idempotencia
+     es el UUID: es la clave de la cola, va en la ruta de la foto
+     (tmp-<uuid>) y, si la base ya tiene la columna cliente_uuid, también
+     en el insert (con reintento sin ella si la migración no se ha aplicado).
+     Además, antes de insertar se busca si el reporte ya quedó guardado en
+     un intento anterior cuya respuesta se perdió. */
+  var SIMA_COLA_DB = "sima-reportes-v1";
+  var SIMA_COLA_STORE = "pendientes";
+  function simaGenerarUUID() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return "r-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+  function simaColaAbrir() {
+    return new Promise(function (res, rej) {
+      if (!window.indexedDB) return rej(new Error("sin-indexeddb"));
+      var rq = indexedDB.open(SIMA_COLA_DB, 1);
+      rq.onupgradeneeded = function () {
+        if (!rq.result.objectStoreNames.contains(SIMA_COLA_STORE))
+          rq.result.createObjectStore(SIMA_COLA_STORE, { keyPath: "uuid" });
+      };
+      rq.onsuccess = function () { res(rq.result); };
+      rq.onerror = function () { rej(rq.error || new Error("idb")); };
+    });
+  }
+  function simaColaGuardar(item) {
+    return simaColaAbrir().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(SIMA_COLA_STORE, "readwrite");
+        var rq = tx.objectStore(SIMA_COLA_STORE).put(item);
+        rq.onsuccess = function () { res(true); };
+        rq.onerror = function () { rej(rq.error || new Error("idb-put")); };
+      });
+    });
+  }
+  function simaColaBorrar(uuid) {
+    return simaColaAbrir().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(SIMA_COLA_STORE, "readwrite");
+        var rq = tx.objectStore(SIMA_COLA_STORE).delete(uuid);
+        rq.onsuccess = function () { res(true); };
+        rq.onerror = function () { rej(rq.error || new Error("idb-del")); };
+      });
+    }).catch(function () { return false; });
+  }
+  function simaColaListar() {
+    return simaColaAbrir().then(function (db) {
+      return new Promise(function (res, rej) {
+        var rq = db.transaction(SIMA_COLA_STORE, "readonly").objectStore(SIMA_COLA_STORE).getAll();
+        rq.onsuccess = function () { res(rq.result || []); };
+        rq.onerror = function () { rej(rq.error || new Error("idb-get")); };
+      });
+    }).catch(function () { return []; });
+  }
+  function esErrorRed(e) {
+    if (!navigator.onLine) return true;
+    var m = String(((e && (e.message || e.msg)) || e) + " " + ((e && (e.code || e.status || e.statusCode)) || ""));
+    return /failed to fetch|networkerror|network request failed|fetch failed|ERR_INTERNET|ERR_NAME_NOT_RESOLVED|offline/i.test(m);
+  }
+  function encolarReporte(datos, foto) {
+    var item = {
+      uuid: datos.uuid, creadoEn: new Date().toISOString(),
+      id_usuario: datos.id_usuario, id_punto: datos.id_punto, puntoNombre: datos.puntoNombre,
+      id_cultivo: datos.id_cultivo, variedad: datos.variedad, calidad: datos.calidad,
+      precio_kg: datos.precio_kg, kilos: datos.kilos, fecha_corte: datos.fecha_corte,
+      latitud: datos.latitud, longitud: datos.longitud, distancia_m: datos.distancia_m,
+      fruta: datos.fruta, cultivoNombre: datos.cultivoNombre, cantTxt: datos.cantTxt,
+      foto: foto || null, fotoNombre: (foto && foto.name) || "foto.jpg",
+      estado: "pendiente", intentos: 0, ultimoError: null
+    };
+    return simaColaGuardar(item);
+  }
+  /* Foto al bucket con ruta determinista (tmp-<uuid>): si la foto ya se
+     subió en un intento anterior, se reusa sin volver a subirla. */
+  function subirFotoReporte(foto, ruta) {
+    return cliente.storage.from("fotos-reportes").upload(ruta, foto, { upsert: false })
+      .then(function (up) {
+        if (!up.error) return cliente.storage.from("fotos-reportes").getPublicUrl(ruta).data.publicUrl;
+        if (/already exists|duplicate|409/i.test(String((up.error && up.error.message) || "") + " " + (up.error && up.error.statusCode || "")))
+          return cliente.storage.from("fotos-reportes").getPublicUrl(ruta).data.publicUrl;
+        throw up.error;
+      });
+  }
+  /* La columna cliente_uuid existe solo si se aplicó validacion-servidor.sql.
+     Se aprende con el primer envío de la sesión: si la base la rechaza
+     (PGRST204), se reintenta el mismo reporte sin ella. */
+  var simaClienteUuidSoportado = null;
+  function insertarReporte(datos, fotoUrl) {
+    var fila = {
+      id_usuario: datos.id_usuario, id_punto: datos.id_punto, id_cultivo: datos.id_cultivo,
+      variedad: datos.variedad, calidad: datos.calidad, precio_kg: datos.precio_kg, kilos: datos.kilos,
+      fecha_corte: datos.fecha_corte, latitud: datos.latitud, longitud: datos.longitud,
+      distancia_m: datos.distancia_m, foto_url: fotoUrl, estado: "en_revision"
+    };
+    if (simaClienteUuidSoportado !== false) fila.cliente_uuid = datos.uuid;
+    return cliente.from("reportes_precio").insert(fila).select("id,folio").single()
+      .then(function (ins) {
+        if (!ins.error) { if (fila.cliente_uuid) simaClienteUuidSoportado = true; return ins; }
+        var msg = String((ins.error && ins.error.message) || "");
+        if (simaClienteUuidSoportado === null && (ins.error.code === "PGRST204" || /cliente_uuid/i.test(msg))) {
+          simaClienteUuidSoportado = false;
+          delete fila.cliente_uuid;
+          return cliente.from("reportes_precio").insert(fila).select("id,folio").single();
+        }
+        return ins;
+      });
+  }
+  /* Subida completa de un reporte: foto -> insert -> renombre con el folio
+     -> foto_url final. La usa el envío en vivo y el reintento de la cola. */
+  function subirReporteReal(datos, foto) {
+    var ext = (foto && foto.name && foto.name.indexOf(".") !== -1)
+      ? foto.name.slice(foto.name.lastIndexOf(".")) : ".jpg";
+    var tmpPath = "tmp-" + datos.uuid + ext;
+    var fotoUrl = null, folio = null, reporteId = null;
+    return subirFotoReporte(foto, tmpPath).then(function (url) {
+      fotoUrl = url;
+      return insertarReporte(datos, fotoUrl);
+    }).then(function (ins) {
+      if (ins.error) throw ins.error;
+      folio = ins.data.folio; reporteId = ins.data.id;
+      var finalPath = folio + "-" + Date.now() + ext;
+      return cliente.storage.from("fotos-reportes").move(tmpPath, finalPath).then(function (mv) {
+        if (!mv.error) {
+          var urlFinal = cliente.storage.from("fotos-reportes").getPublicUrl(finalPath).data.publicUrl;
+          return cliente.from("reportes_precio").update({ foto_url: urlFinal }).eq("id", reporteId).then(function () { fotoUrl = urlFinal; });
+        }
+        /* Si el renombre falla, el reporte queda válido con la foto temporal. */
+      });
+    }).then(function () { return { folio: folio, reporteId: reporteId, fotoUrl: fotoUrl }; });
+  }
+  /* ¿Este reporte ya quedó guardado en un intento anterior cuya respuesta se
+     perdió? Se busca por los datos exactos de la captura (mismo usuario,
+     punto, día, precio, kilos y coordenadas) en las últimas 2 horas: dos
+     ventas distintas iguales en ese margen y en el mismo centímetro son
+     casi imposibles, y un reintento sí coincide exacto. */
+  function buscarReporteExistente(item) {
+    var desde = new Date(Date.parse(item.creadoEn) - 10 * 60 * 1000).toISOString();
+    return cliente.from("reportes_precio").select("id,folio")
+      .eq("id_usuario", item.id_usuario).eq("id_punto", item.id_punto)
+      .eq("fecha_corte", item.fecha_corte).eq("precio_kg", item.precio_kg).eq("kilos", item.kilos)
+      .eq("latitud", item.latitud).eq("longitud", item.longitud)
+      .gte("created_at", desde).order("created_at", { ascending: false }).limit(1).maybeSingle()
+      .then(function (r) { return (r && r.data) || null; })
+      .catch(function () { return null; });
+  }
+  function mostrarPendienteReal(datos) {
+    var h3 = document.querySelector("#reportSuccess h3");
+    if (h3) h3.textContent = "¡Reporte guardado sin conexión!";
+    var txt = document.getElementById("successTxt");
+    if (txt) {
+      txt.innerHTML = "Guardaste <b>" + datos.cultivoNombre + " — " + datos.variedad + "</b> a <b>$" + datos.precio_kg.toFixed(2)
+        + " / kg</b> (" + datos.cantTxt + ") en <b>" + datos.puntoNombre + "</b>.<br><br>"
+        + "No hay conexión: quedó <b>pendiente de envío</b> en este teléfono y se enviará solo cuando vuelva la señal. No lo vuelvas a reportar: tiene un folio interno único y no se duplicará.<br><br>"
+        + "Coordenadas guardadas: <b>" + datos.latitud.toFixed(6) + ", " + datos.longitud.toFixed(6) + "</b>, a <b>" + Math.round(datos.distancia_m) + " m</b> del punto.";
+    }
+    var wrap = document.getElementById("reportFormWrap");
+    if (wrap) wrap.style.display = "none";
+    var ok = document.getElementById("reportSuccess");
+    if (ok) ok.classList.add("show");
+    var scr = document.getElementById("screens");
+    if (scr) scr.scrollTop = 0;
+    try {
+      window.myReports.unshift({ fruit: datos.fruta, label: datos.cultivoNombre + " " + datos.variedad, point: datos.puntoNombre, price: datos.precio_kg, when: "Ahora mismo", status: "pend", why: "Pendiente de envío · se enviará solo al volver la señal", colaUuid: datos.uuid });
+      if (typeof window.renderReports === "function") window.renderReports();
+      if (typeof window.updateOfflineUI === "function") { try { window.updateOfflineUI(); } catch (e) {} }
+    } catch (e) {}
+  }
+  function actualizarReporteEnColaLocal(uuid, folio, errorMsg) {
+    try {
+      for (var i = 0; i < window.myReports.length; i++) {
+        if (window.myReports[i].colaUuid === uuid) {
+          if (errorMsg) window.myReports[i].why = "Rechazado por el servidor: " + errorMsg + " · repórtalo de nuevo con los datos corregidos.";
+          else window.myReports[i].why = "En revisión · Folio " + folio;
+          break;
+        }
+      }
+      if (typeof window.renderReports === "function") window.renderReports();
+    } catch (e) {}
+  }
+  function enviarReporteEncolado(item) {
+    return sesionViva().then(function (viva) {
+      if (!viva) { var e = new Error("sesion vencida"); e.code = "SIMA_SESION"; throw e; }
+      return buscarReporteExistente(item);
+    }).then(function (existente) {
+      if (existente) return { folio: existente.folio, reporteId: existente.id, fotoUrl: null, yaExistia: true };
+      return subirReporteReal(item, item.foto);
+    }).then(function (res) {
+      return simaColaBorrar(item.uuid).then(function () { return res; });
+    }).then(function (res) {
+      try { window.reportCount++; } catch (e) {}
+      actualizarReporteEnColaLocal(item.uuid, res.folio, null);
+      if (typeof window.toast === "function") window.toast(res.yaExistia
+        ? "El reporte pendiente ya estaba guardado · Folio " + res.folio
+        : "Reporte pendiente enviado · Folio " + res.folio);
+    }).catch(function (e) {
+      if (e && e.code === "SIMA_SESION") throw e; /* se detiene la cadena */
+      if (esErrorRed(e)) throw e; /* se queda en la cola; se reintenta solo */
+      /* El servidor lo rechazó (banda, distancia u otro): no tiene caso
+         reintentarlo. Se quita de la cola y se avisa con el motivo. */
+      var msg = mensajeLlano(e);
+      return simaColaBorrar(item.uuid).then(function () {
+        actualizarReporteEnColaLocal(item.uuid, null, msg);
+        if (typeof window.toast === "function") window.toast("El servidor rechazó un reporte pendiente: " + msg);
+      });
+    });
+  }
+  var simaColaSincronizando = false;
+  function sincronizarReportesPendientes() {
+    if (simaColaSincronizando) return Promise.resolve(false);
+    if (!MODO_REAL || !navigator.onLine || !simaUsuario) return Promise.resolve(false);
+    simaColaSincronizando = true;
+    return simaColaListar().then(function (lista) {
+      var pendientes = (lista || []).filter(function (r) { return r && r.estado !== "error"; });
+      if (!pendientes.length) return false;
+      var cadena = Promise.resolve(), enviados = 0;
+      pendientes.forEach(function (item) {
+        cadena = cadena.then(function () { return enviarReporteEncolado(item); }).then(function () { enviados++; });
+      });
+      return cadena.then(function () { return enviados > 0; });
+    }).catch(function () { return false; })
+      .then(function (r) { simaColaSincronizando = false; if (typeof window.updateOfflineUI === "function") { try { window.updateOfflineUI(); } catch (e) {} } return r; });
+  }
+  window.SIMA_sincronizarReportes = sincronizarReportesPendientes;
+  window.SIMA_colaPendientesCount = function () {
+    return simaColaListar().then(function (lista) { return (lista || []).length; }).catch(function () { return 0; });
+  };
   function mostrarExitoReal(datos) {
+    var h3 = document.querySelector("#reportSuccess h3");
+    if (h3) h3.textContent = "¡Reporte enviado!";
     var txt = document.getElementById("successTxt");
     if (txt) {
       txt.innerHTML = "Registraste <b>" + datos.cultivo + " — " + datos.variedad + "</b> a <b>$" + datos.precioKg.toFixed(2)
@@ -5105,7 +5135,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (ok) ok.classList.add("show");
     var scr = document.getElementById("screens");
     if (scr) scr.scrollTop = 0;
-    /* También entra a "Mis reportes" (lista local del prototipo). */
+    /* También entra a "Mis reportes" (lista local de la sesión). */
     try {
       window.myReports.unshift({ fruit: datos.fruta, label: datos.cultivo + " " + datos.variedad + " · " + datos.calidad, point: datos.puntoNombre, price: datos.precioKg, when: "Ahora mismo", status: "pend", why: "En revisión · Folio " + datos.folio });
       try {
@@ -5172,57 +5202,73 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       return error("Ese precio ($" + precioKg.toFixed(2) + " / kg) está muy lejos del precio de referencia de hoy ($" + ref.toFixed(2) + " / kg). El precio tiene que estar entre $" + (ref * 0.25).toFixed(2) + " y $" + (ref * 1.75).toFixed(2) + " por kilo. Revisa la captura; el servidor también lo vuelve a revisar.");
     var calidad = document.getElementById("fCalidad").value || "Primera";
     if (!simaUsuario) return error("Tu sesión se cerró. Vuelve a entrar con tu correo y tu contraseña.");
+    /* v1.9.16: paquete del reporte, listo para enviar o para guardar en la
+       cola sin conexión. La fecha de corte y las coordenadas son las de la
+       captura, no las del reintento. */
+    var uuidReporte = simaGenerarUUID();
+    var datosReporte = {
+      uuid: uuidReporte,
+      id_usuario: simaUsuario.id,
+      id_punto: punto.id_punto, puntoNombre: punto.nombre,
+      id_cultivo: cultivo.id_cultivo, variedad: variedad, calidad: calidad,
+      precio_kg: precioKg, kilos: kilos, fecha_corte: fechaHoyLocal(),
+      latitud: gps.lat, longitud: gps.lng,
+      distancia_m: Math.round(distancia * 100) / 100,
+      fruta: fruta, cultivoNombre: nombreCultivo,
+      cantTxt: cant + (P.unit === "reja" ? " rejas" : " kg")
+    };
+    function limpiarFormTrasEnvio() {
+      simaFotoArchivo = null; fotoInput.value = "";
+      try { window.photoAttached = false; window.gpsData = null; if (typeof window.renderStamp === "function") window.renderStamp(); } catch (e) {}
+      var lbl = document.getElementById("photoLbl");
+      if (lbl) lbl.textContent = "Foto de la báscula o del letrero de precios";
+    }
+    /* v1.9.16: sin conexión el reporte ya no se pierde: queda en la cola
+       (IndexedDB) con estado «pendiente de envío» y se reintenta solo. */
+    if (!navigator.onLine) {
+      if (btn) { btn.disabled = false; btn.textContent = "Enviar reporte a verificación"; }
+      encolarReporte(datosReporte, simaFotoArchivo).then(function () {
+        mostrarPendienteReal(datosReporte);
+        limpiarFormTrasEnvio();
+      });
+      return;
+    }
     /* v1.9.8: validar la sesión VIVA antes de subir la foto o insertar el
        reporte. La sesión dura 1 hora: si venció, el intento llega con un
        token muerto y la base lo rechaza sin guardar nada. */
     if (btn) { btn.disabled = true; btn.textContent = "Revisando sesión…"; }
     sesionViva().then(function (viva) {
       if (!viva) return error("Tu sesión venció. Cierra sesión y vuelve a entrar con Google, luego reenvía el reporte.");
-      enviarPaso7();
+      enviarPaso7(datosReporte);
     });
-    function enviarPaso7() {
+    function enviarPaso7(datos) {
     if (btn) { btn.disabled = true; btn.textContent = "Enviando…"; }
     /* 7. Foto al bucket, insert, renombre con el folio, y éxito. */
-    var ext = (simaFotoArchivo.name && simaFotoArchivo.name.indexOf(".") !== -1)
-      ? simaFotoArchivo.name.slice(simaFotoArchivo.name.lastIndexOf(".")) : ".jpg";
-    var tmpPath = "tmp-" + simaUsuario.id.slice(0, 8) + "-" + Date.now() + ext;
-    var fotoUrl = null, folio = null, reporteId = null;
-    cliente.storage.from("fotos-reportes").upload(tmpPath, simaFotoArchivo, { upsert: false })
-      .then(function (up) {
-        if (up.error) throw up.error;
-        fotoUrl = cliente.storage.from("fotos-reportes").getPublicUrl(tmpPath).data.publicUrl;
-        return cliente.from("reportes_precio").insert({
-          id_usuario: simaUsuario.id, id_punto: punto.id_punto, id_cultivo: cultivo.id_cultivo,
-          variedad: variedad, calidad: calidad, precio_kg: precioKg, kilos: kilos,
-          fecha_corte: fechaHoyLocal(), latitud: gps.lat, longitud: gps.lng,
-          distancia_m: Math.round(distancia * 100) / 100, foto_url: fotoUrl, estado: "en_revision"
-        }).select("id,folio").single();
-      })
-      .then(function (ins) {
-        if (ins.error) throw ins.error;
-        folio = ins.data.folio; reporteId = ins.data.id;
-        var finalPath = folio + "-" + Date.now() + ext;
-        return cliente.storage.from("fotos-reportes").move(tmpPath, finalPath).then(function (mv) {
-          if (!mv.error) {
-            var urlFinal = cliente.storage.from("fotos-reportes").getPublicUrl(finalPath).data.publicUrl;
-            return cliente.from("reportes_precio").update({ foto_url: urlFinal }).eq("id", reporteId).then(function () { fotoUrl = urlFinal; });
-          }
-          /* Si el renombre falla, el reporte queda válido con la foto temporal. */
-        });
-      })
-      .then(function () {
+    subirReporteReal(datos, simaFotoArchivo)
+      .then(function (res) {
         if (btn) { btn.disabled = false; btn.textContent = "Enviar reporte a verificación"; }
-        mostrarExitoReal({ cultivo: nombreCultivo, variedad: variedad, calidad: calidad, precioKg: precioKg, cantTxt: cant + (P.unit === "reja" ? " rejas" : " kg"), puntoNombre: punto.nombre, folio: folio, lat: gps.lat, lng: gps.lng, distancia: distancia, fruta: fruta, reporteId: reporteId, kilos: kilos });
-        simaFotoArchivo = null; fotoInput.value = "";
-        try { window.photoAttached = false; window.gpsData = null; if (typeof window.renderStamp === "function") window.renderStamp(); } catch (e) {}
-        var lbl = document.getElementById("photoLbl");
-        if (lbl) lbl.textContent = "Foto de la báscula o del letrero de precios";
+        mostrarExitoReal({ cultivo: datos.cultivoNombre, variedad: datos.variedad, calidad: datos.calidad, precioKg: datos.precio_kg, cantTxt: datos.cantTxt, puntoNombre: datos.puntoNombre, folio: res.folio, lat: datos.latitud, lng: datos.longitud, distancia: datos.distancia_m, fruta: datos.fruta, reporteId: res.reporteId, kilos: datos.kilos });
+        limpiarFormTrasEnvio();
       })
-      .catch(function (e) { error(mensajeLlano(e) + "\nDetalle técnico: " + (e && (e.message || e.status || e.code) ? (e.message || e.status || e.code) : e)); });
+      .catch(function (e) {
+        /* v1.9.16: si se cayó la red a mitad del envío, el reporte queda en
+           la cola y se reintenta solo. Si el servidor lo rechazó (banda,
+           distancia), el error se muestra como antes: ese reporte no se
+           puede guardar así. */
+        if (esErrorRed(e)) {
+          encolarReporte(datos, simaFotoArchivo).then(function () {
+            if (btn) { btn.disabled = false; btn.textContent = "Enviar reporte a verificación"; }
+            mostrarPendienteReal(datos);
+            limpiarFormTrasEnvio();
+          });
+          return;
+        }
+        error(mensajeLlano(e) + "\nDetalle técnico: " + (e && (e.message || e.status || e.code) ? (e.message || e.status || e.code) : e));
+      });
     } /* fin enviarPaso7 */
   }
 
-  /* ---------- Interceptos (solo modo real; en demo no hacen nada) ---------- */
+  /* ---------- Interceptos (solo modo real) ---------- */
   document.addEventListener("submit", function (e) {
     var t = e.target;
     if (!t || !t.id) return;
@@ -5236,17 +5282,26 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
      after_verificacion pone el estado en reportes_precio, suma +10
      Puntos SIMA al reportero si se aprueba y le avisa. El motivo del
      rechazo queda en observaciones. */
+  /* v1.9.16: nadie verifica sus propios reportes. Se revisa aquí (si la base
+     deja ver el autor) y el trigger trg_validar_verificacion lo impide en
+     el servidor aunque el teléfono lo intentara. Si la consulta del autor
+     falla o no se ve, se sigue adelante y decide el servidor. */
   window.SIMA_verificarReporte = function (idReporte, accion, motivo) {
     var resultado = (accion === "aprobar") ? "aprobado" : "rechazado";
     if (!simaUsuario) return Promise.reject(new Error("sin sesion"));
-    return cliente.from("verificaciones").insert({
-      id_reporte: idReporte,
-      id_verificador: simaUsuario.id,
-      resultado: resultado,
-      observaciones: motivo || null
-    }).then(function (r) {
-      if (r.error) throw r.error;
-    });
+    return cliente.from("reportes_precio").select("id_usuario").eq("id", idReporte).maybeSingle()
+      .then(function (q) {
+        if (q.data && q.data.id_usuario === simaUsuario.id)
+          throw new Error("No puedes aprobar ni rechazar tus propios reportes. Debe hacerlo otra persona verificadora.");
+        return cliente.from("verificaciones").insert({
+          id_reporte: idReporte,
+          id_verificador: simaUsuario.id,
+          resultado: resultado,
+          observaciones: motivo || null
+        });
+      }).then(function (r) {
+        if (r.error) throw r.error;
+      });
   };
 
   /* ---------- Arranque real ---------- */
@@ -5260,6 +5315,9 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (evento === "SIGNED_OUT") { simaUsuario = null; simaPuntos = null; }
     if (evento === "SIGNED_IN" && sesion && sesion.user && !simaUsuario) aplicarSesion(sesion.user);
   });
+  /* v1.9.16: reintentar los reportes guardados sin conexión. */
+  window.addEventListener("online", function () { sincronizarReportesPendientes(); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) sincronizarReportesPendientes(); });
 })();
 </script>
 
@@ -5287,7 +5345,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
    Facebook" a las pantallas de inicio de sesión y de registro. En modo
    real llaman a Supabase Auth (signInWithOAuth) y el regreso del
    proveedor lo resuelve la sesión de Supabase (el bloque v1.9 ya revisa
-   la sesión al arrancar). En modo demo (sin URL/key) los botones solo
+   la sesión al arrancar). Sin conexión a Supabase (sin URL/key) los
    muestran un aviso en palabras llanas; no se rompe nada.
    --------------------------------------------------------------------------
    NO HAY CLIENT ID NI SECRET EN ESTE ARCHIVO. Los proveedores se activan
@@ -5302,7 +5360,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
      abre el archivo directo (file://), el proveedor no puede volver y
      verás el aviso de error en palabras llanas.
    - En el WebView de Android (APK con Capacitor) el OAuth necesita
-     enlaces profundos aparte; para la demo de mañana en navegador
+     enlaces profundos aparte; para la evaluación de mañana en navegador
      funciona, en APK es un paso aparte.
    - En modo desarrollo, la app de Facebook solo deja entrar a usuarios
      de prueba y hay que publicarla para que entre cualquiera; con Google,
@@ -5311,14 +5369,14 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
    ========================================================================== */
 (function () {
   "use strict";
-  var supa = window.SIMA_SUPABASE || { modo: "demo", configurado: false };
+  var supa = window.SIMA_SUPABASE || { modo: "error", configurado: false };
   var MODO_REAL = supa.modo === "real";
   var oauthCliente = null;
   if (MODO_REAL && typeof window.supabase !== "undefined" && window.supabase && window.supabase.createClient) {
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.1", modo: MODO_REAL ? "real" : "demo", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.1", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   function nombreProveedor(p) { return p === "google" ? "Google" : "Facebook"; }
 
@@ -5330,7 +5388,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   function entrarCon(proveedor, formId, btn) {
     var nombre = nombreProveedor(proveedor);
     if (!MODO_REAL) {
-      nota(formId, "El login con " + nombre + " todavía no está configurado. Por hoy entra con tu correo y contraseña, o con el acceso demo.");
+      nota(formId, "El login con " + nombre + " todavía no está configurado. Por hoy entra con tu correo y contraseña.");
       return;
     }
     if (!oauthCliente) {
@@ -5430,7 +5488,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
    --------------------------------------------------------------------------
    1. Verificador (CU003): en la bitácora del administrador cada reporte
       "En revisión" tiene Aprobar / Rechazar. Aprobar lo marca verificado,
-      suma +10 Puntos SIMA al reportero (demo) y lo publica como verificado;
+      suma +10 Puntos SIMA al reportero y lo publica como verificado;
       rechazar es baja lógica: sale de lo público y queda en la bitácora
       con el motivo. En modo real llama a window.SIMA_verificarReporte.
    2. Imprimir reporte: botón en Exportar y en la bitácora; window.print()
@@ -5440,26 +5498,33 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       app y carga los registros en memoria en esta sesión.
    No toca login, OAuth ni la lógica Supabase existente.
    ========================================================================== */
-var puntosDemo = 0; /* saldo de puntos; +10 por aprobado propio */
-function renderPuntosDemo(){
+var puntosLocal = 0; /* saldo local de puntos de la sesión; en modo real la pantalla lee los puntos de la base */
+/* Puntos SIMA en Perfil: en modo real se leen de la base (usuarios.puntos_sima,
+   por window.SIMA_sesion); el contador local solo queda para la sesión. */
+function renderPuntos(){
+  var pts = puntosLocal;
+  if (window.SIMA_SUPABASE && window.SIMA_SUPABASE.modo === "real" && typeof window.SIMA_sesion === "function") {
+    try { var s = window.SIMA_sesion(); if (s && typeof s.puntos === "number") pts = s.puntos; } catch (e) {}
+  }
   var n=document.querySelector("#scr-perfil .pts-num");
-  if(n) n.innerHTML=puntosDemo+" <small>pts</small>";
-  var lvl=puntosDemo>=400?"Nivel Oro · VIP":puntosDemo>=150?"Nivel Plata":"Nivel Bronce";
+  if(n) n.innerHTML=pts+" <small>pts</small>";
+  var lvl=pts>=400?"Nivel Oro · VIP":pts>=150?"Nivel Plata":"Nivel Bronce";
   var pill=document.querySelector("button.pts-pill");
-  if(pill) pill.textContent="★ "+puntosDemo+" Puntos SIMA · "+lvl+" ›";
+  if(pill) pill.textContent="★ "+pts+" Puntos SIMA · "+lvl+" ›";
   var falta=document.querySelector("#scr-perfil .pts-card p b");
-  if(falta && puntosDemo<400) falta.textContent=(400-puntosDemo)+" pts";
+  if(falta && pts<400) falta.textContent=(400-pts)+" pts";
   var prog=document.querySelector("#scr-perfil .pts-card .prog i");
-  if(prog) prog.style.width=Math.min(100,Math.round(puntosDemo/400*100))+"%";
+  if(prog) prog.style.width=Math.min(100,Math.round(pts/400*100))+"%";
   var progBox=document.querySelector("#scr-perfil .pts-card .prog");
-  if(progBox) progBox.setAttribute("aria-label","Progreso hacia el nivel Oro: "+Math.min(100,Math.round(puntosDemo/400*100))+" por ciento");
+  if(progBox) progBox.setAttribute("aria-label","Progreso hacia el nivel Oro: "+Math.min(100,Math.round(pts/400*100))+" por ciento");
   var lp=document.querySelector("#scr-perfil .pts-card .lvlpill");
-  if(lp){ lp.textContent="★ "+lvl; lp.style.background=puntosDemo>=400?"#D9A406":puntosDemo>=150?"#F6C445":"#D9A05B"; lp.style.color=puntosDemo>=400?"#fff":"#2A2000"; }
+  if(lp){ lp.textContent="★ "+lvl; lp.style.background=pts>=400?"#D9A406":pts>=150?"#F6C445":"#D9A05B"; lp.style.color=pts>=400?"#fff":"#2A2000"; }
   var badges=document.querySelectorAll("#scr-perfil .vbadge");
   for(var bi=0;bi<badges.length;bi++){ if(badges[bi].textContent.indexOf("Nivel")===0) badges[bi].textContent=lvl; }
   var gp=document.querySelector("#scr-perfil .goldpill");
-  if(gp) gp.textContent="★ "+lvl+" · "+puntosDemo+" pts";
+  if(gp) gp.textContent="★ "+lvl+" · "+pts+" pts";
 }
+try { renderPuntos(); } catch (e) {}
 function logPorId(id){ for(var i=0;i<COORD_LOGS.length;i++) if(COORD_LOGS[i].id===id) return COORD_LOGS[i]; return null; }
 function verifHTML(r){
   var est=r.estado||"ok";
@@ -5472,7 +5537,7 @@ function aplicarVerificacionLocal(r,accion,motivo){
   r._rechazando=false;
   if(accion==="aprobar"){
     r.estado="ok"; r.verificadoPor="Verificador";
-    if(r.mio){ puntosDemo+=10; renderPuntosDemo(); }
+    if(r.mio){ puntosLocal+=10; renderPuntos(); }
     for(var i=0;i<myReports.length;i++){
       if(myReports[i].logId===r.id){ myReports[i].status="ok"; myReports[i].why="Verificado · +10 Puntos SIMA"; break; }
     }
@@ -5497,16 +5562,18 @@ function aplicarVerificacionLocal(r,accion,motivo){
 function verificarReporte(id,accion,motivo){
   var r=logPorId(id); if(!r) return;
   var real=window.SIMA_SUPABASE && window.SIMA_SUPABASE.modo==="real";
-  if(real){
-    if(!r.dbId){ toast("Este registro es de demostración: en la base real solo se verifican reportes con folio."); return; }
-    if(typeof window.SIMA_verificarReporte!=="function"){ toast("La verificación real no está disponible en este momento."); return; }
-    window.SIMA_verificarReporte(r.dbId,accion,motivo).then(function(){
-      aplicarVerificacionLocal(r,accion,motivo);
-      toast(accion==="aprobar"?"Reporte aprobado y guardado en la base. El reportero ganó +10 Puntos SIMA.":"Reporte rechazado y guardado en la base.");
-    }).catch(function(){ toast("No se pudo guardar la verificación. Revisa tu conexión."); });
-    return;
-  }
-  aplicarVerificacionLocal(r,accion,motivo);
+  /* v1.9.16: sin demo. Sin conexión a la base no se verifica nada en local:
+     la verificación se guarda en la base o no se hace. */
+  if(!real){ toast("Sin conexión a la base: la verificación no se guardó. Revisa tu conexión."); return; }
+  if(!r.dbId){ toast("Este registro todavía no está guardado en la base: solo se verifican reportes con folio."); return; }
+  /* v1.9.16: nadie aprueba sus propios reportes (el servidor también lo
+     impide con el trigger; esto es el aviso inmediato en el teléfono). */
+  if(r.mio){ toast("No puedes aprobar ni rechazar tus propios reportes. Debe hacerlo otra persona verificadora."); return; }
+  if(typeof window.SIMA_verificarReporte!=="function"){ toast("La verificación real no está disponible en este momento."); return; }
+  window.SIMA_verificarReporte(r.dbId,accion,motivo).then(function(){
+    aplicarVerificacionLocal(r,accion,motivo);
+    toast(accion==="aprobar"?"Reporte aprobado y guardado en la base. El reportero ganó +10 Puntos SIMA.":"Reporte rechazado y guardado en la base.");
+  }).catch(function(){ toast("No se pudo guardar la verificación. Revisa tu conexión."); });
 }
 document.addEventListener("click",function(e){
   var b=(e.target&&e.target.closest)?e.target.closest("[data-verificar]"):null;
@@ -5528,7 +5595,7 @@ document.addEventListener("click",function(e){
 /* ================= ABC DE REPORTES (v1.9.4) =================
    Alta ya existe (reportar). Aquí van Cambio (editar precio y cantidad)
    y Baja (eliminar) para reportes EN REVISIÓN, del dueño o del admin.
-   En modo real usan Supabase; en demo, la lista local. La corrección se
+   Usan Supabase; sin conexión no se guardan. La corrección se
    vuelve a revisar contra la banda de ±75% (el servidor también la revisa
    con el parche ABC; sin ese parche el guardado real avisa y no se aplica).
    (abcHTML y repAbcHTML viven en el bloque principal, antes de repHTML,
@@ -5586,8 +5653,11 @@ function guardarEdicion(id, btn){
   }
   var real=window.SIMA_SUPABASE&&window.SIMA_SUPABASE.modo==="real";
   if(real&&log.dbId){
-    if(typeof cliente==="undefined"||!cliente){ toast("Sin conexión a la base. Intenta de nuevo."); return; }
-    cliente.from("reportes_precio").update({precio_kg:precioKg,kilos:kilos}).eq("id",log.dbId).then(function(res){
+    /* v1.9.16: cliente es del IIFE de Supabase y desde aquí no se ve (mismo
+       hueco de alcance que la puerta del admin); se usa window.SIMA_cliente(). */
+    var _c=(typeof window.SIMA_cliente==="function")?window.SIMA_cliente():null;
+    if(!_c){ toast("Sin conexión a la base. Intenta de nuevo."); return; }
+    _c.from("reportes_precio").update({precio_kg:precioKg,kilos:kilos}).eq("id",log.dbId).then(function(res){
       if(res.error) throw res.error;
       aplicarEdicionLocal(log,nuevoPrecio,nuevaCant,precioKg,kilos);
       toast("Cambio guardado en la base. El reporte sigue en revisión.");
@@ -5596,8 +5666,8 @@ function guardarEdicion(id, btn){
     });
     return;
   }
-  aplicarEdicionLocal(log,nuevoPrecio,nuevaCant,precioKg,kilos);
-  toast("Cambio guardado. El reporte sigue en revisión.");
+  /* v1.9.16: sin demo. Sin base o sin folio no se guarda nada en local. */
+  toast("Sin conexión a la base: el cambio no se guardó. Revisa tu conexión.");
 }
 function aplicarEliminacionLocal(r){
   if(r.sumado && typeof ADMIN_MONEY!=="undefined" && typeof r.puntoN==="number"){
@@ -5620,8 +5690,9 @@ function eliminarReporte(id){
   if(!confirm("¿Eliminar este reporte? Ya no se podrá recuperar.")) return;
   var real=window.SIMA_SUPABASE&&window.SIMA_SUPABASE.modo==="real";
   if(real&&log.dbId){
-    if(typeof cliente==="undefined"||!cliente){ toast("Sin conexión a la base. Intenta de nuevo."); return; }
-    cliente.from("reportes_precio").delete().eq("id",log.dbId).then(function(res){
+    var _c=(typeof window.SIMA_cliente==="function")?window.SIMA_cliente():null;
+    if(!_c){ toast("Sin conexión a la base. Intenta de nuevo."); return; }
+    _c.from("reportes_precio").delete().eq("id",log.dbId).then(function(res){
       if(res.error) throw res.error;
       aplicarEliminacionLocal(log);
     }).catch(function(e){
@@ -5629,7 +5700,8 @@ function eliminarReporte(id){
     });
     return;
   }
-  aplicarEliminacionLocal(log);
+  /* v1.9.16: sin demo. Sin base o sin folio no se elimina nada en local. */
+  toast("Sin conexión a la base: no se eliminó nada. Revisa tu conexión.");
 }
 window.SIMA_editarReporte=function(id){ window.editandoLogId=id; if(typeof renderReports==="function") renderReports(); if(typeof renderCoordLog==="function") renderCoordLog(); };
 window.SIMA_eliminarReporte=function(id){ eliminarReporte(id); };
@@ -5652,7 +5724,7 @@ function construirImpresion(){
     var est=r.estado==="ok"?"Verificado":(r.estado==="rech"?"Rechazado":"En revisión");
     return "<tr><td>"+(r.folio||"—")+"</td><td>"+r.fecha+" "+r.hora+"</td><td>"+r.punto+"</td><td>"+r.cultivo+" · "+r.pres+"</td><td>"+money(r.precio)+"</td><td>"+fmtNum(logCant(r))+"</td><td>"+moneyFull(logTotal(r))+"</td><td>"+est+(r.estado==="rech"&&r.motivo?" · "+r.motivo:"")+"</td></tr>";
   }).join("");
-  div.innerHTML="<h1>SIMA InfoCítricos · Reporte de precios</h1><p>Bitácora de reportes con sello GPS · "+hoy+" · "+COORD_LOGS.length+" registros · Volumen total: "+fmtNum(totalVolKg())+" kg netos</p><table><thead><tr><th>Folio</th><th>Fecha y hora</th><th>Punto</th><th>Cultivo</th><th>Precio</th><th>Cantidad</th><th>Total</th><th>Estado</th></tr></thead><tbody>"+filas+"</tbody></table><p>Reporte solo para el administrador. Los precios son de demostración del prototipo; la producción es SIAP 2024. En público solo se difunden promedios, nunca montos por punto.</p>";
+  div.innerHTML="<h1>SIMA InfoCítricos · Reporte de precios</h1><p>Bitácora de reportes con sello GPS · "+hoy+" · "+COORD_LOGS.length+" registros · Volumen total: "+fmtNum(totalVolKg())+" kg netos</p><table><thead><tr><th>Folio</th><th>Fecha y hora</th><th>Punto</th><th>Cultivo</th><th>Precio</th><th>Cantidad</th><th>Total</th><th>Estado</th></tr></thead><tbody>"+filas+"</tbody></table><p>Reporte solo para el administrador. Los precios son los de la sesión; la producción es SIAP 2024. En público solo se difunden promedios, nunca montos por punto.</p>";
 }
 function imprimirReporte(){ construirImpresion(); window.print(); }
 
@@ -5741,7 +5813,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.13";
+window.SIMA_VERSION="1.9.16";
 </script>
 
 <script>
@@ -6083,7 +6155,7 @@ window.SIMA_VERSION="1.9.13";
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) sincronizarSugerencias(); });
   if (typeof window.updateOfflineUI === "function") {
     var _uou = window.updateOfflineUI;
-    window.updateOfflineUI = function(){ _uou(); if (typeof offlineMode !== "undefined" && !offlineMode) sincronizarSugerencias(); };
+    window.updateOfflineUI = function(){ _uou(); if (navigator.onLine) sincronizarSugerencias(); };
   }
 
   /* ---------- Panel del administrador: ver, verificar, activar ---------- */
@@ -6233,7 +6305,7 @@ window.SIMA_VERSION="1.9.13";
         time: "Recién activado", done: false, reps: 0, verif: "Verificado en campo · activado por el administrador" });
       POINT_COORDS[n] = [s.lat, s.lng];
       MAP_POINTS.push({ id: mapId, name: s.nombre, x: lngAX(s.lng), y: latAY(s.lat),
-        crop: "limon", demo: false, vol: [0, 0, 0, 0], verif: "Recién activado" });
+        crop: "limon", vol: [0, 0, 0, 0], verif: "Recién activado" });
       if (typeof ADMIN_MONEY !== "undefined") ADMIN_MONEY[mapId] = [0, 0, 0, 0];
       if (typeof ADMIN_REPS !== "undefined") ADMIN_REPS[mapId] = [0, 0, 0, 0];
       s.estado = "activado";
@@ -6298,8 +6370,9 @@ window.SIMA_VERSION="1.9.13";
       }
       activarEnBase();
     } else {
-      /* Modo demo: la activación local es lo correcto; no hay base. */
-      activarAqui();
+      /* v1.9.16: sin demo. Sin base no se activa nada en local: el punto
+         quedaría solo en este teléfono y en ningún otro lado. */
+      if (typeof toast === "function") toast("Sin conexión a la base: el punto no se puede activar. Revisa tu conexión.");
     }
   }
 
