@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.14</title>
+<title>SIMA InfoCítricos · v1.9.15</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3455,6 +3455,8 @@ function buildJSON(){
    sesión del prototipo); la contraseña nunca se guarda. */
 var ADMIN_TAPS_NEEDED=6, ADMIN_TAP_WINDOW=2000;
 var adminTaps=0, adminLastTap=0, adminMode=false, faceTimer=null;
+function simaEsReal(){ return !!(window.SIMA_SUPABASE && window.SIMA_SUPABASE.modo === "real"); }
+function simaSesionAdmin(){ try { return (typeof window.SIMA_sesion === "function") ? window.SIMA_sesion() : null; } catch (e) { return null; } }
 function openAdminLogin(){
   $("adminErr").style.display="none";
   $("adminForm").style.display=adminMode?"none":"block";
@@ -3463,8 +3465,8 @@ function openAdminLogin(){
   $("adminVeil").classList.add("show"); $("adminModal").classList.add("show");
   if(!adminMode) setTimeout(function(){ $("adminUser").focus(); },60);
   try {
-    var sesionReal = (typeof window.SIMA_SUPABASE !== "undefined" && window.SIMA_SUPABASE.modo === "real" && typeof simaUsuario !== "undefined" && simaUsuario);
-    if (sesionReal) { $("adminUser").value = simaUsuario.email; $("adminUser").readOnly = true; }
+    var ses = simaSesionAdmin();
+    if (simaEsReal() && ses && ses.usuario) { $("adminUser").value = ses.usuario.email; $("adminUser").readOnly = true; }
     else { $("adminUser").readOnly = false; }
   } catch (e) {}
 }
@@ -3501,12 +3503,14 @@ $("adminForm").addEventListener("submit",function(e){
   /* En modo real la puerta sí revisa: sesión activa, correo de la sesión,
      rol administrador en la base y contraseña revalidada en Supabase.
      En modo demo se mantiene el comportamiento anterior. */
-  var esReal = (typeof window.SIMA_SUPABASE !== "undefined" && window.SIMA_SUPABASE.modo === "real" && typeof cliente !== "undefined" && cliente);
+  var esReal = simaEsReal();
   if (esReal) {
-    if (typeof simaUsuario === "undefined" || !simaUsuario) { err.textContent = "Inicia sesión con tu cuenta para entrar al modo administrador."; err.style.display = "block"; return; }
-    if (u.toLowerCase() !== String(simaUsuario.email).toLowerCase()) { err.textContent = "Usa el correo de tu sesión (" + simaUsuario.email + ")."; err.style.display = "block"; return; }
-    if (typeof simaRolDB !== "undefined" && simaRolDB && simaRolDB !== "administrador") { err.textContent = "Solo la cuenta administradora puede entrar. Tu rol es " + (window.sessionRole || "Reportero") + "."; err.style.display = "block"; return; }
-    cliente.auth.signInWithPassword({ email: simaUsuario.email, password: p }).then(function (res) {
+    /* v1.9.15: falla cerrada. Sin sesión real o sin rol administrador en la base, no se entra. */
+    var ses = simaSesionAdmin();
+    if (!ses || !ses.usuario || !ses.cliente) { err.textContent = "Inicia sesión con tu cuenta para entrar al modo administrador."; err.style.display = "block"; return; }
+    if (u.toLowerCase() !== String(ses.usuario.email).toLowerCase()) { err.textContent = "Usa el correo de tu sesión (" + ses.usuario.email + ")."; err.style.display = "block"; return; }
+    if (ses.rolDB !== "administrador") { err.textContent = "Solo la cuenta administradora puede entrar."; err.style.display = "block"; return; }
+    ses.cliente.auth.signInWithPassword({ email: ses.usuario.email, password: p }).then(function (res) {
       if (res.error) { err.textContent = (res.error.message === "Invalid login credentials") ? "La contraseña no coincide." : "No se pudo verificar la contraseña. Revisa tu conexión."; err.style.display = "block"; return; }
       err.style.display = "none";
       $("adminForm").style.display = "none";
@@ -3716,6 +3720,7 @@ $("faceCancelBtn").addEventListener("click",function(){
 });
 /* ---------- Activar / salir del modo administrador ---------- */
 function enterAdminMode(){
+  if (simaEsReal()) { var ses0 = simaSesionAdmin(); if (!ses0 || ses0.rolDB !== "administrador") { closeAdminLogin(); toast("Solo la cuenta administradora puede entrar al modo administrador."); return; } }
   adminMode=true;
   $("adminFace").style.display="none";
   $("adminForm").style.display="none";
@@ -4637,7 +4642,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var dn = document.querySelectorAll(".donate-box");
     for (var i = 0; i < dn.length; i++) dn[i].style.display = "none";
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "demo", version: "1.9.14" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "demo", version: "1.9.15" };
   try { simaLimpiarDemo(); } catch (e) {}
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
@@ -4670,6 +4675,8 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   /* ---------- Estado de la sesión real ---------- */
   var simaUsuario = null;          /* auth.users */
   var simaRolDB = null;            /* rol crudo en public.usuarios */
+  /* v1.9.15: la puerta de administrador vive en otro script y no veía estas variables. */
+  window.SIMA_sesion = function () { return { usuario: simaUsuario, rolDB: simaRolDB, cliente: cliente }; };
   var simaPuntos = null;           /* usuarios.puntos_sima */
   /* v1.9.14: la foto se reduce a 1600 px y JPEG 80 % antes de subirla. */
   function simaComprimirFoto(file, cb) {
