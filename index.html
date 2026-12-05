@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.23</title>
+<title>SIMA InfoCítricos · v1.9.24</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4526,7 +4526,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.23" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.24" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -5797,7 +5797,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
 </style>
 <script>
 /* ==========================================================================
-   SIMA InfoCítricos · v1.9.1 — Login con Google y Facebook (OAuth, Supabase)
+   SIMA InfoCítricos · v1.9.24 — Login con Google y Facebook (OAuth, Supabase)
    --------------------------------------------------------------------------
    QUÉ HACE: agrega los botones "Continuar con Google" y "Continuar con
    Facebook" a las pantallas de inicio de sesión y de registro. En modo
@@ -5817,9 +5817,12 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
      en una URL registrada en Supabase (Site URL / Redirect URLs). Si se
      abre el archivo directo (file://), el proveedor no puede volver y
      verás el aviso de error en palabras llanas.
-   - En el WebView de Android (APK con Capacitor) el OAuth necesita
-     enlaces profundos aparte; para la evaluación de mañana en navegador
-     funciona, en APK es un paso aparte.
+   - En el WebView de Android (APK con Capacitor) el OAuth regresa por
+     deep link (v1.9.24): el proveedor se abre en el navegador del
+     sistema con @capacitor/browser y el regreso
+     com.simainfocitricos.app://login-callback reabre la app, que toma
+     la sesión con setSession. Esa URL de regreso debe estar registrada
+     en Supabase (Auth > URL Configuration > Redirect URLs).
    - En modo desarrollo, la app de Facebook solo deja entrar a usuarios
      de prueba y hay que publicarla para que entre cualquiera; con Google,
      mientras la pantalla de consentimiento esté en "pruebas" solo entran
@@ -5834,7 +5837,12 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.1", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.24", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+
+  /* v1.9.24: en la app Android (APK con Capacitor) el login con Google/
+     Facebook regresa por deep link en vez de quedarse en el navegador. */
+  var ES_NATIVO = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser && window.Capacitor.Plugins.App);
+  var DEEP_LINK_REGRESO = "com.simainfocitricos.app://login-callback";
 
   function nombreProveedor(p) { return p === "google" ? "Google" : "Facebook"; }
 
@@ -5855,6 +5863,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     }
     nota(formId, "Abriendo " + nombre + "…");
     if (btn) btn.disabled = true;
+    if (ES_NATIVO) { entrarConNativo(proveedor, formId, btn, nombre); return; }
     var volverA = window.location.href.split("#")[0];
     oauthCliente.auth.signInWithOAuth({ provider: proveedor, options: { redirectTo: volverA } })
       .then(function (r) {
@@ -5862,6 +5871,85 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         /* Sin error, Supabase redirige al proveedor; no hay nada más que hacer aquí. */
       })
       .catch(function (e) {
+        if (btn) btn.disabled = false;
+        var m = String((e && (e.message || e.error_description)) || "").toLowerCase();
+        if (m.indexOf("provider") !== -1 || m.indexOf("not enabled") !== -1 || m.indexOf("not supported") !== -1 || m.indexOf("disabled") !== -1)
+          nota(formId, "El login con " + nombre + " todavía no está activado en el servidor. Entra con tu correo mientras tanto.");
+        else
+          nota(formId, "No se pudo entrar con " + nombre + ", revisa tu conexión o inténtalo con tu correo.");
+      });
+  }
+
+  /* v1.9.24 — Camino nativo (APK con Capacitor): se pide a Supabase la URL
+     de OAuth sin redirigir el WebView (skipBrowserRedirect), se abre esa
+     URL en el navegador del sistema con @capacitor/browser y el regreso
+     por deep link (com.simainfocitricos.app://login-callback) reabre la
+     app; ahí se toman los tokens del hash y se fija la sesión con
+     setSession. Esa URL de regreso debe estar registrada en Supabase
+     (Auth > URL Configuration > Redirect URLs). */
+  function entrarConNativo(proveedor, formId, btn, nombre) {
+    var App = window.Capacitor.Plugins.App;
+    var Browser = window.Capacitor.Plugins.Browser;
+    var manejador = null;
+    var terminado = false;
+
+    function reactivar(mensaje) {
+      if (terminado) return;
+      terminado = true;
+      if (manejador) { try { manejador.remove(); } catch (e) {} manejador = null; }
+      if (btn) btn.disabled = false;
+      nota(formId, mensaje);
+    }
+
+    function extraerToken(url, param) {
+      var m = url.match(new RegExp("[#&]" + param + "=([^&]*)"));
+      return m ? decodeURIComponent(m[1]) : "";
+    }
+
+    oauthCliente.auth.signInWithOAuth({ provider: proveedor, options: { redirectTo: DEEP_LINK_REGRESO, skipBrowserRedirect: true } })
+      .then(function (r) {
+        if (r.error) throw r.error;
+        if (!r.data || !r.data.url) throw new Error("Supabase no devolvió la URL de " + nombre);
+        /* En Capacitor 8 addListener devuelve una Promise que resuelve
+           al handle; se guarda para quitarlo cuando llegue el regreso. */
+        return App.addListener("appUrlOpen", function (evento) {
+          var url = (evento && evento.url) || "";
+          if (url.indexOf("com.simainfocitricos.app://") !== 0) return;
+          var access = extraerToken(url, "access_token");
+          var refresh = extraerToken(url, "refresh_token");
+          if (!access || !refresh) {
+            reactivar("No se pudo volver a la app con " + nombre + ", entra con tu correo.");
+            return;
+          }
+          if (terminado) return;
+          terminado = true;
+          if (manejador) { try { manejador.remove(); } catch (e) {} manejador = null; }
+          try { Browser.close().catch(function () {}); } catch (e) {}
+          nota(formId, "Volviendo a la app…");
+          oauthCliente.auth.setSession({ access_token: access, refresh_token: refresh })
+            .then(function (s) {
+              if (s.error) throw s.error;
+              window.location.reload();
+            })
+            .catch(function () {
+              terminado = false;
+              reactivar("No se pudo volver a la app con " + nombre + ", entra con tu correo.");
+            });
+        }).then(function (handle) {
+          manejador = handle;
+          if (terminado) return null;
+          nota(formId, "Volviendo a la app…");
+          return Browser.open({ url: r.data.url });
+        }).then(function () {
+          /* Browser.open se resuelve cuando se cierra el navegador: si
+             llegó el regreso, terminado ya es true y no se toca nada; si
+             se cerró sin completar, el usuario canceló en el proveedor. */
+          if (!terminado) reactivar("Si cancelaste en " + nombre + ", puedes intentarlo de nuevo o entrar con tu correo.");
+        });
+      })
+      .catch(function (e) {
+        if (terminado) return;
+        if (manejador) { try { manejador.remove(); } catch (e2) {} manejador = null; }
         if (btn) btn.disabled = false;
         var m = String((e && (e.message || e.error_description)) || "").toLowerCase();
         if (m.indexOf("provider") !== -1 || m.indexOf("not enabled") !== -1 || m.indexOf("not supported") !== -1 || m.indexOf("disabled") !== -1)
@@ -6271,7 +6359,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.23";
+window.SIMA_VERSION="1.9.24";
 </script>
 
 <script>
