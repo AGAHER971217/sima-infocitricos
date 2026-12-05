@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.21</title>
+<title>SIMA InfoCítricos · v1.9.22</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2423,7 +2423,9 @@ $("fCantidad").addEventListener("input",function(){ $("cantErr").style.display="
    app carga el catálogo real de la base (puntos_captura), las de la base
    las sobrescriben por nombre exacto del punto; si la fila trae latitud
    o longitud en null, se queda la de muestra. */
-var POINT_COORDS={1:[20.03225,-97.06168],2:[19.99850,-97.08940],3:[20.06120,-97.10560],4:[20.04380,-97.07890]};
+/* v1.9.22: llaves por NOMBRE del punto (estables). El n secuencial ya no es
+   llave: si se borra un punto, las coordenadas de muestra no se desfasan. */
+var POINT_COORDS={"Báscula de San Manuel":[20.03225,-97.06168],"La Colmena":[19.99850,-97.08940],"6 de Mayo":[20.06120,-97.10560],"Lomas de San Ángel":[20.04380,-97.07890]};
 var photoAttached=false, gpsData=null;
 function haversineM(lat1,lng1,lat2,lng2){
   var R=6371000, dLa=(lat2-lat1)*Math.PI/180, dLo=(lng2-lng1)*Math.PI/180;
@@ -2470,7 +2472,11 @@ function pedirGpsParaPuntos() {
 }
 function gpsDistToSelected(){
   if(!gpsData) return null;
-  var base=POINT_COORDS[parseInt($("fPunto").value,10)];
+  /* v1.9.22: la llave es el nombre del punto, no el n del selector. */
+  var _pn=parseInt($("fPunto").value,10);
+  var _pt=(typeof POINTS!=="undefined"&&POINTS[_pn-1])?POINTS[_pn-1].name:null;
+  var base=_pt?POINT_COORDS[_pt]:null;
+  if(!base) return null;
   return haversineM(gpsData.lat,gpsData.lng,base[0],base[1]);
 }
 function captureGPS(){
@@ -2504,9 +2510,7 @@ function aplicarCoordsPendientesEnMemoria(){
   var lista=cargarCoordsPendientes();
   for(var i=0;i<lista.length;i++){
     var c=lista[i];
-    for(var n=1;n<=POINTS.length;n++){
-      if(POINTS[n-1].name===c.nombre) POINT_COORDS[n]=[c.lat,c.lng];
-    }
+    if(c && c.nombre) POINT_COORDS[c.nombre]=[c.lat,c.lng];
   }
 }
 /* v1.9.9: mensaje de error de GPS según el motivo. Si el permiso fue
@@ -3144,12 +3148,13 @@ renderNatMap();
    sección empiezan en 0 (todavía no se alimentan de los reportes reales
    de la sesión); solo se RENDERIZA con adminMode activo (la vista normal
    jamás lo incluye). */
+/* v1.9.22: llaves por NOMBRE del punto (estables), igual que POINT_COORDS. */
 var ADMIN_MONEY={
-  1:[0,0,0,0], 2:[0,0,0,0],
-  3:[0,0,0,0],  4:[0,0,0,0]
+  "Báscula de San Manuel":[0,0,0,0], "La Colmena":[0,0,0,0],
+  "6 de Mayo":[0,0,0,0], "Lomas de San Ángel":[0,0,0,0]
 };
 var ADMIN_REPS={
-  1:[0,0,0,0], 2:[0,0,0,0], 3:[0,0,0,0], 4:[0,0,0,0]
+  "Báscula de San Manuel":[0,0,0,0], "La Colmena":[0,0,0,0], "6 de Mayo":[0,0,0,0], "Lomas de San Ángel":[0,0,0,0]
 };
 var COORD_LOGS=[];;
 var PROFILE_CATS=["Todos","Administrador","Verificador","Reportero","Lector"];
@@ -3158,12 +3163,12 @@ function moneyFull(v){return "$"+Math.round(v).toLocaleString("es-MX")}
 function moneyShort(v){return v>=1000?"$"+(Math.round(v/100)/10).toLocaleString("es-MX")+" mil":moneyFull(v)}
 function adminDayTotal(ids){
   var t=0,r=0;
-  ids.forEach(function(id){ t+=ADMIN_MONEY[id][mapDay]; r+=ADMIN_REPS[id][mapDay]; });
+  ids.forEach(function(id){ if(ADMIN_MONEY[id]) t+=ADMIN_MONEY[id][mapDay]; if(ADMIN_REPS[id]) r+=ADMIN_REPS[id][mapDay]; });
   return {total:t,reps:r};
 }
 function renderAdminMap(){
   if(!$("adminMapWrap")) return;
-  var maxM=0; MAP_POINTS.forEach(function(p){ if(ADMIN_MONEY[p.id][mapDay]>maxM) maxM=ADMIN_MONEY[p.id][mapDay]; });
+  var maxM=0; MAP_POINTS.forEach(function(p){ if(ADMIN_MONEY[p.name][mapDay]>maxM) maxM=ADMIN_MONEY[p.name][mapDay]; });
   var svg='<svg class="map-svg" viewBox="0 0 360 300" role="img" aria-label="Mapa privilegiado: el tamaño de cada círculo es el dinero exacto movido en ese punto">'+
     '<rect class="map-land" x="0" y="0" width="360" height="300" rx="14"/>'+
     '<path class="map-river" d="M30,0 C60,60 20,120 70,170 C110,210 90,260 120,300"/>'+
@@ -3173,7 +3178,7 @@ function renderAdminMap(){
     '<text class="map-label" x="196" y="118">Carr. Fed. 130</text>'+
     '<text class="map-city" x="118" y="172">Martínez de la Torre</text>';
   MAP_POINTS.forEach(function(p){
-    var m=ADMIN_MONEY[p.id][mapDay];
+    var m=ADMIN_MONEY[p.name][mapDay];
     var r=10+(maxM>0?(m/maxM)*17:0);
     var sel=adminSel===p.id;
     svg+='<g data-admin-point="'+p.id+'" class="map-marker" transform="translate('+p.x+','+p.y+')">'+
@@ -3184,8 +3189,8 @@ function renderAdminMap(){
   });
   svg+='</svg>';
   $("adminMapWrap").innerHTML=svg;
-  var core=adminDayTotal([1,2,3,4,5]);
-  var topP=MAP_POINTS[0]; MAP_POINTS.forEach(function(p){ if(ADMIN_MONEY[p.id][mapDay]>ADMIN_MONEY[topP.id][mapDay]) topP=p; });
+  var core=adminDayTotal(MAP_POINTS.map(function(p){return p.name;}));
+  var topP=MAP_POINTS[0]; MAP_POINTS.forEach(function(p){ if(ADMIN_MONEY[p.name][mapDay]>ADMIN_MONEY[topP.name][mapDay]) topP=p; });
   if(core.total===0&&core.reps===0){
     $("adminMapSummary").innerHTML='<span class="small muted">Resumen exacto · '+MAP_DAYS[mapDay]+' · solo administrador</span>'+
       '<div class="stat-grid" style="margin-top:9px">'+
@@ -3200,16 +3205,16 @@ function renderAdminMap(){
       '<div class="s"><b>'+moneyFull(core.total)+'</b><span>total pagado/movido hoy en los puntos de captura</span></div>'+
       '<div class="s"><b>'+core.reps+'</b><span>reportes registrados ese día en los puntos</span></div>'+
       '<div class="s"><b>'+(core.reps>0?moneyFull(core.total/core.reps):'—')+'</b><span>promedio por reporte (todos los puntos)</span></div>'+
-      '<div class="s"><b>'+topP.name+'</b><span>punto con más dinero: '+moneyFull(ADMIN_MONEY[topP.id][mapDay])+'</span></div></div>';
+      '<div class="s"><b>'+topP.name+'</b><span>punto con más dinero: '+moneyFull(ADMIN_MONEY[topP.name][mapDay])+'</span></div></div>';
   }
   if(adminSel) renderAdminMapDetail();
 }
 function renderAdminMapDetail(){
   var p=null; for(var i=0;i<MAP_POINTS.length;i++) if(MAP_POINTS[i].id===adminSel){p=MAP_POINTS[i];break;}
   if(!p) return;
-  var m=ADMIN_MONEY[p.id][mapDay], reps=ADMIN_REPS[p.id][mapDay];
-  var chrono=[3,2,1,0].map(function(d){return ADMIN_MONEY[p.id][d]});
-  var coord=(typeof POINT_COORDS!=="undefined"&&POINT_COORDS[p.id])?POINT_COORDS[p.id]:null;
+  var m=ADMIN_MONEY[p.name][mapDay], reps=ADMIN_REPS[p.name][mapDay];
+  var chrono=[3,2,1,0].map(function(d){return ADMIN_MONEY[p.name][d]});
+  var coord=(typeof POINT_COORDS!=="undefined"&&POINT_COORDS[p.name])?POINT_COORDS[p.name]:null;
   $("adminMapDetail").innerHTML='<div style="display:flex;gap:12px;align-items:flex-start"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:800">'+p.id+'</span><div style="flex:1;min-width:0">'+
     '<h3 style="margin:1px 0 3px;font-size:15.5px">'+p.name+'</h3>'+
     '<div class="small muted">'+MAP_DAYS[mapDay]+' · cifras exactas de administrador</div>'+
@@ -3220,14 +3225,14 @@ function renderAdminMapDetail(){
     '<div class="s"><b>'+FRUITS[p.crop].name+'</b><span>cultivo principal del punto</span></div></div>'+
     '<div class="small muted" style="margin-top:11px">Dinero movido · últimos 4 días (exacto)</div>'+
     sparkSVG(chrono,"#175C33",150,32)+
-    '<div class="small" style="line-height:1.6">'+[3,2,1,0].map(function(d){return MAP_DAYS[d]+": <b>"+moneyFull(ADMIN_MONEY[p.id][d])+"</b>"}).join(" · ")+'</div>'+
+    '<div class="small" style="line-height:1.6">'+[3,2,1,0].map(function(d){return MAP_DAYS[d]+": <b>"+moneyFull(ADMIN_MONEY[p.name][d])+"</b>"}).join(" · ")+'</div>'+
     (coord?'<div class="small" style="margin-top:9px;line-height:1.55"><b>Coordenadas del punto:</b> <span style="font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700">'+coord[0].toFixed(6)+", "+coord[1].toFixed(6)+'</span></div>':'')+
     '<div class="small muted" style="margin-top:7px;line-height:1.55">'+p.verif+'. En la vista normal este punto solo muestra nivel de demanda, sin ningún monto.</div>'+
     '</div></div>';
 }
 function renderAdminTrends(){
   if(!$("adminTrends")) return;
-  var core=adminDayTotal([1,2,3,4,5]);
+  var core=adminDayTotal(MAP_POINTS.map(function(p){return p.name;}));
   var any7=ORDER.some(function(k){return FRUITS[k].s7&&FRUITS[k].s7.length>0});
   if(!any7){
     $("adminTrends").innerHTML='<div class="card"><p class="small" style="margin:0;line-height:1.55"><b>Movimiento comercial de hoy (exacto):</b> '+moneyFull(core.total)+' pagados/movidos en los puntos de captura, con '+core.reps+' reportes (promedio '+(core.reps>0?moneyFull(core.total/core.reps):'—')+' por reporte). Aún no hay precios publicados.</p></div>'+
@@ -3353,7 +3358,7 @@ function renderAdminProfiles(){
 }
 function renderExport(){
   if(!$("expSummary")) return;
-  var core=adminDayTotal([1,2,3,4,5]);
+  var core=adminDayTotal(MAP_POINTS.map(function(p){return p.name;}));
   $("expSummary").innerHTML='<div class="stat-grid">'+
     '<div class="s"><b>'+moneyFull(core.total)+'</b><span>dinero movido hoy · todos los puntos (exacto)</span></div>'+
     '<div class="s"><b>'+COORD_LOGS.length+'</b><span>registros con coordenadas en bitácora</span></div>'+
@@ -3382,7 +3387,7 @@ function buildDineroCSV(){
   var lines=["punto_id,punto,dia,total_pagado_mxn,reportes,promedio_por_reporte_mxn"];
   MAP_POINTS.forEach(function(p){
     for(var d=0;d<4;d++){
-      lines.push([p.id,p.name,MAP_DAYS[d],ADMIN_MONEY[p.id][d],ADMIN_REPS[p.id][d],Math.round(ADMIN_MONEY[p.id][d]/ADMIN_REPS[p.id][d])].map(csvCell).join(","));
+      lines.push([p.id,p.name,MAP_DAYS[d],ADMIN_MONEY[p.name][d],ADMIN_REPS[p.name][d],Math.round(ADMIN_MONEY[p.name][d]/ADMIN_REPS[p.name][d])].map(csvCell).join(","));
     }
   });
   return lines.join("\n");
@@ -3392,7 +3397,7 @@ function buildJSON(){
   return JSON.stringify({
     sistema:"SIMA InfoCítricos",exportado_por:"Administrador",
     nota:"Sin reportes todavía; producción SIAP 2024 verificada.",
-    dinero_por_punto:MAP_POINTS.map(function(p){return {id:p.id,punto:p.name,totales_por_dia:ADMIN_MONEY[p.id],reportes_por_dia:ADMIN_REPS[p.id],dias:MAP_DAYS}}),
+    dinero_por_punto:MAP_POINTS.map(function(p){return {id:p.id,punto:p.name,totales_por_dia:ADMIN_MONEY[p.name],reportes_por_dia:ADMIN_REPS[p.name],dias:MAP_DAYS}}),
     registros_coordenadas:COORD_LOGS,
     tendencias:trends,
     perfiles:PERFILES_REAL
@@ -3726,7 +3731,7 @@ $("expCsvBtn").addEventListener("click",function(){ downloadFile("sima-registros
 $("expMoneyBtn").addEventListener("click",function(){ downloadFile("sima-dinero-por-punto.csv",buildDineroCSV(),"text/csv;charset=utf-8"); toast("CSV de dinero por punto descargado"); });
 $("expJsonBtn").addEventListener("click",function(){ downloadFile("sima-respaldo-administrador.json",buildJSON(),"application/json;charset=utf-8"); toast("JSON de respaldo descargado"); });
 $("expCopyBtn").addEventListener("click",function(){
-  var core=adminDayTotal([1,2,3,4,5]);
+  var core=adminDayTotal(MAP_POINTS.map(function(p){return p.name;}));
   var txt="SIMA InfoCítricos · Resumen de administrador · "+MAP_DAYS[mapDay]+"\nDinero movido en los puntos de captura: "+moneyFull(core.total)+" ("+core.reps+" reportes, promedio "+moneyFull(core.total/core.reps)+")\nLimón persa: "+money(FRUITS.limon.price)+"/kg ("+FRUITS.limon.change.toFixed(1)+"% semana) · Naranja: "+money(FRUITS.naranja.price)+"/kg · Toronja: "+money(FRUITS.toronja.price)+"/kg · Mandarina: "+money(FRUITS.mandarina.price)+"/kg\nRegistros con GPS en bitácora: "+COORD_LOGS.length;
   function done(){ toast("Resumen copiado"); }
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ fallbackCopy(txt); done(); }); }
@@ -3940,8 +3945,8 @@ function simaTap(el){
 }
 function renderTopPanel(){
   var anyPrice=ORDER.some(function(k){return FRUITS[k].price!=null});
-  var anyMoney=MAP_POINTS.some(function(p){return ADMIN_MONEY[p.id][0]>0});
-  var anyReps=MAP_POINTS.some(function(p){return ADMIN_REPS[p.id][0]>0});
+  var anyMoney=MAP_POINTS.some(function(p){return ADMIN_MONEY[p.name][0]>0});
+  var anyReps=MAP_POINTS.some(function(p){return ADMIN_REPS[p.name][0]>0});
   $("topWhen").textContent=MAP_DAYS[0]+" · "+MAP_POINTS.length+" puntos en el mapa";
   if(!anyPrice&&!anyMoney&&!anyReps){
     $("topKpis").innerHTML=
@@ -3959,7 +3964,7 @@ function renderTopPanel(){
     return;
   }
   var fr=ORDER.map(function(k){return FRUITS[k]}).sort(function(a,b){return (b.price||0)-(a.price||0)});
-  var pr=MAP_POINTS.map(function(p){return {p:p,money:ADMIN_MONEY[p.id][0],reps:ADMIN_REPS[p.id][0]};}).sort(function(a,b){return b.money-a.money});
+  var pr=MAP_POINTS.map(function(p){return {p:p,money:ADMIN_MONEY[p.name][0],reps:ADMIN_REPS[p.name][0]};}).sort(function(a,b){return b.money-a.money});
   var totMoney=0, totReps=0;
   pr.forEach(function(r){ totMoney+=r.money; totReps+=r.reps; });
   $("topWhen").textContent=MAP_DAYS[0]+" · "+MAP_POINTS.length+" puntos en el mapa";
@@ -3985,7 +3990,7 @@ function renderTopPanel(){
     '<text class="map-label" x="18" y="24">Río Bobos</text>'+
     '<text class="map-city" x="118" y="172">Martínez de la Torre</text>';
   MAP_POINTS.forEach(function(p){
-    var m=ADMIN_MONEY[p.id][0];
+    var m=ADMIN_MONEY[p.name][0];
     var r=9+(maxM>0?(m/maxM)*17:0);
     var isTop=p.id===pr[0].p.id;
     var col=isTop?"#D9A406":FRUITS[p.crop].color;
@@ -4528,7 +4533,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.21" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.22" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -4646,8 +4651,8 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       var v = vivos[f.name];
       var db = null;
       cat.forEach(function (pp) { if (pp && pp.nombre === f.name) db = pp; });
-      var la = (db && db.latitud != null) ? Number(db.latitud) : ((typeof POINT_COORDS !== "undefined" && POINT_COORDS[i + 1]) ? POINT_COORDS[i + 1][0] : null);
-      var ln = (db && db.longitud != null) ? Number(db.longitud) : ((typeof POINT_COORDS !== "undefined" && POINT_COORDS[i + 1]) ? POINT_COORDS[i + 1][1] : null);
+      var la = (db && db.latitud != null) ? Number(db.latitud) : ((typeof POINT_COORDS !== "undefined" && POINT_COORDS[f.name]) ? POINT_COORDS[f.name][0] : null);
+      var ln = (db && db.longitud != null) ? Number(db.longitud) : ((typeof POINT_COORDS !== "undefined" && POINT_COORDS[f.name]) ? POINT_COORDS[f.name][1] : null);
       return {
         n: i + 1, name: f.name, zone: f.zone, dist: f.dist,
         lat: la, lng: ln,
@@ -4724,12 +4729,12 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         verif: (v && v.verif) || "Punto activado" });
     });
     window.MAP_POINTS = lista;
-    /* Los resúmenes del admin leen ADMIN_MONEY/ADMIN_REPS por id de
-       mapa: los puntos nuevos necesitan su renglón en ceros. */
+    /* Los resúmenes del admin leen ADMIN_MONEY/ADMIN_REPS por nombre
+       del punto: los puntos nuevos necesitan su renglón en ceros. */
     if (typeof ADMIN_MONEY !== "undefined" && typeof ADMIN_REPS !== "undefined") {
       lista.forEach(function (p) {
-        if (!ADMIN_MONEY[p.id]) ADMIN_MONEY[p.id] = [0, 0, 0, 0];
-        if (!ADMIN_REPS[p.id]) ADMIN_REPS[p.id] = [0, 0, 0, 0];
+        if (!ADMIN_MONEY[p.name]) ADMIN_MONEY[p.name] = [0, 0, 0, 0];
+        if (!ADMIN_REPS[p.name]) ADMIN_REPS[p.name] = [0, 0, 0, 0];
       });
     }
   }
@@ -4873,7 +4878,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       var db = null;
       simaCatalogos.puntos.forEach(function (pp) { if (pp.nombre === p.name) db = pp; });
       if (db && db.latitud != null && db.longitud != null) {
-        POINT_COORDS[p.n] = [Number(db.latitud), Number(db.longitud)];
+        POINT_COORDS[p.name] = [Number(db.latitud), Number(db.longitud)];
       }
     });
     if (typeof window.aplicarCoordsPendientesEnMemoria === "function") window.aplicarCoordsPendientesEnMemoria();
@@ -4899,7 +4904,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
      recalcule. Sin sesión o sin permiso, la corrección queda guardada en
      el teléfono y se sube al entrar con la cuenta. */
   function guardarCoordsEnBase(nombre, lat, lng, puntoN) {
-    if (typeof POINT_COORDS !== "undefined" && puntoN) POINT_COORDS[puntoN] = [lat, lng];
+    if (typeof POINT_COORDS !== "undefined" && nombre) POINT_COORDS[nombre] = [lat, lng];
     if (typeof window.renderStamp === "function") { try { window.renderStamp(); } catch (e) {} }
     function guardarLocal() {
       if (typeof window.cargarCoordsPendientes !== "function" || typeof window.guardarCoordsPendientes !== "function") return;
@@ -5948,9 +5953,9 @@ function aplicarVerificacionLocal(r,accion,motivo){
     }
   }else{
     r.estado="rech"; r.motivo=motivo||"Sin motivo indicado";
-    if(r.sumado && typeof ADMIN_MONEY!=="undefined" && typeof r.puntoN==="number"){
-      ADMIN_MONEY[r.puntoN][0]-=logTotal(r);
-      if(typeof ADMIN_REPS!=="undefined" && ADMIN_REPS[r.puntoN]) ADMIN_REPS[r.puntoN][0]--;
+    if(r.sumado && typeof ADMIN_MONEY!=="undefined" && typeof r.punto==="string" && ADMIN_MONEY[r.punto]){
+      ADMIN_MONEY[r.punto][0]-=logTotal(r);
+      if(typeof ADMIN_REPS!=="undefined" && ADMIN_REPS[r.punto]) ADMIN_REPS[r.punto][0]--;
       for(var k=0;k<POINTS.length;k++) if(POINTS[k].name===r.punto && POINTS[k].reps>0){ POINTS[k].reps--; break; }
       r.sumado=false;
     }
@@ -6075,9 +6080,9 @@ function guardarEdicion(id, btn){
   toast("Sin conexión a la base: el cambio no se guardó. Revisa tu conexión.");
 }
 function aplicarEliminacionLocal(r){
-  if(r.sumado && typeof ADMIN_MONEY!=="undefined" && typeof r.puntoN==="number"){
-    ADMIN_MONEY[r.puntoN][0]-=logTotal(r);
-    if(typeof ADMIN_REPS!=="undefined" && ADMIN_REPS[r.puntoN]) ADMIN_REPS[r.puntoN][0]--;
+  if(r.sumado && typeof ADMIN_MONEY!=="undefined" && typeof r.punto==="string" && ADMIN_MONEY[r.punto]){
+    ADMIN_MONEY[r.punto][0]-=logTotal(r);
+    if(typeof ADMIN_REPS!=="undefined" && ADMIN_REPS[r.punto]) ADMIN_REPS[r.punto][0]--;
     for(var k=0;k<POINTS.length;k++) if(POINTS[k].name===r.punto && POINTS[k].reps>0){ POINTS[k].reps--; break; }
     r.sumado=false;
   }
@@ -6218,7 +6223,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.21";
+window.SIMA_VERSION="1.9.22";
 </script>
 
 <script>
@@ -6858,7 +6863,7 @@ window.SIMA_VERSION="1.9.21";
           lat: s.lat, lng: s.lng, municipio: munAct,
           time: "Recién activado", done: false, reps: 0, verif: "Verificado en campo · activado por el administrador" });
       }
-      POINT_COORDS[n] = [s.lat, s.lng];
+      POINT_COORDS[s.nombre] = [s.lat, s.lng];
       var yaMapa = null;
       MAP_POINTS.forEach(function(m){ if (m.name === s.nombre) yaMapa = m; });
       if (yaMapa) {
@@ -6867,8 +6872,8 @@ window.SIMA_VERSION="1.9.21";
       } else {
         MAP_POINTS.push({ id: mapId, name: s.nombre, x: lngAX(s.lng), y: latAY(s.lat),
           crop: "limon", vol: [0, 0, 0, 0], verif: "Recién activado" });
-        if (typeof ADMIN_MONEY !== "undefined") ADMIN_MONEY[mapId] = [0, 0, 0, 0];
-        if (typeof ADMIN_REPS !== "undefined") ADMIN_REPS[mapId] = [0, 0, 0, 0];
+        if (typeof ADMIN_MONEY !== "undefined") ADMIN_MONEY[s.nombre] = [0, 0, 0, 0];
+        if (typeof ADMIN_REPS !== "undefined") ADMIN_REPS[s.nombre] = [0, 0, 0, 0];
       }
       s.estado = "activado";
       s.puntoN = n;
