@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.22</title>
+<title>SIMA InfoCítricos · v1.9.23</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2384,7 +2384,7 @@ $("fPrecio").addEventListener("input",validatePrice);
    entre 1 y 500 rejas (o hasta 5,000 kg sueltos). La cantidad y el total
    son datos precisos: solo los ve el administrador (bitácora y
    exportación); el mapa público sigue sin montos, por seguridad. */
-var CANT_MAX={reja:500,kg:5000};
+var CANT_MAX={reja:259,kg:5000};
 function cantValue(){ var c=parseFloat($("fCantidad").value); return (c&&c>0)?c:null; }
 function fmtNum(v){ return (Math.round(v*10)/10).toLocaleString("es-MX",{maximumFractionDigits:1}); }
 function updateVol(){
@@ -2501,7 +2501,9 @@ function captureGPS(){
    corrección queda guardada en este teléfono y se sube al entrar. */
 var SIMA_COORDS_PENDIENTES="simaCoordsPendientes";
 function cargarCoordsPendientes(){
-  try{ return JSON.parse(localStorage.getItem(SIMA_COORDS_PENDIENTES)||"[]"); }catch(e){ return []; }
+  /* v1.9.23: se descartan las correcciones guardadas en el teléfono. */
+  try{ localStorage.removeItem(SIMA_COORDS_PENDIENTES); }catch(e){}
+  return [];
 }
 function guardarCoordsPendientes(lista){
   try{ localStorage.setItem(SIMA_COORDS_PENDIENTES,JSON.stringify(lista)); }catch(e){}
@@ -2531,18 +2533,9 @@ function actualizarUbicacionPunto(){
     gpsData={lat:Math.round(lat*1e6)/1e6,lng:Math.round(lng*1e6)/1e6,real:true,when:new Date()};
     var _ge=$("gpsErr"); if(_ge) _ge.style.display="none"; /* v1.9.9: la ubicación ya se leyó bien: se quita el aviso con el botón de reintento */
     renderStamp();
-    if(typeof window.SIMA_actualizarCoordsPunto==="function"){
-      window.SIMA_actualizarCoordsPunto(nombre,gpsData.lat,gpsData.lng,pn);
-    }else{
-      /* Sin conexión a la base: la corrección queda en este teléfono. */
-      var lista=cargarCoordsPendientes(), ya=false;
-      for(var i=0;i<lista.length;i++) if(lista[i].nombre===nombre){ lista[i]={nombre:nombre,lat:gpsData.lat,lng:gpsData.lng,fecha:new Date().toISOString()}; ya=true; }
-      if(!ya) lista.push({nombre:nombre,lat:gpsData.lat,lng:gpsData.lng,fecha:new Date().toISOString()});
-      guardarCoordsPendientes(lista);
-      aplicarCoordsPendientesEnMemoria();
-      renderStamp();
-      toast("Coordenadas de "+nombre+" actualizadas en este teléfono. Se subirán a la base cuando entres con tu cuenta.");
-    }
+    /* v1.9.23: solo se relee tu posición. Las coordenadas de un punto se
+       cambian únicamente desde Supabase > SQL Editor. */
+    toast("Tu ubicación se actualizó.");
   }
   /* En modo real se pide el GPS del teléfono directo. */
   if(window.SIMA_SUPABASE&&window.SIMA_SUPABASE.modo==="real"&&navigator.geolocation){
@@ -3611,7 +3604,7 @@ function faceVerificar(tpl){
         $("faceStatus").textContent="Ese rostro no coincide con el registrado. Inténtalo de nuevo.";
       }
     }).catch(function(){});
-    if (Date.now()-inicio>20000) faceError("No se pudo confirmar tu rostro. Revisa la luz o registra tu rostro de nuevo.", true);
+    if (Date.now()-inicio>20000) faceError("No se pudo confirmar tu rostro. Revisa la luz e inténtalo de nuevo.", false);
   },700);
 }
 function faceEnrolar(){
@@ -4533,7 +4526,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.22" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.23" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -4769,7 +4762,17 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         });
       }
       simaCatalogos.refs = refsPorCultivo;
-      simaCatalogosListos = true;
+      /* v1.9.23: copia en el teléfono para poder reportar sin señal. */
+      var KC = "simaCatalogosV1";
+      try {
+        if (!cultivos.error && !puntos.error && !refs.error && simaCatalogos.puntos.length && simaCatalogos.cultivos.length) {
+          localStorage.setItem(KC, JSON.stringify(simaCatalogos));
+        } else {
+          var g = JSON.parse(localStorage.getItem(KC) || "null");
+          if (g && g.puntos && g.cultivos) simaCatalogos = g;
+        }
+      } catch (e) {}
+      simaCatalogosListos = !!(simaCatalogos.puntos.length && simaCatalogos.cultivos.length);
       reconstruirPointsDesdeCatalogo();
       reconstruirMapPointsDesdeCatalogo();
       poblarPuntosReales();
@@ -5047,9 +5050,10 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
           return;
         }
         var html = "<p style=\"margin:0 0 8px;font-size:13.5px\"><b>Precios reales publicados</b> <span class=\"muted small\">· solo promedios, nunca montos por punto</span></p>";
+        function limpio(x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
         r.data.forEach(function (row) {
           html += "<div style=\"display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--surface-2);font-size:13.5px\">"
-            + "<span><b>" + row.cultivo + " " + (row.variedad || "") + "</b><br><span class=\"muted small\">" + row.punto + " · " + row.municipio + " · " + row.fecha + " · " + row.reportes + " reportes</span></span>"
+            + "<span><b>" + limpio(row.cultivo) + " " + limpio(row.variedad) + "</b><br><span class=\"muted small\">" + limpio(row.punto) + " · " + limpio(row.municipio) + " · " + limpio(row.fecha) + " · " + row.reportes + " reportes</span></span>"
             + "<span style=\"text-align:right\"><b>$" + Number(row.precio_promedio_kg).toFixed(2) + " / kg</b><br><span class=\"muted small\">Demanda " + row.demanda + "</span></span></div>";
         });
         box.innerHTML = html;
@@ -5287,7 +5291,10 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   var SIMA_COLA_STORE = "pendientes";
   function simaGenerarUUID() {
     try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
-    return "r-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10) + "-" + Math.random().toString(36).slice(2, 10);
+    /* v1.9.23: la columna cliente_uuid es de tipo uuid. */
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16);
+    });
   }
   function simaColaAbrir() {
     return new Promise(function (res, rej) {
@@ -5333,7 +5340,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   function esErrorRed(e) {
     if (!navigator.onLine) return true;
     var m = String(((e && (e.message || e.msg)) || e) + " " + ((e && (e.code || e.status || e.statusCode)) || ""));
-    return /failed to fetch|networkerror|network request failed|fetch failed|ERR_INTERNET|ERR_NAME_NOT_RESOLVED|offline/i.test(m);
+    return /failed to fetch|load failed|networkerror|network request failed|network connection was lost|fetch failed|timed? ?out|aborted|ERR_INTERNET|ERR_NAME_NOT_RESOLVED|offline|\b(408|429|50[0-9])\b/i.test(m);
   }
   function encolarReporte(datos, foto) {
     var item = {
@@ -5346,7 +5353,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       foto: foto || null, fotoNombre: (foto && foto.name) || "foto.jpg",
       estado: "pendiente", intentos: 0, ultimoError: null
     };
-    return simaColaGuardar(item);
+    return simaColaGuardar(item).then(function (r) { setTimeout(simaAvisoCola, 0); return r; });
   }
   /* Foto al bucket con ruta determinista (tmp-<uuid>): si la foto ya se
      subió en un intento anterior, se reusa sin volver a subirla. */
@@ -5396,14 +5403,8 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     }).then(function (ins) {
       if (ins.error) throw ins.error;
       folio = ins.data.folio; reporteId = ins.data.id;
-      var finalPath = folio + "-" + Date.now() + ext;
-      return cliente.storage.from("fotos-reportes").move(tmpPath, finalPath).then(function (mv) {
-        if (!mv.error) {
-          var urlFinal = cliente.storage.from("fotos-reportes").getPublicUrl(finalPath).data.publicUrl;
-          return cliente.from("reportes_precio").update({ foto_url: urlFinal }).eq("id", reporteId).then(function () { fotoUrl = urlFinal; });
-        }
-        /* Si el renombre falla, el reporte queda válido con la foto temporal. */
-      });
+      /* v1.9.23: la foto conserva su ruta tmp-<uuid>. Renombrarla y luego
+         actualizar foto_url podía dejar el enlace roto sin ningún error. */
     }).then(function () { return { folio: folio, reporteId: reporteId, fotoUrl: fotoUrl }; });
   }
   /* ¿Este reporte ya quedó guardado en un intento anterior cuya respuesta se
@@ -5412,6 +5413,12 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
      ventas distintas iguales en ese margen y en el mismo centímetro son
      casi imposibles, y un reintento sí coincide exacto. */
   function buscarReporteExistente(item) {
+    if (!/^[0-9a-f-]{36}$/i.test(item.uuid)) return buscarPorDatos(item);
+    return cliente.from("reportes_precio").select("id,folio").eq("cliente_uuid", item.uuid).maybeSingle()
+      .then(function (r) { return (r && r.data) || buscarPorDatos(item); })
+      .catch(function () { return buscarPorDatos(item); });
+  }
+  function buscarPorDatos(item) {
     var desde = new Date(Date.parse(item.creadoEn) - 10 * 60 * 1000).toISOString();
     return cliente.from("reportes_precio").select("id,folio")
       .eq("id_usuario", item.id_usuario).eq("id_punto", item.id_punto)
@@ -5447,13 +5454,19 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try {
       for (var i = 0; i < window.myReports.length; i++) {
         if (window.myReports[i].colaUuid === uuid) {
-          if (errorMsg) window.myReports[i].why = "Rechazado por el servidor: " + errorMsg + " · repórtalo de nuevo con los datos corregidos.";
+          if (errorMsg) window.myReports[i].why = "Sin enviar, guardado en este teléfono: " + errorMsg;
           else window.myReports[i].why = "En revisión · Folio " + folio;
           break;
         }
       }
       if (typeof window.renderReports === "function") window.renderReports();
     } catch (e) {}
+  }
+  /* v1.9.23: solo es definitivo lo que nunca va a pasar tal como está
+     (banda, distancia, punto o fecha). Todo lo demás se reintenta. */
+  function esRechazoDefinitivo(e) {
+    var c = String((e && e.code) || ""), m = String((e && e.message) || "");
+    return c === "23514" || (c === "P0001" && /banda|del punto|coordenadas|punto de captura|fecha de corte/i.test(m));
   }
   function enviarReporteEncolado(item) {
     return sesionViva().then(function (viva) {
@@ -5463,24 +5476,53 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       if (existente) return { folio: existente.folio, reporteId: existente.id, fotoUrl: null, yaExistia: true };
       return subirReporteReal(item, item.foto);
     }).then(function (res) {
-      return simaColaBorrar(item.uuid).then(function () { return res; });
-    }).then(function (res) {
-      try { window.reportCount++; } catch (e) {}
-      actualizarReporteEnColaLocal(item.uuid, res.folio, null);
-      if (typeof window.toast === "function") window.toast(res.yaExistia
-        ? "El reporte pendiente ya estaba guardado · Folio " + res.folio
-        : "Reporte pendiente enviado · Folio " + res.folio);
+      return simaColaBorrar(item.uuid).then(function () {
+        try { window.reportCount++; } catch (e) {}
+        actualizarReporteEnColaLocal(item.uuid, res.folio, null);
+        if (typeof window.toast === "function") window.toast(res.yaExistia
+          ? "El reporte pendiente ya estaba guardado · Folio " + res.folio
+          : "Reporte pendiente enviado · Folio " + res.folio);
+        return true;
+      });
     }).catch(function (e) {
       if (e && e.code === "SIMA_SESION") throw e; /* se detiene la cadena */
       if (esErrorRed(e)) throw e; /* se queda en la cola; se reintenta solo */
-      /* El servidor lo rechazó (banda, distancia u otro): no tiene caso
-         reintentarlo. Se quita de la cola y se avisa con el motivo. */
+      /* v1.9.23: NUNCA se borra un reporte (ni su foto) por un error. */
+      var definitivo = esRechazoDefinitivo(e);
       var msg = mensajeLlano(e);
-      return simaColaBorrar(item.uuid).then(function () {
+      item.estado = definitivo ? "error" : "pendiente";
+      item.intentos = (item.intentos || 0) + 1;
+      item.ultimoError = String((e && (e.message || e.code || e.statusCode)) || e);
+      return simaColaGuardar(item).then(function () {
         actualizarReporteEnColaLocal(item.uuid, null, msg);
-        if (typeof window.toast === "function") window.toast("El servidor rechazó un reporte pendiente: " + msg);
+        if (typeof window.toast === "function") window.toast("Un reporte sigue guardado en este teléfono sin enviarse: " + msg);
+        return false;
       });
     });
+  }
+  /* v1.9.23: aviso fijo de lo que todavía no llega a la base. */
+  function simaAvisoCola() {
+    return simaColaListar().then(function (lista) {
+      var b = document.getElementById("simaColaAviso");
+      if (!lista.length) { if (b) b.remove(); return; }
+      if (!b) {
+        b = document.createElement("button");
+        b.type = "button"; b.id = "simaColaAviso";
+        b.style.cssText = "position:fixed;left:12px;right:12px;top:8px;z-index:9000;min-height:44px;border:0;border-radius:12px;background:#8a5a00;color:#fff;font:700 13px system-ui,sans-serif;padding:8px 12px";
+        b.addEventListener("click", function () {
+          simaColaListar().then(function (l) {
+            var motivos = l.filter(function (r) { return r.ultimoError; }).map(function (r) { return "• " + r.puntoNombre + " $" + r.precio_kg + "/kg: " + r.ultimoError; });
+            if (motivos.length) window.alert("Reportes sin enviar (no borres los datos del navegador):\n" + motivos.join("\n"));
+            var malos = l.filter(function (r) { return r.estado === "error"; });
+            if (malos.length && window.confirm(malos.length + " reporte(s) fueron rechazados por precio, distancia o fecha. ¿Ya los anotaste o los volviste a capturar y quieres quitarlos de este teléfono?"))
+              return Promise.all(malos.map(function (r) { return simaColaBorrar(r.uuid); }));
+            return Promise.all(l.filter(function (r) { return r.estado !== "error"; }).map(function (r) { return simaColaGuardar(r); }));
+          }).then(function () { return sincronizarReportesPendientes(); });
+        });
+        document.body.appendChild(b);
+      }
+      b.textContent = lista.length + (lista.length === 1 ? " reporte sin enviar" : " reportes sin enviar") + " · tocar para reintentar";
+    }).catch(function () {});
   }
   var simaColaSincronizando = false;
   function sincronizarReportesPendientes() {
@@ -5488,15 +5530,16 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (!MODO_REAL || !navigator.onLine || !simaUsuario) return Promise.resolve(false);
     simaColaSincronizando = true;
     return simaColaListar().then(function (lista) {
-      var pendientes = (lista || []).filter(function (r) { return r && r.estado !== "error"; });
+      /* v1.9.23: cada cuenta envía solo sus propios reportes. */
+      var pendientes = (lista || []).filter(function (r) { return r && r.estado !== "error" && r.id_usuario === simaUsuario.id; });
       if (!pendientes.length) return false;
       var cadena = Promise.resolve(), enviados = 0;
       pendientes.forEach(function (item) {
-        cadena = cadena.then(function () { return enviarReporteEncolado(item); }).then(function () { enviados++; });
+        cadena = cadena.then(function () { return enviarReporteEncolado(item); }).then(function (ok) { if (ok) enviados++; });
       });
       return cadena.then(function () { return enviados > 0; });
     }).catch(function () { return false; })
-      .then(function (r) { simaColaSincronizando = false; if (typeof window.updateOfflineUI === "function") { try { window.updateOfflineUI(); } catch (e) {} } return r; });
+      .then(function (r) { simaColaSincronizando = false; simaAvisoCola(); if (typeof window.updateOfflineUI === "function") { try { window.updateOfflineUI(); } catch (e) {} } return r; });
   }
   window.SIMA_sincronizarReportes = sincronizarReportesPendientes;
   window.SIMA_colaPendientesCount = function () {
@@ -5622,7 +5665,11 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
        token muerto y la base lo rechaza sin guardar nada. */
     if (btn) { btn.disabled = true; btn.textContent = "Revisando sesión…"; }
     sesionViva().then(function (viva) {
-      if (!viva) return error("Tu sesión venció. Cierra sesión y vuelve a entrar con Google, luego reenvía el reporte.");
+      if (!viva) return encolarReporte(datosReporte, simaFotoArchivo).then(function () {
+        if (btn) { btn.disabled = false; btn.textContent = "Enviar reporte a verificación"; }
+        mostrarPendienteReal(datosReporte); limpiarFormTrasEnvio();
+        if (typeof window.toast === "function") window.toast("Tu sesión venció: el reporte quedó guardado. Entra de nuevo con tu cuenta.");
+      }).catch(function () { error("Tu sesión venció y no se pudo guardar en este teléfono. No cierres esta pantalla."); });
       enviarPaso7(datosReporte);
     });
     function enviarPaso7(datos) {
@@ -5726,7 +5773,8 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (s2) s2.addEventListener("click", enviarRecuperar);
   })();
   /* v1.9.16: reintentar los reportes guardados sin conexión. */
-  window.addEventListener("online", function () { sincronizarReportesPendientes(); });
+  window.addEventListener("online", function () { cargarCatalogos().then(sincronizarReportesPendientes); });
+  setTimeout(simaAvisoCola, 1500);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) sincronizarReportesPendientes(); });
 })();
 </script>
@@ -6223,7 +6271,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.22";
+window.SIMA_VERSION="1.9.23";
 </script>
 
 <script>
@@ -6648,7 +6696,7 @@ window.SIMA_VERSION="1.9.22";
       + '<div class="meta" style="margin-top:4px">' + fechaCorta(s.fecha) + ' · GPS ' + Number(s.lat).toFixed(6) + ', ' + Number(s.lng).toFixed(6)
       + ' · <a href="https://www.openstreetmap.org/?mlat=' + s.lat + '&mlon=' + s.lng + '#map=16/' + s.lat + '/' + s.lng + '" target="_blank" rel="noopener">ver en el mapa</a>'
       + ' · Folio ' + (s.folio ? '<b>' + esc(s.folio) + '</b>' : 'pendiente') + '</div>';
-    if (foto) h += '<img src="' + foto + '" alt="Foto del punto sugerido ' + esc(s.nombre) + '" style="width:100%;max-width:340px;border-radius:12px;display:block;margin-top:10px" />';
+    if (foto) h += '<img src="' + esc(foto) + '" alt="Foto del punto sugerido ' + esc(s.nombre) + '" style="width:100%;max-width:340px;border-radius:12px;display:block;margin-top:10px" />';
     if (s.estado === "verificado" && s.constancia) {
       h += '<p class="small" style="margin:10px 0 0;line-height:1.55"><b>Constancia de campo:</b> ' + esc(s.constancia.nota || "Nombre y GPS confirmados en el lugar.") + ' (' + fechaCorta(s.constancia.fecha) + ').</p>';
     }

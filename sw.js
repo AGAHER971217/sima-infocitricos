@@ -1,13 +1,13 @@
 /* ==========================================================================
-   SIMA InfoCítricos · v1.9.22 — Service Worker
+   SIMA InfoCítricos · v1.9.23 — Service Worker
    --------------------------------------------------------------------------
    Guarda el shell de la app (página, manifiesto e íconos) para que SIMA
    abra también sin conexión. Solo cachea archivos del mismo origen; los
    mapas de OpenStreetMap, las fuentes y Supabase siempre van a la red.
-   Al publicar una versión nueva, cambia el nombre del caché (sima-v1922…)
+   Al publicar una versión nueva, cambia el nombre del caché (sima-v1923…)
    para que el teléfono tome los archivos nuevos.
    ========================================================================== */
-var CACHE = "sima-v1922";
+var CACHE = "sima-v1923";
 var SHELL = [
   "./",
   "./index.html",
@@ -27,7 +27,7 @@ self.addEventListener("install", function (e) {
       /* v1.9.16: se cachea archivo por archivo y se tolera que uno falte
          (antes, un solo archivo ausente tumbaba toda la instalación). */
       return Promise.all(SHELL.map(function (url) {
-        return c.add(url).catch(function () { return null; });
+        return c.add(new Request(url, { cache: "reload" })).catch(function () { return null; });
       }));
     }).then(function () {
       return self.skipWaiting();
@@ -53,6 +53,21 @@ self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
+  /* v1.9.23: la página se pide primero a la red (máx. 4 s) para que una
+     versión nueva llegue en la primera apertura; sin señal sale del caché. */
+  if (e.request.mode === "navigate") {
+    var red = fetch(e.request, { cache: "no-cache" }).then(function (res) {
+      if (!res || !res.ok) throw new Error("http");
+      var copia = res.clone();
+      caches.open(CACHE).then(function (c) { c.put("./index.html", copia); });
+      return res;
+    });
+    var limite = new Promise(function (_, no) { setTimeout(no, 4000); });
+    e.respondWith(Promise.race([red, limite]).catch(function () {
+      return caches.match("./index.html").then(function (hit) { return hit || red; });
+    }));
+    return;
+  }
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
       var net = fetch(e.request).then(function (res) {
