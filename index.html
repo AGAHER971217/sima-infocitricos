@@ -1780,7 +1780,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <input class="inp" id="rgPass2" type="password" autocomplete="new-password" placeholder="Repite tu contraseña" />
           <p class="login-err" id="rgErr" role="alert"></p>
           <button type="submit" class="btn-primary" style="margin-top:18px">Crear mi cuenta</button>
-          <p class="small muted" style="margin:10px 0 0;text-align:center;line-height:1.55">Al registrarte aceptas los Términos y Condiciones de SIMA InfoCítricos. Proyecto académico y gratuito.</p>
+          <p class="small muted" style="margin:10px 0 0;text-align:center;line-height:1.55">Al registrarte aceptas el <a href="privacidad.html">Aviso de privacidad</a> y los Términos y Condiciones de SIMA InfoCítricos. Proyecto académico y gratuito.</p>
         </form>
 
         <form class="login-view" id="viewRecovery" novalidate>
@@ -1796,7 +1796,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         
       </div>
 
-      <p class="small muted" style="text-align:center;margin:16px 6px 0;line-height:1.6">SIMA InfoCítricos · Martínez de la Torre, Veracruz.</p>
+      <p class="small muted" style="text-align:center;margin:16px 6px 0;line-height:1.6">SIMA InfoCítricos · Martínez de la Torre, Veracruz. · <a href="privacidad.html">Aviso de privacidad</a></p>
 
       <!-- Permisos de primer uso -->
       <div class="perm-veil" id="permVeil"></div>
@@ -4526,7 +4526,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.25" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.26" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -5797,7 +5797,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
 </style>
 <script>
 /* ==========================================================================
-   SIMA InfoCítricos · v1.9.25 — Login con Google y Facebook (OAuth, Supabase)
+   SIMA InfoCítricos · v1.9.26 — Login con Google y Facebook (OAuth, Supabase)
    --------------------------------------------------------------------------
    QUÉ HACE: agrega los botones "Continuar con Google" y "Continuar con
    Facebook" a las pantallas de inicio de sesión y de registro. En modo
@@ -5818,7 +5818,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
      abre el archivo directo (file://), el proveedor no puede volver y
      verás el aviso de error en palabras llanas.
    - En el WebView de Android (APK con Capacitor) el OAuth regresa por
-     deep link (v1.9.25): el proveedor se abre en el navegador del
+     deep link (v1.9.26): el proveedor se abre en el navegador del
      sistema con @capacitor/browser y el regreso
      com.simainfocitricos.app://login-callback reabre la app, que toma
      la sesión con setSession. Esa URL de regreso debe estar registrada
@@ -5837,9 +5837,9 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.25", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.26", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
-  /* v1.9.25: en la app Android (APK con Capacitor) el login con Google/
+  /* v1.9.26: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
   var ES_NATIVO = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser && window.Capacitor.Plugins.App);
   var DEEP_LINK_REGRESO = "com.simainfocitricos.app://login-callback";
@@ -5880,7 +5880,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       });
   }
 
-  /* v1.9.25 — Camino nativo (APK con Capacitor): se pide a Supabase la URL
+  /* v1.9.26 — Camino nativo (APK con Capacitor): se pide a Supabase la URL
      de OAuth sin redirigir el WebView (skipBrowserRedirect), se abre esa
      URL en el navegador del sistema con @capacitor/browser y el regreso
      por deep link (com.simainfocitricos.app://login-callback) reabre la
@@ -6359,7 +6359,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.25";
+window.SIMA_VERSION="1.9.26";
 </script>
 
 <script>
