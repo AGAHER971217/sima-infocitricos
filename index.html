@@ -1064,6 +1064,22 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 /* Barra inferior uniforme: 4 botones + hueco central para el FAB (Mapa se entra desde "Ver mapa de demanda") */
 .tabbar.normal{grid-template-columns:1fr 1fr 76px 1fr 1fr}
 </style>
+
+<style>
+/* v1.9.30: ancho responsivo — móvil / tableta / ordenador.
+   Móvil (<768px): como hoy, columna de 412px como máximo.
+   Tableta (768–959px): columna de 720px, sin marco de teléfono.
+   Ordenador (≥960px): columna de 860px + escaparate al lado, con marco. */
+@media(min-width:768px) and (max-width:959px){
+  .phone{width:min(720px,100vw)}
+  .screen{padding:22px 22px 112px}
+  .prod-scroll{margin:0 -22px;padding-left:22px;padding-right:22px}
+}
+@media(min-width:960px){
+  .layout{max-width:1400px}
+  .phone{width:min(860px,100vw)}
+}
+</style>
 </head>
 <body>
 <div id="splashBorrosa" aria-hidden="true"><div class="sb-fondo"></div><div class="sb-velo"></div><div class="sb-frente"><img src="logo.png" alt="SIMA InfoCítricos"></div></div>
@@ -2083,7 +2099,12 @@ function go(name){
   }
   /* El mapa se dibuja de nuevo al abrirlo: en el arranque Leaflet aún no
      había cargado y la primera pintura era el esquema SVG. */
-  if(name==="mapa"&&typeof renderMap==="function") renderMap();
+  if(name==="mapa"&&typeof renderMap==="function"){
+    renderMap();
+    /* v1.9.30: al abrir el mapa con otro ancho (rotación, ventana
+       redimensionada), recalcular el tamaño del mapa Leaflet. */
+    setTimeout(function(){ if(mapaLeaflet) mapaLeaflet.invalidateSize(); },150);
+  }
   /* v1.9.10: al abrir Administrar perfiles, la lista se vuelve a leer
      de la base para que siempre esté al día. */
   if(name==="admin-perfiles"&&typeof cargarPerfilesReales==="function") cargarPerfilesReales();
@@ -2877,6 +2898,14 @@ function renderLeafletMap(){
     return true;
   }catch(e){ return false; }
 }
+/* v1.9.30: ancho responsivo — al cambiar el ancho de la ventana (rotar la
+   tableta, redimensionar el navegador), el mapa Leaflet debe recalcular
+   su tamaño para que las teselas no queden cortadas. */
+var _simaResizeT = null;
+window.addEventListener("resize", function(){
+  if (_simaResizeT) clearTimeout(_simaResizeT);
+  _simaResizeT = setTimeout(function(){ if (mapaLeaflet) mapaLeaflet.invalidateSize(); }, 150);
+});
 function renderMapSVG(svg){
   $("mapWrap").innerHTML=svg;
   var sn=document.querySelector("#scr-mapa .source-note");
@@ -4566,7 +4595,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.29" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.30" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -5900,7 +5929,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
 </style>
 <script>
 /* ==========================================================================
-   SIMA InfoCítricos · v1.9.29 — Login con Google y Facebook (OAuth, Supabase)
+   SIMA InfoCítricos · v1.9.30 — Login con Google y Facebook (OAuth, Supabase)
    --------------------------------------------------------------------------
    QUÉ HACE: agrega los botones "Continuar con Google" y "Continuar con
    Facebook" a las pantallas de inicio de sesión y de registro. En modo
@@ -5921,7 +5950,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
      abre el archivo directo (file://), el proveedor no puede volver y
      verás el aviso de error en palabras llanas.
    - En el WebView de Android (APK con Capacitor) el OAuth regresa por
-     deep link (v1.9.29): el proveedor se abre en el navegador del
+     deep link (v1.9.30): el proveedor se abre en el navegador del
      sistema con @capacitor/browser y el regreso
      com.simainfocitricos.app://login-callback reabre la app, que toma
      la sesión con setSession. Esa URL de regreso debe estar registrada
@@ -5940,9 +5969,9 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.29", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.30", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
-  /* v1.9.29: en la app Android (APK con Capacitor) el login con Google/
+  /* v1.9.30: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
   var ES_NATIVO = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser && window.Capacitor.Plugins.App);
   var DEEP_LINK_REGRESO = "com.simainfocitricos.app://login-callback";
@@ -5983,7 +6012,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       });
   }
 
-  /* v1.9.29 — Camino nativo (APK con Capacitor): se pide a Supabase la URL
+  /* v1.9.30 — Camino nativo (APK con Capacitor): se pide a Supabase la URL
      de OAuth sin redirigir el WebView (skipBrowserRedirect), se abre esa
      URL en el navegador del sistema con @capacitor/browser y el regreso
      por deep link (com.simainfocitricos.app://login-callback) reabre la
@@ -6462,7 +6491,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.29";
+window.SIMA_VERSION="1.9.30";
 </script>
 
 <script>
