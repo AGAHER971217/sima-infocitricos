@@ -14,6 +14,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 <style>
+/* ---------- Primera pantalla Borrosa (v1.9.28) ---------- */
+/* Logo grande y borroso de fondo + logo nítido al centro. Se desvanece
+   sola al cargar; el fondo claro (#f4fbf6) es el mismo del splash nativo. */
+#splashBorrosa{position:fixed;inset:0;z-index:9999;background:#f4fbf6;overflow:hidden;transition:opacity .6s ease}
+#splashBorrosa.oculto{opacity:0;pointer-events:none}
+#splashBorrosa .sb-fondo{position:absolute;left:50%;top:50%;width:150vmin;height:150vmin;transform:translate(-50%,-50%);background:url("logo.png") center/contain no-repeat;filter:blur(55px) saturate(1.2);opacity:.85}
+#splashBorrosa .sb-velo{position:absolute;inset:0;background:rgba(255,255,255,.28)}
+#splashBorrosa .sb-frente{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#splashBorrosa .sb-frente img{width:min(62vw,420px);height:auto}
 :root{
   color-scheme: light dark;
   --bg:#E9EDE2;
@@ -1057,6 +1066,8 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 </style>
 </head>
 <body>
+<div id="splashBorrosa" aria-hidden="true"><div class="sb-fondo"></div><div class="sb-velo"></div><div class="sb-frente"><img src="logo.png" alt="SIMA InfoCítricos"></div></div>
+<script>(function(){var s=document.getElementById("splashBorrosa");if(!s)return;var done=false;function hide(){if(done)return;done=true;s.classList.add("oculto");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},700);}window.addEventListener("load",function(){setTimeout(hide,900);});setTimeout(hide,4000);})();</script>
 <div class="layout">
 
   <aside class="showcase" aria-label="Presentación del prototipo">
@@ -4550,7 +4561,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.27" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.28" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -5871,7 +5882,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
 </style>
 <script>
 /* ==========================================================================
-   SIMA InfoCítricos · v1.9.27 — Login con Google y Facebook (OAuth, Supabase)
+   SIMA InfoCítricos · v1.9.28 — Login con Google y Facebook (OAuth, Supabase)
    --------------------------------------------------------------------------
    QUÉ HACE: agrega los botones "Continuar con Google" y "Continuar con
    Facebook" a las pantallas de inicio de sesión y de registro. En modo
@@ -5892,7 +5903,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
      abre el archivo directo (file://), el proveedor no puede volver y
      verás el aviso de error en palabras llanas.
    - En el WebView de Android (APK con Capacitor) el OAuth regresa por
-     deep link (v1.9.27): el proveedor se abre en el navegador del
+     deep link (v1.9.28): el proveedor se abre en el navegador del
      sistema con @capacitor/browser y el regreso
      com.simainfocitricos.app://login-callback reabre la app, que toma
      la sesión con setSession. Esa URL de regreso debe estar registrada
@@ -5911,9 +5922,9 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.27", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.28", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
-  /* v1.9.27: en la app Android (APK con Capacitor) el login con Google/
+  /* v1.9.28: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
   var ES_NATIVO = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser && window.Capacitor.Plugins.App);
   var DEEP_LINK_REGRESO = "com.simainfocitricos.app://login-callback";
@@ -5954,7 +5965,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       });
   }
 
-  /* v1.9.27 — Camino nativo (APK con Capacitor): se pide a Supabase la URL
+  /* v1.9.28 — Camino nativo (APK con Capacitor): se pide a Supabase la URL
      de OAuth sin redirigir el WebView (skipBrowserRedirect), se abre esa
      URL en el navegador del sistema con @capacitor/browser y el regreso
      por deep link (com.simainfocitricos.app://login-callback) reabre la
@@ -6433,7 +6444,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.27";
+window.SIMA_VERSION="1.9.28";
 </script>
 
 <script>
