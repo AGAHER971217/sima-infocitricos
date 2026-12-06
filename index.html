@@ -1463,6 +1463,11 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <p class="small muted" style="margin:0 0 4px;line-height:1.55">Sugerencias de la comunidad. <b>Nada de esto es público:</b> solo se ve aquí. La persona verificadora confirma en campo (nombre + GPS) y el administrador activa el punto.</p>
           <div class="card" style="margin-top:10px" id="sugAdminList"></div>
 
+          <!-- Puntos de captura · panel del administrador (v1.9.29) -->
+          <div class="sec-head"><h2>Puntos de captura · verificados</h2><button type="button" class="link" id="puntosAdminRefreshBtn">↻ Actualizar</button></div>
+          <p class="small muted" style="margin:0 0 4px;line-height:1.55">Puntos verificados de la base. <b>Revocar</b> quita el punto de la lista, del mapa y del reporte, sin borrarlo; se puede reactivar. <b>Eliminar</b> solo se puede si el punto no tiene reportes.</p>
+          <div class="card" style="margin-top:10px" id="puntosAdminList"></div>
+
           <button type="button" class="btn-ghost exit-admin-btn">Salir del modo administrador</button>
           <p class="source-note">Solo Administrador, tras verificación facial. Producción SIAP 2024, verificada.</p>
         </div>
@@ -2854,7 +2859,7 @@ function renderLeafletMap(){
   w.innerHTML='<div id="leafletMap" style="height:320px;border-radius:14px;z-index:0"></div><p class="small muted" id="leafletNote" style="margin:8px 0 0;line-height:1.5"></p>';
   var pts=(window.simaCatalogos&&simaCatalogos.puntos)||[];
   var conGPS=[];
-  pts.forEach(function(p){ if(p.latitud!=null&&p.longitud!=null) conGPS.push(p); });
+  pts.forEach(function(p){ if(p.latitud!=null&&p.longitud!=null&&p.activo!==false) conGPS.push(p); }); /* v1.9.29: sin los revocados */
   try{
     if(mapaLeaflet){ mapaLeaflet.remove(); mapaLeaflet=null; }
     mapaLeaflet=L.map("leafletMap").setView([20.0531,-97.0619],13);
@@ -4561,7 +4566,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.28" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.29" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -4693,10 +4698,17 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         verif: (v && v.verif) || "Sin reportes todavía"
       };
     });
+    /* v1.9.29: un punto revocado (activo=false) no sale en la lista. */
+    lista = lista.filter(function (f) {
+      var db = null;
+      cat.forEach(function (pp) { if (pp && pp.nombre === f.name) db = pp; });
+      return !(db && db.activo === false);
+    });
+    lista.forEach(function (p, i) { p.n = i + 1; });
     var vistos = {};
     PUNTOS_FIJOS_1918.forEach(function (f) { vistos[f.name] = true; });
     cat.forEach(function (pp) {
-      if (!pp || !pp.nombre || vistos[pp.nombre]) return;
+      if (!pp || !pp.nombre || vistos[pp.nombre] || pp.activo === false) return;
       vistos[pp.nombre] = true;
       var v = vivos[pp.nombre];
       lista.push({
@@ -4739,12 +4751,18 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         vol: (v && v.vol) || [null, null, null, null],
         verif: (v && v.verif) || "Sin reportes todavía" };
     });
+    /* v1.9.29: un punto revocado (activo=false) no sale en el mapa. */
+    lista = lista.filter(function (f) {
+      var db = null;
+      cat.forEach(function (pp) { if (pp && pp.nombre === f.name) db = pp; });
+      return !(db && db.activo === false);
+    });
     var vistos = {};
     MAP_FIJOS_1919.forEach(function (f) { vistos[f.name] = true; });
     var siguienteId = 1;
     window.MAP_POINTS.forEach(function (p) { if (p.id >= siguienteId) siguienteId = p.id + 1; });
     cat.forEach(function (pp) {
-      if (!pp || !pp.nombre || vistos[pp.nombre]) return;
+      if (!pp || !pp.nombre || vistos[pp.nombre] || pp.activo === false) return;
       vistos[pp.nombre] = true;
       var v = vivos[pp.nombre];
       var x = 180, y = 140;
@@ -4781,7 +4799,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   function cargarCatalogos() {
     return Promise.all([
       cliente.from("cultivos").select("id_cultivo,nombre,variedad"),
-      cliente.from("puntos_captura").select("id_punto,nombre,municipio,latitud,longitud"),
+      cliente.from("puntos_captura").select("id_punto,nombre,municipio,latitud,longitud,activo"), /* v1.9.29: "activo" para revocar puntos */
       cliente.from("precios_referencia").select("id_cultivo,variedad,precio_promedio,fecha").order("fecha", { ascending: false })
     ]).then(function (r) {
       var cultivos = r[0], puntos = r[1], refs = r[2];
@@ -4855,7 +4873,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
          v1.9.20: con GPS del usuario, orden por cercanía y grupos
          <optgroup> por municipio (primero el municipio donde estás);
          sin GPS, el orden del catálogo. */
-      var listaPuntos = cat.filter(function (pp) { return pp && pp.nombre; });
+      var listaPuntos = cat.filter(function (pp) { return pp && pp.nombre && pp.activo !== false; }); /* v1.9.29: sin los revocados */
       var basePts = (typeof window.gpsBasePuntos === "function") ? window.gpsBasePuntos() : null;
       if (basePts) {
         var miMunPts = (typeof window.municipioDe === "function") ? window.municipioDe(basePts.lat, basePts.lng) : null;
@@ -5882,7 +5900,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
 </style>
 <script>
 /* ==========================================================================
-   SIMA InfoCítricos · v1.9.28 — Login con Google y Facebook (OAuth, Supabase)
+   SIMA InfoCítricos · v1.9.29 — Login con Google y Facebook (OAuth, Supabase)
    --------------------------------------------------------------------------
    QUÉ HACE: agrega los botones "Continuar con Google" y "Continuar con
    Facebook" a las pantallas de inicio de sesión y de registro. En modo
@@ -5903,7 +5921,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
      abre el archivo directo (file://), el proveedor no puede volver y
      verás el aviso de error en palabras llanas.
    - En el WebView de Android (APK con Capacitor) el OAuth regresa por
-     deep link (v1.9.28): el proveedor se abre en el navegador del
+     deep link (v1.9.29): el proveedor se abre en el navegador del
      sistema con @capacitor/browser y el regreso
      com.simainfocitricos.app://login-callback reabre la app, que toma
      la sesión con setSession. Esa URL de regreso debe estar registrada
@@ -5922,9 +5940,9 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.28", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.29", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
-  /* v1.9.28: en la app Android (APK con Capacitor) el login con Google/
+  /* v1.9.29: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
   var ES_NATIVO = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser && window.Capacitor.Plugins.App);
   var DEEP_LINK_REGRESO = "com.simainfocitricos.app://login-callback";
@@ -5965,7 +5983,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       });
   }
 
-  /* v1.9.28 — Camino nativo (APK con Capacitor): se pide a Supabase la URL
+  /* v1.9.29 — Camino nativo (APK con Capacitor): se pide a Supabase la URL
      de OAuth sin redirigir el WebView (skipBrowserRedirect), se abre esa
      URL en el navegador del sistema con @capacitor/browser y el regreso
      por deep link (com.simainfocitricos.app://login-callback) reabre la
@@ -6444,7 +6462,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.28";
+window.SIMA_VERSION="1.9.29";
 </script>
 
 <script>
@@ -6947,6 +6965,123 @@ window.SIMA_VERSION="1.9.28";
        sin parar, varias veces por segundo. */
   }
 
+  /* ---------- Panel del administrador: puntos de captura (v1.9.29) ----------
+     Lista de puntos verificados de la base, con Revocar / Reactivar /
+     Eliminar. Revocar pone activo=false: el punto deja de salir en la
+     lista, en el mapa y al reportar, sin borrarse. Eliminar solo se
+     puede si el punto no tiene reportes (la base lo prohíbe con la
+     llave foránea); si los tiene, se avisa y se sugiere revocar. */
+  var puntosAdminWired = false;
+  function renderPuntosAdmin(){
+    var box = document.getElementById("puntosAdminList");
+    if (!box) return;
+    var lista = (window.simaCatalogos && simaCatalogos.puntos) ? simaCatalogos.puntos : [];
+    if (!lista.length) {
+      box.innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Todavía no hay puntos de captura en la base.</p>';
+    } else {
+      var h = "";
+      lista.forEach(function(p){
+        var revocado = p.activo === false;
+        h += '<div class="card" style="margin:0 0 12px;padding:12px 14px' + (revocado ? ';opacity:.55' : '') + '" data-pt="' + esc(p.id_punto) + '">'
+          + '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">'
+          + '<b style="font-size:15px">' + esc(p.nombre) + '</b>'
+          + '<span class="st ' + (revocado ? "pend" : "ok") + '">' + (revocado ? "Revocado" : "Activo") + '</span>'
+          + '</div>'
+          + '<div class="meta" style="margin-top:4px">' + esc(p.municipio || "Martínez de la Torre") + '</div>'
+          + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">';
+        if (revocado) {
+          h += '<button type="button" class="btn-primary" data-pt-acc="reactivar" data-pt-id="' + esc(p.id_punto) + '" data-pt-nombre="' + esc(p.nombre) + '" style="margin:0;min-height:48px;padding:10px 16px;font-size:14px">Reactivar</button>';
+        } else {
+          h += '<button type="button" class="btn-ghost" data-pt-acc="revocar" data-pt-id="' + esc(p.id_punto) + '" data-pt-nombre="' + esc(p.nombre) + '" style="margin:0;min-height:48px;padding:10px 16px;font-size:14px">Revocar</button>';
+        }
+        h += '<button type="button" class="btn-ghost" data-pt-acc="eliminar" data-pt-id="' + esc(p.id_punto) + '" data-pt-nombre="' + esc(p.nombre) + '" style="margin:0;min-height:48px;padding:10px 16px;font-size:14px">Eliminar</button>';
+        h += '</div></div>';
+      });
+      box.innerHTML = h;
+    }
+    if (!puntosAdminWired) {
+      puntosAdminWired = true;
+      box.addEventListener("click", function(e){
+        var b = e.target && e.target.closest ? e.target.closest("[data-pt-acc]") : null;
+        if (!b) return;
+        var acc = b.getAttribute("data-pt-acc");
+        var id = b.getAttribute("data-pt-id");
+        var nombre = b.getAttribute("data-pt-nombre");
+        if (acc === "revocar") revocarPunto(id, nombre);
+        else if (acc === "reactivar") reactivarPunto(id, nombre);
+        else if (acc === "eliminar") eliminarPunto(id, nombre);
+      });
+    }
+  }
+  function puntosAdminCliente(){
+    if (typeof modoReal !== "function" || !modoReal()) return null;
+    if (typeof window.SIMA_cliente !== "function") return null;
+    return window.SIMA_cliente();
+  }
+  function puntosAdminError(e){
+    return (typeof window.SIMA_mensajeLlano === "function") ? window.SIMA_mensajeLlano(e) : "No se pudo guardar en la base. Revisa tu conexión o tu rol de administrador.";
+  }
+  function puntosAdminRefrescar(){
+    renderPuntosAdmin();
+    if (typeof repintarPuntos === "function") { try { repintarPuntos(); } catch (e) {} }
+  }
+  function revocarPunto(id, nombre){
+    if (!confirm("¿Revocar «" + nombre + "»? Ya no saldrá en la lista, en el mapa ni al reportar, pero no se borra: se puede reactivar.")) return;
+    var cliente = puntosAdminCliente();
+    if (!cliente) { if (typeof toast === "function") toast("Sin conexión a la base: entra de nuevo con tu cuenta e inténtalo de nuevo."); return; }
+    cliente.from("puntos_captura").update({ activo: false }).eq("id_punto", id).then(function(r){
+      if (r.error) throw r.error;
+      return (typeof window.SIMA_recargarCatalogos === "function") ? window.SIMA_recargarCatalogos() : null;
+    }).then(function(){
+      puntosAdminRefrescar();
+      if (typeof toast === "function") toast("«" + nombre + "» revocado: ya no sale en la lista ni en el mapa.");
+    }).catch(function(e){
+      if (typeof toast === "function") toast(puntosAdminError(e));
+    });
+  }
+  function reactivarPunto(id, nombre){
+    var cliente = puntosAdminCliente();
+    if (!cliente) { if (typeof toast === "function") toast("Sin conexión a la base: entra de nuevo con tu cuenta e inténtalo de nuevo."); return; }
+    cliente.from("puntos_captura").update({ activo: true }).eq("id_punto", id).then(function(r){
+      if (r.error) throw r.error;
+      return (typeof window.SIMA_recargarCatalogos === "function") ? window.SIMA_recargarCatalogos() : null;
+    }).then(function(){
+      puntosAdminRefrescar();
+      if (typeof toast === "function") toast("«" + nombre + "» reactivado: ya sale en la lista y en el mapa.");
+    }).catch(function(e){
+      if (typeof toast === "function") toast(puntosAdminError(e));
+    });
+  }
+  function eliminarPunto(id, nombre){
+    var cliente = puntosAdminCliente();
+    if (!cliente) { if (typeof toast === "function") toast("Sin conexión a la base: entra de nuevo con tu cuenta e inténtalo de nuevo."); return; }
+    /* Primero se revisa si el punto tiene reportes: la base prohíbe
+       borrarlo en ese caso (llave foránea). Solo se lee un renglón. */
+    cliente.from("reportes_precio").select("id").eq("id_punto", id).limit(1).then(function(r){
+      if (r.error) throw r.error;
+      if (r.data && r.data.length) {
+        if (typeof toast === "function") toast("«" + nombre + "» ya tiene reportes: no se puede borrar. Revócalo en vez de borrarlo.");
+        return "con-reportes";
+      }
+      if (!confirm("¿Eliminar «" + nombre + "»? Ya no se podrá recuperar.")) return "cancelado";
+      return cliente.from("puntos_captura").delete().eq("id_punto", id).then(function(r2){
+        if (r2.error) throw r2.error;
+        return "borrado";
+      });
+    }).then(function(res){
+      if (res !== "borrado") return false;
+      var pr = (typeof window.SIMA_recargarCatalogos === "function") ? window.SIMA_recargarCatalogos() : null;
+      if (pr && typeof pr.then === "function") return pr.then(function(){ return true; });
+      return true;
+    }).then(function(ok){
+      if (!ok) return;
+      puntosAdminRefrescar();
+      if (typeof toast === "function") toast("«" + nombre + "» eliminado.");
+    }).catch(function(e){
+      if (typeof toast === "function") toast(puntosAdminError(e));
+    });
+  }
+
   /* v1.9.19: trae las sugerencias de la base (otros teléfonos) y repinta.
      Solo se llama al abrir el panel, al pulsar «Refrescar» y tras
      verificar/descartar/activar. */
@@ -7189,9 +7324,9 @@ window.SIMA_VERSION="1.9.28";
   /* La lista del admin se pinta junto con todo lo demás del administrador. */
   if (typeof window.renderAdminAll === "function") {
     var _raa = window.renderAdminAll;
-    window.renderAdminAll = function(){ _raa(); renderSugerenciasAdmin(); cargarSugerenciasRemotas(); };
+    window.renderAdminAll = function(){ _raa(); renderSugerenciasAdmin(); renderPuntosAdmin(); cargarSugerenciasRemotas(); };
   }
-  if (typeof adminMode !== "undefined" && adminMode) { renderSugerenciasAdmin(); cargarSugerenciasRemotas(); }
+  if (typeof adminMode !== "undefined" && adminMode) { renderSugerenciasAdmin(); renderPuntosAdmin(); cargarSugerenciasRemotas(); }
   window.SIMA_renderSugerenciasAdmin = renderSugerenciasAdmin;
 
   /* v1.9.17: botón «Refrescar» del panel admin. Vuelve a traer los
@@ -7217,6 +7352,28 @@ window.SIMA_VERSION="1.9.28";
       else terminarRefresco();
     } else {
       terminarRefresco();
+    }
+  });
+  /* v1.9.29: botón «Actualizar» de Puntos de captura. Vuelve a traer
+     los puntos de la base y repinta la lista (activos y revocados). */
+  var puntosRefreshBtn = document.getElementById("puntosAdminRefreshBtn");
+  if (puntosRefreshBtn) puntosRefreshBtn.addEventListener("click", function(){
+    puntosRefreshBtn.disabled = true;
+    puntosRefreshBtn.textContent = "Actualizando…";
+    function terminarActualizacion(){
+      renderPuntosAdmin();
+      if (typeof repintarPuntos === "function") { try { repintarPuntos(); } catch (e) {} }
+      puntosRefreshBtn.disabled = false;
+      puntosRefreshBtn.textContent = "↻ Actualizar";
+      if (typeof toast === "function") toast("Puntos actualizados");
+    }
+    if (typeof window.SIMA_recargarCatalogos === "function") {
+      var pr = null;
+      try { pr = window.SIMA_recargarCatalogos(); } catch (e) { pr = null; }
+      if (pr && typeof pr.then === "function") pr.then(terminarActualizacion, terminarActualizacion);
+      else terminarActualizacion();
+    } else {
+      terminarActualizacion();
     }
   });
   window.SIMA_cargarSugerencias = cargarSugerencias;
