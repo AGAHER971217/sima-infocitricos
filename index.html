@@ -1479,7 +1479,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
             <div id="adminMapWrap"></div>
             <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:10px">
               <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#175C33"></i> Círculo más grande = más dinero movido ese día</span>
-              <span>La etiqueta bajo cada punto es su total exacto en $</span>
+              <span>La etiqueta junto a cada punto es su total exacto en $</span>
             </div>
           </div>
           <div class="card" style="margin-top:12px" id="adminMapSummary"></div>
@@ -2148,7 +2148,7 @@ function go(name){
     renderMap();
     /* v1.9.30: al abrir el mapa con otro ancho (rotación, ventana
        redimensionada), recalcular el tamaño del mapa Leaflet. */
-    setTimeout(function(){ if(mapaLeaflet) mapaLeaflet.invalidateSize(); },150);
+    setTimeout(function(){ if(mapaLeaflet) mapaLeaflet.invalidateSize(); if(typeof adminMapaLeaflet!=="undefined"&&adminMapaLeaflet) adminMapaLeaflet.invalidateSize(); },150);
   }
   /* v1.9.10: al abrir Administrar perfiles, la lista se vuelve a leer
      de la base para que siempre esté al día. */
@@ -2961,7 +2961,7 @@ function renderLeafletMap(){
 var _simaResizeT = null;
 window.addEventListener("resize", function(){
   if (_simaResizeT) clearTimeout(_simaResizeT);
-  _simaResizeT = setTimeout(function(){ if (mapaLeaflet) mapaLeaflet.invalidateSize(); }, 150);
+  _simaResizeT = setTimeout(function(){ if (mapaLeaflet) mapaLeaflet.invalidateSize(); if (typeof adminMapaLeaflet!=="undefined"&&adminMapaLeaflet) adminMapaLeaflet.invalidateSize(); }, 150);
 });
 function renderMapSVG(svg){
   $("mapWrap").innerHTML=svg;
@@ -3281,29 +3281,88 @@ function adminDayTotal(ids){
   ids.forEach(function(id){ if(ADMIN_MONEY[id]) t+=ADMIN_MONEY[id][mapDay]; if(ADMIN_REPS[id]) r+=ADMIN_REPS[id][mapDay]; });
   return {total:t,reps:r};
 }
+var adminMapaLeaflet=null;   /* v1.9.32: instancia Leaflet del mapa del administrador */
+/* v1.9.32: popup de un grupo de puntos encimados en el mapa real del
+   administrador. Cada punto lista su total exacto y su botón «Ver
+   detalle», que pone adminSel y repinta el detalle de abajo. */
+function adminGroupPopupHTML(members){
+  var h='<div style="min-width:160px;line-height:1.45">';
+  if(members.length>1) h+='<b style="font-size:13px">'+members.length+' puntos en este lugar</b>';
+  members.forEach(function(p){
+    var m=(ADMIN_MONEY[p.nombre]&&ADMIN_MONEY[p.nombre][mapDay])||0;
+    var r=(ADMIN_REPS[p.nombre]&&ADMIN_REPS[p.nombre][mapDay])||0;
+    var mp=null; for(var k=0;k<MAP_POINTS.length;k++) if(MAP_POINTS[k].name===p.nombre){ mp=MAP_POINTS[k]; break; }
+    h+='<div style="margin-top:8px"><b>'+p.nombre+'</b><br><span>'+moneyFull(m)+' · '+r+' reportes</span>';
+    if(mp) h+='<br><button type="button" data-admin-point="'+mp.id+'" style="margin-top:4px;background:#175C33;color:#fff;border:0;border-radius:99px;padding:5px 12px;font-weight:700;font-size:12.5px;cursor:pointer">Ver detalle</button>';
+    h+='</div>';
+  });
+  return h+'</div>';
+}
 function renderAdminMap(){
   if(!$("adminMapWrap")) return;
-  var maxM=0; MAP_POINTS.forEach(function(p){ if(ADMIN_MONEY[p.name][mapDay]>maxM) maxM=ADMIN_MONEY[p.name][mapDay]; });
-  var svg='<svg class="map-svg" viewBox="0 0 360 300" role="img" aria-label="Mapa privilegiado: el tamaño de cada círculo es el dinero exacto movido en ese punto">'+
-    '<rect class="map-land" x="0" y="0" width="360" height="300" rx="14"/>'+
-    '<path class="map-river" d="M30,0 C60,60 20,120 70,170 C110,210 90,260 120,300"/>'+
-    '<path class="map-road" d="M0,150 C100,140 220,120 360,100"/>'+
-    '<path class="map-road2" d="M150,0 C160,90 170,190 180,300"/>'+
-    '<text class="map-label" x="18" y="24">Río Bobos</text>'+
-    '<text class="map-label" x="196" y="118">Carr. Fed. 130</text>'+
-    '<text class="map-city" x="118" y="172">Martínez de la Torre</text>';
-  MAP_POINTS.forEach(function(p){
-    var m=ADMIN_MONEY[p.name][mapDay];
-    var r=10+(maxM>0?(m/maxM)*17:0);
-    var sel=adminSel===p.id;
-    svg+='<g data-admin-point="'+p.id+'" class="map-marker" transform="translate('+p.x+','+p.y+')">'+
-      (sel?'<circle r="'+(r+6).toFixed(1)+'" fill="none" stroke="#175C33" stroke-width="2"/>':'')+
-      '<circle r="'+r.toFixed(1)+'" fill="#175C33" fill-opacity=".9" stroke="#fff" stroke-width="2" stroke-dasharray="none"/>'+
-      '<text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">'+p.id+'</text>'+
-      '<text class="money-lbl" y="'+(r+13).toFixed(1)+'" text-anchor="middle">'+moneyShort(m)+'</text></g>';
-  });
-  svg+='</svg>';
-  $("adminMapWrap").innerHTML=svg;
+  if(typeof reconstruirMapPointsDesdeCatalogo==="function") reconstruirMapPointsDesdeCatalogo();
+  var maxM=0; MAP_POINTS.forEach(function(p){ if(ADMIN_MONEY[p.name]&&ADMIN_MONEY[p.name][mapDay]>maxM) maxM=ADMIN_MONEY[p.name][mapDay]; });
+  /* v1.9.32: mapa del administrador con el MAPA REAL (Leaflet +
+     OpenStreetMap), como el mapa público de demanda. Antes era un SVG
+     estático dibujado (río, carreteras) y los iconos NO estaban por
+     coordenadas: los 4 puntos originales tenían x/y puestas a mano que
+     no coincidían con su GPS real, y los nuevos se proyectaban en una
+     ventana estrecha (lng -97.11 a -97.03) que dejaba fuera a Tecnologicl.
+     Ahora cada círculo va en la latitud/longitud REAL de puntos_captura,
+     con el tamaño por el dinero movido ese día. */
+  var cat=(window.simaCatalogos&&simaCatalogos.puntos)||[];
+  var conGPS=[], sinGPS=[];
+  cat.forEach(function(p){ if(!p||p.activo===false) return; if(p.latitud!=null&&p.longitud!=null) conGPS.push(p); else sinGPS.push(p.nombre); });
+  if(adminMapaLeaflet){ try{ adminMapaLeaflet.remove(); }catch(e){} adminMapaLeaflet=null; }
+  var noGpsHtml=sinGPS.length?'<p class="small" style="margin:8px 0 0;line-height:1.55">Sin GPS todavía: <b>'+sinGPS.join(", ")+'</b> — se necesita su GPS en campo para verlo en el mapa.</p>':'';
+  if(typeof L==="undefined"){
+    $("adminMapWrap").innerHTML='<p class="small" style="margin:0;line-height:1.55">No se pudo cargar el mapa real (sin conexión). Los totales exactos están abajo, en el resumen.</p>'+noGpsHtml;
+  } else {
+    $("adminMapWrap").innerHTML='<div id="adminLeafletMap" style="height:340px;border-radius:14px;z-index:0"></div>'+noGpsHtml;
+    try{
+      adminMapaLeaflet=L.map("adminLeafletMap").setView([20.0531,-97.0619],13);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap · © Colaboradores de OpenStreetMap"}).addTo(adminMapaLeaflet);
+      /* Agrupar puntos encimados (a menos de ~60 m) para que todos se
+         puedan tocar y distinguir: el popup del grupo lista cada punto
+         con su total y su botón «Ver detalle». */
+      var grupos=[];
+      conGPS.forEach(function(p){
+        var g=null;
+        for(var i=0;i<grupos.length;i++){ var q=grupos[i][0]; if(Math.abs(Number(p.latitud)-Number(q.latitud))<0.0006&&Math.abs(Number(p.longitud)-Number(q.longitud))<0.0006){ g=grupos[i]; break; } }
+        if(g) g.push(p); else grupos.push([p]);
+      });
+      var bounds=[];
+      grupos.forEach(function(g){
+        g.forEach(function(p,gi){
+          var m=(ADMIN_MONEY[p.nombre]&&ADMIN_MONEY[p.nombre][mapDay])||0;
+          var r=10+(maxM>0?(m/maxM)*17:0);
+          var mp=null; for(var k=0;k<MAP_POINTS.length;k++) if(MAP_POINTS[k].name===p.nombre){ mp=MAP_POINTS[k]; break; }
+          if(typeof POINT_COORDS!=="undefined") POINT_COORDS[p.nombre]=[Number(p.latitud),Number(p.longitud)];
+          var mk=L.circleMarker([Number(p.latitud),Number(p.longitud)],{radius:r,color:"#ffffff",weight:2,fillColor:"#175C33",fillOpacity:.9}).addTo(adminMapaLeaflet);
+          mk.bindTooltip(moneyShort(m),{permanent:true,direction:(g.length>1?(gi%2===0?"top":"bottom"):"top"),className:"money-tip",offset:[0,-2]});
+          if(g.length===1){
+            mk.on("click",function(){ if(mp){ adminSel=mp.id; renderAdminMap(); } });
+          } else {
+            mk.bindPopup(adminGroupPopupHTML(g));
+            mk.on("popupopen",function(ev){
+              var el=ev.popup.getElement(); if(!el) return;
+              var btns=el.querySelectorAll("[data-admin-point]");
+              for(var b=0;b<btns.length;b++){ btns[b].addEventListener("click",function(){ adminSel=parseInt(this.getAttribute("data-admin-point"),10); renderAdminMap(); }); }
+            });
+          }
+          if(mp&&adminSel===mp.id){
+            L.circleMarker([Number(p.latitud),Number(p.longitud)],{radius:r+6,color:"#175C33",weight:2,fill:false,interactive:false}).addTo(adminMapaLeaflet);
+          }
+          bounds.push([Number(p.latitud),Number(p.longitud)]);
+        });
+      });
+      if(bounds.length===1){ adminMapaLeaflet.setView(bounds[0],14); }
+      else if(bounds.length>1){ adminMapaLeaflet.fitBounds(bounds,{padding:[50,50],maxZoom:14}); }
+      setTimeout(function(){ if(adminMapaLeaflet) adminMapaLeaflet.invalidateSize(); },80);
+    }catch(e){
+      $("adminMapWrap").innerHTML='<p class="small" style="margin:0;line-height:1.55">No se pudo cargar el mapa real (sin conexión). Los totales exactos están abajo, en el resumen.</p>'+noGpsHtml;
+    }
+  }
   var core=adminDayTotal(MAP_POINTS.map(function(p){return p.name;}));
   var topP=MAP_POINTS[0]; MAP_POINTS.forEach(function(p){ if(ADMIN_MONEY[p.name][mapDay]>ADMIN_MONEY[topP.name][mapDay]) topP=p; });
   if(core.total===0&&core.reps===0){
@@ -4582,7 +4641,12 @@ document.addEventListener("click",function(e){
 <script src="./vendor/supabase-js.min.js"></script>
 <link rel="stylesheet" href="./vendor/leaflet.css">
 <script src="./vendor/leaflet.js"></script>
-<style>#leafletMap{height:320px;border-radius:14px;z-index:0;background:#e8f0e4}.leaflet-container{font-family:inherit;z-index:0}</style>
+<style>#leafletMap{height:320px;border-radius:14px;z-index:0;background:#e8f0e4}
+/* v1.9.32: mapa real del administrador (Leaflet). Etiqueta de $ como
+   pastilla verde sobre cada círculo; sin flecha para que no se corte. */
+#adminLeafletMap{height:340px;border-radius:14px;z-index:0;background:#e8f0e4}
+#adminLeafletMap .leaflet-tooltip.money-tip{background:#175C33;color:#fff;border:0;border-radius:99px;font-weight:800;font-size:11.5px;padding:2px 8px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+#adminLeafletMap .leaflet-tooltip.money-tip:before{display:none}.leaflet-container{font-family:inherit;z-index:0}</style>
 <script>
 /* ==========================================================================
    SIMA InfoCítricos · v1.9.16 — Integración con Supabase (solo modo real)
@@ -4652,7 +4716,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.31" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.32" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -4914,6 +4978,14 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         }
       } catch (e) {}
       simaCatalogosListos = !!(simaCatalogos.puntos.length && simaCatalogos.cultivos.length);
+      /* v1.9.32: exponer el catálogo en window. El catálogo vive dentro
+         del IIFE de Supabase, pero el mapa público, el mapa del
+         administrador y el panel de puntos lo leen como
+         window.simaCatalogos; sin esta línea ese objeto no existe y
+         esas tres pantallas salen vacías aunque la base traiga los
+         puntos. Se expone aquí, ya final (después del respaldo de
+         localStorage), antes de reconstruir y repintar. */
+      window.simaCatalogos = simaCatalogos;
       reconstruirPointsDesdeCatalogo();
       reconstruirMapPointsDesdeCatalogo();
       poblarPuntosReales();
@@ -5986,7 +6058,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
 </style>
 <script>
 /* ==========================================================================
-   SIMA InfoCítricos · v1.9.31 — Login con Google y Facebook (OAuth, Supabase)
+   SIMA InfoCítricos · v1.9.32 — Login con Google y Facebook (OAuth, Supabase)
    --------------------------------------------------------------------------
    QUÉ HACE: agrega los botones "Continuar con Google" y "Continuar con
    Facebook" a las pantallas de inicio de sesión y de registro. En modo
@@ -6007,7 +6079,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
      abre el archivo directo (file://), el proveedor no puede volver y
      verás el aviso de error en palabras llanas.
    - En el WebView de Android (APK con Capacitor) el OAuth regresa por
-     deep link (v1.9.31): el proveedor se abre en el navegador del
+     deep link (v1.9.32): el proveedor se abre en el navegador del
      sistema con @capacitor/browser y el regreso
      com.simainfocitricos.app://login-callback reabre la app, que toma
      la sesión con setSession. Esa URL de regreso debe estar registrada
@@ -6026,9 +6098,9 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.31", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.32", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
-  /* v1.9.31: en la app Android (APK con Capacitor) el login con Google/
+  /* v1.9.32: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
   var ES_NATIVO = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser && window.Capacitor.Plugins.App);
   var DEEP_LINK_REGRESO = "com.simainfocitricos.app://login-callback";
@@ -6069,7 +6141,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       });
   }
 
-  /* v1.9.31 — Camino nativo (APK con Capacitor): se pide a Supabase la URL
+  /* v1.9.32 — Camino nativo (APK con Capacitor): se pide a Supabase la URL
      de OAuth sin redirigir el WebView (skipBrowserRedirect), se abre esa
      URL en el navegador del sistema con @capacitor/browser y el regreso
      por deep link (com.simainfocitricos.app://login-callback) reabre la
@@ -6548,7 +6620,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.31";
+window.SIMA_VERSION="1.9.32";
 </script>
 
 <script>
