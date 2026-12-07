@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.37</title>
+<title>SIMA InfoCítricos · v1.9.38</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1365,6 +1365,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 
             <label class="fl" for="fPunto">Punto de captura</label>
             <button type="button" class="picker-btn" id="fPunto" aria-haspopup="listbox" aria-expanded="false"><span class="picker-lbl">Selecciona</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div id="repMiniMapWrap" style="margin-top:10px"></div>
 
             <label class="fl" for="fNota">Observaciones <span class="muted" style="font-weight:400">(opcional)</span></label>
             <textarea class="inp" id="fNota" rows="2" placeholder="Ej. Mucha oferta en la mañana, precio bajó al mediodía…"></textarea>
@@ -1372,9 +1373,9 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
             <label class="fl">Evidencia fotográfica con ubicación GPS</label>
             <button type="button" class="photo-up" id="photoBtn">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
-              <span id="photoLbl">Foto de la báscula o del letrero de precios</span>
+              <span id="photoLbl">Foto del limón que vas a vender</span>
             </button>
-            <p class="small muted" style="margin:8px 0 0;line-height:1.55">La foto guarda el sello GPS del registro (latitud y longitud): debe coincidir con el punto elegido.</p>
+            <p class="small muted" style="margin:8px 0 0;line-height:1.55">Tómale foto al limón que vas a vender. La foto guarda el sello GPS del registro (latitud y longitud): debe coincidir con el punto elegido. Si se pesó, también sirve la foto de la báscula o del letrero de precios.</p>
             <div class="gpsstamp" id="gpsStamp" aria-live="polite"></div>
             <p class="err" id="gpsErr"></p>
 
@@ -1505,6 +1506,18 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <!-- Puntos de captura · panel del administrador (v1.9.29) -->
           <div class="sec-head"><h2>Puntos de captura · verificados</h2><button type="button" class="link" id="puntosAdminRefreshBtn">↻ Actualizar</button></div>
           <p class="small muted" style="margin:0 0 4px;line-height:1.55">Puntos verificados de la base. <b>Revocar</b> quita el punto de la lista, del mapa y del reporte, sin borrarlo; se puede reactivar. <b>Eliminar</b> solo se puede si el punto no tiene reportes.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <div style="position:relative;flex:1;min-width:180px">
+              <span aria-hidden="true" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:15px">🔍</span>
+              <input type="search" id="puntosAdminBuscar" class="inp" placeholder="Buscar por nombre, localidad o número" style="width:100%;padding-left:32px" autocomplete="off">
+            </div>
+            <select id="puntosAdminOrden" class="inp" style="min-width:180px" aria-label="Ordenar puntos">
+              <option value="numero">Por número (folio)</option>
+              <option value="nombre">Por nombre</option>
+              <option value="localidad">Por localidad</option>
+              <option value="coords">Por coordenadas</option>
+            </select>
+          </div>
           <div class="card" style="margin-top:10px" id="puntosAdminList"></div>
 
           <button type="button" class="btn-ghost exit-admin-btn">Salir del modo administrador</button>
@@ -1611,7 +1624,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           </div>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.37</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.38</p>
 
         <div class="stats3">
           <div class="s"><b id="statReports">0</b><span>reportes este mes</span></div>
@@ -2149,6 +2162,9 @@ function go(name){
   if(name==="puntos"||name==="reportar"){
     if(typeof pedirGpsParaPuntos==="function") pedirGpsParaPuntos();
     if(name==="puntos"&&typeof renderPoints==="function") renderPoints();
+    /* v1.9.38: al abrir Reportar, repintar el mini-mapa del punto (el
+       contenedor ya tiene tamaño y Leaflet pinta bien). */
+    if(name==="reportar"&&typeof renderRepMiniMap==="function"){ try{ renderRepMiniMap(); }catch(e){} }
   }
   /* El mapa se dibuja de nuevo al abrirlo: en el arranque Leaflet aún no
      había cargado y la primera pintura era el esquema SVG. */
@@ -2397,8 +2413,51 @@ function selectFruit(k){
   pickerInit("fVariedad", FRUITS[k].varieties.map(function(v){return {value:v,label:v}}), FRUITS[k].varieties[0]);
   if($("fPresent")) validatePrice();
 }
+/* v1.9.38: el único selector es #fPunto y lista los puntos REALES de la
+   base (puntos_captura, value = id_punto). Antes listaba los 4 del
+   prototipo (POINTS) y había un segundo select «Punto real» que confundía.
+   Sin catálogo (sin conexión o aún cargando) muestra los 4 del documento
+   como respaldo, sin valor: con ellos no se puede enviar un reporte real. */
 function renderPointOptions(selected){
-  pickerInit("fPunto", POINTS.map(function(p){return {value:String(p.n),label:"Punto "+p.n+" · "+p.name}}), String(selected));
+  var keep=(selected!==undefined&&selected!==null&&selected!=="")?String(selected):null;
+  var btn=$("fPunto");
+  if(!keep&&btn&&btn.value) keep=String(btn.value);
+  var cat=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
+  var lista=cat.filter(function(pp){ return pp&&pp.nombre&&pp.activo!==false; });
+  var items=[];
+  if(lista.length){
+    /* Orden por cercanía, como el selector real anterior: primero el
+       municipio donde estás, luego por distancia. */
+    var basePts=(typeof window.gpsBasePuntos==="function")?window.gpsBasePuntos():null;
+    var miMun=null;
+    if(basePts&&(typeof window.municipioDe==="function")) miMun=window.municipioDe(basePts.lat,basePts.lng);
+    lista=lista.slice().sort(function(a,b){
+      var ma=(typeof window.municipioDe==="function")?window.municipioDe(a.latitud,a.longitud):"Sin ubicación";
+      var mb=(typeof window.municipioDe==="function")?window.municipioDe(b.latitud,b.longitud):"Sin ubicación";
+      var ga=(typeof window.grupoOrdenPuntos==="function")?window.grupoOrdenPuntos(ma,miMun):0;
+      var gb=(typeof window.grupoOrdenPuntos==="function")?window.grupoOrdenPuntos(mb,miMun):0;
+      if(ga!==gb) return ga-gb;
+      var ka=(typeof window.kmDeTi==="function")?window.kmDeTi(a.latitud,a.longitud):null;
+      var kb=(typeof window.kmDeTi==="function")?window.kmDeTi(b.latitud,b.longitud):null;
+      if(ka===null&&kb===null) return 0;
+      if(ka===null) return 1;
+      if(kb===null) return -1;
+      return ka-kb;
+    });
+    lista.forEach(function(pp){
+      var km=(typeof window.kmDeTi==="function")?window.kmDeTi(pp.latitud,pp.longitud):null;
+      items.push({value:String(pp.id_punto),label:pp.nombre+(km!=null?" · "+(km<1?Math.round(km*1000)+" m":km.toFixed(1)+" km"):"")});
+    });
+  } else if (typeof SIMA_PUNTOS_DOCUMENTO !== "undefined") {
+    SIMA_PUNTOS_DOCUMENTO.forEach(function(nombre){
+      items.push({value:"",label:nombre+" (todavía no está en la base)"});
+    });
+  }
+  var selId=keep, ok=false;
+  for(var i=0;i<items.length;i++){ if(items[i].value===selId){ ok=true; break; } }
+  if(!ok) selId=items.length?items[0].value:"";
+  pickerInit("fPunto", items, selId);
+  if(typeof renderRepMiniMap==="function"){ try{ renderRepMiniMap(); }catch(e){} }
 }
 
 /* ============ PRESENTACIÓN, TARA Y RESTRICCIÓN POR TENDENCIA ============
@@ -2580,14 +2639,79 @@ function pedirGpsParaPuntos() {
     if (typeof window.SIMA_poblarPuntosReales === "function") { try { window.SIMA_poblarPuntosReales(); } catch (e) {} }
   }, function () { /* sin permiso o sin señal: se queda el orden actual con el aviso */ }, { timeout: 8000, enableHighAccuracy: true, maximumAge: 60000 });
 }
+/* v1.9.38: el punto elegido es el REAL de la base (id_punto en #fPunto).
+   Resuelve el objeto del punto desde el catálogo en memoria. */
+function puntoRealPorId(id){
+  var cat=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
+  for(var i=0;i<cat.length;i++){ if(cat[i]&&String(cat[i].id_punto)===String(id)) return cat[i]; }
+  return null;
+}
+function puntoRealElegido(){
+  var f=$("fPunto"); if(!f||!f.value) return null;
+  return puntoRealPorId(f.value);
+}
+var repMiniMapLeaflet=null; /* v1.9.38: instancia Leaflet del mini-mapa del formulario Reportar */
+/* v1.9.38: mini-mapa de validación del punto de captura. Marca el punto
+   elegido y, si ya hay GPS capturado (foto), la posición del usuario, con
+   el círculo de 300 m del sello. Debajo, el distintivo de distancia. Solo
+   se dibuja cuando el Reportar está a la vista (Leaflet necesita que el
+   contenedor tenga tamaño); al abrir Reportar, go() lo repinta. */
+function renderRepMiniMap(){
+  var wrap=$("repMiniMapWrap"); if(!wrap) return;
+  if(typeof currentScreen!=="undefined"&&currentScreen!=="reportar") return;
+  var p=(typeof puntoRealElegido==="function")?puntoRealElegido():null;
+  if(!p){
+    if(repMiniMapLeaflet){ try{ repMiniMapLeaflet.remove(); }catch(e){} repMiniMapLeaflet=null; }
+    wrap.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Elige un punto de captura para verlo en el mapa.</p>';
+    return;
+  }
+  if(p.latitud==null||p.longitud==null){
+    if(repMiniMapLeaflet){ try{ repMiniMapLeaflet.remove(); }catch(e){} repMiniMapLeaflet=null; }
+    wrap.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">«'+p.nombre+'» todavía no tiene GPS de campo: no se puede mostrar en el mapa.</p>';
+    return;
+  }
+  if(typeof L==="undefined"){
+    wrap.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Sin conexión: no se pudo cargar el mapa del punto.</p>';
+    return;
+  }
+  var lat=Number(p.latitud), lng=Number(p.longitud);
+  var d=(typeof gpsDistToSelected==="function")?gpsDistToSelected():null;
+  wrap.innerHTML='<div id="repMiniMap" style="height:180px;border-radius:12px;z-index:0"></div><div id="repMiniMapBadge" style="margin-top:8px"></div>';
+  try{
+    if(repMiniMapLeaflet){ repMiniMapLeaflet.remove(); repMiniMapLeaflet=null; }
+    repMiniMapLeaflet=L.map("repMiniMap").setView([lat,lng],15);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap · © Colaboradores de OpenStreetMap"}).addTo(repMiniMapLeaflet);
+    L.circle([lat,lng],{radius:300,color:"#175C33",weight:1.5,fillColor:"#175C33",fillOpacity:.08}).addTo(repMiniMapLeaflet);
+    L.marker([lat,lng]).addTo(repMiniMapLeaflet).bindPopup("<b>"+p.nombre+"</b><br>Punto de captura");
+    var bounds=[[lat,lng]];
+    if(typeof gpsData!=="undefined"&&gpsData){
+      L.circleMarker([gpsData.lat,gpsData.lng],{radius:7,color:"#ffffff",weight:2,fillColor:"#2563EB",fillOpacity:.95}).addTo(repMiniMapLeaflet).bindPopup("Tu ubicación");
+      bounds.push([gpsData.lat,gpsData.lng]);
+    }
+    if(bounds.length>1) repMiniMapLeaflet.fitBounds(bounds,{padding:[30,30],maxZoom:15});
+    setTimeout(function(){ if(repMiniMapLeaflet) repMiniMapLeaflet.invalidateSize(); },80);
+  }catch(e){
+    wrap.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">No se pudo cargar el mapa del punto.</p>';
+    return;
+  }
+  var badge=$("repMiniMapBadge");
+  if(badge){
+    if(d===null){
+      badge.innerHTML='<span class="small muted">Toma la foto para validar tu ubicación en el mapa.</span>';
+    } else if(d<=300){
+      badge.innerHTML='<span style="display:inline-block;background:#E7F6EC;color:#175C33;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px">✓ Coincide con el punto · '+Math.round(d)+' m</span>';
+    } else {
+      badge.innerHTML='<span style="display:inline-block;background:#FFF3E0;color:#9A6700;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px">Estás a '+Math.round(d)+' m del punto · acércate a menos de 300 m</span>';
+    }
+  }
+}
 function gpsDistToSelected(){
   if(!gpsData) return null;
-  /* v1.9.22: la llave es el nombre del punto, no el n del selector. */
-  var _pn=parseInt($("fPunto").value,10);
-  var _pt=(typeof POINTS!=="undefined"&&POINTS[_pn-1])?POINTS[_pn-1].name:null;
-  var base=_pt?POINT_COORDS[_pt]:null;
-  if(!base) return null;
-  return haversineM(gpsData.lat,gpsData.lng,base[0],base[1]);
+  /* v1.9.38: la distancia se calcula con el punto REAL de la base (lat/lng
+     del catálogo), no con las coordenadas de muestra del prototipo. */
+  var p=(typeof puntoRealElegido==="function")?puntoRealElegido():null;
+  if(!p||p.latitud==null||p.longitud==null) return null;
+  return haversineM(gpsData.lat,gpsData.lng,Number(p.latitud),Number(p.longitud));
 }
 function captureGPS(){
   function setCoords(lat,lng,real){
@@ -2637,8 +2761,9 @@ function mensajeErrorGps(err){
 }
 
 function actualizarUbicacionPunto(){
-  var pn=parseInt($("fPunto").value,10);
-  var nombre=(POINTS[pn-1]?POINTS[pn-1].name:"");
+  /* v1.9.38: el punto ya es el real de la base (id_punto en #fPunto). */
+  var _pr=(typeof puntoRealElegido==="function")?puntoRealElegido():null;
+  var nombre=_pr?_pr.nombre:"";
   function conGpsReal(lat,lng){
     gpsData={lat:Math.round(lat*1e6)/1e6,lng:Math.round(lng*1e6)/1e6,real:true,when:new Date()};
     var _ge=$("gpsErr"); if(_ge) _ge.style.display="none"; /* v1.9.9: la ubicación ya se leyó bien: se quita el aviso con el botón de reintento */
@@ -2678,7 +2803,7 @@ function actualizarUbicacionPunto(){
 function renderStamp(){
   var box=$("gpsStamp");
   if(!gpsData){ box.style.display="none"; box.innerHTML=""; return; }
-  var pn=parseInt($("fPunto").value,10);
+  var _pr=(typeof puntoRealElegido==="function")?puntoRealElegido():null;
   var d=gpsDistToSelected(), match=d!==null&&d<=300;
   var t=gpsData.when;
   var fecha=t.toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"});
@@ -2688,15 +2813,17 @@ function renderStamp(){
     '<div class="gps-grid">'+
     '<div><span>Latitud</span><b>'+gpsData.lat.toFixed(6)+'</b></div>'+
     '<div><span>Longitud</span><b>'+gpsData.lng.toFixed(6)+'</b></div>'+
-    '<div><span>Punto de captura</span><b>Punto '+pn+' · '+POINTS[pn-1].name+'</b></div>'+
+    '<div><span>Punto de captura</span><b>'+(_pr?_pr.nombre:"Sin punto elegido")+'</b></div>'+
     '<div><span>Distancia al punto</span><b>'+(d>=1000?(d/1000).toFixed(2)+" km":Math.round(d)+" m")+'</b></div>'+
     '<div><span>Fecha y hora</span><b>'+fecha+' · '+hora+' h</b></div>'+
     '<div><span>Origen</span><b>GPS del dispositivo</b></div></div>'+
     '<p class="gps-note">Estas coordenadas se guardan con tu reporte y actualizan el mapa de demanda de este punto.'+(match?"":" <b>El registro debe hacerse en el centro de acopio: actualiza la ubicación estando en el punto o elige el punto correcto.</b>")+'<br>Si estás parado en el punto, el botón de abajo también corrige las coordenadas del punto en la base.</p>'+
     '<button type="button" class="gps-btn" id="gpsRefresh">Actualizar ubicación del punto</button>';
   $("gpsRefresh").addEventListener("click",function(){ actualizarUbicacionPunto(); });
+  /* v1.9.38: el sello cambió (nuevo GPS): repintar el mini-mapa del punto. */
+  if(typeof renderRepMiniMap==="function"){ try{ renderRepMiniMap(); }catch(e){} }
 }
-$("fPunto").addEventListener("change",function(){ if(gpsData) renderStamp(); $("gpsErr").style.display="none"; });
+$("fPunto").addEventListener("change",function(){ if(gpsData) renderStamp(); $("gpsErr").style.display="none"; if(typeof renderRepMiniMap==="function"){ try{ renderRepMiniMap(); }catch(e){} } });
 $("photoBtn").addEventListener("click",function(){
   photoAttached=true;
   $("photoLbl").textContent="Foto agregada · IMG_2481.jpg (prototipo)";
@@ -2711,7 +2838,7 @@ $("againBtn").addEventListener("click",function(){
   $("cantErr").style.display="none";
   photoAttached=false; gpsData=null; renderStamp();
   $("gpsErr").style.display="none";
-  $("photoLbl").textContent="Foto de la báscula o del letrero de precios";
+  $("photoLbl").textContent="Foto del limón que vas a vender";
   validatePrice();
 });
 
@@ -2760,7 +2887,13 @@ function renderPoints(){
   $("pointList").innerHTML = html;
   var g=document.querySelectorAll("[data-report-at]");
   for(var i=0;i<g.length;i++) g[i].addEventListener("click",function(){
-    renderPointOptions(parseInt(this.getAttribute("data-report-at"),10)); go("reportar");
+    /* v1.9.38: data-report-at es el n del prototipo; se traduce al id_punto
+       real por nombre exacto (el selector ya solo lista puntos reales). */
+    var _n=parseInt(this.getAttribute("data-report-at"),10);
+    var _nm=(typeof POINTS!=="undefined"&&POINTS[_n-1])?POINTS[_n-1].name:null;
+    var _id=null, _cat=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
+    for(var _k=0;_k<_cat.length;_k++){ if(_cat[_k]&&_cat[_k].nombre===_nm){ _id=_cat[_k].id_punto; break; } }
+    renderPointOptions(_id); go("reportar");
   });
   var d=document.querySelectorAll("[data-point-info]");
   for(var j=0;j<d.length;j++) d[j].addEventListener("click",function(){
@@ -2773,7 +2906,7 @@ function renderPoints(){
 
 /* ================= PERFIL / ROLES ================= */
 var ROLES={
-  "Lector":{pill:"Rol: Lector",note:"Solo consulta: precios del día, históricos y producción. No captura ni verifica reportes."},
+  "Lector":{pill:"Rol: Lector",note:"Reporta precios con foto y GPS, y consulta precios del día, históricos y producción. No verifica reportes."},
   "Reportero":{pill:"Rol: Reportero",note:"Captura precios en su punto asignado, con foto. Sus reportes entran como «En revisión»."},
   "Verificador":{pill:"Rol: Verificador",note:"Confirma o corrige los reportes del día antes de publicarse como precio oficial."},
   "Administrador":{pill:"Rol: Administrador",note:"Gestiona usuarios, roles y los puntos; publica el precio del día."}
@@ -2969,7 +3102,7 @@ function renderLeafletMap(){
 var _simaResizeT = null;
 window.addEventListener("resize", function(){
   if (_simaResizeT) clearTimeout(_simaResizeT);
-  _simaResizeT = setTimeout(function(){ if (mapaLeaflet) mapaLeaflet.invalidateSize(); if (typeof adminMapaLeaflet!=="undefined"&&adminMapaLeaflet) adminMapaLeaflet.invalidateSize(); }, 150);
+  _simaResizeT = setTimeout(function(){ if (mapaLeaflet) mapaLeaflet.invalidateSize(); if (typeof adminMapaLeaflet!=="undefined"&&adminMapaLeaflet) adminMapaLeaflet.invalidateSize(); if (typeof repMiniMapLeaflet!=="undefined"&&repMiniMapLeaflet) repMiniMapLeaflet.invalidateSize(); }, 150);
 });
 function renderMapSVG(svg){
   $("mapWrap").innerHTML=svg;
@@ -3548,7 +3681,7 @@ function renderAdminProfiles(){
     '<div class="s"><b>'+counts["Administrador"]+'</b><span>Administradores · acceso a datos precisos</span></div>'+
     '<div class="s"><b>'+counts["Verificador"]+'</b><span>Verificadores · confirman reportes</span></div>'+
     '<div class="s"><b>'+counts["Reportero"]+'</b><span>Reporteros · capturan en campo</span></div>'+
-    '<div class="s"><b>'+counts["Lector"]+'</b><span>Lectores · solo consulta</span></div></div>';
+    '<div class="s"><b>'+counts["Lector"]+'</b><span>Lectores · reportan y consultan</span></div></div>';
   var list=PERFILES_REAL.filter(function(u){return profileCat==="Todos"||(ROL_TEXTO[u.rol]||"Lector")===profileCat});
   $("profList").innerHTML=(list.length?list.map(function(u){
     var idx=PERFILES_REAL.indexOf(u);
@@ -4375,7 +4508,7 @@ renderLoginTrends(); updateOfflineUI();
 renderPriceGrid(); renderTrend("limon"); renderProd(); renderReports();
 renderFeed(); renderTrend30();
 renderFilterChips(); renderVarieties(); renderBars(); renderRural();
-renderSeg(); selectFruit("limon"); renderPointOptions(1);
+renderSeg(); selectFruit("limon"); renderPointOptions();
 renderPoints(); renderRoles(); renderMap(); renderAdminAll(); setTheme(currentTheme());
 
 /* v1.9.6: fecha de hoy en los encabezados (antes fija en 11 nov 2026). */
@@ -4746,7 +4879,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.37" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.38" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -4826,7 +4959,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (ml.indexOf("aviso") !== -1)
       return "Acepta el aviso de privacidad para poder reportar.";
     if (ml.indexOf("row-level security") !== -1 || ml.indexOf("42501") !== -1 || ml.indexOf("permission denied") !== -1)
-      return "Tu cuenta todavía no tiene permiso para hacer eso. Pídele al administrador que te dé el rol de reportero.";
+      return "No se pudo guardar el reporte. Revisa tu conexión e inténtalo de nuevo.";
     if (ml.indexOf("banda") !== -1 || ml.indexOf("fuera de la banda") !== -1)
       return "Ese precio está muy lejos del precio de referencia de hoy. Revísalo antes de enviarlo.";
     if (ml.indexOf("failed to fetch") !== -1 || ml.indexOf("network") !== -1 || ml.indexOf("fetch") !== -1)
@@ -4972,8 +5105,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (typeof renderPoints === "function") { try { renderPoints(); } catch (e) {} }
     if (typeof renderMap === "function") { try { renderMap(); } catch (e) {} }
     var fp = document.getElementById("fPunto");
-    var sel = (fp && fp.value) ? parseInt(fp.value, 10) : 1;
-    if (!sel || isNaN(sel)) sel = 1;
+    var sel = (fp && fp.value) ? fp.value : null;
     if (typeof renderPointOptions === "function") { try { renderPointOptions(sel); } catch (e) {} }
   }
   function cargarCatalogos() {
@@ -5037,80 +5169,18 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     return null;
   }
   function puntoRealSeleccionado() {
-    var sel = document.getElementById("simaPuntoReal");
-    if (!sel || !sel.value) return null;
-    var p = null;
-    simaCatalogos.puntos.forEach(function (pp) { if (pp.id_punto === sel.value) p = pp; });
-    return p;
+    /* v1.9.38: el único selector es #fPunto (puntos reales, value=id_punto).
+       Se resuelve con el ayudante global (misma búsqueda por id_punto). */
+    if (typeof puntoRealElegido === "function") return puntoRealElegido();
+    return null;
   }
 
   /* ---------- Selector de punto real (solo modo real) ---------- */
   function poblarPuntosReales() {
-    var sel = document.getElementById("simaPuntoReal");
-    if (!sel) return;
-    var actual = sel.value;
-    sel.innerHTML = "";
-    var opt0 = document.createElement("option");
-    opt0.value = ""; opt0.textContent = "Elige un punto";
-    sel.appendChild(opt0);
-    var cat = (simaCatalogos.puntos && simaCatalogos.puntos.length) ? simaCatalogos.puntos : null;
-    if (cat) {
-      /* v1.9.18: el selector lista todos los puntos activos del
-         catálogo (Juanico y los que se activen luego), no solo los 4
-         del documento. value = id_punto, como antes.
-         v1.9.20: con GPS del usuario, orden por cercanía y grupos
-         <optgroup> por municipio (primero el municipio donde estás);
-         sin GPS, el orden del catálogo. */
-      var listaPuntos = cat.filter(function (pp) { return pp && pp.nombre && pp.activo !== false; }); /* v1.9.29: sin los revocados */
-      var basePts = (typeof window.gpsBasePuntos === "function") ? window.gpsBasePuntos() : null;
-      if (basePts) {
-        var miMunPts = (typeof window.municipioDe === "function") ? window.municipioDe(basePts.lat, basePts.lng) : null;
-        listaPuntos = listaPuntos.slice().sort(function (a, b) {
-          var ma = (typeof window.municipioDe === "function") ? window.municipioDe(a.latitud, a.longitud) : "Sin ubicación";
-          var mb = (typeof window.municipioDe === "function") ? window.municipioDe(b.latitud, b.longitud) : "Sin ubicación";
-          var ga = (typeof window.grupoOrdenPuntos === "function") ? window.grupoOrdenPuntos(ma, miMunPts) : 0;
-          var gb = (typeof window.grupoOrdenPuntos === "function") ? window.grupoOrdenPuntos(mb, miMunPts) : 0;
-          if (ga !== gb) return ga - gb;
-          var ka = (typeof window.kmDeTi === "function") ? window.kmDeTi(a.latitud, a.longitud) : null;
-          var kb = (typeof window.kmDeTi === "function") ? window.kmDeTi(b.latitud, b.longitud) : null;
-          if (ka === null && kb === null) return 0;
-          if (ka === null) return 1;
-          if (kb === null) return -1;
-          return ka - kb;
-        });
-        var grupoActualPts = null, grupoElPts = null;
-        listaPuntos.forEach(function (pp) {
-          var munPts = (typeof window.municipioDe === "function") ? window.municipioDe(pp.latitud, pp.longitud) : "Sin ubicación";
-          if (munPts !== grupoActualPts) {
-            grupoActualPts = munPts;
-            grupoElPts = document.createElement("optgroup");
-            grupoElPts.label = munPts;
-            sel.appendChild(grupoElPts);
-          }
-          var o = document.createElement("option");
-          o.value = pp.id_punto || "";
-          o.textContent = pp.nombre;
-          grupoElPts.appendChild(o);
-        });
-      } else {
-        listaPuntos.forEach(function (pp) {
-          var o = document.createElement("option");
-          o.value = pp.id_punto || "";
-          o.textContent = pp.nombre;
-          sel.appendChild(o);
-        });
-      }
-    } else {
-      /* Sin catálogo (sin conexión): respaldo con los 4 del documento,
-         para que el selector nunca salga vacío. */
-      SIMA_PUNTOS_DOCUMENTO.forEach(function (nombre) {
-        var o = document.createElement("option");
-        o.value = "";
-        o.textContent = nombre + " (todavía no está en la base)";
-        sel.appendChild(o);
-      });
-    }
-    if (actual) sel.value = actual;
+    /* v1.9.38: el único selector es #fPunto (puntos reales, value=id_punto).
+       Este poblar solo conserva la selección y repuebla el picker. */
+    var _fp = document.getElementById("fPunto");
+    if (typeof renderPointOptions === "function") renderPointOptions(_fp && _fp.value ? _fp.value : undefined);
   }
   /* ---------- v1.9.7: coordenadas reales de la base para el sello GPS ----------
      El prototipo trae coordenadas de muestra en POINT_COORDS; la base trae
@@ -5205,18 +5275,8 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       if (!resto.length && typeof toast === "function") toast("Coordenadas de campo sincronizadas con la base.");
     });
   }
-  function insertarSelectorPuntoReal() {
-    var fPunto = document.getElementById("fPunto");
-    if (!fPunto || document.getElementById("simaPuntoReal")) return;
-    var wrap = document.createElement("div");
-    wrap.style.marginTop = "10px";
-    wrap.innerHTML = '<label class="fl" for="simaPuntoReal">Punto real (base de datos)</label>'
-      + '<select id="simaPuntoReal" class="inp" style="width:100%"></select>'
-      + '<p class="small muted" style="margin:6px 0 0;line-height:1.5">Los reportes reales solo se guardan en los puntos del proyecto. '
-      + 'El punto de arriba es el del prototipo; este es el que se guarda en la base.</p>';
-    fPunto.parentNode.insertBefore(wrap, fPunto.nextSibling);
-    poblarPuntosReales();
-  }
+  /* v1.9.38: eliminado el segundo selector (el de la base de datos):
+     el único selector es #fPunto, que ya lista los puntos reales. */
 
   /* ---------- Foto real + GPS real (solo modo real) ---------- */
   var fotoInput = document.createElement("input");
@@ -5892,7 +5952,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     /* 2. Punto real de la base de datos. */
     if (!simaCatalogosListos) return error("Todavía se está cargando la lista de puntos. Espera un momento y vuelve a intentar.");
     var punto = puntoRealSeleccionado();
-    if (!punto) return error("Elige un punto del proyecto en la lista de la base de datos. Sin ese punto el reporte no se puede guardar.");
+    if (!punto) return error("Elige un punto de captura de la lista. Sin ese punto el reporte no se puede guardar.");
     /* 3. Foto real y GPS real. */
     if (!simaFotoArchivo) return error("Toma la foto del precio con el botón de la cámara. Sin foto real el reporte no se puede guardar.");
     var gps = window.gpsData;
@@ -5946,7 +6006,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       simaFotoArchivo = null; fotoInput.value = "";
       try { window.photoAttached = false; window.gpsData = null; if (typeof window.renderStamp === "function") window.renderStamp(); } catch (e) {}
       var lbl = document.getElementById("photoLbl");
-      if (lbl) lbl.textContent = "Foto de la báscula o del letrero de precios";
+      if (lbl) lbl.textContent = "Foto del limón que vas a vender";
     }
     /* v1.9.16: sin conexión el reporte ya no se pierde: queda en la cola
        (IndexedDB) con estado «pendiente de envío» y se reintenta solo. */
@@ -6041,7 +6101,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   };
 
   /* ---------- Arranque real ---------- */
-  insertarSelectorPuntoReal();
+  /* v1.9.38: ya no se inyecta el select «Punto real»: #fPunto ya es el punto real. */
   window.SIMA_poblarPuntosReales = poblarPuntosReales;
   window.SIMA_cargarMisReportes = cargarMisReportes;
   insertarPreciosUI();
@@ -6136,7 +6196,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.37", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.38", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   /* v1.9.33: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
@@ -6658,7 +6718,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.37";
+window.SIMA_VERSION="1.9.38";
 </script>
 
 <script>
@@ -7168,32 +7228,92 @@ window.SIMA_VERSION="1.9.37";
      puede si el punto no tiene reportes (la base lo prohíbe con la
      llave foránea); si los tiene, se avisa y se sugiere revocar. */
   var puntosAdminWired = false;
+  /* v1.9.38: buscador + orden + revocados aparte en «Puntos de captura ·
+     verificados». El texto de búsqueda, el criterio de orden y si la
+     sección de revocados está abierta se guardan en variables JS (no en el
+     DOM que este render borra), para que sobrevivan a cada repintado. */
+  var puntosAdminFiltro = "";
+  var puntosAdminOrden = "numero";
+  var puntosAdminRevocadosAbierto = false;
+  var puntosAdminToolbarWired = false;
+  function puntosAdminOrdenar(lista){
+    var l = lista.slice();
+    var ord = puntosAdminOrden;
+    function cmpTxt(a, b){ return String(a == null ? "" : a).localeCompare(String(b == null ? "" : b), "es-MX"); }
+    if (ord === "nombre") {
+      l.sort(function(a, b){ return cmpTxt(a.nombre, b.nombre); });
+    } else if (ord === "localidad") {
+      l.sort(function(a, b){ return cmpTxt(a.municipio || "Martínez de la Torre", b.municipio || "Martínez de la Torre") || cmpTxt(a.nombre, b.nombre); });
+    } else if (ord === "coords") {
+      l.sort(function(a, b){
+        var an = (a.latitud == null), bn = (b.latitud == null);
+        if (an !== bn) return an ? 1 : -1;
+        if (!an && Number(a.latitud) !== Number(b.latitud)) return Number(a.latitud) - Number(b.latitud);
+        var ao = (a.longitud == null), bo = (b.longitud == null);
+        if (ao !== bo) return ao ? 1 : -1;
+        if (!ao && Number(a.longitud) !== Number(b.longitud)) return Number(a.longitud) - Number(b.longitud);
+        return cmpTxt(a.nombre, b.nombre);
+      });
+    } else {
+      l.sort(function(a, b){ return String(a.id_punto).localeCompare(String(b.id_punto), "es-MX", {numeric:true}); });
+    }
+    return l;
+  }
+  function puntosAdminCoincide(p){
+    var q = (puntosAdminFiltro || "").toLowerCase();
+    if (!q) return true;
+    var hay = [p.nombre, p.municipio || "Martínez de la Torre", p.id_punto].join(" ").toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+  function puntosAdminTarjeta(p){
+    var revocado = p.activo === false;
+    var h = '<div class="card" style="margin:0 0 12px;padding:12px 14px' + (revocado ? ';opacity:.55' : '') + '" data-pt="' + esc(p.id_punto) + '">'
+      + '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">'
+      + '<b style="font-size:15px">' + esc(p.nombre) + '</b>'
+      + '<span class="st ' + (revocado ? "pend" : "ok") + '">' + (revocado ? "Revocado" : "✓ Activo") + '</span>'
+      + '</div>'
+      + '<div class="meta" style="margin-top:4px">' + esc(p.municipio || "Martínez de la Torre") + '</div>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">';
+    if (revocado) {
+      h += '<button type="button" class="btn-primary" data-pt-acc="reactivar" data-pt-id="' + esc(p.id_punto) + '" data-pt-nombre="' + esc(p.nombre) + '" style="margin:0;min-height:48px;padding:10px 16px;font-size:14px">Reactivar</button>';
+    } else {
+      h += '<button type="button" class="btn-ghost" data-pt-acc="revocar" data-pt-id="' + esc(p.id_punto) + '" data-pt-nombre="' + esc(p.nombre) + '" style="margin:0;min-height:48px;padding:10px 16px;font-size:14px">Revocar</button>';
+    }
+    h += '<button type="button" class="btn-ghost" data-pt-acc="eliminar" data-pt-id="' + esc(p.id_punto) + '" data-pt-nombre="' + esc(p.nombre) + '" style="margin:0;min-height:48px;padding:10px 16px;font-size:14px">Eliminar</button>';
+    h += '</div></div>';
+    return h;
+  }
   function renderPuntosAdmin(){
     var box = document.getElementById("puntosAdminList");
     if (!box) return;
     var lista = (window.simaCatalogos && simaCatalogos.puntos) ? simaCatalogos.puntos : [];
+    var activos = [], revocados = [];
+    lista.forEach(function(p){ if (p.activo === false) revocados.push(p); else activos.push(p); });
+    activos = puntosAdminOrdenar(activos).filter(puntosAdminCoincide);
+    revocados = puntosAdminOrdenar(revocados).filter(puntosAdminCoincide);
     if (!lista.length) {
       box.innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Todavía no hay puntos de captura en la base.</p>';
     } else {
       var h = "";
-      lista.forEach(function(p){
-        var revocado = p.activo === false;
-        h += '<div class="card" style="margin:0 0 12px;padding:12px 14px' + (revocado ? ';opacity:.55' : '') + '" data-pt="' + esc(p.id_punto) + '">'
-          + '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">'
-          + '<b style="font-size:15px">' + esc(p.nombre) + '</b>'
-          + '<span class="st ' + (revocado ? "pend" : "ok") + '">' + (revocado ? "Revocado" : "Activo") + '</span>'
-          + '</div>'
-          + '<div class="meta" style="margin-top:4px">' + esc(p.municipio || "Martínez de la Torre") + '</div>'
-          + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">';
-        if (revocado) {
-          h += '<button type="button" class="btn-primary" data-pt-acc="reactivar" data-pt-id="' + esc(p.id_punto) + '" data-pt-nombre="' + esc(p.nombre) + '" style="margin:0;min-height:48px;padding:10px 16px;font-size:14px">Reactivar</button>';
+      activos.forEach(function(p){ h += puntosAdminTarjeta(p); });
+      if (!activos.length && !revocados.length) {
+        h += '<p class="small muted" style="margin:0;line-height:1.55">Sin coincidencias con «' + esc(puntosAdminFiltro) + '».</p>';
+      }
+      var hayRevocados = lista.some(function(p){ return p.activo === false; });
+      if (hayRevocados) {
+        h += '<details' + (puntosAdminRevocadosAbierto ? ' open' : '') + ' style="margin-top:4px">'
+          + '<summary style="cursor:pointer;font-weight:800;font-size:14px;padding:6px 0;list-style:none">Puntos revocados (' + revocados.length + ') ▸</summary>'
+          + '<div style="margin-top:10px">';
+        if (revocados.length) {
+          revocados.forEach(function(p){ h += puntosAdminTarjeta(p); });
         } else {
-          h += '<button type="button" class="btn-ghost" data-pt-acc="revocar" data-pt-id="' + esc(p.id_punto) + '" data-pt-nombre="' + esc(p.nombre) + '" style="margin:0;min-height:48px;padding:10px 16px;font-size:14px">Revocar</button>';
+          h += '<p class="small muted" style="margin:0;line-height:1.55">Sin revocados que coincidan con la búsqueda.</p>';
         }
-        h += '<button type="button" class="btn-ghost" data-pt-acc="eliminar" data-pt-id="' + esc(p.id_punto) + '" data-pt-nombre="' + esc(p.nombre) + '" style="margin:0;min-height:48px;padding:10px 16px;font-size:14px">Eliminar</button>';
-        h += '</div></div>';
-      });
+        h += '</div></details>';
+      }
       box.innerHTML = h;
+      var det = box.querySelector("details");
+      if (det) det.addEventListener("toggle", function(){ puntosAdminRevocadosAbierto = det.open; });
     }
     if (!puntosAdminWired) {
       puntosAdminWired = true;
@@ -7208,6 +7328,13 @@ window.SIMA_VERSION="1.9.37";
         else if (acc === "eliminar") eliminarPunto(id, nombre);
       });
     }
+    if (!puntosAdminToolbarWired) {
+      puntosAdminToolbarWired = true;
+      var bus = document.getElementById("puntosAdminBuscar");
+      if (bus) bus.addEventListener("input", function(){ puntosAdminFiltro = bus.value; renderPuntosAdmin(); });
+      var ord = document.getElementById("puntosAdminOrden");
+      if (ord) ord.addEventListener("change", function(){ puntosAdminOrden = ord.value; renderPuntosAdmin(); });
+    }
   }
   function puntosAdminCliente(){
     if (typeof modoReal !== "function" || !modoReal()) return null;
@@ -7220,6 +7347,12 @@ window.SIMA_VERSION="1.9.37";
   function puntosAdminRefrescar(){
     renderPuntosAdmin();
     if (typeof repintarPuntos === "function") { try { repintarPuntos(); } catch (e) {} }
+    /* v1.9.38: al revocar/reactivar/eliminar un punto, la lista se
+       actualizaba pero el mapa no (renderAdminMap solo se repintaba al
+       entrar a modo admin, al tocar «Recargar mapa» o al cambiar el día).
+       Repintar todo el admin para que el punto revocado/eliminado salga
+       del mapa sin cerrar sesión. */
+    if (typeof renderAdminAll === "function" && typeof adminMode !== "undefined" && adminMode) { try { renderAdminAll(); } catch (e) {} }
   }
   function revocarPunto(id, nombre){
     if (!confirm("¿Revocar «" + nombre + "»? Ya no saldrá en la lista, en el mapa ni al reportar, pero no se borra: se puede reactivar.")) return;
