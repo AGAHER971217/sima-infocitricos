@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.40</title>
+<title>SIMA InfoCítricos · v1.9.41</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -552,8 +552,15 @@ select.inp:focus,input.inp:focus,textarea.inp:focus{border-color:var(--green)}
 .feed-hero .big-num{font-family:"Sora";font-size:34px;font-weight:800;display:block;margin-top:10px}
 .feed-hero .big-num small{font-size:13px;font-weight:600;opacity:.9}
 
+/* ---------- v1.9.41: Noticias ---------- */
+.noticias .ftag{text-transform:uppercase}
+.noticias .noticia-accion{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--green);background:var(--green-soft);border-radius:0 10px 10px 0;font-size:13px;line-height:1.55;color:var(--ink)}
+.noticias .noticia-accion b{color:var(--green)}
+.noticias .noticia-fuente{display:block;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.noticias .noticia-link{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--green);text-decoration:none}
+
 /* ---------- Modo administrador (privilegios) ---------- */
-.tabbar.admin{display:none;grid-template-columns:repeat(5,1fr)}
+.tabbar.admin{display:none;grid-template-columns:repeat(6,1fr)}
 .phone.admin-on .tabbar.normal{display:none}
 .phone.admin-on .tabbar.admin{display:grid}
 .tabbar.admin button{font-size:9.5px;line-height:1.2;padding-left:2px;padding-right:2px}
@@ -1139,6 +1146,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
       <button data-go="feed"><span class="n">7</span><span>Feed del mercado · Nuevo<small>Tendencia de precios 30 días, noticias y datos de valor del SIAP</small></span></button>
       <button data-go="exportar"><span class="n">8</span><span>Exportar datos · Solo administrador<small>Descarga CSV y JSON con montos y coordenadas exactas</small></span></button>
       <button data-go="admin-perfiles"><span class="n">9</span><span>Administrar perfiles · Solo administrador<small>Usuarios por categoría: Administrador, Verificador, Reportero y Lector</small></span></button>
+      <button data-go="noticias"><span class="n">10</span><span>Noticias<small>Lo útil y práctico del campo y del mercado</small></span></button>
     </nav>
     <p class="foot">Cifras de producción: SIAP, cierre 2024, verificadas para Martínez de la Torre (limón 275,077 t · toronja 97,147 t, 1.º nacional). Precios del día: aún no hay reportes; la app mostrará datos reales cuando lleguen los primeros reportes verificados. Fuentes oficiales del sistema: SIAP y SNIIM.</p>
   </aside>
@@ -1263,7 +1271,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <details class="vm"><summary>¿Cómo se lee?</summary><p class="small" style="margin:8px 0 0;line-height:1.6">Cada línea es un cultivo y su altura es el precio por kilogramo ese día. La serie tiene 11 puntos, uno cada 3 días, de hace 30 días hasta hoy. Cuando haya reportes verificados, cada línea mostrará el precio por kilogramo de ese día; la producción 2024 del SIAP está en las tarjetas de arriba.</p></details>
         </div>
 
-        <div class="sec-head"><h2>Feed del mercado</h2><button class="link" data-go="feed">Feed completo</button></div>
+        <div class="sec-head"><h2>Feed del mercado</h2><span style="display:flex;align-items:center;gap:6px"><button class="link" data-go="feed">Feed completo</button><button class="link" data-go="noticias">Noticias ›</button></span></div>
         <div id="feedPreview"></div>
 
         <div class="sec-head"><h2>Producción 2024 · SIAP</h2><button class="link" data-sheet="fuentes">Fuentes</button></div>
@@ -1619,6 +1627,14 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <p class="source-note">SIAP y SERIE SIAP: cifras oficiales verificadas. HOY: aún no hay precios publicados.</p>
       </section>
 
+      <!-- ============ NOTICIAS ============ -->
+      <section class="screen" id="scr-noticias" aria-label="Noticias">
+        <h2 style="font-size:22px;margin:2px 0 4px">Noticias</h2>
+        <p class="muted small" style="margin:0 0 14px">Lo útil y práctico del campo y del mercado, en lenguaje sencillo.</p>
+        <div class="noticias" id="noticiasLista"></div>
+        <p class="source-note">Las noticias se curan a mano: solo lo relevante, útil y práctico. La fuente se cita en cada tarjeta.</p>
+      </section>
+
       <!-- ============ PERFIL ============ -->
       <section class="screen" id="scr-perfil" aria-label="Perfil">
         <div class="prof-head">
@@ -1633,7 +1649,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.40</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.41</p>
 
         <div class="stats3">
           <div class="s"><b id="statReports">0</b><span>reportes este mes</span></div>
@@ -1769,7 +1785,9 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         </button>
         <span class="fab-lbl" aria-hidden="true">Reportar</span>
       </span>
-      <span class="fab-gap" aria-hidden="true"></span>
+      <button data-go="noticias" id="tab-noticias">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Noticias
+      </button>
       <button data-go="puntos" id="tab-puntos">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Puntos
       </button>
@@ -1785,6 +1803,9 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
       </button>
       <button data-go="precios" id="atab-precios">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke-linecap="round"/></svg>Precios
+      </button>
+      <button data-go="noticias" id="atab-noticias">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Noticias
       </button>
       <button data-go="mapa" id="atab-mapa">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Reporte de mapa
@@ -2160,11 +2181,11 @@ function go(name){
   for(var i=0;i<screens.length;i++) screens[i].classList.remove("active");
   $("scr-"+name).classList.add("active");
   $("screens").scrollTop=0;
-  var tabs=["inicio","precios","mapa","puntos","perfil"];
+  var tabs=["inicio","precios","mapa","puntos","perfil","noticias"];
   for(var j=0;j<tabs.length;j++){
     var t=$("tab-"+tabs[j]); if(t) t.classList.toggle("on", tabs[j]===name || (name==="detalle"&&tabs[j]==="precios") || (name==="reportar"&&false) || (name==="mapa-nacional"&&tabs[j]==="mapa") || (name==="noviembre-2026"&&tabs[j]==="inicio"));
   }
-  var atabs=["inicio","precios","mapa","exportar","admin-perfiles"];
+  var atabs=["inicio","precios","mapa","exportar","admin-perfiles","noticias"];
   for(var aj=0;aj<atabs.length;aj++){
     var at=$("atab-"+atabs[aj]); if(at) at.classList.toggle("on", atabs[aj]===name || (name==="detalle"&&atabs[aj]==="precios") || (name==="mapa-nacional"&&atabs[aj]==="mapa") || (name==="noviembre-2026"&&atabs[aj]==="inicio"));
   }
@@ -3024,6 +3045,53 @@ function renderFeed(){
   })();
   $("feedPreview").innerHTML = FEED.slice(0,3).map(feedCardHTML).join("");
   $("feedFull").innerHTML = FEED.map(feedCardHTML).join("");
+}
+
+/* ---------- v1.9.41: Noticias ----------
+   Set curado a mano: solo lo relevante, útil y práctico, en lenguaje
+   llano. Para agregar una noticia, añade un objeto con los mismos
+   campos (cat, tag, titulo, resumen, accion, fuente, url). Si no
+   tiene url, la tarjeta no lleva enlace «Ver fuente». */
+var SIMA_NOTICIAS=[
+  {cat:"Campo",tag:"tip",
+   titulo:"Mover la floración del limón para cosechar en enero y febrero",
+   resumen:"Un ingeniero agrónomo explica cómo quitar la flor de marzo y estimular la floración para que el limón esté listo en enero y febrero, meses en que hay menos fruta y el precio sube.",
+   accion:"Mira el video completo y pregunta a tu asesor antes de aplicar cualquier producto: un productor advierte que el nitrato de calcio al 3% quema las hojas del limón persa.",
+   fuente:"Bioestimulando ando · video del 21 nov 2023",
+   url:"https://www.facebook.com/Bioestimulandoando/videos/754671526499772/"},
+  {cat:"Precios",tag:"siap",
+   titulo:"Precios de referencia del día, en Info Cítricos",
+   resumen:"Info Cítricos publica casi todos los días, de lunes a viernes, los precios de referencia del limón persa y de los cítricos dulces, en video desde la Central de Abasto.",
+   accion:"Revisa el precio del día antes de vender o comprar.",
+   fuente:"Info Cítricos · Facebook, ~250 mil seguidores",
+   url:"https://www.facebook.com/Infocitricos"},
+  {cat:"Mercado",tag:"serie",
+   titulo:"El limón en números: 504,959 toneladas en 2024",
+   resumen:"Según el SIAP, en 2024 se produjeron 504,959 toneladas de cítricos, con un valor aproximado de $2,852 millones de pesos.",
+   accion:"Conoce el tamaño del mercado para negociar mejor tu precio.",
+   fuente:"SIAP 2024",
+   url:""},
+  {cat:"Avisos",tag:"ops",
+   titulo:"Ya puedes reportar tu precio en SIMA",
+   resumen:"Desde la v1.9.38, el rol Lector también puede reportar precios con foto y GPS. Un precio se publica cuando 3 productores distintos reportan el mismo producto el mismo día.",
+   accion:"Entra a Reportar, toma la foto del limón que vas a vender y anota tu precio.",
+   fuente:"SIMA InfoCítricos",
+   url:""}
+];
+function noticiaCardHTML(n){
+  var link = n.url ? '<a class="noticia-link" href="'+n.url+'" target="_blank" rel="noopener">Ver fuente ›</a>' : "";
+  return '<article class="feed-card noticia">'+
+    '<span class="ftop"><span class="ftag '+n.tag+'">'+n.cat+'</span></span>'+
+    '<h3>'+n.titulo+'</h3><p>'+n.resumen+'</p>'+
+    '<p class="noticia-accion"><b>Qué hacer:</b> '+n.accion+'</p>'+
+    '<span class="noticia-fuente">'+n.fuente+'</span>'+
+    link+
+  '</article>';
+}
+function renderNoticias(){
+  var el=$("noticiasLista");
+  if(!el) return;
+  el.innerHTML=SIMA_NOTICIAS.map(noticiaCardHTML).join("");
 }
 
 var SHEETS={
@@ -4652,7 +4720,7 @@ pickerInit("fCalidad",[
 /* init */
 renderLoginTrends(); updateOfflineUI();
 renderPriceGrid(); renderTrend("limon"); renderProd(); renderReports();
-renderFeed(); renderTrend30();
+renderFeed(); renderNoticias(); renderTrend30();
 renderFilterChips(); renderVarieties(); renderBars(); renderRural();
 renderSeg(); selectFruit("limon"); renderPointOptions();
 renderPoints(); renderRoles(); renderMap(); renderAdminAll(); setTheme(currentTheme());
@@ -5025,7 +5093,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.40" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.41" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -6346,7 +6414,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.40", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.41", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   /* v1.9.33: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
@@ -6868,7 +6936,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.40";
+window.SIMA_VERSION="1.9.41";
 </script>
 
 <script>
