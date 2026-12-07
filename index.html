@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.36</title>
+<title>SIMA InfoCítricos · v1.9.37</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1611,7 +1611,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           </div>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.36</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.37</p>
 
         <div class="stats3">
           <div class="s"><b id="statReports">0</b><span>reportes este mes</span></div>
@@ -3108,7 +3108,7 @@ $("mapWrap").addEventListener("click",function(e){
    Veracruz derivada de SIAP 2024; los demás estados aún no tienen
    datos verificados. */
 var NAT_STATES=[
-  {id:"VER",name:"Veracruz",x:275,y:175,prod:3866,crop:"Limón, naranja y toronja",dem:null,pilot:true,regions:[
+  {id:"VER",name:"Veracruz",x:290,y:175,prod:3866,crop:"Limón, naranja y toronja",dem:null,pilot:true,regions:[
     {name:"Martínez de la Torre",prod:505,crop:"Limón persa",dem:null,pilot:true,points:["Báscula de San Manuel","La Colmena","6 de Mayo","Lomas de San Ángel"]},
     {name:"Álamo Temapache",prod:null,crop:"Naranja Valencia",dem:null,points:["Álamo Centro","Estero del Ídolo","Chapopote"]},
     {name:"Tlapacoyan",prod:null,crop:"Limón persa",dem:null,points:["Tlapacoyan Centro","Eytepequez","San Pedro"]},
@@ -3116,7 +3116,7 @@ var NAT_STATES=[
     {name:"Misantla",prod:null,crop:"Limón persa",dem:null,points:["Misantla Centro","Pueblo Viejo","La Lima"]},
     {name:"Papantla",prod:null,crop:"Naranja Valencia",dem:null,points:["Papantla Centro","El Chote","Agua Dulce"]}
   ]},
-  {id:"MICH",name:"Michoacán",x:165,y:195,prod:null,crop:"Limón mexicano",dem:null,regions:[
+  {id:"MICH",name:"Michoacán",x:175,y:195,prod:null,crop:"Limón mexicano",dem:null,regions:[
     {name:"Apatzingán",prod:null,crop:"Limón mexicano",dem:null,points:["Apatzingán Centro","El Alcalde","Chandio"]},
     {name:"Buenavista",prod:null,crop:"Limón mexicano",dem:null,points:["Buenavista Centro","Felipe Carrillo","Pinzándaro"]},
     {name:"Parácuaro",prod:null,crop:"Limón mexicano",dem:null,points:["Parácuaro Centro","Antúnez","Úspero"]}
@@ -3142,7 +3142,7 @@ var NAT_STATES=[
     {name:"Tuxtepec",prod:null,crop:"Limón",dem:null,points:["Tuxtepec Centro","Loma Bonita","Jalapa de Díaz"]},
     {name:"Loma Bonita",prod:null,crop:"Naranja",dem:null,points:["Loma Bonita Centro","Arroyo Choápam","Mixtan"]}
   ]},
-  {id:"COL",name:"Colima",x:135,y:215,prod:null,crop:"Limón mexicano",dem:null,regions:[
+  {id:"COL",name:"Colima",x:128,y:215,prod:null,crop:"Limón mexicano",dem:null,regions:[
     {name:"Tecomán",prod:null,crop:"Limón mexicano",dem:null,points:["Tecomán Centro","Madrid","Caleras"]},
     {name:"Armería",prod:null,crop:"Limón mexicano",dem:null,points:["Armería Centro","Cofradía","Rincón de López"]}
   ]},
@@ -3158,7 +3158,7 @@ var NAT_STATES=[
     {name:"Hermosillo",prod:null,crop:"Naranja",dem:null,points:["Hermosillo Centro","La Costa","Bahía de Kino"]},
     {name:"Caborca",prod:null,crop:"Naranja",dem:null,points:["Caborca Centro","Plutarco Elías Calles","Altar"]}
   ]},
-  {id:"BC",name:"Baja California",x:35,y:35,prod:null,crop:"Naranja",dem:null,regions:[
+  {id:"BC",name:"Baja California",x:55,y:35,prod:null,crop:"Naranja",dem:null,regions:[
     {name:"Mexicali",prod:null,crop:"Naranja",dem:null,points:["Mexicali Centro","Valle de Mexicali","San Felipe"]},
     {name:"Ensenada",prod:null,crop:"Naranja",dem:null,points:["Ensenada Centro","San Quintín","Vicente Guerrero"]}
   ]}
@@ -3167,18 +3167,18 @@ var natLevel=0, natState=null, natRegion=null;
 var natView={k:1,tx:0,ty:0};
 var natDrag=null, natDragged=false;
 function natDemCol(d){return d==null?"#9AA0A6":d==="Alta"?"#E4576B":d==="Media"?"#EA7B12":"#65A30D"}
-function natR(prod){return prod==null?10:7+Math.sqrt(prod)*0.42}
+function natR(prod){return prod==null?10:Math.min(20,7+Math.sqrt(prod)*0.42)}
 function renderNatMap(){
   var items=[], title="México";
   if(natLevel===0){
     items=NAT_STATES.map(function(s){
-      return {x:s.x,y:s.y,r:natR(s.prod),col:natDemCol(s.dem),label:s.name,sub:s.prod==null?"Sin datos todavía":s.prod.toLocaleString("es-MX")+" mil t",star:!!s.pilot,attr:'data-nat-state="'+s.id+'"'};
+      return {x:s.x,y:s.y,r:natR(s.prod),col:natDemCol(s.dem),label:s.name,sub:s.prod==null?"":s.prod.toLocaleString("es-MX")+" mil t",star:!!s.pilot,attr:'data-nat-state="'+s.id+'"'};
     });
   } else if(natLevel===1){
     title="México › "+natState.name;
     items=natState.regions.map(function(rg,i){
       var x=70+(i%3)*110, y=110+Math.floor(i/3)*90;
-      return {x:x,y:y,r:natR(rg.prod),col:natDemCol(rg.dem),label:rg.name,sub:rg.prod==null?"Sin datos todavía":rg.prod+" mil t",star:!!rg.pilot,attr:'data-nat-region="'+i+'"'};
+      return {x:x,y:y,r:natR(rg.prod),col:natDemCol(rg.dem),label:rg.name,sub:rg.prod==null?"":rg.prod+" mil t",star:!!rg.pilot,attr:'data-nat-region="'+i+'"'};
     });
   } else {
     title="México › "+natState.name+" › "+natRegion.name;
@@ -4746,7 +4746,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.36" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.37" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -6136,7 +6136,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.36", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.37", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   /* v1.9.33: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
@@ -6658,7 +6658,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.36";
+window.SIMA_VERSION="1.9.37";
 </script>
 
 <script>
