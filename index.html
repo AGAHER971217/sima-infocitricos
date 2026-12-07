@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.42</title>
+<title>SIMA InfoCítricos · v1.9.43</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1109,6 +1109,20 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 </style>
 
 <style>
+/* v1.9.43: Verificación agrupada por punto. Cada grupo es un <details>
+   con su encabezado (punto, municipio, cuántos pendientes) y las tarjetas
+   dentro. Reutiliza .card y .st; no toca la barra ni Noticias. */
+details.verif-grupo{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+details.verif-grupo>summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:8px;padding:10px 12px;list-style:none;font-size:14px}
+details.verif-grupo>summary::-webkit-details-marker{display:none}
+details.verif-grupo>summary::after{content:"›";font-size:20px;line-height:1;margin-left:8px;transition:transform .2s;color:var(--muted)}
+details.verif-grupo[open ]>summary::after{transform:rotate(90deg)}
+details.verif-grupo .vg-cuerpo{padding:0 10px 10px}
+details.verif-grupo .vg-cuerpo .card{margin-bottom:10px}
+details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
+</style>
+
+<style>
 /* v1.9.30: ancho responsivo — móvil / tableta / ordenador.
    Móvil (<768px): como hoy, columna de 412px como máximo.
    Tableta (768–959px): columna de 720px, sin marco de teléfono.
@@ -1651,7 +1665,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
           <h2 style="font-size:22px;margin:2px 0 4px">Verificación</h2><button type="button" class="refresh-btn" data-refresh="verificacion" title="Actualizar lista" aria-label="Actualizar lista">↻</button>
         </div>
-        <p class="muted small" style="margin:0 0 14px">Reportes en revisión · aprueba o rechaza los reportes de otros. Tú no puedes verificar los tuyos.</p>
+        <p class="muted small" style="margin:0 0 14px">Reportes en revisión, agrupados por punto de captura · aprueba o rechaza los reportes de otros. Tú no puedes verificar los tuyos.</p>
         <div id="verifLista"></div>
       </section>
 
@@ -1669,7 +1683,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.42</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.43</p>
 
         <div class="stats3">
           <div class="s"><b id="statReports">0</b><span>reportes este mes</span></div>
@@ -1749,6 +1763,11 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <button id="adminPanelBtn" style="display:none"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6Z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span>Panel de administración<span class="chev">›</span></button>
           <button data-go="verificacion" id="perfilVerifBtn" style="display:none"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11.5 11 13.5 15 9.5"/><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6Z"/></svg></span>Verificación de reportes<span class="chev">›</span></button>
           <button id="logoutBtn"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span>Cerrar sesión<span class="chev">›</span></button>
+        </div>
+        <div id="movAdminBox" style="display:none">
+          <div class="sec-head"><h2>Movimientos de roles</h2><span class="vbadge">Solo administrador</span></div>
+          <p class="small muted" style="margin:0 0 10px;line-height:1.55">Reportes enviados y verificaciones de todos los roles, incluido el administrador. Solo lectura.</p>
+          <div id="movAdminLista"></div>
         </div>
         <p class="source-note">SIMA InfoCítricos · Proyecto académico, sin costo.</p>
       </section>
@@ -2243,6 +2262,8 @@ function go(name){
   if(name==="admin-perfiles"&&typeof cargarPerfilesReales==="function") cargarPerfilesReales();
   /* v1.9.20: al abrir el Perfil, "Mis reportes" se vuelve a leer de la base. */
   if(name==="perfil"&&typeof window.SIMA_cargarMisReportes==="function") window.SIMA_cargarMisReportes();
+  /* v1.9.43: al abrir el Perfil, el admin vuelve a leer los movimientos de roles. */
+  if(name==="perfil"&&typeof window.actualizarMovimientosAdmin==="function"){ try{ window.actualizarMovimientosAdmin(); }catch(e){} }
   /* v1.9.42: al abrir Verificación, la lista de reportes en revisión se vuelve a leer de la base. */
   if(name==="verificacion"&&typeof cargarVerifLista==="function"){ try{ cargarVerifLista(); }catch(e){} }
   closeSheet();
@@ -2272,6 +2293,7 @@ function refrescarPantalla(nombre){
       toast("Datos actualizados");
     } else if(nombre==="perfil"){
       if(typeof window.SIMA_recargarPerfil==="function") window.SIMA_recargarPerfil();
+      if(typeof window.actualizarMovimientosAdmin==="function"){ try{ window.actualizarMovimientosAdmin(); }catch(e){} }
       toast("Perfil actualizado");
     } else if(nombre==="verificacion"){
       if(typeof cargarVerifLista==="function") cargarVerifLista();
@@ -5274,7 +5296,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.42" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.43" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -5900,6 +5922,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         if (typeof window.renderPuntos === "function") { try { window.renderPuntos(); } catch (e) {} }
         if (typeof window.updateOfflineUI === "function") { try { window.updateOfflineUI(); } catch (e) {} }
         if (typeof window.actualizarMenuAdmin === "function") window.actualizarMenuAdmin();
+        if (typeof window.actualizarMovimientosAdmin === "function") window.actualizarMovimientosAdmin();
         if (typeof window.actualizarMenuVerificacion === "function") window.actualizarMenuVerificacion();
         sincronizarCoordsPendientes();
         sincronizarReportesPendientes();
@@ -6007,6 +6030,36 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       });
   }
   window.SIMA_cargarReportesEnRevision = cargarReportesEnRevision;
+  /* v1.9.43: movimientos de roles para el Perfil del admin. Lee TODOS
+     los reportes (no solo en_revision) y las verificaciones, del más
+     reciente al más viejo, y resuelve nombre y rol en usuarios. El
+     admin ve todas las filas (RLS «ver usuarios»); si un nombre o rol
+     no se ve, se muestra el dato disponible sin romperse. Solo lectura. */
+  function cargarMovimientosAdmin() {
+    if (!cliente || !simaUsuario) return Promise.resolve(null);
+    var repQ = cliente.from("reportes_precio")
+      .select("id,folio,id_usuario,id_punto,id_cultivo,variedad,calidad,precio_kg,kilos,fecha_corte,estado,created_at")
+      .order("created_at", { ascending: false }).limit(100);
+    var verQ = cliente.from("verificaciones")
+      .select("id_reporte,id_verificador,resultado,observaciones,created_at")
+      .order("created_at", { ascending: false }).limit(100);
+    return Promise.all([repQ, verQ]).then(function (rs) {
+      var reps = (!rs[0].error && rs[0].data) ? rs[0].data : [];
+      var vers = (!rs[1].error && rs[1].data) ? rs[1].data : [];
+      var ids = [];
+      function addId(x) { if (x && ids.indexOf(x) === -1) ids.push(x); }
+      reps.forEach(function (f) { addId(f.id_usuario); });
+      vers.forEach(function (v) { addId(v.id_verificador); });
+      if (!ids.length) return { reportes: reps, verificaciones: vers, usuarios: {} };
+      return cliente.from("usuarios").select("id_usuario,nombre,rol").in("id_usuario", ids)
+        .then(function (u) {
+          var map = {};
+          (u.data || []).forEach(function (x) { if (x && x.id_usuario) map[x.id_usuario] = { nombre: x.nombre, rol: x.rol }; });
+          return { reportes: reps, verificaciones: vers, usuarios: map };
+        }, function () { return { reportes: reps, verificaciones: vers, usuarios: {} }; });
+    });
+  }
+  window.SIMA_cargarMovimientosAdmin = cargarMovimientosAdmin;
   function loginReal() {
     var u = document.getElementById("liUser").value.trim();
     var p = document.getElementById("liPass").value;
@@ -6624,7 +6677,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.42", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.43", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   /* v1.9.33: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
@@ -6958,6 +7011,32 @@ function verifFechaTxt(f){
   if(fp.length===3&&meses[parseInt(fp[1],10)-1]) return parseInt(fp[2],10)+" "+meses[parseInt(fp[1],10)-1]+" "+fp[0];
   try{ return new Date(f.created_at).toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"}); }catch(e){ return ""; }
 }
+function verifMunicipioPunto(idPunto){
+  var cat=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
+  for(var i=0;i<cat.length;i++){ if(cat[i]&&String(cat[i].id_punto)===String(idPunto)) return cat[i].municipio||""; }
+  return "";
+}
+/* v1.9.43: agrupa los reportes en revisión por punto de captura. Los
+   grupos se ordenan por la llegada del reporte más reciente de cada
+   grupo (a como van llegando); dentro de cada grupo los reportes quedan
+   del más reciente al más viejo (la carga ya viene así). Si un punto no
+   trae municipio en el catálogo, se muestra solo su nombre, no se inventa. */
+function verifAgruparPorPunto(filas){
+  var grupos=[], porId={};
+  (filas||[]).forEach(function(f){
+    var k=String(f.id_punto==null?"":f.id_punto);
+    if(!porId[k]){
+      porId[k]={idPunto:f.id_punto,nombre:verifNombrePunto(f.id_punto),municipio:verifMunicipioPunto(f.id_punto),reportes:[],ultima:f.created_at||f.fecha_corte||""};
+      grupos.push(porId[k]);
+    }
+    porId[k].reportes.push(f);
+    var t=f.created_at||f.fecha_corte||"";
+    if(t&&(!porId[k].ultima||t>porId[k].ultima)) porId[k].ultima=t;
+  });
+  grupos.sort(function(a,b){ return (b.ultima||"")<(a.ultima||"")?-1:((b.ultima||"")>(a.ultima||"")?1:0); });
+  return grupos;
+}
+var VERIF_ABIERTOS={}, VERIF_TOCADO=false;
 function verifCardHTML(f){
   var cult=verifNombreCultivo(f);
   var titulo=[cult,f.variedad,f.calidad].filter(function(x){ return x; }).join(" · ")||"Reporte";
@@ -6982,7 +7061,18 @@ function renderVerifLista(){
   if(VERIF_CARGANDO){ box.innerHTML='<p class="small muted" style="margin:0">Cargando reportes en revisión…</p>'; return; }
   if(VERIF_ERROR){ box.innerHTML='<p class="small" style="margin:0;line-height:1.55">No se pudo cargar la lista. Revisa tu conexión y vuelve a intentar.</p><button type="button" class="btn-ghost" data-verif="reintentar" style="margin-top:10px">Volver a intentar</button>'; return; }
   if(!VERIF_LISTA.length){ box.innerHTML='<p class="small muted" style="margin:0">No hay reportes por verificar.</p>'; return; }
-  box.innerHTML=VERIF_LISTA.map(verifCardHTML).join("");
+  var grupos=verifAgruparPorPunto(VERIF_LISTA);
+  box.innerHTML=grupos.map(function(g,gi){
+    var k=String(g.idPunto==null?"":g.idPunto);
+    var abierto=(k in VERIF_ABIERTOS)?VERIF_ABIERTOS[k]:(gi===0&&!VERIF_TOCADO);
+    var n=g.reportes.length;
+    var titulo=verifEsc(g.nombre)+(g.municipio?" · "+verifEsc(g.municipio):"");
+    return '<details class="verif-grupo" data-grupo="'+verifEsc(k)+'"'+(abierto?" open":"")+'>'
+      +'<summary><span style="min-width:0;flex:1"><b style="font-size:14.5px">'+titulo+'</b>'
+      +'<span class="small muted" style="display:block;margin-top:1px">'+n+' pendiente'+(n===1?"":"s")+' por verificar</span></span>'
+      +'<span class="st pend" style="flex:none">'+n+'</span></summary>'
+      +'<div class="vg-cuerpo">'+g.reportes.map(verifCardHTML).join("")+'</div></details>';
+  }).join("");
 }
 function cargarVerifLista(){
   var box=$("verifLista"); if(!box) return;
@@ -7025,7 +7115,95 @@ document.addEventListener("click",function(e){
     verificarDesdeLista(id,"rechazar",mot||"Sin motivo indicado");
   }
 });
+/* v1.9.43: recordar qué grupos de Verificación están abiertos, para que
+   al repintar (aprobar/rechazar) no se cierren los que el usuario abrió. */
+document.addEventListener("toggle",function(e){
+  var d=(e.target&&e.target.classList&&e.target.classList.contains("verif-grupo"))?e.target:null;
+  if(!d) return;
+  VERIF_TOCADO=true;
+  VERIF_ABIERTOS[d.getAttribute("data-grupo")]=!!d.open;
+},true);
 
+
+/* ================= MOVIMIENTOS DE ROLES (v1.9.43) =================
+   Solo administrador, en su Perfil. Historial de solo lectura con los
+   reportes enviados y las verificaciones de TODOS los roles, incluido
+   el admin. Lee en vivo con window.SIMA_cargarMovimientosAdmin (misma
+   gracia que Verificación si un nombre o rol no se resuelve por RLS).
+   No modifica ningún dato ni cambia ningún flujo. */
+var MOV_CARGANDO=false, MOV_ERROR=null, MOV_DATOS=null;
+function movEsc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function movRolTxt(rol){
+  var r=String(rol||"").toLowerCase();
+  if(r==="administrador") return "Administrador";
+  if(r==="verificador") return "Verificadora";
+  if(r==="reportero") return "Reportera";
+  if(r==="lector") return "Lector";
+  return rol?String(rol):"Sin rol";
+}
+function movQuien(id){
+  var u=(MOV_DATOS&&MOV_DATOS.usuarios&&MOV_DATOS.usuarios[id])||null;
+  if(!u) return {nombre:"Usuario",rol:""};
+  return {nombre:u.nombre||"Usuario",rol:movRolTxt(u.rol)};
+}
+function movFechaTxt(iso){
+  if(!iso) return "";
+  var d=new Date(iso);
+  if(isNaN(d.getTime())) return "";
+  var meses=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  var hh=String(d.getHours()).padStart(2,"0"), mm=String(d.getMinutes()).padStart(2,"0");
+  return d.getDate()+" "+meses[d.getMonth()]+" "+d.getFullYear()+" · "+hh+":"+mm;
+}
+function movEstadoBadge(estado){
+  if(estado==="aprobado") return '<span class="st ok">Aprobado</span>';
+  if(estado==="rechazado") return '<span class="st rej">Rechazado</span>';
+  return '<span class="st pend">En revisión</span>';
+}
+function movReporteRow(f){
+  var q=movQuien(f.id_usuario);
+  var cult=verifNombreCultivo(f);
+  var titulo=[cult,f.variedad,f.calidad].filter(function(x){ return x; }).join(" · ")||"Reporte";
+  var punto=verifNombrePunto(f.id_punto);
+  var precio=(typeof f.precio_kg==="number")?("$"+f.precio_kg.toFixed(2)+" / kg"):"—";
+  return '<div class="histrow" style="align-items:flex-start"><span style="min-width:0"><b>'+movEsc(q.nombre)+'</b> <span class="muted small">('+movEsc(q.rol)+')</span><br><span class="small">'+movEsc(titulo)+' · '+movEsc(punto)+'</span><br><span class="small muted">'+movEsc(movFechaTxt(f.created_at))+(f.folio?" · Folio "+movEsc(f.folio):"")+((f.kilos!=null)?" · "+f.kilos+" kg":"")+'</span></span><span style="text-align:right;flex:none"><b>'+movEsc(precio)+'</b><br>'+movEstadoBadge(f.estado)+'</span></div>';
+}
+function movVerifRow(v){
+  var q=movQuien(v.id_verificador);
+  var rep=null;
+  if(MOV_DATOS&&MOV_DATOS.reportes){ for(var i=0;i<MOV_DATOS.reportes.length;i++){ if(String(MOV_DATOS.reportes[i].id)===String(v.id_reporte)){ rep=MOV_DATOS.reportes[i]; break; } } }
+  var que=rep?([verifNombreCultivo(rep),rep.variedad].filter(function(x){ return x; }).join(" · ")||"Reporte")+" · "+verifNombrePunto(rep.id_punto):("Reporte "+String(v.id_reporte).slice(0,8));
+  var accion=(v.resultado==="aprobado")?"Aprobó":"Rechazó";
+  var mot=(v.resultado==="rechazado"&&v.observaciones)?(' · Motivo: '+v.observaciones):"";
+  return '<div class="histrow" style="align-items:flex-start"><span style="min-width:0"><b>'+movEsc(q.nombre)+'</b> <span class="muted small">('+movEsc(q.rol)+')</span><br><span class="small">'+movEsc(accion)+' · '+movEsc(que)+'</span><br><span class="small muted">'+movEsc(movFechaTxt(v.created_at))+movEsc(mot)+(rep&&rep.folio?" · Folio "+movEsc(rep.folio):"")+'</span></span><span style="flex:none">'+((v.resultado==="aprobado")?'<span class="st ok">Aprobado</span>':'<span class="st rej">Rechazado</span>')+'</span></div>';
+}
+function renderMovimientosAdmin(){
+  var box=$("movAdminLista"); if(!box) return;
+  if(MOV_CARGANDO){ box.innerHTML='<p class="small muted" style="margin:0">Cargando movimientos…</p>'; return; }
+  if(MOV_ERROR){ box.innerHTML='<p class="small" style="margin:0;line-height:1.55">No se pudieron cargar los movimientos. Revisa tu conexión y vuelve a intentar.</p>'; return; }
+  if(!MOV_DATOS){ box.innerHTML='<p class="small muted" style="margin:0">Sin movimientos todavía.</p>'; return; }
+  var reps=MOV_DATOS.reportes||[], vers=MOV_DATOS.verificaciones||[];
+  var h='<div class="sec-head"><h2 style="font-size:15px">Reportes enviados ('+reps.length+')</h2></div>';
+  h+=reps.length?('<div class="card">'+reps.map(movReporteRow).join("")+'</div>'):'<p class="small muted" style="margin:0 0 12px">Sin reportes todavía.</p>';
+  h+='<div class="sec-head"><h2 style="font-size:15px">Verificaciones realizadas ('+vers.length+')</h2></div>';
+  h+=vers.length?('<div class="card">'+vers.map(movVerifRow).join("")+'</div>'):'<p class="small muted" style="margin:0">Sin verificaciones todavía.</p>';
+  box.innerHTML=h;
+}
+function cargarMovimientosAdminUI(){
+  var box=$("movAdminBox"); if(!box) return;
+  var esAdmin=false;
+  try{ var ses=(typeof window.SIMA_sesion==="function")?window.SIMA_sesion():null; esAdmin=!!(ses&&ses.rolDB==="administrador"); }catch(e){}
+  box.style.display=esAdmin?"":"none";
+  if(!esAdmin) return;
+  if(typeof window.SIMA_cargarMovimientosAdmin!=="function"){ MOV_ERROR="sin-conexion"; renderMovimientosAdmin(); return; }
+  MOV_CARGANDO=true; MOV_ERROR=null; renderMovimientosAdmin();
+  window.SIMA_cargarMovimientosAdmin().then(function(d){
+    MOV_CARGANDO=false; MOV_ERROR=null; MOV_DATOS=d||{reportes:[],verificaciones:[],usuarios:{}}; renderMovimientosAdmin();
+  }).catch(function(){
+    MOV_CARGANDO=false; MOV_ERROR="sin-conexion"; renderMovimientosAdmin();
+  });
+}
+window.actualizarMovimientosAdmin=function(){ try{ cargarMovimientosAdminUI(); }catch(e){} };
+(function(){ try{ window.actualizarMovimientosAdmin(); }catch(e){} })();
 
 /* ================= ABC DE REPORTES (v1.9.4) =================
    Alta ya existe (reportar). Aquí van Cambio (editar precio y cantidad)
@@ -7248,7 +7426,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.42";
+window.SIMA_VERSION="1.9.43";
 </script>
 
 <script>
