@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.34</title>
+<title>SIMA InfoCítricos · v1.9.35</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1479,6 +1479,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <!-- ============ ZONA PRIVILEGIADA · SOLO ADMINISTRADOR ============ -->
         <div id="adminPrivZone">
           <div class="admin-banner" role="note"><b>Vista de administrador:</b> el círculo SÍ es el dinero exacto por punto.<details class="vm"><summary>¿Qué incluye?</summary><p style="margin:8px 0 0">Totales, promedios y coordenadas precisas. <b>Nunca</b> se muestra a usuarios normales: ellos siguen viendo solo niveles de demanda, por seguridad. Cifras de dinero: solo aparecen con reportes reales verificados.</p></details></div>
+          <button type="button" class="link" id="adminMapRefreshBtn" style="margin-top:12px">↻ Recargar mapa</button>
           <div class="card" style="margin-top:14px;padding:12px">
             <div id="adminMapWrap"></div>
             <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:10px">
@@ -1610,7 +1611,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           </div>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.34</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.35</p>
 
         <div class="stats3">
           <div class="s"><b id="statReports">0</b><span>reportes este mes</span></div>
@@ -3068,6 +3069,28 @@ $("mapDayChips").addEventListener("click",function(e){
   mapDay=parseInt(el.getAttribute("data-map-day"),10);
   renderMap();
   if(adminMode&&typeof renderAdminAll==="function") renderAdminAll();
+});
+/* v1.9.35: botón «Recargar mapa» del administrador. Vuelve a traer los
+   puntos de la base y repinta el mapa (y tendencias, bitácora, perfiles y
+   exportación): así un punto recién activado aparece sin cerrar sesión. */
+var adminMapRefreshBtn = document.getElementById("adminMapRefreshBtn");
+if (adminMapRefreshBtn) adminMapRefreshBtn.addEventListener("click", function(){
+  adminMapRefreshBtn.disabled = true;
+  adminMapRefreshBtn.textContent = "Actualizando…";
+  function terminarRecargaMapa(){
+    if (typeof renderAdminAll === "function") { try { renderAdminAll(); } catch (e) {} }
+    adminMapRefreshBtn.disabled = false;
+    adminMapRefreshBtn.textContent = "↻ Recargar mapa";
+    if (typeof toast === "function") toast("Mapa actualizado");
+  }
+  if (typeof window.SIMA_recargarCatalogos === "function") {
+    var pr = null;
+    try { pr = window.SIMA_recargarCatalogos(); } catch (e) { pr = null; }
+    if (pr && typeof pr.then === "function") pr.then(terminarRecargaMapa, terminarRecargaMapa);
+    else terminarRecargaMapa();
+  } else {
+    terminarRecargaMapa();
+  }
 });
 $("mapWrap").addEventListener("click",function(e){
   var el=e.target.closest("[data-map-point]");
@@ -4723,7 +4746,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.34" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.35" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -6105,7 +6128,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.34", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.35", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   /* v1.9.33: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
@@ -6627,7 +6650,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.34";
+window.SIMA_VERSION="1.9.35";
 </script>
 
 <script>
