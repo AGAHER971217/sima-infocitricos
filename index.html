@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.41</title>
+<title>SIMA InfoCítricos · v1.9.42</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1095,11 +1095,17 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 </style>
 
 <style>
-/* VARIANTE A - FAB centrado exacto */
-.tabbar.normal .fab-wrap{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:31}
-.tabbar.normal button.fab{margin-top:0}
-/* Barra inferior uniforme: 4 botones + hueco central para el FAB (Mapa se entra desde "Ver mapa de demanda") */
-.tabbar.normal{grid-template-columns:1fr 1fr 76px 1fr 1fr}
+/* v1.9.42: barra inferior con 6 pestañas legibles. Antes el FAB era
+   absoluto y centrado; al agregar Noticias (v1.9.41) su etiqueta cayó bajo
+   el FAB y se encimaba con «Reportar». Ahora el FAB va en flujo, en su
+   columna, y las columnas son simétricas (1.5fr a la izquierda, 1fr a la
+   derecha) para que el FAB quede centrado exacto y cada etiqueta tenga su
+   columna. La barra de administrador no se toca. */
+.tabbar.normal .fab-wrap{position:static;transform:none;z-index:auto}
+.tabbar.normal button.fab{margin-top:-28px}
+.tabbar.normal{grid-template-columns:1.5fr 1.5fr 76px 1fr 1fr 1fr}
+.tabbar.normal button{font-size:10px}
+.tabbar.normal .fab-lbl{font-size:9.5px}
 </style>
 
 <style>
@@ -1147,6 +1153,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
       <button data-go="exportar"><span class="n">8</span><span>Exportar datos · Solo administrador<small>Descarga CSV y JSON con montos y coordenadas exactas</small></span></button>
       <button data-go="admin-perfiles"><span class="n">9</span><span>Administrar perfiles · Solo administrador<small>Usuarios por categoría: Administrador, Verificador, Reportero y Lector</small></span></button>
       <button data-go="noticias"><span class="n">10</span><span>Noticias<small>Lo útil y práctico del campo y del mercado</small></span></button>
+      <button data-go="verificacion" id="sideVerifBtn" style="display:none"><span class="n">11</span><span>Verificación<small>Reportes en revisión para aprobar o rechazar</small></span></button>
     </nav>
     <p class="foot">Cifras de producción: SIAP, cierre 2024, verificadas para Martínez de la Torre (limón 275,077 t · toronja 97,147 t, 1.º nacional). Precios del día: aún no hay reportes; la app mostrará datos reales cuando lleguen los primeros reportes verificados. Fuentes oficiales del sistema: SIAP y SNIIM.</p>
   </aside>
@@ -1381,7 +1388,9 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 
             <label class="fl" for="fPunto">Punto de captura</label>
             <button type="button" class="picker-btn" id="fPunto" aria-haspopup="listbox" aria-expanded="false"><span class="picker-lbl">Selecciona</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <p class="small muted" id="fPuntoAutoMsg" style="margin:6px 0 0;line-height:1.5"></p>
             <div id="repMiniMapWrap" style="margin-top:10px"></div>
+            <button type="button" class="btn-ghost" id="repActualizarBtn" style="width:100%;margin-top:10px">Actualizar ubicación</button>
 
             <label class="fl" for="fNota">Observaciones <span class="muted" style="font-weight:400">(opcional)</span></label>
             <textarea class="inp" id="fNota" rows="2" placeholder="Ej. Mucha oferta en la mañana, precio bajó al mediodía…"></textarea>
@@ -1481,6 +1490,8 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
             <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#E4576B"></i> Demanda alta</span>
             <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#9AA0A6"></i> Sin datos todavía</span>
           </div>
+          <button type="button" class="btn-primary" id="sugMapaBtn" style="width:100%;margin-top:12px">Sugerir punto de captura</button>
+          <div id="sugMapaResult" style="margin-top:12px" aria-live="polite"></div>
         </div>
         <div class="securenote" role="note">
           <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
@@ -1635,6 +1646,15 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
         <p class="source-note">Las noticias se curan a mano: solo lo relevante, útil y práctico. La fuente se cita en cada tarjeta.</p>
       </section>
 
+      <!-- ============ VERIFICACIÓN ============ -->
+      <section class="screen" id="scr-verificacion" aria-label="Verificación de reportes">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <h2 style="font-size:22px;margin:2px 0 4px">Verificación</h2><button type="button" class="refresh-btn" data-refresh="verificacion" title="Actualizar lista" aria-label="Actualizar lista">↻</button>
+        </div>
+        <p class="muted small" style="margin:0 0 14px">Reportes en revisión · aprueba o rechaza los reportes de otros. Tú no puedes verificar los tuyos.</p>
+        <div id="verifLista"></div>
+      </section>
+
       <!-- ============ PERFIL ============ -->
       <section class="screen" id="scr-perfil" aria-label="Perfil">
         <div class="prof-head">
@@ -1649,7 +1669,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.41</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.42</p>
 
         <div class="stats3">
           <div class="s"><b id="statReports">0</b><span>reportes este mes</span></div>
@@ -1727,6 +1747,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
           <button type="button" class="day-report-btn"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M8 7h8M8 11h5"/></svg></span>Reporte general del día y cierre<span class="chev">›</span></button>
           <button data-sheet="novedades"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4Z"/><path d="M18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z"/></svg></span>Mejoras de esta versión<span class="chev">›</span></button>
           <button id="adminPanelBtn" style="display:none"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6Z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span>Panel de administración<span class="chev">›</span></button>
+          <button data-go="verificacion" id="perfilVerifBtn" style="display:none"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11.5 11 13.5 15 9.5"/><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6Z"/></svg></span>Verificación de reportes<span class="chev">›</span></button>
           <button id="logoutBtn"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span>Cerrar sesión<span class="chev">›</span></button>
         </div>
         <p class="source-note">SIMA InfoCítricos · Proyecto académico, sin costo.</p>
@@ -2176,6 +2197,13 @@ function go(name){
     openAdminLogin();
     return;
   }
+  /* v1.9.42: Verificación solo la abren la verificadora y el admin. */
+  if(name==="verificacion"){
+    var _pv=false;
+    try{ _pv=(typeof window.SIMA_puedeVerificar==="function")?window.SIMA_puedeVerificar():false; }catch(e){}
+    if(!_pv){ toast("Solo la verificadora o el administrador pueden abrir Verificación."); return; }
+  }
+  try{ if(typeof window.actualizarMenuVerificacion==="function") window.actualizarMenuVerificacion(); }catch(e){}
   currentScreen=name;
   var screens=document.querySelectorAll(".screen");
   for(var i=0;i<screens.length;i++) screens[i].classList.remove("active");
@@ -2199,6 +2227,8 @@ function go(name){
     /* v1.9.38: al abrir Reportar, repintar el mini-mapa del punto (el
        contenedor ya tiene tamaño y Leaflet pinta bien). */
     if(name==="reportar"&&typeof renderRepMiniMap==="function"){ try{ renderRepMiniMap(); }catch(e){} }
+    /* v1.9.42: al abrir Reportar, auto-seleccionar el punto más cercano a 300 m (si el GPS ya está). */
+    if(name==="reportar"&&typeof autoSeleccionarPuntoCercano==="function"){ try{ autoSeleccionarPuntoCercano(false); }catch(e){} }
   }
   /* El mapa se dibuja de nuevo al abrirlo: en el arranque Leaflet aún no
      había cargado y la primera pintura era el esquema SVG. */
@@ -2213,6 +2243,8 @@ function go(name){
   if(name==="admin-perfiles"&&typeof cargarPerfilesReales==="function") cargarPerfilesReales();
   /* v1.9.20: al abrir el Perfil, "Mis reportes" se vuelve a leer de la base. */
   if(name==="perfil"&&typeof window.SIMA_cargarMisReportes==="function") window.SIMA_cargarMisReportes();
+  /* v1.9.42: al abrir Verificación, la lista de reportes en revisión se vuelve a leer de la base. */
+  if(name==="verificacion"&&typeof cargarVerifLista==="function"){ try{ cargarVerifLista(); }catch(e){} }
   closeSheet();
 }
 /* ---------- v1.9.39: icono ↻ por pantalla ----------
@@ -2241,6 +2273,9 @@ function refrescarPantalla(nombre){
     } else if(nombre==="perfil"){
       if(typeof window.SIMA_recargarPerfil==="function") window.SIMA_recargarPerfil();
       toast("Perfil actualizado");
+    } else if(nombre==="verificacion"){
+      if(typeof cargarVerifLista==="function") cargarVerifLista();
+      toast("Verificación actualizada");
     }
   }catch(e){ toast("No se pudo actualizar. Revisa tu conexión e inténtalo de nuevo."); }
 }
@@ -2526,6 +2561,8 @@ function renderPointOptions(selected){
   if(!ok) selId=items.length?items[0].value:"";
   pickerInit("fPunto", items, selId);
   if(typeof renderRepMiniMap==="function"){ try{ renderRepMiniMap(); }catch(e){} }
+  /* v1.9.42: al repoblarse el selector (catálogo cargado), auto-seleccionar si estamos en Reportar. */
+  if(typeof currentScreen!=="undefined"&&currentScreen==="reportar"&&typeof autoSeleccionarPuntoCercano==="function"){ try{ autoSeleccionarPuntoCercano(false); }catch(e){} }
 }
 
 /* ============ PRESENTACIÓN, TARA Y RESTRICCIÓN POR TENDENCIA ============
@@ -2705,6 +2742,7 @@ function pedirGpsParaPuntos() {
     puntosGps = { lat: Math.round(pos.coords.latitude * 1e6) / 1e6, lng: Math.round(pos.coords.longitude * 1e6) / 1e6 };
     if (typeof renderPoints === "function") { try { renderPoints(); } catch (e) {} }
     if (typeof window.SIMA_poblarPuntosReales === "function") { try { window.SIMA_poblarPuntosReales(); } catch (e) {} }
+    if (typeof currentScreen!=="undefined"&&currentScreen==="reportar"&&typeof autoSeleccionarPuntoCercano==="function") { try { autoSeleccionarPuntoCercano(false); } catch(e){} }
   }, function () { /* sin permiso o sin señal: se queda el orden actual con el aviso */ }, { timeout: 8000, enableHighAccuracy: true, maximumAge: 60000 });
 }
 /* v1.9.38: el punto elegido es el REAL de la base (id_punto en #fPunto).
@@ -2718,6 +2756,126 @@ function puntoRealElegido(){
   var f=$("fPunto"); if(!f||!f.value) return null;
   return puntoRealPorId(f.value);
 }
+
+/* ---------- v1.9.42: punto más cercano por GPS (compartido) ----------
+   Radio ya establecido del sello GPS: 300 m. Lo usan el botón «Sugerir
+   punto de captura» del mapa y la auto-selección de Reportar. Solo LEE el
+   catálogo vivo y calcula distancias; no cambia ninguna regla. */
+var SIMA_RADIO_M = 300;
+function puntosActivosEnRadio(lat, lng, radioM){
+  var cat=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
+  var out=[];
+  for(var i=0;i<cat.length;i++){
+    var p=cat[i];
+    if(!p||p.activo===false||p.latitud==null||p.longitud==null) continue;
+    var d=haversineM(lat,lng,Number(p.latitud),Number(p.longitud));
+    if(d<=radioM) out.push({punto:p,d:d});
+  }
+  out.sort(function(a,b){ return a.d-b.d; });
+  return out;
+}
+function puntoMasCercano(lat, lng, radioM){
+  var l=puntosActivosEnRadio(lat,lng,radioM);
+  return l.length?l[0]:null;
+}
+/* Decisión pura para «Sugerir punto de captura» (sin DOM): la prueba de
+   humo la llama con GPS y catálogo simulados. */
+function decidirSugerencia(lat, lng, acc){
+  if(typeof acc==="number"&&acc>100) return {caso:"precision",acc:acc,puntos:[]};
+  var pts=puntosActivosEnRadio(lat,lng,SIMA_RADIO_M);
+  if(pts.length===1) return {caso:"uno",puntos:pts};
+  if(pts.length>=2) return {caso:"varios",puntos:pts};
+  return {caso:"ninguno",puntos:[]};
+}
+window.SIMA_puntosEnRadio=puntosActivosEnRadio;
+window.SIMA_decidirSugerencia=decidirSugerencia;
+
+/* ---------- v1.9.42: auto-selección del punto más cercano en Reportar ----------
+   Al abrir Reportar (o al llegar el GPS / el catálogo), si #fPunto todavía
+   no tiene un punto válido, pone el punto activo más cercano a 300 m o
+   menos, igual que si el usuario lo hubiera elegido a mano (mismo valor +
+   evento change, así se repintan el sello y el mini-mapa). Si el punto más
+   cercano está a más de 300 m, no cambia el selector y avisa para elegir
+   a mano. Si el catálogo aún no cargó, no hace nada (se reintenta cuando
+   cargue). El botón «Actualizar ubicación» sí re-selecciona aunque ya haya
+   un punto (forzado: es lo que pide el botón). */
+var autoSelEnCurso=false; /* la selección la hace la app, no el usuario */
+function fPuntoSeleccionValida(){
+  var b=$("fPunto");
+  if(!b||!b.value) return false;
+  var cat=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
+  for(var i=0;i<cat.length;i++){ if(cat[i]&&String(cat[i].id_punto)===String(b.value)&&cat[i].activo!==false) return true; }
+  return false;
+}
+function gpsParaAutoSel(){
+  /* El GPS más fresco: el de la foto / «Actualizar ubicación» (gpsData)
+     antes que el de ordenar puntos (puntosGps, una sola lectura por
+     sesión). gpsBasePuntos() prefiere puntosGps; aquí manda lo más nuevo. */
+  if(typeof gpsData!=="undefined"&&gpsData) return gpsData;
+  if(typeof puntosGps!=="undefined"&&puntosGps) return puntosGps;
+  return null;
+}
+function autoSeleccionarPuntoCercano(forzar){
+  var msg=$("fPuntoAutoMsg");
+  var cat=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
+  if(!cat.length) return "sin-catalogo";
+  var base=gpsParaAutoSel();
+  if(!base) return "sin-gps";
+  var item=puntoMasCercano(base.lat,base.lng,SIMA_RADIO_M);
+  if(!item){
+    if(msg) msg.textContent="No hay un punto de captura a menos de 300 m; elige uno de la lista.";
+    return "lejos";
+  }
+  if(msg) msg.textContent="";
+  var b=$("fPunto");
+  if(!b) return "sin-boton";
+  if(String(b.value)===String(item.punto.id_punto)) return "ya";
+  if(!forzar&&fPuntoSeleccionValida()) return "manual";
+  autoSelEnCurso=true;
+  b.value=String(item.punto.id_punto);
+  b.dispatchEvent(new Event("change",{bubbles:true}));
+  autoSelEnCurso=false;
+  return "auto";
+}
+window.SIMA_autoSeleccionarPunto=autoSeleccionarPuntoCercano;
+
+/* Botón «Actualizar ubicación» de Reportar: vuelve a leer el GPS,
+   re-selecciona el punto más cercano a 300 m o menos (forzado) y refresca
+   el sello y el mini-mapa. No toca la lógica de envío, la regla 300 m, el
+   sello, la foto ni cantidad/precio. */
+function actualizarUbicacionReportar(){
+  var btn=$("repActualizarBtn");
+  if(btn){ btn.disabled=true; btn.textContent="Leyendo tu ubicación…"; }
+  function fin(){ if(btn){ btn.disabled=false; btn.textContent="Actualizar ubicación"; } }
+  if(!navigator.geolocation){
+    fin();
+    if(typeof toast==="function") toast("Este teléfono no puede leer la ubicación.");
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=Math.round(pos.coords.latitude*1e6)/1e6, lng=Math.round(pos.coords.longitude*1e6)/1e6;
+    window.simaGpsAcc=pos.coords.accuracy;
+    gpsData={lat:lat,lng:lng,real:true,when:new Date()};
+    autoSeleccionarPuntoCercano(true);
+    renderStamp();
+    if(typeof renderRepMiniMap==="function"){ try{ renderRepMiniMap(); }catch(e){} }
+    fin();
+    if(typeof toast==="function") toast("Ubicación actualizada.");
+  },function(err){
+    fin();
+    if(typeof toast==="function") toast((typeof mensajeErrorGps==="function")?mensajeErrorGps(err):"No se pudo leer tu ubicación. Prende la ubicación del teléfono e inténtalo de nuevo.");
+  },{timeout:8000,enableHighAccuracy:true,maximumAge:0});
+}
+window.SIMA_actualizarUbicacionReportar=actualizarUbicacionReportar;
+
+/* Cableado del botón «Actualizar ubicación» y limpieza del aviso al cambiar
+   el punto (a mano o por auto-selección: el aviso ya cumplió). */
+(function(){
+  var rb=$("repActualizarBtn");
+  if(rb) rb.addEventListener("click",function(){ actualizarUbicacionReportar(); });
+  var fb=$("fPunto");
+  if(fb) fb.addEventListener("change",function(){ var m=$("fPuntoAutoMsg"); if(m) m.textContent=""; });
+})();
 var repMiniMapLeaflet=null; /* v1.9.38: instancia Leaflet del mini-mapa del formulario Reportar */
 /* v1.9.38: mini-mapa de validación del punto de captura. Marca el punto
    elegido y, si ya hay GPS capturado (foto), la posición del usuario, con
@@ -2785,6 +2943,8 @@ function captureGPS(){
   function setCoords(lat,lng,real){
     gpsData={lat:lat,lng:lng,real:real,when:new Date()};
     renderStamp();
+    /* v1.9.42: llegó el GPS de la foto: auto-seleccionar el punto más cercano si estamos en Reportar. */
+    if(typeof currentScreen!=="undefined"&&currentScreen==="reportar"&&typeof autoSeleccionarPuntoCercano==="function"){ try{ autoSeleccionarPuntoCercano(false); }catch(e){} }
   }
   /* v1.9.16: sin demo. No se inventa ninguna posición: solo el GPS real
      del dispositivo. Si no hay GPS (sin permiso o sin señal), gpsData queda
@@ -4227,6 +4387,27 @@ window.actualizarMenuAdmin = function () {
   if (b) b.addEventListener("click", function () { openAdminLogin(); });
   try { window.actualizarMenuAdmin(); } catch (e) {}
 })();
+/* v1.9.42: entrada «Verificación de reportes» en el menú del perfil y en
+   el menú lateral. Solo se muestra cuando el rol cargado de la base es
+   verificador o administrador (la verificadora Nayeli y el admin). Sin
+   sesión no se muestra. */
+window.SIMA_puedeVerificar = function () {
+  try {
+    var ses = (typeof window.SIMA_sesion === "function") ? window.SIMA_sesion() : null;
+    return !!(ses && ses.usuario && (ses.rolDB === "verificador" || ses.rolDB === "administrador"));
+  } catch (e) { return false; }
+};
+window.actualizarMenuVerificacion = function () {
+  var ok = false;
+  try { ok = window.SIMA_puedeVerificar(); } catch (e) {}
+  ["perfilVerifBtn", "sideVerifBtn"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = ok ? "" : "none";
+  });
+};
+(function () {
+  try { window.actualizarMenuVerificacion(); } catch (e) {}
+})();
 function exitAdminMode(){
   adminMode=false; adminSel=null;
   $("phone").classList.remove("admin-on");
@@ -5093,7 +5274,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.41" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.42" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -5593,7 +5774,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var t = (e.target && e.target.closest) ? e.target.closest('[data-go="precios"], #tab-precios') : null;
     if (t) setTimeout(cargarPreciosPublicos, 60);
     var p = (e.target && e.target.closest) ? e.target.closest('[data-go="perfil"], #tab-perfil') : null;
-    if (p) { insertarPuntosUI(); actualizarPuntosUI(); if (typeof window.renderPuntos === "function") { try { window.renderPuntos(); } catch (e) {} } if (typeof window.actualizarMenuAdmin === "function") window.actualizarMenuAdmin(); }
+    if (p) { insertarPuntosUI(); actualizarPuntosUI(); if (typeof window.renderPuntos === "function") { try { window.renderPuntos(); } catch (e) {} } if (typeof window.actualizarMenuAdmin === "function") window.actualizarMenuAdmin(); if (typeof window.actualizarMenuVerificacion === "function") window.actualizarMenuVerificacion(); }
   });
 
   /* v1.9.19: la insignia «✓ Verificado» y las frases de la sección
@@ -5719,6 +5900,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         if (typeof window.renderPuntos === "function") { try { window.renderPuntos(); } catch (e) {} }
         if (typeof window.updateOfflineUI === "function") { try { window.updateOfflineUI(); } catch (e) {} }
         if (typeof window.actualizarMenuAdmin === "function") window.actualizarMenuAdmin();
+        if (typeof window.actualizarMenuVerificacion === "function") window.actualizarMenuVerificacion();
         sincronizarCoordsPendientes();
         sincronizarReportesPendientes();
         if (typeof window.afterAuth === "function") window.afterAuth();
@@ -5797,6 +5979,34 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         }).join("");
       }).catch(function () {});
   }
+  /* v1.9.42: reportes en revisión para la pantalla Verificación. La RLS
+     "ver reportes" permite al verificador y al admin ver todos los
+     reportes; el nombre del reportero se resuelve en usuarios (la RLS
+     "ver usuarios" solo deja ver la fila propia salvo al admin: si el
+     nombre no se ve, la tarjeta muestra "Reportero"). Sin sesión no se
+     lee nada. */
+  function cargarReportesEnRevision() {
+    if (!cliente || !simaUsuario) return Promise.resolve([]);
+    return cliente.from("reportes_precio")
+      .select("id,folio,id_usuario,id_punto,id_cultivo,variedad,calidad,precio_kg,kilos,fecha_corte,foto_url,estado,created_at")
+      .eq("estado", "en_revision")
+      .order("created_at", { ascending: false }).limit(50)
+      .then(function (r) {
+        if (r.error || !r.data) throw (r.error || new Error("sin datos"));
+        var filas = r.data || [];
+        var ids = [];
+        filas.forEach(function (f) { if (f.id_usuario && ids.indexOf(f.id_usuario) === -1) ids.push(f.id_usuario); });
+        if (!ids.length) return filas;
+        return cliente.from("usuarios").select("id_usuario,nombre").in("id_usuario", ids)
+          .then(function (u) {
+            var nombres = {};
+            (u.data || []).forEach(function (x) { if (x && x.id_usuario) nombres[x.id_usuario] = x.nombre; });
+            filas.forEach(function (f) { f._nombreReportero = nombres[f.id_usuario] || null; });
+            return filas;
+          }, function () { return filas; });
+      });
+  }
+  window.SIMA_cargarReportesEnRevision = cargarReportesEnRevision;
   function loginReal() {
     var u = document.getElementById("liUser").value.trim();
     var p = document.getElementById("liPass").value;
@@ -6414,7 +6624,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.41", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.42", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   /* v1.9.33: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
@@ -6714,6 +6924,108 @@ document.addEventListener("click",function(e){
   }
 });
 
+/* ================= VERIFICACIÓN (v1.9.42) =================
+   Pantalla para la verificadora (y el admin): lista los reportes en
+   revisión de la base, del más reciente al más antiguo, con Aprobar /
+   Rechazar. Reutiliza el PATRÓN de verifHTML (mismas clases vbtn-ok /
+   vbtn-no y el motivo al rechazar) y window.SIMA_verificarReporte, que
+   ya impide verificar los propios (el trigger del servidor también lo
+   impide). Es ADICIONAL: no toca la bitácora del admin (COORD_LOGS),
+   ni verifHTML, ni verificarReporte, ni el flujo de envío de reportes.
+   Al aprobar/rechazar, el reporte sale de esta lista. */
+var VERIF_LISTA=[], VERIF_CARGANDO=false, VERIF_ERROR=null;
+function verifEsc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function verifEsMio(f){
+  try{
+    var ses=(typeof window.SIMA_sesion==="function")?window.SIMA_sesion():null;
+    var yo=ses&&ses.usuario?ses.usuario.id:null;
+    return !!(yo&&f&&f.id_usuario&&String(f.id_usuario)===String(yo));
+  }catch(e){ return false; }
+}
+function verifNombrePunto(idPunto){
+  var cat=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
+  for(var i=0;i<cat.length;i++){ if(cat[i]&&String(cat[i].id_punto)===String(idPunto)) return cat[i].nombre; }
+  return "Punto de captura";
+}
+function verifNombreCultivo(f){
+  var cat=(window.simaCatalogos&&window.simaCatalogos.cultivos)||[];
+  for(var i=0;i<cat.length;i++){ if(cat[i]&&String(cat[i].id_cultivo)===String(f.id_cultivo)) return cat[i].nombre; }
+  return "";
+}
+function verifFechaTxt(f){
+  var meses=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  var fp=String(f.fecha_corte||"").split("T")[0].split("-");
+  if(fp.length===3&&meses[parseInt(fp[1],10)-1]) return parseInt(fp[2],10)+" "+meses[parseInt(fp[1],10)-1]+" "+fp[0];
+  try{ return new Date(f.created_at).toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"}); }catch(e){ return ""; }
+}
+function verifCardHTML(f){
+  var cult=verifNombreCultivo(f);
+  var titulo=[cult,f.variedad,f.calidad].filter(function(x){ return x; }).join(" · ")||"Reporte";
+  var precio=(typeof f.precio_kg==="number")?("$"+f.precio_kg.toFixed(2)+" / kg"):"—";
+  var punto=verifNombrePunto(f.id_punto);
+  var fecha=verifFechaTxt(f);
+  var quien=f._nombreReportero||"Reportero";
+  var mio=verifEsMio(f);
+  var h='<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div style="min-width:0"><b style="font-size:15px">'+verifEsc(titulo)+'</b><div class="small muted" style="margin-top:2px">'+verifEsc(punto)+(fecha?" · "+verifEsc(fecha):"")+'</div><div class="small muted">Reportó: '+verifEsc(quien)+(f.folio?" · Folio "+verifEsc(f.folio):"")+((f.kilos!=null)?" · "+f.kilos+" kg":"")+'</div></div><b style="white-space:nowrap;font-size:15px">'+verifEsc(precio)+'</b></div>';
+  if(f.foto_url) h+='<img src="'+verifEsc(f.foto_url)+'" alt="Foto del reporte" loading="lazy" style="width:100%;border-radius:12px;margin-top:10px;display:block">';
+  if(mio){
+    h+='<div class="small" style="margin-top:10px"><span class="st pend">No puedes verificar tus propios reportes</span></div>';
+  }else if(f._rechazando){
+    h+='<div class="vrechazo" style="margin-top:8px"><input type="text" class="inp" placeholder="Motivo del rechazo (se registra en la bitácora)" style="width:100%"><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn-primary" data-verif="confirmar-rechazo" data-id="'+verifEsc(f.id)+'" style="flex:1">Confirmar rechazo</button><button type="button" class="btn-ghost" data-verif="cancelar-rechazo" data-id="'+verifEsc(f.id)+'" style="flex:1">Cancelar</button></div></div>';
+  }else{
+    h+='<div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="vbtn-ok" data-verif="aprobar" data-id="'+verifEsc(f.id)+'">✓ Aprobar</button><button type="button" class="vbtn-no" data-verif="rechazar" data-id="'+verifEsc(f.id)+'">✕ Rechazar</button></div><div class="small muted" style="margin-top:4px">En revisión · un verificador lo confirma antes de publicarse.</div>';
+  }
+  return h+'</div>';
+}
+function renderVerifLista(){
+  var box=$("verifLista"); if(!box) return;
+  if(VERIF_CARGANDO){ box.innerHTML='<p class="small muted" style="margin:0">Cargando reportes en revisión…</p>'; return; }
+  if(VERIF_ERROR){ box.innerHTML='<p class="small" style="margin:0;line-height:1.55">No se pudo cargar la lista. Revisa tu conexión y vuelve a intentar.</p><button type="button" class="btn-ghost" data-verif="reintentar" style="margin-top:10px">Volver a intentar</button>'; return; }
+  if(!VERIF_LISTA.length){ box.innerHTML='<p class="small muted" style="margin:0">No hay reportes por verificar.</p>'; return; }
+  box.innerHTML=VERIF_LISTA.map(verifCardHTML).join("");
+}
+function cargarVerifLista(){
+  var box=$("verifLista"); if(!box) return;
+  if(typeof window.SIMA_cargarReportesEnRevision!=="function"){ VERIF_ERROR="sin-conexion"; renderVerifLista(); return; }
+  VERIF_CARGANDO=true; VERIF_ERROR=null; renderVerifLista();
+  window.SIMA_cargarReportesEnRevision().then(function(filas){
+    VERIF_CARGANDO=false; VERIF_ERROR=null; VERIF_LISTA=filas||[]; renderVerifLista();
+  }).catch(function(){
+    VERIF_CARGANDO=false; VERIF_ERROR="sin-conexion"; renderVerifLista();
+  });
+}
+function verificarDesdeLista(dbId,accion,motivo){
+  if(typeof window.SIMA_verificarReporte!=="function"){ toast("La verificación real no está disponible en este momento."); return; }
+  window.SIMA_verificarReporte(dbId,accion,motivo).then(function(){
+    for(var i=VERIF_LISTA.length-1;i>=0;i--){ if(String(VERIF_LISTA[i].id)===String(dbId)){ VERIF_LISTA.splice(i,1); break; } }
+    renderVerifLista();
+    toast(accion==="aprobar"?"Reporte aprobado y guardado en la base. El reportero ganó +10 Puntos SIMA.":"Reporte rechazado y guardado en la base.");
+  }).catch(function(err){
+    var m=(err&&err.message)?err.message:"";
+    toast(m||"No se pudo guardar la verificación. Revisa tu conexión.");
+    renderVerifLista();
+  });
+}
+document.addEventListener("click",function(e){
+  var b=(e.target&&e.target.closest)?e.target.closest("[data-verif]"):null;
+  if(!b) return;
+  var id=b.getAttribute("data-id"), acc=b.getAttribute("data-verif");
+  if(acc==="reintentar"){ cargarVerifLista(); return; }
+  var f=null;
+  for(var i=0;i<VERIF_LISTA.length;i++){ if(String(VERIF_LISTA[i].id)===String(id)){ f=VERIF_LISTA[i]; break; } }
+  if(!f) return;
+  if(acc==="aprobar"){ verificarDesdeLista(id,"aprobar",""); }
+  else if(acc==="rechazar"){ f._rechazando=true; renderVerifLista(); }
+  else if(acc==="cancelar-rechazo"){ f._rechazando=false; renderVerifLista(); }
+  else if(acc==="confirmar-rechazo"){
+    var box2=b.closest(".vrechazo");
+    var inp=box2?box2.querySelector("input"):null;
+    var mot=inp?inp.value.trim():"";
+    f._rechazando=false;
+    verificarDesdeLista(id,"rechazar",mot||"Sin motivo indicado");
+  }
+});
+
 
 /* ================= ABC DE REPORTES (v1.9.4) =================
    Alta ya existe (reportar). Aquí van Cambio (editar precio y cantidad)
@@ -6936,7 +7248,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.41";
+window.SIMA_VERSION="1.9.42";
 </script>
 
 <script>
@@ -7199,6 +7511,99 @@ window.SIMA_VERSION="1.9.41";
     document.getElementById("sugFormWrap").style.display = "block";
     limpiarSugForm();
   });
+
+  /* ---------- v1.9.42: «Sugerir punto de captura» desde el mapa ----------
+     El botón está junto al mapa (scr-mapa). Lee el GPS, revisa la precisión
+     (igual que el reporte: > 100 m no sirve) y busca puntos activos a
+     300 m o menos (el radio ya establecido, decidirSugerencia global):
+     - 1 punto: insignia verde «✓ Verificado» con su nombre. Solo avisa en
+       pantalla: no aprueba, no activa, no cambia nada del punto y no crea
+       sugerencias.
+     - 2 o más: selector con nombre + distancia; al elegir uno, su verde.
+     - 0 puntos: abre el formulario normal con el GPS ya puesto (nombre y
+       foto, folio como siempre). Si el catálogo aún no cargó, también se
+       abre el formulario: es el flujo normal de siempre. */
+  function sugMapaPintar(html){
+    var r=document.getElementById("sugMapaResult");
+    if(r) r.innerHTML=html;
+  }
+  function sugMapaVerificado(item){
+    var p=item.punto, d=Math.round(item.d);
+    sugMapaPintar(
+      '<div style="background:#E7F6EC;border:1px solid #16A34A;border-radius:12px;padding:12px 14px">'+
+      '<div style="font-weight:800;color:#175C33;font-size:15px">✓ Verificado</div>'+
+      '<div style="font-weight:700;margin-top:4px">'+esc(p.nombre)+'</div>'+
+      '<p class="small" style="margin:4px 0 0;line-height:1.55">Este punto ya existe y está verificado · a '+d+' m de ti.</p>'+
+      '<p class="small muted" style="margin:6px 0 0;line-height:1.55">Esto solo te avisa en pantalla: no cambia nada del punto ni crea sugerencias.</p>'+
+      '<button type="button" class="btn-ghost" id="sugMapaOtroBtn" style="margin-top:10px">Sugerir otro punto</button>'+
+      '</div>'
+    );
+    var ob=document.getElementById("sugMapaOtroBtn");
+    if(ob) ob.addEventListener("click",function(){
+      limpiarSugForm();
+      go("sugerir");
+    });
+  }
+  function sugMapaSelector(lista){
+    var h='<p class="small" style="margin:0 0 8px;line-height:1.55">Hay <b>'+lista.length+' puntos de captura</b> cerca de ti. ¿A cuál te refieres?</p>';
+    lista.forEach(function(item,i){
+      h+='<button type="button" class="btn-ghost" data-sug-punto="'+i+'" style="width:100%;margin-top:6px;text-align:left">'+esc(item.punto.nombre)+' · a '+Math.round(item.d)+' m</button>';
+    });
+    sugMapaPintar(h);
+    var r=document.getElementById("sugMapaResult");
+    if(!r) return;
+    var btns=r.querySelectorAll("[data-sug-punto]");
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener("click",function(){
+        var ix=parseInt(this.getAttribute("data-sug-punto"),10);
+        if(!isNaN(ix)&&lista[ix]) sugMapaVerificado(lista[ix]);
+      });
+    }
+  }
+  function sugerirDesdeMapa(){
+    var btn=document.getElementById("sugMapaBtn");
+    if(btn){ btn.disabled=true; btn.textContent="Leyendo tu ubicación…"; }
+    sugMapaPintar('<p class="small muted" style="margin:0;line-height:1.55">Leyendo tu ubicación…</p>');
+    function fin(){
+      if(btn){ btn.disabled=false; btn.textContent="Sugerir punto de captura"; }
+    }
+    if(!navigator.geolocation){
+      fin();
+      sugMapaPintar('<p class="small" style="margin:0;line-height:1.55">Este teléfono no puede leer la ubicación.</p>');
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat=Math.round(pos.coords.latitude*1e6)/1e6, lng=Math.round(pos.coords.longitude*1e6)/1e6;
+      var acc=pos.coords.accuracy;
+      var dec=(typeof decidirSugerencia==="function")?decidirSugerencia(lat,lng,acc):{caso:"ninguno",puntos:[]};
+      fin();
+      if(dec.caso==="precision"){
+        sugMapaPintar('<p class="small" style="margin:0;line-height:1.55">La ubicación del teléfono es poco precisa (±'+Math.round(acc)+' m). Sal a un lugar abierto, espera unos segundos y vuelve a intentar.</p>');
+        return;
+      }
+      if(dec.caso==="uno"){
+        sugMapaVerificado(dec.puntos[0]);
+        return;
+      }
+      if(dec.caso==="varios"){
+        sugMapaSelector(dec.puntos);
+        return;
+      }
+      /* Ningún punto a 300 m (o catálogo aún sin cargar): formulario normal con el GPS ya puesto. */
+      sugMapaPintar("");
+      sugGps={lat:lat,lng:lng};
+      renderSugGps();
+      pintarSugGps("ok");
+      go("sugerir");
+      if(typeof toast==="function") toast("Ubicación lista: completa el nombre y la foto.");
+    },function(err){
+      fin();
+      sugMapaPintar('<p class="small" style="margin:0;line-height:1.55">'+esc((typeof mensajeErrorGps==="function")?mensajeErrorGps(err):"No se pudo leer tu ubicación. Prende la ubicación del teléfono e inténtalo de nuevo.")+'</p>');
+    },{timeout:10000,enableHighAccuracy:true,maximumAge:0});
+  }
+  window.SIMA_sugerirDesdeMapa=sugerirDesdeMapa;
+  var sugMapaBtn=document.getElementById("sugMapaBtn");
+  if(sugMapaBtn) sugMapaBtn.addEventListener("click",function(){ sugerirDesdeMapa(); });
 
   /* ---------- Sincronización con Supabase (tabla puntos_sugeridos) ---------- */
   function dataURLaBlob(dataUrl){
