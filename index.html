@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.48</title>
+<title>SIMA InfoCítricos · v1.9.49</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1198,6 +1198,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
       <div class="tt">
         <b>SIMA InfoCítricos</b>
         <span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Martínez de la Torre, Ver.</span>
+        <span class="guest-badge" id="guestBadge" style="display:none;background:#e8f3ec;color:#1f6f43;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;width:fit-content">Modo Invitado</span>
       </div>
       <button class="iconbtn" id="themeBtn" aria-label="Cambiar tema: claro, oscuro o verde" title="Cambiar tema">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
@@ -1206,6 +1207,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9ZM10 20a2.2 2.2 0 0 0 4 0"/></svg>
         <span class="dot"></span>
       </button>
+      <button type="button" id="guestLoginBtn" style="display:none;flex:none;background:transparent;color:var(--green);border:1.5px solid var(--green);border-radius:999px;font-family:Sora,sans-serif;font-weight:700;font-size:12.5px;padding:8px 12px;white-space:nowrap;cursor:pointer">Iniciar sesión</button>
       <button class="avatar" data-go="perfil" aria-label="Ir a mi perfil">SI</button>
     </header>
 
@@ -1696,7 +1698,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.48</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.49</p>
 
         <div class="stats3">
           <div class="s"><b id="statReports">0</b><span>reportes este mes</span></div>
@@ -1965,8 +1967,9 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
           <p class="login-err" id="rcErr" role="alert"></p>
           <button type="submit" class="btn-primary" style="margin-top:18px">Guardar contraseña nueva</button>
         </form>
-
-        
+        <div class="oauth-sep" aria-hidden="true"><span>o explora sin cuenta</span></div>
+        <button type="button" class="btn-ghost" id="guestEnterBtn" style="margin-top:10px">Entrar como invitado</button>
+        <p class="small muted" style="margin:8px 0 0;text-align:center;line-height:1.55">Puedes ver precios, puntos, mapa y noticias sin registrarte. Para reportar un precio o ver tu perfil, inicia sesión con Google.</p>
       </div>
 
       <!-- v1.9.33: tendencias debajo del formulario (antes estaban
@@ -2214,6 +2217,12 @@ function renderTrend30(){
 var currentFruit="limon";
 var currentScreen="inicio";
 function go(name){
+  /* v1.9.49: en Modo Invitado, Reportar y Perfil piden iniciar sesión con Google. */
+  if(guestMode&&(name==="reportar"||name==="perfil")){
+    toast(name==="reportar"?"Para reportar un precio, inicia sesión con Google.":"Para ver tu perfil, inicia sesión con Google.");
+    exitGuestToLogin();
+    return;
+  }
   if((name==="exportar"||name==="admin-perfiles")&&!adminMode){
     toast("Solo administrador: entra con tu cuenta y verificación facial");
     openAdminLogin();
@@ -4514,6 +4523,36 @@ $("adminExitBtn").addEventListener("click",exitAdminMode);
    envían solos al volver la señal. Todo vive solo en la memoria de
    esta sesión. */
 var permsDone=false, sessionName="", sessionRole="Reportero";
+  /* v1.9.49: Modo Invitado — ver precios, puntos, mapa y noticias sin cuenta.
+     Reportar y Perfil piden iniciar sesión con Google. Sin verificación
+     por SMS, sin consentimiento para ver (no se crea fila en usuarios ni
+     se guarda nada que identifique al invitado), y el diálogo de permisos
+     no lo bloquea. */
+  var guestMode=false;
+  function mostrarGuestHeader(on){
+    var gb=document.getElementById("guestBadge"); if(gb) gb.style.display=on?"inline-flex":"none";
+    var gl=document.getElementById("guestLoginBtn"); if(gl) gl.style.display=on?"":"none";
+    var av=document.querySelector(".apphead .avatar"); if(av) av.style.display=on?"none":"";
+    var bl=document.getElementById("bellBtn"); if(bl) bl.style.display=on?"none":"";
+  }
+  function enterGuest(){
+    guestMode=true;
+    $("permVeil").classList.remove("show");
+    $("permCard").classList.remove("show");
+    $("loginGate").classList.add("hide");
+    mostrarGuestHeader(true);
+    $("greetTitle").textContent="Hola 👋";
+    $("greetRole").textContent="Invitado";
+    go("inicio");
+    try{ if(typeof cargarAvisoInicio==="function") cargarAvisoInicio(); }catch(e){}
+    try{ if(typeof cargarPreciosPublicos==="function") cargarPreciosPublicos(); }catch(e){}
+    toast("Modo Invitado: puedes ver precios y mapa. Para reportar, inicia sesión.");
+  }
+  function exitGuestToLogin(){
+    guestMode=false;
+    mostrarGuestHeader(false);
+    showLoginGate();
+  }
 
 /* --- Logo dinámico: cae pétalo por pétalo y se rearma ---
    Logotipo anterior, el establecido al inicio (Fusión 1): NO es una
@@ -4569,6 +4608,11 @@ function loginView(name){
 }
 $("tabLoginBtn").addEventListener("click",function(){ loginView("viewLogin"); });
 $("tabRegisterBtn").addEventListener("click",function(){ loginView("viewRegister"); });
+  /* v1.9.49: botones del Modo Invitado. */
+  var _guestEnterBtn=document.getElementById("guestEnterBtn");
+  if(_guestEnterBtn) _guestEnterBtn.addEventListener("click",function(){ enterGuest(); });
+  var _guestLoginBtn=document.getElementById("guestLoginBtn");
+  if(_guestLoginBtn) _guestLoginBtn.addEventListener("click",function(){ exitGuestToLogin(); });
 
 function applySession(){
   $("greetTitle").textContent=sessionName?("Hola, "+sessionName+" 👋"):"Hola 👋";
@@ -4580,6 +4624,7 @@ function afterAuth(){
   enterApp();
 }
 function enterApp(){
+  guestMode=false; mostrarGuestHeader(false); /* v1.9.49: al entrar con cuenta se apaga el modo invitado */
   $("permVeil").classList.remove("show"); $("permCard").classList.remove("show");
   $("loginGate").classList.add("hide");
   applySession();
@@ -5299,7 +5344,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.48" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.49" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -6700,7 +6745,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.48", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.49", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   /* v1.9.33: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
@@ -7454,7 +7499,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.48";
+window.SIMA_VERSION="1.9.49";
 </script>
 
 <script>
