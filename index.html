@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA InfoCítricos · v1.9.44</title>
+<title>SIMA InfoCítricos · v1.9.45</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1262,7 +1262,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
           <p><b>Referencia histórica (noviembre):</b> el limón persa promedió $24–26/kg en Báscula de San Manuel, con picos a $27.50.</p>
         </div>
         <section class="card nov-card" style="order:5" aria-label="Noviembre 2026">
-          <span class="nov-k">🍋 Noviembre 2026 · El mes en la app</span>
+          <span class="nov-k">🍋 Noviembre 2026 · Referencia histórica</span>
           <h3 style="margin:8px 0 4px;font-size:17px">Así se movió el limón en noviembre</h3>
           <p class="small muted" style="margin:0 0 12px;line-height:1.55">De $14–15 a $27.50 y de vuelta a $18–20. Los precios reales de Info Cítricos y La Perla de los Cítricos, día por día, con lo que pasó cada día.</p>
           <button type="button" class="btn-primary" data-go="noviembre-2026" style="margin-top:0">Ver el mes día por día ›</button>
@@ -1275,7 +1275,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
 
         <div class="sec-head"><h2>Precios</h2><span style="display:flex;align-items:center;gap:6px"><button type="button" class="refresh-btn" data-refresh="inicio" title="Actualizar inicio" aria-label="Actualizar inicio">↻</button><button class="link" data-go="precios">Ver todos</button></span></div>
         <div class="grid2" id="priceGrid"></div>
-        <p class="small muted" id="priceCaption" style="margin:10px 2px 0">Precio promedio por kg · Primera calidad.</p>
+        <p class="small muted" id="priceCaption" style="margin:10px 2px 0">Referencia histórica · Precio promedio por kg · Primera calidad.</p>
 
         <div class="sec-head"><h2>Mercado · 7 días</h2></div>
         <div class="card">
@@ -1337,7 +1337,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
 
         <div class="sec-head"><h2>Precio medio rural · SIAP</h2></div>
         <div class="card">
-          <p class="small" style="margin:0 0 10px;line-height:1.55">Serie anual municipal ($/t). Precio anual de referencia, distinto del precio diario de campo.</p>
+          <p class="small" style="margin:0 0 10px;line-height:1.55"><span class="etq etq-siap">Dato oficial SIAP</span> Serie anual municipal ($/t). Precio anual de referencia, distinto del precio diario de campo.</p>
           <div id="ruralTable"></div>
         </div>
         <p class="source-note">Fuente: SIAP, Anuario Estadístico, Martínez de la Torre, 2020–2025.</p>
@@ -1683,7 +1683,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.44</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA InfoCítricos · v1.9.45</p>
 
         <div class="stats3">
           <div class="s"><b id="statReports">0</b><span>reportes este mes</span></div>
@@ -2201,7 +2201,7 @@ function renderTrend30(){
     return;
   }
   $("trend30Chart").innerHTML = trend30SVG();
-  $("trend30Meta").innerHTML = ORDER.map(function(k){
+  $("trend30Meta").innerHTML = '<span class="etq etq-hist">Referencia histórica</span> ' + ORDER.map(function(k){
     var f=FRUITS[k], a0=f.s30[0], b0=f.s30[11], d=(b0-a0)/a0*100;
     return f.name+": "+money(a0)+" → "+money(b0)+" ("+(d>=0?"+":"")+d.toFixed(1)+"%)";
   }).join(" · ");
@@ -2329,7 +2329,7 @@ function renderPriceGrid(){
       '<span class="top"><span class="fruit-ic" style="background:'+f.soft+'">'+fruitSVG(f.color,24)+'</span>'+
       '<span><b>'+f.name+'</b><span>'+f.varieties[0]+'</span></span></span>'+
       '<span class="price">'+money(f.price)+' <small>/ kg</small></span>'+
-      '<span class="rowb"><span class="chg '+(up?"up":"down")+'">'+(up?"▲ +":"▼ ")+f.change.toFixed(1)+'%</span></span>'+
+      '<span class="rowb"><span class="chg '+(up?"up":"down")+'">'+(up?"▲ +":"▼ ")+f.change.toFixed(1)+'%</span><span class="etq etq-hist">Referencia histórica</span></span>'+
       sparkSVG(f.s7,f.color)+'</button>';
   }).join("");
   var cards=document.querySelectorAll(".pcard");
@@ -2355,7 +2355,7 @@ function renderTrend(k){
   $("trendChart").innerHTML = bigChartSVG(f.s7,f.color);
   var min=Math.min.apply(null,f.s7), max=Math.max.apply(null,f.s7);
   $("trendMeta").innerHTML =
-    '<div><span>Promedio hoy</span><b>'+money(f.price)+'/kg</b></div>'+
+    '<div><span>Promedio · ref. histórica</span><b>'+money(f.price)+'/kg</b></div>'+
     '<div><span>Mín. 7 días</span><b>'+money(min)+'</b></div>'+
     '<div><span>Máx. 7 días</span><b>'+money(max)+'</b></div>'+
     '<div><span>Variación</span><b style="color:'+(f.change>=0?"var(--lime)":"var(--red)")+'">'+(f.change>=0?"+":"")+f.change.toFixed(1)+'%</b></div>';
@@ -2435,7 +2435,7 @@ function renderVarieties(){
     var f=FRUITS[r.k];
     return '<button class="vrow" data-vfruit="'+r.k+'"><span class="fruit-ic" style="background:'+f.soft+';width:40px;height:40px;border-radius:12px;display:grid;place-items:center">'+fruitSVG(f.color,24)+'</span>'+
       '<span class="mid"><b>'+f.name+' · '+r.v+'</b><span>Mín '+money(r.min)+' · Máx '+money(r.max)+'</span></span>'+
-      '<span class="end"><b>'+money(r.p)+'</b><span>promedio / kg</span></span></button>';
+      '<span class="end"><b>'+money(r.p)+'</b><span>promedio / kg</span><br><span class="etq etq-hist">Referencia histórica</span></span></button>';
   }).join("");
   var vs=document.querySelectorAll("[data-vfruit]");
   for(var i=0;i<vs.length;i++) vs[i].addEventListener("click",function(){ openDetail(this.getAttribute("data-vfruit")); });
@@ -2486,7 +2486,7 @@ function openDetail(k){
       '<div class="k"><span>Posición nacional</span><b>'+f.rank+'</b></div>'+
       '<div class="k"><span>Participación</span><b style="font-size:13.5px;line-height:1.4">'+f.share+'</b></div>'+
       '<div class="k"><span>Variedades registradas</span><b style="font-size:13.5px;line-height:1.4">'+f.varieties.join(", ")+'</b></div></div>'+
-      '<div class="sec-head"><h2>Precios por variedad · hoy</h2></div>'+
+      '<div class="sec-head"><h2>Precios por variedad · referencia histórica</h2></div>'+
       '<div class="card" style="padding:6px 16px">'+ f.varieties.map(function(v){
           return '<div class="vrow"><span class="mid"><b>'+v+'</b><span>Primera calidad</span></span><span class="end"><b>—</b><span>sin precio todavía</span></span></div>';
         }).join("") +'</div>'+
@@ -2501,7 +2501,7 @@ function openDetail(k){
     '<div class="detail-hero"><span class="fruit-ic" style="background:'+f.soft+'">'+fruitSVG(f.color,36)+'</span>'+
     '<div><h2>'+f.full+'</h2><span class="muted small">Martínez de la Torre · hoy</span>'+
     '<div class="price">'+money(f.price)+' <small style="font-size:13px;color:var(--muted);font-weight:600">/ kg</small> '+
-    '<span class="chg '+(f.change>=0?"up":"down")+'" style="vertical-align:middle">'+(f.change>=0?"▲ +":"▼ ")+f.change.toFixed(1)+'%</span></div></div></div>'+
+    '<span class="chg '+(f.change>=0?"up":"down")+'" style="vertical-align:middle">'+(f.change>=0?"▲ +":"▼ ")+f.change.toFixed(1)+'%</span> <span class="etq etq-hist">Referencia histórica</span></div></div></div>'+
     '<div class="sec-head"><h2>Últimos 30 días</h2></div>'+
     '<div class="card">'+bigChartSVG(f.s30,f.color)+
     '<div class="chart-meta"><div><span>Mínimo</span><b>'+money(min)+'</b></div><div><span>Máximo</span><b>'+money(max)+'</b></div><div><span>Promedio 30 d</span><b>'+money(f.s30.reduce(function(a,b){return a+b},0)/f.s30.length)+'</b></div></div></div>'+
@@ -2510,10 +2510,10 @@ function openDetail(k){
     '<div class="k"><span>Posición nacional</span><b>'+f.rank+'</b></div>'+
     '<div class="k"><span>Participación</span><b style="font-size:13.5px;line-height:1.4">'+f.share+'</b></div>'+
     '<div class="k"><span>Variedades registradas</span><b style="font-size:13.5px;line-height:1.4">'+f.varieties.join(", ")+'</b></div></div>'+
-    '<div class="sec-head"><h2>Precios por variedad · hoy</h2></div>'+
+    '<div class="sec-head"><h2>Precios por variedad · referencia histórica</h2></div>'+
     '<div class="card" style="padding:6px 16px">'+ f.varieties.map(function(v,i){
         var p=f.price*(1+(i===0?0:i===1?-0.09:0.14));
-        return '<div class="vrow"><span class="mid"><b>'+v+'</b><span>Primera calidad</span></span><span class="end"><b>'+money(p)+'</b><span>/ kg</span></span></div>';
+        return '<div class="vrow"><span class="mid"><b>'+v+'</b><span>Primera calidad</span></span><span class="end"><b>'+money(p)+'</b><span>/ kg</span><br><span class="etq etq-hist">Referencia histórica</span></span></div>';
       }).join("") +'</div>'+
     '<button class="btn-primary" data-go="reportar">Reportar precio de '+f.name.toLowerCase()+'</button>';
   go("detalle");
@@ -3209,7 +3209,7 @@ var FEED=[
 function feedCardHTML(item){
   if(item.hero){
     return '<button class="feed-hero" '+(item.sheet?'data-sheet="'+item.sheet+'"':'data-go="precios"')+'>'+
-      '<span class="ftop"><span class="ftag">'+item.tagLbl+'</span><span class="ftime" style="color:#fff;opacity:.85">'+item.time+'</span></span>'+
+      '<span class="ftop"><span class="ftag">'+item.tagLbl+'</span><span class="ftime" style="color:#fff;opacity:.85">'+item.time+'</span></span><span class="etq etq-hist" style="margin:0 0 8px">Referencia histórica</span>'+
       '<h3>'+item.title+'</h3><p>'+item.body+'</p>'+
       '<span class="big-num">'+item.num+' <small>'+item.numLbl+'</small></span>'+
       '<span class="fsrc" style="color:#fff">'+item.src+' ›</span></button>';
@@ -5296,7 +5296,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.44" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.45" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -5765,16 +5765,16 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       .then(function (r) {
         if (r.error) throw r.error;
         if (!r.data || !r.data.length) {
-          box.innerHTML = "<p style=\"margin:0;font-size:13.5px;line-height:1.55\"><b>Todavía no hay precios verificados publicados.</b><br>"
+          box.innerHTML = "<p style=\"margin:0;font-size:13.5px;line-height:1.55\"><b>Aún no hay reportes hoy. Reporta el tuyo o consulta la referencia histórica.</b><br>"
             + "<span class=\"muted small\">Cuando una persona verificadora apruebe 3 reportes o más de un punto en un día, aquí aparecerá el promedio.</span></p>";
           return;
         }
-        var html = "<p style=\"margin:0 0 8px;font-size:13.5px\"><b>Precios reales publicados</b> <span class=\"muted small\">· solo promedios, nunca montos por punto</span></p>";
+        var html = "<p style=\"margin:0 0 8px;font-size:13.5px\"><b>Precios reales publicados</b> <span class=\"etq etq-verif\">Precio verificado hoy</span> <span class=\"muted small\">· solo promedios, nunca montos por punto</span></p>";
         function limpio(x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
         r.data.forEach(function (row) {
           html += "<div style=\"display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--surface-2);font-size:13.5px\">"
             + "<span><b>" + limpio(row.cultivo) + " " + limpio(row.variedad) + "</b><br><span class=\"muted small\">" + limpio(row.punto) + " · " + limpio(row.municipio) + " · " + limpio(row.fecha) + " · " + row.reportes + " reportes</span></span>"
-            + "<span style=\"text-align:right\"><b>$" + Number(row.precio_promedio_kg).toFixed(2) + " / kg</b><br><span class=\"muted small\">Demanda " + row.demanda + "</span></span></div>";
+            + "<span style=\"text-align:right\"><b>$" + Number(row.precio_promedio_kg).toFixed(2) + " / kg</b><br><span class=\"muted small\">Demanda " + row.demanda + "</span><br><span class=\"etq etq-verif\">Precio verificado hoy</span></span></div>";
         });
         box.innerHTML = html;
       })
@@ -6677,7 +6677,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.44", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.45", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   /* v1.9.33: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
@@ -6866,6 +6866,11 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   #printReporte th{background:#eee}
 }
 @page{margin:14mm}
+/* v1.9.45: etiquetas de tipo de precio: verificado hoy / referencia histórica / dato oficial SIAP. */
+span.etq{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
+span.etq.etq-verif{background:var(--green-soft);color:var(--green)}
+span.etq.etq-hist{background:#FEF3C7;color:#92400E}
+span.etq.etq-siap{background:#DBEAFE;color:#1E40AF}
 </style>
 
 <script>
@@ -7426,7 +7431,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.44";
+window.SIMA_VERSION="1.9.45";
 </script>
 
 <script>
