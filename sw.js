@@ -1,13 +1,13 @@
 /* ==========================================================================
-   SIMA InfoCítricos · v1.9.45 — Service Worker
+   SIMA InfoCítricos · v1.9.41 — Service Worker
    --------------------------------------------------------------------------
    Guarda el shell de la app (página, manifiesto e íconos) para que SIMA
    abra también sin conexión. Solo cachea archivos del mismo origen; los
    mapas de OpenStreetMap, las fuentes y Supabase siempre van a la red.
-   Al publicar una versión nueva, cambia el nombre del caché (sima-v1946…)
+   Al publicar una versión nueva, cambia el nombre del caché (sima-v1944…)
    para que el teléfono tome los archivos nuevos.
    ========================================================================== */
-var CACHE = "sima-v1946";
+var CACHE = "sima-v1944";
 var SHELL = [
   "./",
   "./index.html",
