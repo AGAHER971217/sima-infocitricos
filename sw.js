@@ -4,10 +4,10 @@
    Guarda el shell de la app (página, manifiesto e íconos) para que SIMA
    abra también sin conexión. Solo cachea archivos del mismo origen; los
    mapas de OpenStreetMap, las fuentes y Supabase siempre van a la red.
-   Al publicar una versión nueva, cambia el nombre del caché (sima-v1951…)
+   Al publicar una versión nueva, cambia el nombre del caché (sima-v1952…)
    para que el teléfono tome los archivos nuevos.
    ========================================================================== */
-var CACHE = "sima-v1951";
+var CACHE = "sima-v1952";
 var SHELL = [
   "./",
   "./index.html",
