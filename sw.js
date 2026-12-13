@@ -7,7 +7,7 @@
    Al publicar una versión nueva, cambia el nombre del caché (sima-v1954…)
    para que el teléfono tome los archivos nuevos.
    ========================================================================== */
-var CACHE = "sima-v1956";
+var CACHE = "sima-v1957";
 var SHELL = [
   "./",
   "./index.html",
@@ -82,4 +82,13 @@ self.addEventListener("fetch", function (e) {
       return hit || net;
     })
   );
+});
+
+/* v1.9.57: Background Sync — al volver la señal, avisa a la app para que
+   envíe la cola de reportes guardados sin conexión. */
+self.addEventListener("sync", function (e) {
+  if (e.tag !== "sima-reportes") return;
+  e.waitUntil(self.clients.matchAll({ type: "window" }).then(function (cs) {
+    cs.forEach(function (c) { c.postMessage({ tipo: "sima-sync-reportes" }); });
+  }));
 });
