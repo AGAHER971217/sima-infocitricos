@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.55</title>
+<title>SIMA Cítricos · v1.9.56</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1116,7 +1116,7 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 .hero-price.ux .hp-row{flex-wrap:wrap;row-gap:8px}
 
 
-/* v1.9.55: respuesta rápida de reporte — botones grandes, cristal suave */
+/* v1.9.56: respuesta rápida de reporte — botones grandes, cristal suave */
 .qr-wrap{margin:14px 0 4px}
 .qr-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .qr-head img{width:52px;height:52px;object-fit:contain}
@@ -1149,6 +1149,14 @@ html[data-theme="oscuro"] details.vm summary,html[data-theme="verde"] details.vm
 .qr-err{color:#C62828;font-weight:700;font-size:16px;margin:10px 0 0;display:none}
 .qr-sum{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:18px;padding:14px;font-size:17px;line-height:1.5;margin-bottom:6px}
 .qr-toggle{width:100%;margin-top:12px;min-height:52px;border-radius:14px;border:1px dashed var(--glass-border);background:transparent;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
+
+/* v1.9.56: respuesta rápida en todas las secciones */
+.qr2{margin:14px 0}
+.qr2 .qr-big{min-height:84px;font-size:19px}
+.qr2 .qr-big .qr-emo{font-size:30px}
+.qr2-wide{display:grid;grid-template-columns:1fr;gap:12px}
+.qr2-wide .qr-big{min-height:72px;text-align:left;padding:14px 18px}
+.qr2-done{border-color:var(--green)!important}
 </style>
 
 <style>
@@ -1299,6 +1307,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
 
         
 
+        <div class="qr-wrap qr2" id="qrInicio"><div class="qr-head"><img src="logo.png" alt="SIMA Cítricos"><div class="qr-bubble">¡Hola! Soy Simón 🍋<small>¿Qué quieres hacer? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="precios"><span class="qr-emo">💲</span>Ver precios</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar precio</button><button type="button" class="qr-big" data-go="puntos"><span class="qr-emo">📍</span>Puntos de venta</button><button type="button" class="qr-big" data-go="noticias"><span class="qr-emo">📰</span>Noticias del campo</button></div></div>
         <div class="offline-card" role="note">
           <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.4" r="1.3" fill="currentColor" stroke="none"/></svg></span>
           <div style="flex:1;min-width:0">
@@ -1382,6 +1391,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
       <section class="screen" id="scr-precios" aria-label="Consultar precios">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">        <h2 style="font-size:22px;margin:2px 0 4px">Consultar precios</h2><button type="button" class="refresh-btn" data-refresh="precios" title="Actualizar precios" aria-label="Actualizar precios">↻</button></div>
         <p class="muted small" style="margin:0 0 14px"><span class="today-date"></span> · Precio por kilogramo</p>
+        <div class="qr-wrap qr2" id="qrPrecios"><div class="qr-head"><img src="logo.png" alt="SIMA Cítricos"><div class="qr-bubble">¿Qué precio buscas? 🍋<small>Toca el cítrico y te muestro su precio.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-filter="limon"><span class="qr-emo">🍋</span>Limón</button><button type="button" class="qr-big" data-qr-filter="naranja"><span class="qr-emo">🍊</span>Naranja</button><button type="button" class="qr-big" data-qr-filter="toronja"><span class="qr-emo">🍈</span>Toronja</button><button type="button" class="qr-big" data-qr-filter="mandarina"><span class="qr-emo">🟠</span>Mandarina</button><button type="button" class="qr-big" data-qr-filter="todos"><span class="qr-emo">🧺</span>Todos</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar el mío</button></div></div>
         <div class="chips" id="filterChips" role="group" aria-label="Filtrar por cultivo"></div>
 
         <div class="card" style="margin-top:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
@@ -1417,7 +1427,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
           <p class="muted small" style="margin:0">Captura en campo · Se verifica antes de publicarse.</p>
 
 
-          <!-- v1.9.55: respuesta rápida (Simón guía; llena el mismo formulario) -->
+          <!-- v1.9.56: respuesta rápida (Simón guía; llena el mismo formulario) -->
           <div class="qr-wrap" id="qrWrap">
             <div class="qr-head">
               <img src="logo.png" alt="SIMA Cítricos">
@@ -1572,6 +1582,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
           <div style="height:9px;border-radius:99px;background:var(--surface-2);margin-top:9px;overflow:hidden"><div style="height:100%;width:0%;background:var(--green);border-radius:99px"></div></div>
         </div>
         <button class="btn-primary" data-go="mapa" style="margin-top:0;margin-bottom:14px">Ver mapa de demanda</button>
+        <div class="qr-wrap qr2" id="qrPuntos"><div class="qr-head"><img src="logo.png" alt="SIMA Cítricos"><div class="qr-bubble">¿A dónde vas a vender? 📍<small>Toca una opción.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="mapa"><span class="qr-emo">🗺️</span>Ver mapa</button><button type="button" class="qr-big" data-go="sugerir"><span class="qr-emo">➕</span>Sugerir un punto</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar precio</button><button type="button" class="qr-big" data-go="precios"><span class="qr-emo">💲</span>Ver precios</button></div></div>
         <div id="pointList"></div>
         <div class="card" style="margin:16px 0;padding:14px 16px">
           <h3 style="margin:0 0 4px;font-size:16px">¿Falta un punto de venta?</h3>
@@ -1587,6 +1598,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
         <button class="backbtn" data-go="puntos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>Volver a puntos</button>
         <h2 style="font-size:22px;margin:2px 0 4px">Sugerir un punto nuevo</h2>
         <p class="muted small" style="margin:0 0 14px;line-height:1.6">¿Conoces un lugar donde compran o venden cítricos y no está en la lista? Sugiérelo aquí. <b>Queda pendiente:</b> nadie lo ve en público hasta que una persona verificadora vaya al lugar y el administrador lo active.</p>
+        <div class="qr-wrap qr2" id="qrSugerir"><div class="qr-head"><img src="logo.png" alt="SIMA Cítricos"><div class="qr-bubble">Sugerir un punto es fácil 🍋<small>Son 3 pasos. Tócalos en orden.</small></div></div><div class="qr2-wide"><button type="button" class="qr-big" data-qr-sug="nombre">1️⃣ Escribir el nombre del lugar</button><button type="button" class="qr-big" data-qr-sug="gps">2️⃣ Marcar dónde estoy (GPS)</button><button type="button" class="qr-big" data-qr-sug="foto">3️⃣ Tomar la foto del lugar</button></div><p class="small muted" id="qrSugEstado" style="margin:10px 2px 0;line-height:1.55">Al terminar los 3, toca «Enviar sugerencia» abajo.</p></div>
         <div id="sugFormWrap">
           <form id="sugForm" novalidate>
             <label class="fl" for="sugNombre">¿Cómo le dicen a este lugar?</label>
@@ -1624,6 +1636,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
       <section class="screen" id="scr-mapa" aria-label="Mapa de demanda">
         <h2 style="font-size:22px;margin:2px 0 4px" id="mapTitle">Mapa de demanda</h2>
         <p class="muted small" style="margin:0 0 14px" id="mapIntro">Demanda de compra-venta por día. El círculo muestra el nivel: más grande y rojo, más demanda.</p>
+        <div class="qr-wrap qr2" id="qrMapa"><div class="qr-head"><img src="logo.png" alt="SIMA Cítricos"><div class="qr-bubble">Mapa de demanda 🗺️<small>Círculo más grande y rojo = más demanda.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="puntos"><span class="qr-emo">📍</span>Ver puntos</button><button type="button" class="qr-big" data-go="sugerir"><span class="qr-emo">➕</span>Sugerir un punto</button></div></div>
         <div class="chips" id="mapDayChips" role="group" aria-label="Elegir día"></div>
         <div class="map-normal-zone">
         <div class="card" style="margin-top:14px;padding:12px">
@@ -1758,6 +1771,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
       <section class="screen" id="scr-feed" aria-label="Feed del mercado y noticias">
         <h2 style="font-size:22px;margin:2px 0 4px">Feed del mercado</h2>
         <p class="muted small" style="margin:0 0 14px">Hoy en Martínez de la Torre. Toca una tarjeta para leerla.</p>
+        <div class="qr-wrap qr2" id="qrFeed"><div class="qr-head"><img src="logo.png" alt="SIMA Cítricos"><div class="qr-bubble">Hoy en el mercado 🍋<small>Toca una tarjeta para leerla, o ve directo a:</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="precios"><span class="qr-emo">💲</span>Ver precios</button><button type="button" class="qr-big" data-go="noticias"><span class="qr-emo">📰</span>Noticias</button></div></div>
         <div id="feedFull"></div>
 
         <div class="sec-head"><h2>Información de valor</h2></div>
@@ -1786,6 +1800,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
       <section class="screen" id="scr-noticias" aria-label="Noticias">
         <h2 style="font-size:22px;margin:2px 0 4px">Noticias</h2>
         <p class="muted small" style="margin:0 0 14px">Lo útil y práctico del campo y del mercado, en lenguaje sencillo.</p>
+        <div class="qr-wrap qr2" id="qrNoticias"><div class="qr-head"><img src="logo.png" alt="SIMA Cítricos"><div class="qr-bubble">Noticias del campo 📰<small>Lo útil, en lenguaje sencillo.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="precios"><span class="qr-emo">💲</span>Ver precios</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar precio</button></div></div>
         <div class="noticias" id="noticiasLista"></div>
         <p class="source-note">Las noticias se curan a mano: solo lo relevante, útil y práctico. La fuente se cita en cada tarjeta.</p>
       </section>
@@ -1814,8 +1829,9 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.55</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.56</p>
 
+        <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img src="logo.png" alt="SIMA Cítricos"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
           <div class="s"><b id="statReports">0</b><span>reportes este mes</span></div>
           <div class="s"><b>—</b><span>sin reportes todavía</span></div>
@@ -5451,7 +5467,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.55" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.56" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -6866,7 +6882,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.55", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.56", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   /* v1.9.33: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
@@ -7620,7 +7636,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.55";
+window.SIMA_VERSION="1.9.56";
 </script>
 
 <script>
@@ -8708,7 +8724,7 @@ window.SIMA_VERSION="1.9.55";
 </script>
 
 <script>
-/* v1.9.55: respuesta rápida — Simón guía y llena el MISMO formulario
+/* v1.9.56: respuesta rápida — Simón guía y llena el MISMO formulario
    (#reportForm): mismo envío, misma base Supabase, mismo panel. La
    tendencia (subió/igual/bajó) se guarda como nota; no cambia el esquema. */
 (function(){
@@ -8796,6 +8812,59 @@ window.SIMA_VERSION="1.9.55";
   /* Al reportar otro precio, el asistente vuelve al paso 1. */
   var again=document.getElementById("againBtn");
   if(again) again.addEventListener("click",function(){ price=""; trend=""; syncPrice(); show(1); });
+})();
+</script>
+
+<script>
+/* v1.9.56: respuesta rápida en todas las secciones. Solo botones grandes
+   que reutilizan lo existente: navegación data-go, chips de filtro,
+   tema y el mismo formulario de sugerir. Sin datos nuevos ni esquema. */
+(function(){
+  document.addEventListener("click",function(e){
+    var t=e.target.closest?e.target.closest("button"):null; if(!t) return;
+    if(t.hasAttribute("data-qr-filter")){
+      var k=t.getAttribute("data-qr-filter");
+      var chip=document.querySelector('[data-filter="'+k+'"]');
+      if(chip) chip.click();
+      var bs=document.querySelectorAll("[data-qr-filter]");
+      for(var i=0;i<bs.length;i++) bs[i].classList.toggle("sel",bs[i]===t);
+      var vl=document.getElementById("varietyList");
+      if(vl) setTimeout(function(){ vl.scrollIntoView({behavior:"smooth",block:"start"}); },60);
+      return;
+    }
+    if(t.hasAttribute("data-qr-scroll")){
+      var el=document.getElementById(t.getAttribute("data-qr-scroll"));
+      if(el) el.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    if(t.hasAttribute("data-qr-sug")){
+      var paso=t.getAttribute("data-qr-sug");
+      if(paso==="nombre"){
+        var n=document.getElementById("sugNombre");
+        if(n){ n.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(function(){ n.focus(); },350); }
+      } else if(paso==="gps"){
+        var g=document.getElementById("sugGpsBtn"); if(g) g.click();
+      } else if(paso==="foto"){
+        var f=document.getElementById("sugPhotoBtn"); if(f) f.click();
+      }
+      setTimeout(qrSugEstado,600);
+      return;
+    }
+  });
+  function qrSugEstado(){
+    var est=document.getElementById("qrSugEstado"); if(!est) return;
+    var nombre=(document.getElementById("sugNombre")||{}).value||"";
+    var gps=((document.getElementById("sugGpsStamp")||{}).textContent||"").trim();
+    var foto=((document.getElementById("sugPhotoLbl")||{}).textContent||"");
+    var hechos=(nombre.trim()?1:0)+(gps?1:0)+(/foto|Foto/.test(foto)&&foto.indexOf("Tomar")!==0?1:0);
+    var bs=document.querySelectorAll("[data-qr-sug]");
+    var ok=[!!nombre.trim(),!!gps,hechos===3||(/foto|Foto/.test(foto)&&foto.indexOf("Tomar")!==0)];
+    for(var i=0;i<bs.length;i++) bs[i].classList.toggle("qr2-done",!!ok[i]);
+    est.textContent = hechos>=3 ? "¡Listo! Ya puedes tocar «Enviar sugerencia» abajo. 🍋"
+      : "Llevas "+hechos+" de 3 pasos. Al terminar, toca «Enviar sugerencia» abajo.";
+  }
+  var sugN=document.getElementById("sugNombre");
+  if(sugN) sugN.addEventListener("input",qrSugEstado);
 })();
 </script>
 </body>
