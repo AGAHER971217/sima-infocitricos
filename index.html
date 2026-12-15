@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.61</title>
+<title>SIMA Cítricos · v1.9.62</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2077,7 +2077,7 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.61</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.62</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2692,7 +2692,7 @@ function go(name){
   /* El mapa se dibuja de nuevo al abrirlo: en el arranque Leaflet aún no
      había cargado y la primera pintura era el esquema SVG. */
   if(name==="mapa-nacional"&&typeof renderNatMap==="function"){
-    /* v1.9.61: al abrir el mapa nacional, Leaflet ya cargó: crear/
+    /* v1.9.62: al abrir el mapa nacional, Leaflet ya cargó: crear/
        recalcular el mapa real y refrescar los puntos del catálogo. */
     try{ renderNatMap(true); }catch(e){}
     setTimeout(function(){ if(typeof natMapaLeaflet!=="undefined"&&natMapaLeaflet) natMapaLeaflet.invalidateSize(); },150);
@@ -4005,7 +4005,7 @@ $("mapWrap").addEventListener("click",function(e){
   renderMap();
 });
 
-/* ================= MAPA NACIONAL REAL · PAÍS → ESTADO → REGIÓN → PUNTO (v1.9.61) =================
+/* ================= MAPA NACIONAL REAL · PAÍS → ESTADO → REGIÓN → PUNTO (v1.9.62) =================
    La app arranca con 0 reportes verificados: el mapa muestra SIAP 2024
    como base estadística. El círculo crece con la producción (área
    proporcional) y el color es el nivel de demanda. Para activar una
@@ -5742,7 +5742,7 @@ document.addEventListener("click",function(e){
 <script src="./vendor/leaflet.js"></script>
 
 <style id="nat1961">
-/* v1.9.61: mapa nacional real Leaflet + Esri */
+/* v1.9.62: mapa nacional real Leaflet + Esri */
 #natLeafletMap{height:340px;border-radius:18px;z-index:0;background:#E8F0E4}
 .nat-pin-wrap{background:none;border:0}
 .nat-pin{text-align:center;pointer-events:none}
@@ -5780,6 +5780,78 @@ document.addEventListener("click",function(e){
    ========================================================================== */
 var SIMA_SUPABASE_URL = "https://etmxcsesrkmaqeqoarcs.supabase.co";
 var SIMA_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV0bXhjc2VzcmttYXFlcW9hcmNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDE1OTksImV4cCI6MjExMTQxNzU5OX0.iL_M2NOafDbXBS2aOpi2kWl5ykJvTQlQktLIYWI8XE8";
+
+/* v1.9.62: fotos a Cloudflare R2 (bucket privado sima-fotos) */
+/* fotos-r2-cliente.js — módulo a injertar en app y panel cuando R2 esté activo.
+   Interruptor: SIMA_FOTOS_R2 = false → todo sigue como hoy (Supabase Storage).
+   Con true: subida firmada a R2 y foto_url guarda "r2://sima-fotos/<clave>".
+   Fotos viejas (URL pública Supabase) se siguen mostrando tal cual: conviven.
+   Si R2 falla por lo que sea, se cae a Supabase: ningún reporte se pierde. */
+var SIMA_FOTOS_R2 = true; // v1.9.62: secretos pegados 15 dic; si R2 falla, cae a Supabase
+
+function esFotoR2(fotoUrl) { return typeof fotoUrl === "string" && fotoUrl.indexOf("r2://") === 0; }
+function claveDeFotoR2(fotoUrl) { return esFotoR2(fotoUrl) ? fotoUrl.replace(/^r2:\/\/[^/]+\//, "") : null; }
+
+/* Pide a la Edge Function fotos-r2 una URL firmada. cliente = supabase-js ya creado. */
+function pedirFirmaR2(cliente, accion, clave) {
+  return cliente.auth.getSession().then(function (s) {
+    var token = s && s.data && s.data.session && s.data.session.access_token;
+    if (!token) throw new Error("sin_sesion");
+    return fetch(window.SIMA_SUPABASE_URL + "/functions/v1/fotos-r2", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token,
+        "apikey": window.SIMA_SUPABASE_ANON_KEY
+      },
+      body: JSON.stringify({ accion: accion, clave: clave })
+    });
+  }).then(function (r) {
+    if (!r.ok) throw new Error("fotos-r2 " + r.status);
+    return r.json();
+  });
+}
+
+/* Sube el blob a R2 y devuelve el valor a guardar en foto_url.
+   carpeta: "reportes" | "sugerencias". nombre: "tmp-<uuid>.jpg". */
+function subirFotoR2(cliente, blob, carpeta, nombre) {
+  var clave = carpeta + "/" + nombre;
+  return pedirFirmaR2(cliente, "firmar-subida", clave).then(function (f) {
+    return fetch(f.url, { method: "PUT", body: blob, headers: { "Content-Type": blob.type || "image/jpeg" } });
+  }).then(function (r) {
+    if (!r.ok) throw new Error("PUT R2 " + r.status);
+    return "r2://sima-fotos/" + clave;
+  });
+}
+
+/* Para mostrar: si es r2:// pide URL firmada de lectura (1 h, con caché);
+   si es URL vieja de Supabase la devuelve tal cual. */
+var _cacheFirmaR2 = {};
+function resolverFotoUrl(cliente, fotoUrl) {
+  if (!esFotoR2(fotoUrl)) return Promise.resolve(fotoUrl);
+  var clave = claveDeFotoR2(fotoUrl);
+  var c = _cacheFirmaR2[clave];
+  if (c && c.hasta > Date.now()) return Promise.resolve(c.url);
+  return pedirFirmaR2(cliente, "firmar-lectura", clave).then(function (f) {
+    _cacheFirmaR2[clave] = { url: f.url, hasta: Date.now() + (f.expiraEnSegundos - 60) * 1000 };
+    return f.url;
+  });
+}
+
+/* Pinta <img> resolviendo la firma cuando haga falta. Uso en panel/app:
+   <img data-foto-r2="VALOR foto_url"> y tras pintar llamar hidratarFotosR2(cliente).
+   Sin R2 activo, las fotos viejas ya traen src directo y esto no hace nada. */
+function hidratarFotosR2(cliente, raiz) {
+  var imgs = (raiz || document).querySelectorAll("img[data-foto-r2]");
+  imgs.forEach(function (img) {
+    var valor = img.getAttribute("data-foto-r2");
+    if (!esFotoR2(valor) || img.getAttribute("src")) return;
+    resolverFotoUrl(cliente, valor).then(function (url) { img.src = url; })
+      .catch(function () { img.alt = "Foto no disponible"; });
+  });
+}
+
+window.SIMA_FOTOS_R2=SIMA_FOTOS_R2;window.esFotoR2=esFotoR2;window.subirFotoR2=subirFotoR2;window.resolverFotoUrl=resolverFotoUrl;window.hidratarFotosR2=hidratarFotosR2;
 
 /* --- Referencias semilla del esquema (SNIIM Xalapa, 23 nov 2026). Solo se
    usan si la tabla precios_referencia no se puede leer; el servidor es el
@@ -5829,7 +5901,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.61" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.62" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -6770,6 +6842,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   /* Foto al bucket con ruta determinista (tmp-<uuid>): si la foto ya se
      subió en un intento anterior, se reusa sin volver a subirla. */
   function subirFotoReporte(foto, ruta) {
+    var subidaSupabase = function () {
     return cliente.storage.from("fotos-reportes").upload(ruta, foto, { upsert: false })
       .then(function (up) {
         if (!up.error) return cliente.storage.from("fotos-reportes").getPublicUrl(ruta).data.publicUrl;
@@ -6777,6 +6850,12 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
           return cliente.storage.from("fotos-reportes").getPublicUrl(ruta).data.publicUrl;
         throw up.error;
       });
+    };
+    if (window.SIMA_FOTOS_R2 && foto) {
+      return window.subirFotoR2(cliente, foto, "reportes", ruta)
+        .catch(function () { return subidaSupabase(); });
+    }
+    return subidaSupabase();
   }
   /* La columna cliente_uuid existe solo si se aplicó validacion-servidor.sql.
      Se aprende con el primer envío de la sesión: si la base la rechaza
@@ -7252,7 +7331,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.61", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.62", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   /* v1.9.33: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
@@ -7626,7 +7705,9 @@ function verifCardHTML(f){
   var quien=f._nombreReportero||"Reportero";
   var mio=verifEsMio(f);
   var h='<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div style="min-width:0"><b style="font-size:15px">'+verifEsc(titulo)+'</b><div class="small muted" style="margin-top:2px">'+verifEsc(punto)+(fecha?" · "+verifEsc(fecha):"")+'</div><div class="small muted">Reportó: '+verifEsc(quien)+(f.folio?" · Folio "+verifEsc(f.folio):"")+((f.kilos!=null)?" · "+f.kilos+" kg":"")+'</div></div><b style="white-space:nowrap;font-size:15px">'+verifEsc(precio)+'</b></div>';
-  if(f.foto_url) h+='<img src="'+verifEsc(f.foto_url)+'" alt="Foto del reporte" loading="lazy" style="width:100%;border-radius:12px;margin-top:10px;display:block">';
+  if(f.foto_url) h+=(window.esFotoR2&&window.esFotoR2(f.foto_url))
+    ? '<img data-foto-r2="'+verifEsc(f.foto_url)+'" alt="Foto del reporte" loading="lazy" style="width:100%;border-radius:12px;margin-top:10px;display:block">'
+    : '<img src="'+verifEsc(f.foto_url)+'" alt="Foto del reporte" loading="lazy" style="width:100%;border-radius:12px;margin-top:10px;display:block">';
   if(mio){
     h+='<div class="small" style="margin-top:10px"><span class="st pend">No puedes verificar tus propios reportes</span></div>';
   }else if(f._rechazando){
@@ -7653,6 +7734,7 @@ function renderVerifLista(){
       +'<span class="st pend" style="flex:none">'+n+'</span></summary>'
       +'<div class="vg-cuerpo">'+g.reportes.map(verifCardHTML).join("")+'</div></details>';
   }).join("");
+  if(window.hidratarFotosR2&&typeof window.SIMA_cliente==="function") window.hidratarFotosR2(window.SIMA_cliente(),box);
 }
 function cargarVerifLista(){
   var box=$("verifLista"); if(!box) return;
@@ -8006,7 +8088,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.61";
+window.SIMA_VERSION="1.9.62";
 </script>
 
 <script>
@@ -8385,13 +8467,20 @@ window.SIMA_VERSION="1.9.61";
       promesaFoto = Promise.resolve(s.fotoUrl);
     } else {
       var ruta = "sugerencias/tmp-" + s.id + ".jpg";
-      promesaFoto = cliente.storage.from("fotos-reportes").upload(ruta, dataURLaBlob(s.fotoDataUrl), { upsert: false })
+      var blobSug = dataURLaBlob(s.fotoDataUrl);
+      var subidaSugSupabase = function () {
+      return cliente.storage.from("fotos-reportes").upload(ruta, blobSug, { upsert: false })
         .then(function(up){
           if (!up.error) return cliente.storage.from("fotos-reportes").getPublicUrl(ruta).data.publicUrl;
           if (/already exists|duplicate|409/i.test(String((up.error && up.error.message) || "") + " " + (up.error && up.error.statusCode || "")))
             return cliente.storage.from("fotos-reportes").getPublicUrl(ruta).data.publicUrl;
           throw up.error;
         });
+      };
+      promesaFoto = window.SIMA_FOTOS_R2
+        ? window.subirFotoR2(cliente, blobSug, "sugerencias", "tmp-" + s.id + ".jpg")
+            .catch(function () { return subidaSugSupabase(); })
+        : subidaSugSupabase();
     }
     return promesaFoto.then(function(url){
       s.fotoUrl = url;
