@@ -7,7 +7,7 @@
    Al publicar una versión nueva, cambia el nombre del caché (sima-v1954…)
    para que el teléfono tome los archivos nuevos.
    ========================================================================== */
-var CACHE = "sima-v1968";
+var CACHE = "sima-v1969";
 var SHELL = [
   "./",
   "./index.html",
