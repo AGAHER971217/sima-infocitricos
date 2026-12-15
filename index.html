@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.60</title>
+<title>SIMA Cítricos · v1.9.61</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1961,7 +1961,7 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
       <section class="screen" id="scr-mapa-nacional" aria-label="Mapa nacional de México">
         <button class="backbtn" data-go="mapa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>Volver al mapa local</button>
         <h2 style="font-size:22px;margin:2px 0 4px">Mapa nacional · México</h2>
-        <p class="muted small" style="margin:0 0 14px">Tres niveles: país → estado → región → punto. El círculo crece con la producción; el color es el nivel de demanda.</p>
+        <p class="muted small" style="margin:0 0 14px">Mapa real de México. Toca un estado citrícola; acerca a Veracruz para ver los puntos de Martínez.</p>
         <div class="card" style="margin-top:0;padding:12px 14px;border:1.6px dashed var(--green)">
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
             <span style="font-family:Sora;font-weight:800;font-size:22px">0</span>
@@ -1979,17 +1979,17 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
             <button class="chip" data-nat-zoom="in" aria-label="Acercar">+</button>
             <button class="chip" data-nat-zoom="reset">Centrar</button>
           </div>
-          <div id="natMapWrap" style="touch-action:none"></div>
-          <p class="small muted" style="margin:10px 0 0;line-height:1.55">Arrastra para mover el mapa. Toca un estado para ver sus regiones; toca una región para ver sus puntos.</p>
+          <div id="natMapWrap"></div>
+          <p class="small muted" style="margin:10px 0 0;line-height:1.55">Arrastra y acerca como en cualquier mapa. Toca un estado para ver sus regiones.</p>
           <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:10px">
             <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#65A30D"></i> Demanda baja</span>
             <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#EA7B12"></i> Demanda media</span>
             <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#E4576B"></i> Demanda alta</span>
-            <span>★ Región piloto</span>
+            <span>★ Veracruz, piloto</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#175C33"></i> Punto de captura real</span>
           </div>
         </div>
         <div class="card" style="margin-top:12px" id="natDetail"><p class="small muted" style="margin:0;line-height:1.55">Toca un estado para ver su producción, su cultivo principal y sus regiones.</p></div>
-        <p class="source-note">Mapa esquemático nacional, sin precisión real. Producción: Veracruz derivada de SIAP 2024 (Martínez de la Torre = 13.06% del estado); los demás estados aún no tienen datos verificados. Sin niveles de demanda todavía.</p>
+        <p class="source-note">Mapa real (Esri). Producción: Veracruz derivada de SIAP 2024 (Martínez de la Torre = 13.06% del estado); los demás estados aún no tienen datos verificados. Sin niveles de demanda todavía.</p>
       </section>
 
       
@@ -2077,7 +2077,7 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.60</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.61</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2691,6 +2691,12 @@ function go(name){
   }
   /* El mapa se dibuja de nuevo al abrirlo: en el arranque Leaflet aún no
      había cargado y la primera pintura era el esquema SVG. */
+  if(name==="mapa-nacional"&&typeof renderNatMap==="function"){
+    /* v1.9.61: al abrir el mapa nacional, Leaflet ya cargó: crear/
+       recalcular el mapa real y refrescar los puntos del catálogo. */
+    try{ renderNatMap(true); }catch(e){}
+    setTimeout(function(){ if(typeof natMapaLeaflet!=="undefined"&&natMapaLeaflet) natMapaLeaflet.invalidateSize(); },150);
+  }
   if(name==="mapa"&&typeof renderMap==="function"){
     renderMap();
     /* v1.9.30: al abrir el mapa con otro ancho (rotación, ventana
@@ -3869,7 +3875,7 @@ function renderLeafletMap(){
 var _simaResizeT = null;
 window.addEventListener("resize", function(){
   if (_simaResizeT) clearTimeout(_simaResizeT);
-  _simaResizeT = setTimeout(function(){ if (mapaLeaflet) mapaLeaflet.invalidateSize(); if (typeof adminMapaLeaflet!=="undefined"&&adminMapaLeaflet) adminMapaLeaflet.invalidateSize(); if (typeof repMiniMapLeaflet!=="undefined"&&repMiniMapLeaflet) repMiniMapLeaflet.invalidateSize(); }, 150);
+  _simaResizeT = setTimeout(function(){ if (mapaLeaflet) mapaLeaflet.invalidateSize(); if (typeof adminMapaLeaflet!=="undefined"&&adminMapaLeaflet) adminMapaLeaflet.invalidateSize(); if (typeof repMiniMapLeaflet!=="undefined"&&repMiniMapLeaflet) repMiniMapLeaflet.invalidateSize(); if (typeof natMapaLeaflet!=="undefined"&&natMapaLeaflet) natMapaLeaflet.invalidateSize(); }, 150);
 });
 function renderMapSVG(svg){
   $("mapWrap").innerHTML=svg;
@@ -3999,7 +4005,7 @@ $("mapWrap").addEventListener("click",function(e){
   renderMap();
 });
 
-/* ================= MAPA NACIONAL · PAÍS → ESTADO → REGIÓN → PUNTO =================
+/* ================= MAPA NACIONAL REAL · PAÍS → ESTADO → REGIÓN → PUNTO (v1.9.61) =================
    La app arranca con 0 reportes verificados: el mapa muestra SIAP 2024
    como base estadística. El círculo crece con la producción (área
    proporcional) y el color es el nivel de demanda. Para activar una
@@ -4008,170 +4014,210 @@ $("mapWrap").addEventListener("click",function(e){
    Veracruz derivada de SIAP 2024; los demás estados aún no tienen
    datos verificados. */
 var NAT_STATES=[
-  {id:"VER",name:"Veracruz",x:290,y:175,prod:3866,crop:"Limón, naranja y toronja",dem:null,pilot:true,regions:[
-    {name:"Martínez de la Torre",prod:505,crop:"Limón persa",dem:null,pilot:true,points:["Báscula de San Manuel","La Colmena","6 de Mayo","Lomas de San Ángel"]},
-    {name:"Álamo Temapache",prod:null,crop:"Naranja Valencia",dem:null,points:["Álamo Centro","Estero del Ídolo","Chapopote"]},
-    {name:"Tlapacoyan",prod:null,crop:"Limón persa",dem:null,points:["Tlapacoyan Centro","Eytepequez","San Pedro"]},
-    {name:"San Rafael",prod:null,crop:"Naranja Valencia",dem:null,points:["San Rafael Centro","Mentidero","El Pital"]},
-    {name:"Misantla",prod:null,crop:"Limón persa",dem:null,points:["Misantla Centro","Pueblo Viejo","La Lima"]},
-    {name:"Papantla",prod:null,crop:"Naranja Valencia",dem:null,points:["Papantla Centro","El Chote","Agua Dulce"]}
+  {id:"VER",name:"Veracruz",lat:20.06,lng:-97.05,x:290,y:175,prod:3866,crop:"Limón, naranja y toronja",dem:null,pilot:true,regions:[
+    {name:"Martínez de la Torre",lat:20.06,lng:-97.05,prod:505,crop:"Limón persa",dem:null,pilot:true,points:["Báscula de San Manuel","La Colmena","6 de Mayo","Lomas de San Ángel"]},
+    {name:"Álamo Temapache",lat:20.91,lng:-97.68,prod:null,crop:"Naranja Valencia",dem:null,points:["Álamo Centro","Estero del Ídolo","Chapopote"]},
+    {name:"Tlapacoyan",lat:19.96,lng:-97.21,prod:null,crop:"Limón persa",dem:null,points:["Tlapacoyan Centro","Eytepequez","San Pedro"]},
+    {name:"San Rafael",lat:20.19,lng:-96.87,prod:null,crop:"Naranja Valencia",dem:null,points:["San Rafael Centro","Mentidero","El Pital"]},
+    {name:"Misantla",lat:19.93,lng:-96.85,prod:null,crop:"Limón persa",dem:null,points:["Misantla Centro","Pueblo Viejo","La Lima"]},
+    {name:"Papantla",lat:20.45,lng:-97.32,prod:null,crop:"Naranja Valencia",dem:null,points:["Papantla Centro","El Chote","Agua Dulce"]}
   ]},
-  {id:"MICH",name:"Michoacán",x:175,y:195,prod:null,crop:"Limón mexicano",dem:null,regions:[
-    {name:"Apatzingán",prod:null,crop:"Limón mexicano",dem:null,points:["Apatzingán Centro","El Alcalde","Chandio"]},
-    {name:"Buenavista",prod:null,crop:"Limón mexicano",dem:null,points:["Buenavista Centro","Felipe Carrillo","Pinzándaro"]},
-    {name:"Parácuaro",prod:null,crop:"Limón mexicano",dem:null,points:["Parácuaro Centro","Antúnez","Úspero"]}
+  {id:"MICH",name:"Michoacán",lat:19.09,lng:-102.35,x:175,y:195,prod:null,crop:"Limón mexicano",dem:null,regions:[
+    {name:"Apatzingán",lat:19.09,lng:-102.35,prod:null,crop:"Limón mexicano",dem:null,points:["Apatzingán Centro","El Alcalde","Chandio"]},
+    {name:"Buenavista",lat:19.21,lng:-102.59,prod:null,crop:"Limón mexicano",dem:null,points:["Buenavista Centro","Felipe Carrillo","Pinzándaro"]},
+    {name:"Parácuaro",lat:19.18,lng:-102.22,prod:null,crop:"Limón mexicano",dem:null,points:["Parácuaro Centro","Antúnez","Úspero"]}
   ]},
-  {id:"TAM",name:"Tamaulipas",x:265,y:85,prod:null,crop:"Naranja Valencia",dem:null,regions:[
-    {name:"Mante",prod:null,crop:"Naranja Valencia",dem:null,points:["Mante Centro","El Abra","Quintero"]},
-    {name:"Llera",prod:null,crop:"Naranja Valencia",dem:null,points:["Llera Centro","La Angostura","Zaragoza"]},
-    {name:"Güémez",prod:null,crop:"Naranja Valencia",dem:null,points:["Güémez Centro","El Carmen","San José"]}
+  {id:"TAM",name:"Tamaulipas",lat:22.74,lng:-98.98,x:265,y:85,prod:null,crop:"Naranja Valencia",dem:null,regions:[
+    {name:"Mante",lat:22.74,lng:-98.98,prod:null,crop:"Naranja Valencia",dem:null,points:["Mante Centro","El Abra","Quintero"]},
+    {name:"Llera",lat:23.32,lng:-99.02,prod:null,crop:"Naranja Valencia",dem:null,points:["Llera Centro","La Angostura","Zaragoza"]},
+    {name:"Güémez",lat:23.92,lng:-99.0,prod:null,crop:"Naranja Valencia",dem:null,points:["Güémez Centro","El Carmen","San José"]}
   ]},
-  {id:"SLP",name:"San Luis Potosí",x:225,y:135,prod:null,crop:"Naranja Valencia",dem:null,regions:[
-    {name:"Ciudad Valles",prod:null,crop:"Naranja Valencia",dem:null,points:["Valles Centro","El Pujal","Tantobal"]},
-    {name:"Rioverde",prod:null,crop:"Naranja Valencia",dem:null,points:["Rioverde Centro","El Refugio","San Marcos"]}
+  {id:"SLP",name:"San Luis Potosí",lat:21.98,lng:-99.02,x:225,y:135,prod:null,crop:"Naranja Valencia",dem:null,regions:[
+    {name:"Ciudad Valles",lat:21.98,lng:-99.02,prod:null,crop:"Naranja Valencia",dem:null,points:["Valles Centro","El Pujal","Tantobal"]},
+    {name:"Rioverde",lat:21.93,lng:-99.99,prod:null,crop:"Naranja Valencia",dem:null,points:["Rioverde Centro","El Refugio","San Marcos"]}
   ]},
-  {id:"PUE",name:"Puebla",x:235,y:195,prod:null,crop:"Naranja",dem:null,regions:[
-    {name:"Acatlán",prod:null,crop:"Naranja",dem:null,points:["Acatlán Centro","San Vicente","Tecomatlán"]},
-    {name:"Izúcar",prod:null,crop:"Naranja",dem:null,points:["Izúcar Centro","Matzaco","Atencingo"]}
+  {id:"PUE",name:"Puebla",lat:18.2,lng:-98.05,x:235,y:195,prod:null,crop:"Naranja",dem:null,regions:[
+    {name:"Acatlán",lat:18.2,lng:-98.05,prod:null,crop:"Naranja",dem:null,points:["Acatlán Centro","San Vicente","Tecomatlán"]},
+    {name:"Izúcar",lat:18.6,lng:-98.47,prod:null,crop:"Naranja",dem:null,points:["Izúcar Centro","Matzaco","Atencingo"]}
   ]},
-  {id:"YUC",name:"Yucatán",x:315,y:225,prod:null,crop:"Limón y naranja",dem:null,regions:[
-    {name:"Oxkutzcab",prod:null,crop:"Limón",dem:null,points:["Oxkutzcab Centro","Akil","Tekax"]},
-    {name:"Ticul",prod:null,crop:"Naranja",dem:null,points:["Ticul Centro","Muna","Sacalum"]}
+  {id:"YUC",name:"Yucatán",lat:20.31,lng:-89.42,x:315,y:225,prod:null,crop:"Limón y naranja",dem:null,regions:[
+    {name:"Oxkutzcab",lat:20.31,lng:-89.42,prod:null,crop:"Limón",dem:null,points:["Oxkutzcab Centro","Akil","Tekax"]},
+    {name:"Ticul",lat:20.4,lng:-89.54,prod:null,crop:"Naranja",dem:null,points:["Ticul Centro","Muna","Sacalum"]}
   ]},
-  {id:"OAX",name:"Oaxaca",x:245,y:235,prod:null,crop:"Limón y naranja",dem:null,regions:[
-    {name:"Tuxtepec",prod:null,crop:"Limón",dem:null,points:["Tuxtepec Centro","Loma Bonita","Jalapa de Díaz"]},
-    {name:"Loma Bonita",prod:null,crop:"Naranja",dem:null,points:["Loma Bonita Centro","Arroyo Choápam","Mixtan"]}
+  {id:"OAX",name:"Oaxaca",lat:18.08,lng:-96.12,x:245,y:235,prod:null,crop:"Limón y naranja",dem:null,regions:[
+    {name:"Tuxtepec",lat:18.08,lng:-96.12,prod:null,crop:"Limón",dem:null,points:["Tuxtepec Centro","Loma Bonita","Jalapa de Díaz"]},
+    {name:"Loma Bonita",lat:18.1,lng:-95.88,prod:null,crop:"Naranja",dem:null,points:["Loma Bonita Centro","Arroyo Choápam","Mixtan"]}
   ]},
-  {id:"COL",name:"Colima",x:128,y:215,prod:null,crop:"Limón mexicano",dem:null,regions:[
-    {name:"Tecomán",prod:null,crop:"Limón mexicano",dem:null,points:["Tecomán Centro","Madrid","Caleras"]},
-    {name:"Armería",prod:null,crop:"Limón mexicano",dem:null,points:["Armería Centro","Cofradía","Rincón de López"]}
+  {id:"COL",name:"Colima",lat:18.91,lng:-103.87,x:128,y:215,prod:null,crop:"Limón mexicano",dem:null,regions:[
+    {name:"Tecomán",lat:18.91,lng:-103.87,prod:null,crop:"Limón mexicano",dem:null,points:["Tecomán Centro","Madrid","Caleras"]},
+    {name:"Armería",lat:18.94,lng:-103.97,prod:null,crop:"Limón mexicano",dem:null,points:["Armería Centro","Cofradía","Rincón de López"]}
   ]},
-  {id:"SIN",name:"Sinaloa",x:95,y:105,prod:null,crop:"Naranja y limón",dem:null,regions:[
-    {name:"Culiacán",prod:null,crop:"Naranja",dem:null,points:["Culiacán Centro","El Dorado","Quilá"]},
-    {name:"Mazatlán",prod:null,crop:"Limón",dem:null,points:["Mazatlán Centro","Villa Unión","El Roble"]}
+  {id:"SIN",name:"Sinaloa",lat:24.81,lng:-107.39,x:95,y:105,prod:null,crop:"Naranja y limón",dem:null,regions:[
+    {name:"Culiacán",lat:24.81,lng:-107.39,prod:null,crop:"Naranja",dem:null,points:["Culiacán Centro","El Dorado","Quilá"]},
+    {name:"Mazatlán",lat:23.25,lng:-106.41,prod:null,crop:"Limón",dem:null,points:["Mazatlán Centro","Villa Unión","El Roble"]}
   ]},
-  {id:"CHIS",name:"Chiapas",x:275,y:265,prod:null,crop:"Naranja y limón",dem:null,regions:[
-    {name:"Palenque",prod:null,crop:"Naranja",dem:null,points:["Palenque Centro","Catazajá","Salto de Agua"]},
-    {name:"Tapachula",prod:null,crop:"Limón",dem:null,points:["Tapachula Centro","Mazatán","Huehuetán"]}
+  {id:"CHIS",name:"Chiapas",lat:17.51,lng:-91.98,x:275,y:265,prod:null,crop:"Naranja y limón",dem:null,regions:[
+    {name:"Palenque",lat:17.51,lng:-91.98,prod:null,crop:"Naranja",dem:null,points:["Palenque Centro","Catazajá","Salto de Agua"]},
+    {name:"Tapachula",lat:14.9,lng:-92.26,prod:null,crop:"Limón",dem:null,points:["Tapachula Centro","Mazatán","Huehuetán"]}
   ]},
-  {id:"SON",name:"Sonora",x:75,y:55,prod:null,crop:"Naranja",dem:null,regions:[
-    {name:"Hermosillo",prod:null,crop:"Naranja",dem:null,points:["Hermosillo Centro","La Costa","Bahía de Kino"]},
-    {name:"Caborca",prod:null,crop:"Naranja",dem:null,points:["Caborca Centro","Plutarco Elías Calles","Altar"]}
+  {id:"SON",name:"Sonora",lat:29.07,lng:-110.95,x:75,y:55,prod:null,crop:"Naranja",dem:null,regions:[
+    {name:"Hermosillo",lat:29.07,lng:-110.95,prod:null,crop:"Naranja",dem:null,points:["Hermosillo Centro","La Costa","Bahía de Kino"]},
+    {name:"Caborca",lat:30.72,lng:-112.16,prod:null,crop:"Naranja",dem:null,points:["Caborca Centro","Plutarco Elías Calles","Altar"]}
   ]},
-  {id:"BC",name:"Baja California",x:55,y:35,prod:null,crop:"Naranja",dem:null,regions:[
-    {name:"Mexicali",prod:null,crop:"Naranja",dem:null,points:["Mexicali Centro","Valle de Mexicali","San Felipe"]},
-    {name:"Ensenada",prod:null,crop:"Naranja",dem:null,points:["Ensenada Centro","San Quintín","Vicente Guerrero"]}
+  {id:"BC",name:"Baja California",lat:32.63,lng:-115.24,x:55,y:35,prod:null,crop:"Naranja",dem:null,regions:[
+    {name:"Mexicali",lat:32.63,lng:-115.24,prod:null,crop:"Naranja",dem:null,points:["Mexicali Centro","Valle de Mexicali","San Felipe"]},
+    {name:"Ensenada",lat:31.87,lng:-116.6,prod:null,crop:"Naranja",dem:null,points:["Ensenada Centro","San Quintín","Vicente Guerrero"]}
   ]}
 ];
 var natLevel=0, natState=null, natRegion=null;
-var natView={k:1,tx:0,ty:0};
-var natDrag=null, natDragged=false;
+var natMapaLeaflet=null, natCapa=null, natTeselasOk=false, natTeselasError=0;
+var NAT_MEXICO=[[14.4,-118.6],[32.9,-86.6]];
 function natDemCol(d){return d==null?"#9AA0A6":d==="Alta"?"#E4576B":d==="Media"?"#EA7B12":"#65A30D"}
-function natR(prod){return prod==null?10:Math.min(20,7+Math.sqrt(prod)*0.42)}
-function renderNatMap(){
-  var items=[], title="México";
-  if(natLevel===0){
-    items=NAT_STATES.map(function(s){
-      return {x:s.x,y:s.y,r:natR(s.prod),col:natDemCol(s.dem),label:s.name,sub:s.prod==null?"":s.prod.toLocaleString("es-MX")+" mil t",star:!!s.pilot,attr:'data-nat-state="'+s.id+'"'};
+function natR(prod){return prod==null?11:Math.min(24,10+Math.sqrt(prod)*0.30)}
+function natEsc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function natPin(label,sub,r,col,star,ver){
+  var d=Math.round(r*2);
+  return L.divIcon({className:"nat-pin-wrap",iconSize:[110,d+34],iconAnchor:[55,r],
+    html:'<div class="nat-pin'+(ver?" ver":"")+'"><div class="c" style="width:'+d+'px;height:'+d+'px;background:'+col+';font-size:'+(star?15:11)+'px">'+(star?"★":"")+'</div>'+
+      '<div class="l">'+natEsc(label)+'</div>'+(sub?'<div class="s">'+natEsc(sub)+'</div>':"")+'</div>'});
+}
+/* Puntos reales de SIMA: el mismo catálogo que ya carga la app para el
+   mapa local. Solo nombre, municipio y GPS; jamás montos por punto. */
+function natPuntosReales(){
+  var pts=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
+  var out=[];
+  pts.forEach(function(p){ if(p.latitud!=null&&p.longitud!=null&&p.activo!==false)
+    out.push({nombre:p.nombre,municipio:p.municipio||"Martínez de la Torre",lat:Number(p.latitud),lng:Number(p.longitud)}); });
+  return out;
+}
+function natErrorHTML(){
+  return '<div class="nat-error"><b>El mapa no cargó</b>'+
+    '<p>Revisa tu conexión. Sin internet no hay mapa: no te mostramos un dibujo como si fuera real.</p>'+
+    '<button type="button" class="btn-primary" data-nat-retry="1">Reintentar</button></div>';
+}
+function natAsegurarMapa(){
+  var w=$("natMapWrap"); if(!w) return false;
+  if(typeof L==="undefined"){ w.innerHTML=natErrorHTML(); return false; }
+  if(natMapaLeaflet) return true;
+  w.innerHTML='<div id="natLeafletMap"></div><p class="small muted" id="natTileNote" style="margin:8px 0 0;line-height:1.5"></p>';
+  try{
+    natMapaLeaflet=L.map("natLeafletMap",{zoomControl:false,attributionControl:true});
+    natMapaLeaflet.fitBounds(NAT_MEXICO);
+    /* Esri World Street Map: sin llave y sin el bloqueo de OSM en
+       file:// ni la API key de CARTO. */
+    var capa=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      {maxZoom:18,attribution:"Esri, HERE, Garmin, © OpenStreetMap contributors"});
+    capa.on("tileload",function(){ natTeselasOk=true; var n=$("natTileNote"); if(n) n.textContent=""; });
+    capa.on("tileerror",function(){
+      natTeselasError++;
+      if(!natTeselasOk&&natTeselasError>=4){
+        var n=$("natTileNote");
+        if(n) n.innerHTML='No cargaron las calles del mapa (sin conexión). <a href="#" data-nat-retry="1">Reintentar</a>';
+      }
     });
-  } else if(natLevel===1){
-    title="México › "+natState.name;
-    items=natState.regions.map(function(rg,i){
-      var x=70+(i%3)*110, y=110+Math.floor(i/3)*90;
-      return {x:x,y:y,r:natR(rg.prod),col:natDemCol(rg.dem),label:rg.name,sub:rg.prod==null?"":rg.prod+" mil t",star:!!rg.pilot,attr:'data-nat-region="'+i+'"'};
-    });
-  } else {
-    title="México › "+natState.name+" › "+natRegion.name;
-    items=natRegion.points.map(function(p,i){
-      var x=70+(i%3)*110, y=110+Math.floor(i/3)*90;
-      return {x:x,y:y,r:16,col:natDemCol(natRegion.dem),label:p,sub:"Punto de captura",star:false,attr:'data-nat-point="'+i+'"'};
-    });
+    capa.addTo(natMapaLeaflet);
+    natCapa=L.layerGroup().addTo(natMapaLeaflet);
+    setTimeout(function(){ if(natMapaLeaflet) natMapaLeaflet.invalidateSize(); },80);
+    return true;
+  }catch(e){
+    natMapaLeaflet=null; natCapa=null;
+    w.innerHTML=natErrorHTML();
+    return false;
   }
-  var svg='<svg class="map-svg" viewBox="0 0 360 300" role="img" aria-label="Mapa nacional esquemático de México">'+
-    '<g transform="translate('+natView.tx+','+natView.ty+') scale('+natView.k+')">'+
-    '<rect class="map-land" x="0" y="0" width="360" height="300" rx="14"/>'+
-    '<text class="map-label" x="14" y="22">Golfo de México</text>'+
-    '<text class="map-label" x="14" y="286">Océano Pacífico</text>';
-  items.forEach(function(it){
-    svg+='<g '+it.attr+' class="map-marker" transform="translate('+it.x+','+it.y+')">'+
-      '<circle r="'+it.r.toFixed(1)+'" fill="'+it.col+'" fill-opacity=".92" stroke="#fff" stroke-width="2"/>'+
-      '<text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">'+(it.star?"★":"")+'</text>'+
-      '<text class="map-vol" y="'+(it.r+13).toFixed(1)+'" text-anchor="middle">'+it.label+'</text>'+
-      '<text class="map-vol" y="'+(it.r+25).toFixed(1)+'" text-anchor="middle" style="opacity:.75">'+it.sub+'</text></g>';
-  });
-  svg+='</g></svg>';
-  $("natMapWrap").innerHTML=svg;
+}
+function natVistaNivel(){
+  if(!natMapaLeaflet) return;
+  if(natLevel===0) natMapaLeaflet.fitBounds(NAT_MEXICO);
+  else if(natLevel===1&&natState) natMapaLeaflet.flyTo([natState.lat,natState.lng],natState.pilot?8:7);
+  else if(natLevel===2&&natRegion) natMapaLeaflet.flyTo([natRegion.lat,natRegion.lng],natRegion.pilot?12:10);
+}
+function renderNatMap(conservarVista){
+  var title="México";
+  if(natLevel===1&&natState) title="México › "+natState.name;
+  if(natLevel===2&&natState&&natRegion) title="México › "+natState.name+" › "+natRegion.name;
   $("natCrumb").textContent=title;
   renderNatDetail();
+  if(!natAsegurarMapa()) return;
+  natCapa.clearLayers();
+  if(natLevel===0){
+    NAT_STATES.forEach(function(st){
+      var col=st.pilot?"#175C33":natDemCol(st.dem);
+      L.marker([st.lat,st.lng],{icon:natPin(st.name,st.prod==null?"":st.prod.toLocaleString("es-MX")+" mil t",natR(st.prod),col,!!st.pilot,!!st.pilot),title:st.name})
+        .addTo(natCapa)
+        .on("click",function(){ natState=st; natLevel=1; natRegion=null; renderNatMap(); });
+    });
+  } else if(natLevel===1&&natState){
+    natState.regions.forEach(function(rg){
+      var col=rg.pilot?"#175C33":natDemCol(rg.dem);
+      L.marker([rg.lat,rg.lng],{icon:natPin(rg.name,rg.prod==null?"":rg.prod+" mil t",natR(rg.prod),col,!!rg.pilot,!!rg.pilot),title:rg.name})
+        .addTo(natCapa)
+        .on("click",function(){ natRegion=rg; natLevel=2; renderNatMap(); });
+    });
+  }
+  /* Puntos reales: visibles al acercar a Veracruz/Martínez en cualquier
+     nivel. En la región piloto son los protagonistas; en otras regiones
+     sin GPS todavía no se inventan marcadores. */
+  var reales=natPuntosReales();
+  if(natLevel<2||(natRegion&&natRegion.pilot)){
+    reales.forEach(function(p){
+      L.circleMarker([p.lat,p.lng],{radius:natLevel===2?9:6,color:"#fff",weight:2,fillColor:"#175C33",fillOpacity:.95})
+        .addTo(natCapa)
+        .bindPopup("<b>"+natEsc(p.nombre)+"</b><br>Punto de captura SIMA<br>"+natEsc(p.municipio)+", Ver.");
+    });
+  }
+  if(!conservarVista) natVistaNivel();
+  setTimeout(function(){ if(natMapaLeaflet) natMapaLeaflet.invalidateSize(); },60);
 }
 function renderNatDetail(){
   var el=$("natDetail");
   if(natLevel===0){
-    var total=0; NAT_STATES.forEach(function(s){total+=s.prod});
-    el.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Toca un estado para ver su producción, su cultivo principal y sus regiones.</p>'+
-       '<p class="small" style="margin:10px 0 0">Producción verificada (SIAP 2024): <b>'+total.toLocaleString("es-MX")+' mil t</b> · '+NAT_STATES.length+' estados citrícolas · <b>0 reportes verificados</b> aún.</p>'+
-       '<p class="small muted" style="margin:6px 0 0">El círculo crece con la producción del estado. Veracruz lleva ★ porque es el piloto: solo Veracruz tiene producción SIAP 2024 real (3,866 mil t); los demás estados aún no tienen datos verificados.</p>';
+    var total=0; NAT_STATES.forEach(function(st){total+=(st.prod||0)});
+    el.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Toca un estado para ver su producción, su cultivo principal y sus regiones. Acerca a Veracruz para ver los puntos reales de Martínez de la Torre.</p>'+
+       '<p class="small" style="margin:10px 0 0">Producción verificada (SIAP 2024): <b>'+total.toLocaleString("es-MX")+' mil t</b> · '+NAT_STATES.length+' estados citrícolas.</p>'+
+       '<p class="small muted" style="margin:6px 0 0">El círculo crece con la producción del estado. Veracruz lleva ★ porque es el piloto: solo Veracruz tiene producción SIAP 2024 real (3,866 mil t); los demás estados aún no tienen datos verificados. Los reportes en vivo aparecen cuando cada región active sus puntos.</p>';
   } else if(natLevel===1){
     var s=natState;
-    el.innerHTML='<div style="display:flex;gap:12px;align-items:flex-start"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:'+natDemCol(s.dem)+';color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:800">'+(s.pilot?"★":"")+'</span><div style="flex:1;min-width:0">'+
+    el.innerHTML='<div style="display:flex;gap:12px;align-items:flex-start"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:'+(s.pilot?"#175C33":natDemCol(s.dem))+';color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:800">'+(s.pilot?"★":"")+'</span><div style="flex:1;min-width:0">'+
       '<h3 style="margin:1px 0 3px;font-size:15.5px">'+s.name+(s.pilot?' <span class="small muted">(piloto)</span>':'')+'</h3>'+
        '<div class="small muted">Producción: <b style="color:var(--ink)">'+(s.prod==null?"Sin datos todavía":s.prod.toLocaleString("es-MX")+" mil t")+'</b> · Cultivo: <b style="color:var(--ink)">'+s.crop+'</b> · Demanda: <b style="color:var(--ink)">'+(s.dem||"Sin datos todavía")+'</b></div>'+
       '<div class="small" style="margin-top:10px">Regiones: <b>'+s.regions.length+'</b> · Para activar una región se necesitan mínimo 3 puntos de captura, 1 verificador y el sello GPS.</div>'+
-      '<p class="small muted" style="margin:8px 0 0">'+(s.pilot?'Dato SIAP 2024 real.':'Sin producción verificada todavía: solo Veracruz es SIAP 2024 real.')+'</p>'+
+      '<p class="small muted" style="margin:8px 0 0">'+(s.pilot?'Dato SIAP 2024 real. Acerca el mapa o toca Martínez de la Torre para ver sus puntos reales.':'Sin producción verificada todavía: solo Veracruz es SIAP 2024 real.')+'</p>'+
       '<p class="small muted" style="margin:8px 0 0">Toca una región para ver sus puntos de captura.</p></div></div>'+
+      (s.pilot?'<button type="button" class="btn-primary" data-go="mapa" style="margin-top:12px">Ver puntos reales en Martínez</button>':"")+
       '<button type="button" class="btn-ghost" data-nat-back="0" style="margin-top:12px">← Volver a México</button>';
   } else {
     var r=natRegion;
+    var reales=r.pilot?natPuntosReales():[];
+    var lista=r.pilot&&reales.length
+      ? reales.map(function(p){return '<li>'+natEsc(p.nombre)+'</li>'}).join("")
+      : r.points.map(function(p){return '<li>'+natEsc(p)+'</li>'}).join("");
     el.innerHTML='<h3 style="margin:1px 0 3px;font-size:15.5px">'+r.name+(r.pilot?' <span class="small muted">★ piloto</span>':'')+'</h3>'+
        '<div class="small muted">Producción: <b style="color:var(--ink)">'+(r.prod==null?"Sin datos todavía":r.prod+" mil t")+'</b> · Cultivo: <b style="color:var(--ink)">'+r.crop+'</b> · Demanda: <b style="color:var(--ink)">'+(r.dem||"Sin datos todavía")+'</b></div>'+
       '<p class="small muted" style="margin:8px 0 0">'+(natState.pilot?'Dato SIAP 2024 real.':'Sin producción verificada todavía: solo Veracruz es SIAP 2024 real.')+'</p>'+
-      '<div class="small" style="margin-top:10px">Puntos de captura ('+r.points.length+'):</div>'+
-      '<ul class="small" style="margin:6px 0 0;padding-left:18px;line-height:1.7">'+r.points.map(function(p){return '<li>'+p+'</li>'}).join("")+'</ul>'+
-      '<p class="small muted" style="margin:8px 0 0">Sin reportes verificados aún en esta región. Los reportes aparecen aquí cuando el piloto arranque.</p>'+
+      '<div class="small" style="margin-top:10px">Puntos de captura ('+(r.pilot&&reales.length?reales.length:r.points.length)+'):</div>'+
+      '<ul class="small" style="margin:6px 0 0;padding-left:18px;line-height:1.7">'+lista+'</ul>'+
+      '<p class="small muted" style="margin:8px 0 0">'+(r.pilot?'Los puntos verdes del mapa son los reales, con su GPS. Sin montos por punto: solo se publica el promedio.':'Estos puntos aún no tienen GPS real: aparecen en el mapa cuando la región se active.')+'</p>'+
+      (r.pilot?'<button type="button" class="btn-primary" data-go="mapa" style="margin-top:12px">Ver puntos reales en Martínez</button>':"")+
       '<button type="button" class="btn-ghost" data-nat-back="1" style="margin-top:12px">← Volver a '+natState.name+'</button>';
   }
 }
-$("natMapWrap").addEventListener("click",function(e){
-  if(natDragged) return;
-  var st=e.target.closest("[data-nat-state]");
-  if(st){
-    for(var i=0;i<NAT_STATES.length;i++) if(NAT_STATES[i].id===st.getAttribute("data-nat-state")){natState=NAT_STATES[i];break;}
-    natLevel=1; natRegion=null; natView={k:1,tx:0,ty:0}; renderNatMap(); return;
-  }
-  var rg=e.target.closest("[data-nat-region]");
-  if(rg){
-    natRegion=natState.regions[parseInt(rg.getAttribute("data-nat-region"),10)];
-    natLevel=2; natView={k:1,tx:0,ty:0}; renderNatMap(); return;
-  }
-});
-$("natMapWrap").addEventListener("pointerdown",function(e){
-  natDrag={x:e.clientX,y:e.clientY,tx:natView.tx,ty:natView.ty};
-  natDragged=false;
-  e.preventDefault();
-});
-$("natMapWrap").addEventListener("pointermove",function(e){
-  if(!natDrag) return;
-  var svg=$("natMapWrap").querySelector("svg");
-  if(!svg) return;
-  var rect=svg.getBoundingClientRect();
-  var dx=(e.clientX-natDrag.x)*360/rect.width;
-  var dy=(e.clientY-natDrag.y)*300/rect.height;
-  if(Math.abs(e.clientX-natDrag.x)+Math.abs(e.clientY-natDrag.y)>6) natDragged=true;
-  natView.tx=natDrag.tx+dx;
-  natView.ty=natDrag.ty+dy;
-  var g=$("natMapWrap").querySelector("g");
-  if(g) g.setAttribute("transform","translate("+natView.tx+","+natView.ty+") scale("+natView.k+")");
-});
-function natEndDrag(){ natDrag=null; setTimeout(function(){natDragged=false},50); }
-$("natMapWrap").addEventListener("pointerup",natEndDrag);
-$("natMapWrap").addEventListener("pointerleave",natEndDrag);
 document.addEventListener("click",function(e){
   var z=e.target.closest("[data-nat-zoom]");
   if(z){
     var m=z.getAttribute("data-nat-zoom");
-    if(m==="reset"){natView={k:1,tx:0,ty:0};}
-    else if(m==="in"){natView.k=Math.min(4,natView.k*1.4);}
-    else {natView.k=Math.max(0.6,natView.k/1.4);}
+    if(natAsegurarMapa()&&natMapaLeaflet){
+      if(m==="reset") natVistaNivel();
+      else if(m==="in") natMapaLeaflet.zoomIn();
+      else natMapaLeaflet.zoomOut();
+    }
+    return;
+  }
+  var rt=e.target.closest("[data-nat-retry]");
+  if(rt){
+    e.preventDefault();
+    if(natMapaLeaflet){ try{natMapaLeaflet.remove();}catch(err){} natMapaLeaflet=null; natCapa=null; }
+    natTeselasOk=false; natTeselasError=0;
+    $("natMapWrap").innerHTML="";
     renderNatMap();
     return;
   }
@@ -4181,7 +4227,6 @@ document.addEventListener("click",function(e){
     natLevel=lv;
     if(lv===0){natState=null;natRegion=null;}
     if(lv===1){natRegion=null;}
-    natView={k:1,tx:0,ty:0};
     renderNatMap();
   }
 });
@@ -5695,6 +5740,20 @@ document.addEventListener("click",function(e){
 <script src="./vendor/supabase-js.min.js"></script>
 <link rel="stylesheet" href="./vendor/leaflet.css">
 <script src="./vendor/leaflet.js"></script>
+
+<style id="nat1961">
+/* v1.9.61: mapa nacional real Leaflet + Esri */
+#natLeafletMap{height:340px;border-radius:18px;z-index:0;background:#E8F0E4}
+.nat-pin-wrap{background:none;border:0}
+.nat-pin{text-align:center;pointer-events:none}
+.nat-pin .c{margin:0 auto;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);color:#fff;font-weight:800;display:grid;place-items:center;line-height:1}
+.nat-pin .l{margin-top:2px;font-size:11.5px;font-weight:700;color:#1c2b1c;text-shadow:0 1px 0 #fff,0 -1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff;line-height:1.15}
+.nat-pin .s{font-size:10.5px;font-weight:600;color:#41503f;text-shadow:0 1px 0 #fff,0 -1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff;line-height:1.15}
+.nat-pin.ver .l{font-size:13px;color:#0d3d20}
+.nat-error{padding:22px 16px;text-align:center;border-radius:18px;background:var(--surface-2,#EEF3E8)}
+.nat-error b{display:block;font-size:16px;margin-bottom:6px}
+.nat-error p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5}
+</style>
 <style>#leafletMap{height:320px;border-radius:14px;z-index:0;background:#e8f0e4}
 /* v1.9.32: mapa real del administrador (Leaflet). Etiqueta de $ como
    pastilla verde sobre cada círculo; sin flecha para que no se corte. */
@@ -5770,7 +5829,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.60" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.61" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -7193,7 +7252,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.60", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.61", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   /* v1.9.33: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
@@ -7947,7 +8006,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.60";
+window.SIMA_VERSION="1.9.61";
 </script>
 
 <script>
