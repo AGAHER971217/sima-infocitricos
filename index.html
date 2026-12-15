@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.69</title>
+<title>SIMA Cítricos · v1.9.70</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1224,8 +1224,7 @@ details.verif-grupo .vg-cuerpo .card:last-child{margin-bottom:0}
 .tabbar.normal .fab-lbl{font-size:12.5px!important}
 .qr-bubble small{font-size:16px}
 .qr-toggle{font-size:16px;min-height:56px}
-/* v1.9.64: registro cerrado; se oculta la fila de pestañas completa para no duplicar «Iniciar sesión» */
-.login-tabs{display:none!important}
+/* v1.9.70: registro abierto al público (QR repartidos); la fila de pestañas Iniciar sesión / Registrarme vuelve a verse */
 .ux-gate{margin:14px 18px 0;text-align:center}
 .ux-gate h2{font-size:26px;line-height:1.2;margin:0 0 8px}
 .ux-gate .ux-gate-precio{font-size:20px;font-weight:800;line-height:1.35;margin:0 0 8px}
@@ -2075,7 +2074,7 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.69</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.70</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2276,7 +2275,7 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
       <div class="ux-gate" aria-label="Qué es SIMA">
         <h2>Antes de vender, mira el precio</h2>
         <p class="ux-gate-precio" id="uxGatePrecio">Precios de cítricos de Martínez de la Torre, en el bolsillo del productor.</p>
-        <p class="ux-gate-aviso"><b>Acceso temporal abierto</b> para cuentas existentes. Los registros nuevos siguen cerrados.</p>
+        <p class="ux-gate-aviso"><b>Regístrate gratis</b> con Google o tu correo y consulta el precio del limón en tiempo real.</p>
         <p class="ux-gate-aviso" style="margin-top:10px"><a href="#" data-aviso-simple style="font-weight:700">Aviso de privacidad simplificado</a></p>
       </div>
 
@@ -2345,7 +2344,9 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
           <p class="login-err" id="rcErr" role="alert"></p>
           <button type="submit" class="btn-primary" style="margin-top:18px">Guardar contraseña nueva</button>
         </form>
-        <!-- Entrada de invitado eliminada: congelamiento admin-only -->
+        <!-- v1.9.70: entrada de invitado reactivada (solo lectura pública) -->
+        <button type="button" id="guestBtn" class="btn-ghost" style="width:100%;margin-top:14px;font-size:17px;font-weight:800">Entrar como invitado</button>
+        <p class="small muted" style="margin:8px 0 0;text-align:center;line-height:1.55">Sin cuenta: solo consultar precios, puntos y noticias. Para reportar un precio, regístrate gratis.</p>
       </div>
 
       <!-- v1.9.33: tendencias debajo del formulario (antes estaban
@@ -2636,9 +2637,10 @@ function renderTrend30(){
 var currentFruit="limon";
 var currentScreen="inicio";
 function go(name){
-  /* Modo Invitado: Reportar y Perfil piden iniciar sesión con Google. */
-  if(guestMode&&(name==="reportar"||name==="perfil")){
-    toast(name==="reportar"?"Para reportar un precio, inicia sesión con Google.":"Para ver tu perfil, inicia sesión con Google.");
+  /* Modo Invitado (v1.9.70): solo lectura pública (precios, puntos,
+     noticias, mapa). Reportar, sugerir punto y Perfil piden cuenta. */
+  if(guestMode&&(name==="reportar"||name==="perfil"||name==="sugerir")){
+    toast(name==="perfil"?"Para ver tu perfil, regístrate gratis o inicia sesión.":"Para "+(name==="reportar"?"reportar un precio":"sugerir un punto")+", regístrate gratis o inicia sesión.");
     exitGuestToLogin();
     return;
   }
@@ -5071,10 +5073,9 @@ $("adminExitBtn").addEventListener("click",exitAdminMode);
    esta sesión. */
 var permsDone=false, sessionName="", sessionRole="Lector";
 window.SIMA_pintarLoginPrecios=function(){ try{ renderLoginTrends(); }catch(e){} };
-  /* Modo Invitado — DESACTIVADO en v1.9.51 (congelamiento admin-only):
-     ya no se entra sin cuenta; la puerta de login es la única entrada.
-     Se conservan guestMode / mostrarGuestHeader / exitGuestToLogin para
-     no romper las rutas que los referencian (go(), enterApp()). */
+  /* Modo Invitado — REACTIVADO en v1.9.70 (acceso público con QR):
+     entra sin cuenta a consultar precios/puntos/noticias (promedios
+     públicos); reportar pide registro (bloqueo en go()). */
   var guestMode=false;
   /* Solo el rol administrador entra (congelamiento admin-only):
      rolDB es el rol crudo de public.usuarios; sin fila es null. */
@@ -5085,13 +5086,19 @@ window.SIMA_pintarLoginPrecios=function(){ try{ renderLoginTrends(); }catch(e){}
     var av=document.querySelector(".apphead .avatar"); if(av) av.style.display=on?"none":"";
     var bl=document.getElementById("bellBtn"); if(bl) bl.style.display=on?"none":"";
   }
-  /* v1.9.51: Modo Invitado desactivado (congelamiento admin-only).
-     Cualquier ruta que llame a enterGuest cae en la puerta de login;
-     ya no se entra a la app sin cuenta. */
+  /* v1.9.70: entrada de invitado, solo lectura pública. No crea sesión
+     ni cuenta; los precios salen de la vista pública de promedios. */
   function enterGuest(){
-    guestMode=false;
-    mostrarGuestHeader(false);
-    showLoginGate();
+    guestMode=true;
+    sessionName="Invitado"; sessionRole="Invitado";
+    mostrarGuestHeader(true);
+    $("permVeil").classList.remove("show"); $("permCard").classList.remove("show");
+    $("loginGate").classList.add("hide");
+    applySession();
+    go("inicio");
+    if(typeof window.SIMA_recargarCatalogos==="function") window.SIMA_recargarCatalogos();
+    if(typeof window.SIMA_cargarPreciosPublicos==="function") window.SIMA_cargarPreciosPublicos();
+    toast("Entraste como invitado: puedes consultar precios. Para reportar, regístrate gratis.");
   }
   function exitGuestToLogin(){
     guestMode=false;
@@ -5156,6 +5163,8 @@ $("tabRegisterBtn").addEventListener("click",function(){ loginView("viewRegister
   /* Botón de login en cabecera (el de invitado se quitó en el parche admin-only). */
   var _guestLoginBtn=document.getElementById("guestLoginBtn");
   if(_guestLoginBtn) _guestLoginBtn.addEventListener("click",function(){ exitGuestToLogin(); });
+  var _guestBtn=document.getElementById("guestBtn");
+  if(_guestBtn) _guestBtn.addEventListener("click",function(){ enterGuest(); });
 
 function applySession(){
   $("greetTitle").textContent=sessionName?("Hola, "+sessionName+" 👋"):"Hola 👋";
@@ -5986,7 +5995,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.69" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.70" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -6639,10 +6648,10 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
            falló, se cierra la sesión de inmediato y se muestra la
            puerta de login con el aviso; no se carga contenido de la app. */
         /* PUERTA-ADMIN-INICIO */
-        /* Desactivado temporal 15 dic 2026, autorizado por Agustín (solo
-           cuentas existentes; registros nuevos siguen cerrados en
-           Supabase Auth). Reactivar: quitar el "false &&" de la línea
-           siguiente para restaurar el bloque admin-only. */
+        /* Desactivado 15 dic 2026, autorizado por Agustín: acceso abierto
+           al público, la gente se registra con Google o correo y consulta
+           precios. Reactivar el bloque admin-only: quitar el "false &&"
+           de la línea siguiente. */
         if (false && !simaRolEsAdmin(simaRolDB)) {
           try { cliente.auth.signOut(); } catch (e) {}
           simaUsuario = null; simaRolDB = null; simaPuntos = null;
@@ -7541,7 +7550,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.69", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.70", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   /* v1.9.33: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
@@ -8303,7 +8312,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.67";
+window.SIMA_VERSION="1.9.70";
 </script>
 
 <script>
