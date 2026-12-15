@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.64</title>
+<title>SIMA Cítricos · v1.9.66</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1688,8 +1688,8 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
             <div class="qr-step" data-qr="2">
               <p class="qr-q">2. ¿Cuánto te pagaron?</p>
               <div class="qr-pres" role="group" aria-label="Presentación">
-                <button type="button" data-qr-pres="reja20" class="sel">Por reja de 20 kg</button>
-                <button type="button" data-qr-pres="kg">Por kilo suelto</button>
+                <button type="button" data-qr-pres="reja20" class="sel" id="qrPres1">Por reja de 20 kg</button>
+                <button type="button" data-qr-pres="kg" id="qrPres2">Por kilo suelto</button>
               </div>
               <button type="button" class="ux-chip-ayer" id="qrAyer" hidden></button>
               <div class="qr-display" id="qrDisplay">$0 <small id="qrUnit">/ reja</small></div>
@@ -1705,7 +1705,7 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
             </div>
 
             <div class="qr-step" data-qr="3">
-              <p class="qr-q">3. ¿Cuántas vendiste?</p>
+              <p class="qr-q" id="qrCantQ">3. ¿Cuántas vendiste?</p>
               <div class="qr-grid" id="qrCant">
                 <button type="button" class="qr-big" data-qr-cant="5">5 <span data-qr-unidad>rejas</span></button>
                 <button type="button" class="qr-big" data-qr-cant="10">10 <span data-qr-unidad>rejas</span></button>
@@ -1714,7 +1714,7 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
               </div>
               <div class="ux-cant-exacta" aria-label="Cantidad exacta">
                 <h3>¿Otra cantidad? Ponla exacta</h3>
-                <p>No siempre son 5, 10 o 15. Escribe cuántas <b data-qr-unidad>rejas</b> vendiste y corrige con ⌫ si te equivocas.</p>
+                <p id="qrCantExactaTxt">No siempre son 5, 10 o 15. Escribe cuántas <b data-qr-unidad>rejas</b> vendiste y corrige con ⌫ si te equivocas.</p>
                 <div class="ux-cant-display" id="qrCantDisplay">0 <small data-qr-unidad>rejas</small></div>
                 <div class="qr-keys" id="qrCantKeys">
                   <button type="button" data-ck="1">1</button><button type="button" data-ck="2">2</button><button type="button" data-ck="3">3</button>
@@ -2077,7 +2077,7 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.64</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.66</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2126,7 +2126,7 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
 
         <div class="card" style="margin-top:12px">
           <h3 style="margin:0 0 4px;font-size:15px">Movimientos recientes</h3>
-          <p class="small muted" style="margin:0;line-height:1.55">Aún no hay movimientos. Cuando tus reportes se verifiquen, aquí verás tus Puntos SIMA ganados.</p>
+          <div id="movimientosBox"><p class="small muted" style="margin:0;line-height:1.55">Aún no hay movimientos. Cuando tus reportes se verifiquen, aquí verás tus Puntos SIMA ganados.</p></div>
           <p class="small muted" style="margin:10px 0 0;line-height:1.55">Puntos SIMA: no son dinero, no se canjean. Reconocen a quien reporta bien.</p>
         </div>
 
@@ -2978,10 +2978,14 @@ function renderSeg(){
   for(var i=0;i<b.length;i++) b[i].addEventListener("click",function(){ selectFruit(this.getAttribute("data-seg")); });
 }
 function selectFruit(k){
+  /* v1.9.66: cambiar de cultivo limpia el precio capturado; el precio
+     de un cítrico no se arrastra ni limita a los demás. */
+  if(selFruit!==k&&$("fPrecio")) $("fPrecio").value="";
   selFruit=k;
   var b=document.querySelectorAll("[data-seg]");
   for(var i=0;i<b.length;i++){ var on=b[i].getAttribute("data-seg")===k; b[i].classList.toggle("on",on); b[i].setAttribute("aria-pressed",on); }
   pickerInit("fVariedad", FRUITS[k].varieties.map(function(v){return {value:v,label:v}}), FRUITS[k].varieties[0]);
+  if(typeof aplicarPresentaciones==="function") aplicarPresentaciones(k);
   if($("fPresent")) validatePrice();
 }
 /* v1.9.38: el único selector es #fPunto y lista los puntos REALES de la
@@ -3046,29 +3050,65 @@ var PRESENT={
   reja20:{lbl:"Reja de 20 kg",gross:20,tara:0.74,unit:"reja",taraTxt:"<b>Tara reja 20 kg: 0.74 kg</b> → peso neto <b>19.26 kg</b>. La app calcula el equivalente por kg neto."},
   reja28:{lbl:"Reja de 28 kg",gross:28,tara:2,unit:"reja",taraTxt:"<b>Tara estimada reja 28 kg: 1.5–2.5 kg</b> (promedio 2.0 kg) → peso neto aprox. <b>26.0 kg</b>."},
   reja30:{lbl:"Reja de 30 kg",gross:30,tara:2,unit:"reja",taraTxt:"<b>Tara estimada reja 30 kg: 1.5–2.5 kg</b> (promedio 2.0 kg) → peso neto aprox. <b>28.0 kg</b>."},
-  kg:{lbl:"Suelto · por kilogramo",gross:1,tara:0,unit:"kg",taraTxt:"Venta suelta: el precio se captura <b>por kilogramo</b>, sin reja ni tara."}
+  kg:{lbl:"Suelto · por kilogramo",gross:1,tara:0,unit:"kg",taraTxt:"Venta suelta: el precio se captura <b>por kilogramo</b>, sin reja ni tara."},
+  tonelada:{lbl:"Báscula vehicular · por tonelada",gross:1000,tara:0,unit:"t",taraTxt:"<b>Báscula vehicular:</b> se pesa el vehículo antes y después de descargar; la diferencia es el <b>peso neto</b>. El precio se captura <b>por tonelada</b> y la cantidad en <b>toneladas netas</b> (o elige por kilogramo neto si tu báscula te dio los kilos exactos). Sin rejas."}
 };
+/* v1.9.66: presentación REAL por cultivo (corrección de Agustín):
+   limón se vende por reja; naranja, toronja y mandarina (cítricos
+   dulces, cuyos precios de referencia ya vienen en $/t) se compran
+   por volumen/peso en báscula vehicular: pesan el camión antes y
+   después de descargar y pagan el peso neto. Nada de rejas ahí. */
+function presentacionesDe(fruit){
+  if(fruit==="limon") return [
+    {value:"reja20",label:"Reja de 20 kg"},
+    {value:"reja28",label:"Reja de 28 kg"},
+    {value:"reja30",label:"Reja de 30 kg"},
+    {value:"kg",label:"Suelto · por kilogramo"}];
+  return [
+    {value:"tonelada",label:"Báscula vehicular · por tonelada"},
+    {value:"kg",label:"Báscula · por kilogramo neto"}];
+}
+function aplicarPresentaciones(fruit){
+  var ops=presentacionesDe(fruit);
+  pickerInit("fPresent",ops,ops[0].value);
+  var chips=document.querySelectorAll("#cantChips [data-cant]");
+  var vals=fruit==="limon"?[5,10,20,35,50]:[1,3,5,10,20];
+  for(var i=0;i<chips.length&&i<vals.length;i++){
+    chips[i].setAttribute("data-cant",vals[i]);
+    chips[i].textContent=vals[i];
+  }
+  var fc=$("fCantidad");
+  if(fc){ fc.setAttribute("step",fruit==="limon"?"1":"0.01");
+    fc.setAttribute("placeholder",fruit==="limon"?"Ej. 10 o 35":"Ej. 3.5 toneladas"); }
+}
 var TOLERANCIA=0.75;
 function netKg(pk){ var p=PRESENT[pk]; return Math.round((p.gross-p.tara)*100)/100; }
+/* v1.9.66: la banda ±75% es POR CULTIVO. Antes FRUITS.price era null
+   para todos y el formulario no mostraba banda; el bloqueo llegaba al
+   enviar, contra la referencia del cultivo elegido, y parecía que un
+   precio mandaba sobre todos. Ahora la referencia sale del catálogo
+   vivo (precios_referencia) buscando SOLO el cultivo elegido, con
+   semilla por cultivo si el catálogo no cargó. Toronja y mandarina no
+   tienen referencia registrada: no se bloquean, las confirma el
+   verificador (igual que el servidor). */
+var REFS_SEMILLA_CULTIVO={limon:22.50,naranja:16.00};
+function refKgCultivo(fruit){
+  var nombre=FRUITS[fruit]?FRUITS[fruit].name:null;
+  var refs=(window.simaCatalogos&&window.simaCatalogos.refs)||{};
+  if(nombre){ for(var clave in refs){ if(clave.indexOf(nombre+"|")===0&&refs[clave]!=null) return Number(refs[clave]); } }
+  return REFS_SEMILLA_CULTIVO[fruit]!=null?REFS_SEMILLA_CULTIVO[fruit]:null;
+}
 function trendInfo(fruit,pk){
-  var net=netKg(pk), f=FRUITS[fruit], ref, sales;
-  if(f.price==null){ return {ref:null, sales:[], min:null, max:null, net:net}; }
-  if(fruit==="limon"&&pk!=="kg"){
-    /* Ventas reales del ejemplo del registro: reja de 20 kg a $600 y $550.
-       Las demás presentaciones se escalan por su peso neto. */
-    ref=Math.round(550*net/netKg("reja20")/10)*10;
-    sales=[Math.round(ref*1.09/10)*10, ref];
-  }else{
-    ref=Math.round(f.price*net*2)/2;
-    sales=[Math.round(ref*1.09*2)/2, ref];
-  }
-  return {ref:ref, sales:sales, min:ref*(1-TOLERANCIA), max:ref*(1+TOLERANCIA), net:net};
+  var net=netKg(pk), refKg=refKgCultivo(fruit);
+  if(refKg==null){ return {ref:null, refKg:null, sales:[], min:null, max:null, net:net}; }
+  var ref=Math.round(refKg*net*2)/2;
+  return {ref:ref, refKg:refKg, sales:[ref], min:ref*(1-TOLERANCIA), max:ref*(1+TOLERANCIA), net:net};
 }
 function validatePrice(){
   var pk=$("fPresent").value, P=PRESENT[pk], ti=trendInfo(selFruit,pk), f=FRUITS[selFruit];
   $("taraInfo").innerHTML=P.taraTxt;
-  $("priceUnit").textContent = P.unit==="reja" ? "MXN / reja" : "MXN / kg";
-  $("fPrecio").setAttribute("aria-label", P.unit==="reja" ? "Precio en pesos por reja" : "Precio en pesos por kilogramo");
+  $("priceUnit").textContent = P.unit==="reja" ? "MXN / reja" : (P.unit==="t" ? "MXN / tonelada" : "MXN / kg");
+  $("fPrecio").setAttribute("aria-label", P.unit==="reja" ? "Precio en pesos por reja" : (P.unit==="t" ? "Precio en pesos por tonelada" : "Precio en pesos por kilogramo"));
   var val=parseFloat($("fPrecio").value);
   var state="empty", dyn="";
   if(val&&val>0){
@@ -3080,10 +3120,10 @@ function validatePrice(){
       var dev=Math.round((val-ti.ref)/ti.ref*100);
       if(val>ti.max){
         state="out";
-        dyn='<div class="tstat out">Tu precio: <b>'+money(val)+'</b> ('+(dev>0?"+":"")+dev+'% contra la tendencia). <b>Fuera del rango:</b> rebasa el límite de +75%. Un registro así no coincide con las ventas de este punto —por ejemplo, $1,000 por una reja que hoy se vende en '+money(ti.ref)+'— y <b>no se puede enviar</b>.</div>';
+        dyn='<div class="tstat out">Tu precio: <b>'+money(val)+'</b> ('+(dev>0?"+":"")+dev+'% contra la referencia de '+f.name.toLowerCase()+' '+money(ti.refKg)+' / kg). <b>Fuera del rango de '+f.name.toLowerCase()+':</b> para '+P.lbl.toLowerCase()+' el máximo es '+money(ti.max)+' y <b>no se puede enviar</b>. Cada cítrico se valida contra su propia referencia.</div>';
       }else if(val<ti.min){
         state="out";
-        dyn='<div class="tstat out">Tu precio: <b>'+money(val)+'</b> ('+dev+'% contra la tendencia). <b>Fuera del rango:</b> está más de 75% por debajo de la última venta verificada; revisa la captura antes de enviar.</div>';
+        dyn='<div class="tstat out">Tu precio: <b>'+money(val)+'</b> ('+dev+'% contra la referencia de '+f.name.toLowerCase()+' '+money(ti.refKg)+' / kg). <b>Fuera del rango de '+f.name.toLowerCase()+':</b> para '+P.lbl.toLowerCase()+' el mínimo es '+money(ti.min)+'; revisa la captura antes de enviar.</div>';
       }else{
         state="ok";
         dyn='<div class="tstat">Tu precio: <b>'+money(val)+'</b> ('+(dev>0?"+":"")+dev+'% vs. tendencia) · equivale a <b>'+money(perKg)+' / kg neto</b> ('+P.lbl.toLowerCase()+' − tara = '+ti.net+' kg). <b>Dentro del rango permitido.</b></div>';
@@ -3097,15 +3137,15 @@ function validatePrice(){
       '<div class="tnote">Sin reportes verificados todavía; cuando haya, la tendencia sale de ellos.</div>';
   } else {
     $("trendBox").innerHTML='<b>Registro de tendencias · hoy</b><br>'+
-      f.name+' · '+P.lbl+': última venta verificada <b>'+money(ti.ref)+'</b> · ventas recientes: '+ti.sales.map(money).join(" y ")+'<br>'+
-      'Rango permitido: <b>'+money(ti.min)+' – '+money(ti.max)+'</b> (máximo ±75% contra la tendencia)'+dyn+
-      '<div class="tnote">La tendencia sale de los reportes verificados.</div>';
+      f.name+' · '+P.lbl+': referencia <b>'+money(ti.ref)+'</b> ('+money(ti.refKg)+' / kg)<br>'+
+      'Rango permitido para '+f.name.toLowerCase()+': <b>'+money(ti.min)+' – '+money(ti.max)+'</b> (máximo ±75% contra su referencia de '+money(ti.refKg)+' / kg)'+dyn+
+      '<div class="tnote">Cada cítrico se valida contra su propia referencia; el precio de un cultivo no limita a los demás.</div>';
   }
   var err=$("priceErr");
   if(state==="out"){
     err.textContent = val>ti.max
-      ? "Precio fuera de rango: supera el límite de +75% sobre la tendencia (máximo "+money(ti.max)+")."
-      : "Precio fuera de rango: está más de 75% por debajo de la tendencia (mínimo "+money(ti.min)+").";
+      ? "Precio fuera del rango de "+f.name.toLowerCase()+": supera +75% sobre su referencia (máximo "+money(ti.max)+" para "+P.lbl.toLowerCase()+")."
+      : "Precio fuera del rango de "+f.name.toLowerCase()+": está más de 75% por debajo de su referencia (mínimo "+money(ti.min)+" para "+P.lbl.toLowerCase()+").";
     err.style.display="block";
   }else{
     err.textContent="Precio mayor a $0.";
@@ -3126,24 +3166,24 @@ $("fPrecio").addEventListener("input",validatePrice);
    entre 1 y 500 rejas (o hasta 5,000 kg sueltos). La cantidad y el total
    son datos precisos: solo los ve el administrador (bitácora y
    exportación); el mapa público sigue sin montos, por seguridad. */
-var CANT_MAX={reja:259,kg:5000};
+var CANT_MAX={reja:259,kg:40000,t:40};
 function cantValue(){ var c=parseFloat($("fCantidad").value); return (c&&c>0)?c:null; }
 function fmtNum(v){ return (Math.round(v*10)/10).toLocaleString("es-MX",{maximumFractionDigits:1}); }
 function updateVol(){
   var pk=$("fPresent").value, P=PRESENT[pk], ti=trendInfo(selFruit,pk);
-  var unit=P.unit==="reja"?"rejas":"kg";
+  var unit=P.unit==="reja"?"rejas":(P.unit==="t"?"toneladas":"kg");
   $("cantUnit").textContent=unit;
-  $("fCantidad").setAttribute("aria-label",P.unit==="reja"?"Cantidad de rejas vendidas":"Cantidad de kilogramos vendidos");
+  $("fCantidad").setAttribute("aria-label",P.unit==="reja"?"Cantidad de rejas vendidas":(P.unit==="t"?"Toneladas netas descargadas en báscula":"Kilogramos netos vendidos"));
   var c=cantValue(), price=parseFloat($("fPrecio").value);
   var chips=document.querySelectorAll("#cantChips [data-cant]");
   for(var i=0;i<chips.length;i++) chips[i].classList.toggle("on",c!==null&&parseFloat(chips[i].getAttribute("data-cant"))===c);
   var box=$("volBox");
   if(c===null){
-    box.innerHTML="<b>Volumen de la venta</b><br>Toca una cantidad o escribe cuántas "+unit+" se vendieron: la app calcula el total y los kg netos.";
+    box.innerHTML="<b>Volumen de la venta</b><br>Toca una cantidad o escribe cuántas "+unit+" se vendieron"+(P.unit==="t"?" (peso neto de báscula: vehículo antes menos después de descargar)":"")+": la app calcula el total y los kg netos.";
     return;
   }
   var max=CANT_MAX[P.unit], netTotal=Math.round(c*ti.net*10)/10;
-  var html="<b>Resumen de la operación</b><br>"+fmtNum(c)+" "+unit+" × "+(price&&price>0?money(price):"precio por capturar")+" = <b>"+(price&&price>0?moneyFull(c*price):"—")+"</b> de venta total.<br>Volumen: <b>"+fmtNum(netTotal)+" kg netos</b> ("+fmtNum(c)+" × "+ti.net+" kg netos por "+(P.unit==="reja"?"reja":"kg")+").";
+  var html="<b>Resumen de la operación</b><br>"+fmtNum(c)+" "+unit+" × "+(price&&price>0?money(price):"precio por capturar")+" = <b>"+(price&&price>0?moneyFull(c*price):"—")+"</b> de venta total.<br>Volumen: <b>"+fmtNum(netTotal)+" kg netos</b> ("+fmtNum(c)+" × "+ti.net+" kg netos por "+(P.unit==="reja"?"reja":(P.unit==="t"?"tonelada":"kg"))+").";
   if(c>max) html+='<div class="tstat out">Cantidad fuera de lo plausible para una captura de campo (máximo '+max.toLocaleString("es-MX")+" "+unit+'). Revisa la captura antes de enviar.</div>';
   box.innerHTML=html;
 }
@@ -5901,7 +5941,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.64" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.66" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -6188,8 +6228,17 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var clave = nombre + "|" + (variedad || "");
     if (simaCatalogos.refs[clave] != null) return simaCatalogos.refs[clave];
     if (SIMA_REFS_SEMILLA[clave] != null) return SIMA_REFS_SEMILLA[clave];
+    /* v1.9.66: respaldo SOLO dentro del mismo cultivo (otra variedad
+       suya), nunca la referencia de otro cítrico. */
+    for (var k in simaCatalogos.refs) {
+      if (k.indexOf(nombre + "|") === 0 && simaCatalogos.refs[k] != null) return simaCatalogos.refs[k];
+    }
+    for (var k2 in SIMA_REFS_SEMILLA) {
+      if (k2.indexOf(nombre + "|") === 0) return SIMA_REFS_SEMILLA[k2];
+    }
     return null;
   }
+  window.SIMA_refPara = refPara;
   function puntoRealSeleccionado() {
     /* v1.9.38: el único selector es #fPunto (puntos reales, value=id_punto).
        Se resuelve con el ayudante global (misma búsqueda por id_punto). */
@@ -6630,14 +6679,24 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   function cargarMisReportes() {
     var box = document.getElementById("myReports");
     if (!box || !simaUsuario) return;
+    /* v1.9.66: saldo real de puntos (usuarios.puntos_sima) para
+       Movimientos recientes; el servidor suma +10 al aprobar. */
+    cliente.from("usuarios").select("puntos_sima").eq("id_usuario", simaUsuario.id).limit(1)
+      .then(function (u) {
+        if (!u.error && u.data && u.data.length && typeof u.data[0].puntos_sima === "number") {
+          simaPuntos = u.data[0].puntos_sima;
+          if (typeof window.renderPuntos === "function") { try { window.renderPuntos(); } catch (e) {} }
+        }
+      }).catch(function () {});
     cliente.from("reportes_precio")
       .select("id,folio,fecha_corte,precio_kg,kilos,estado,id_punto,created_at")
       .eq("id_usuario", simaUsuario.id)
       .order("created_at", { ascending: false }).limit(20)
       .then(function (r) {
-        if (r.error || !r.data || !r.data.length) return;
+        if (r.error || !r.data) return;
         function escTxt(x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
         var estadoTxt = { en_revision: "En revisión", aprobado: "Aprobado", rechazado: "Rechazado" };
+        if (!r.data.length) { var mb0 = document.getElementById("movimientosBox"); if (mb0) mb0.innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Aún no hay movimientos. Cuando tus reportes se verifiquen, aquí verás tus Puntos SIMA ganados.</p>'; return; }
         var estadoCls = { en_revision: "pend", aprobado: "ok", rechazado: "rej" };
         var meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
         box.innerHTML = r.data.map(function (row) {
@@ -6654,6 +6713,26 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
           var extra = (row.folio ? "Folio " + escTxt(row.folio) : "") + ((row.kilos != null) ? (" · " + row.kilos + " kg") : "");
           return '<div class="rep glass"><span class="mid"><b>' + precio + '</b><span>' + escTxt(nombrePunto) + ' · ' + escTxt(fecha) + '</span><span class="vwhy">' + extra + '</span></span><span class="end"><span class="st ' + cls + '">' + est + '</span></span></div>';
         }).join("");
+        /* v1.9.66: Movimientos recientes dinámico: +10 por reporte
+           aprobado propio, con folio y fecha, y total real. Antes era
+           HTML estático y siempre decía «Aún no hay movimientos». */
+        var movBox = document.getElementById("movimientosBox");
+        if (movBox) {
+          var aprobados = r.data.filter(function (row) { return row.estado === "aprobado"; });
+          if (!aprobados.length) {
+            movBox.innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Aún no hay movimientos. Cuando tus reportes se verifiquen, aquí verás tus Puntos SIMA ganados.</p>';
+          } else {
+            var totalPts = (typeof simaPuntos === "number") ? simaPuntos : aprobados.length * 10;
+            movBox.innerHTML = aprobados.map(function (row) {
+              var pto2 = null;
+              if (typeof simaCatalogos !== "undefined" && simaCatalogos.puntos) simaCatalogos.puntos.forEach(function (pp) { if (pp.id_punto === row.id_punto) pto2 = pp; });
+              var f2 = "";
+              var fp2 = String(row.fecha_corte || "").split("T")[0].split("-");
+              if (fp2.length === 3 && meses[parseInt(fp2[1], 10) - 1]) f2 = parseInt(fp2[2], 10) + " " + meses[parseInt(fp2[1], 10) - 1] + " " + fp2[0];
+              return '<div class="histrow"><span>Reporte aprobado' + (row.folio ? " · Folio " + escTxt(row.folio) : "") + (pto2 ? " · " + escTxt(pto2.nombre) : "") + (f2 ? " · " + escTxt(f2) : "") + '</span><b>+10</b></div>';
+            }).join("") + '<div class="histrow"><span><b>Tu saldo de Puntos SIMA</b></span><b>' + totalPts + ' pts</b></div>';
+          }
+        }
       }).catch(function () {});
   }
   /* v1.9.42: reportes en revisión para la pantalla Verificación. La RLS
@@ -7089,7 +7168,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var punto = puntoRealSeleccionado();
     if (!punto) return error("Elige un punto de captura de la lista. Sin ese punto el reporte no se puede guardar.");
     /* 3. Foto real y GPS real. */
-    if (!simaFotoArchivo) return error("Toma la foto del limón con el botón de la cámara. Sin foto real el reporte no se puede guardar.");
+    if (!simaFotoArchivo) return error("Toma la foto del cítrico o de la báscula con el botón de la cámara. Sin foto real el reporte no se puede guardar.");
     var gps = window.gpsData;
     if (!gps || gps.real !== true) return error("La ubicación de prueba no sirve para un reporte real. Prende la ubicación del teléfono y vuelve a tomar la foto estando en el punto.");
     /* v1.9.14: no se acepta una ubicación imprecisa (> 100 m). */
@@ -7104,11 +7183,12 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       return error("Estás a " + Math.round(distancia) + " m del punto " + punto.nombre + ". Acércate al punto (menos de 300 m) y vuelve a tomar la foto.");
     /* 5. Conversión interna $/reja -> $/kg y kilos (como ya hace el prototipo). */
     var net = (typeof window.netKg === "function") ? window.netKg(pk) : (P.gross - P.tara);
-    var precioKg = P.unit === "reja" ? val / net : val;
-    var kilos = P.unit === "reja" ? cant * net : cant;
+    var precioKg = val / net;
+    var kilos = cant * net;
     kilos = Math.round(kilos * 100) / 100;
     precioKg = Math.round(precioKg * 100) / 100;
-    if (!(kilos > 0) || kilos > 5000) return error("La cantidad no cabe en un reporte (máximo 5,000 kg). Revisa la captura.");
+    var kilosMax = P.unit === "t" ? 40000 : 5000;
+    if (!(kilos > 0) || kilos > kilosMax) return error("La cantidad no cabe en un reporte (máximo " + kilosMax.toLocaleString("es-MX") + " kg). Revisa la captura.");
     /* 6. Cultivo y banda ±75% en el teléfono (el servidor la vuelve a revisar). */
     var fruta = window.selFruit;
     var nombreCultivo = SIMA_FRUTAS[fruta] || "Limón";
@@ -7119,7 +7199,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (!cultivo) return error("Ese cultivo con esa variedad todavía no está en la base de datos. Avísale al administrador para que lo agregue.");
     var ref = refPara(nombreCultivo, variedad);
     if (ref != null && (precioKg < ref * 0.25 || precioKg > ref * 1.75))
-      return error("Ese precio ($" + precioKg.toFixed(2) + " / kg) está muy lejos del precio de referencia de hoy ($" + ref.toFixed(2) + " / kg). El precio tiene que estar entre $" + (ref * 0.25).toFixed(2) + " y $" + (ref * 1.75).toFixed(2) + " por kilo. Revisa la captura; el servidor también lo vuelve a revisar.");
+      return error("Ese precio ($" + precioKg.toFixed(2) + " / kg) está fuera del rango de " + nombreCultivo.toLowerCase() + (variedad ? " " + variedad : "") + ": su referencia es $" + ref.toFixed(2) + " / kg y el precio tiene que estar entre $" + (ref * 0.25).toFixed(2) + " y $" + (ref * 1.75).toFixed(2) + " por kilo. Cada cítrico se valida contra su propia referencia; revisa la captura.");
     var calidad = document.getElementById("fCalidad").value || "Primera";
     if (!simaUsuario) return error("Tu sesión se cerró. Vuelve a entrar con tu correo y tu contraseña.");
     /* v1.9.16: paquete del reporte, listo para enviar o para guardar en la
@@ -7135,7 +7215,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       latitud: gps.lat, longitud: gps.lng,
       distancia_m: Math.round(distancia * 100) / 100,
       fruta: fruta, cultivoNombre: nombreCultivo,
-      cantTxt: cant + (P.unit === "reja" ? " rejas" : " kg")
+      cantTxt: cant + (P.unit === "reja" ? " rejas" : (P.unit === "t" ? " toneladas" : " kg"))
     };
     function limpiarFormTrasEnvio() {
       simaFotoArchivo = null; fotoInput.value = "";
@@ -7335,7 +7415,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     try { oauthCliente = window.supabase.createClient(window.SIMA_SUPABASE_URL, window.SIMA_SUPABASE_ANON_KEY); }
     catch (e) { oauthCliente = null; }
   }
-  window.SIMA_OAUTH = { version: "1.9.64", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
+  window.SIMA_OAUTH = { version: "1.9.66", modo: MODO_REAL ? "real" : "error", clienteOk: !!oauthCliente };
 
   /* v1.9.33: en la app Android (APK con Capacitor) el login con Google/
      Facebook regresa por deep link en vez de quedarse en el navegador. */
@@ -7884,7 +7964,7 @@ function netKgUnidad(log){
 }
 function refDeReporte(log){
   try{
-    if(typeof refPara!=="function") return null;
+    if(typeof window.SIMA_refPara!=="function") return null;
     var nombre=log.cultivo||"Limón", variedad="";
     for(var i=0;i<myReports.length;i++){
       if(myReports[i].logId===log.id && myReports[i].label){
@@ -7893,7 +7973,7 @@ function refDeReporte(log){
         break;
       }
     }
-    return refPara(nombre, variedad);
+    return window.SIMA_refPara(nombre, variedad);
   }catch(e){ return null; }
 }
 function aplicarEdicionLocal(log, nuevoPrecio, nuevaCant, precioKg, kilos){
@@ -8092,7 +8172,7 @@ if(_ri) _ri.addEventListener("change",function(){
   rd.onerror=function(){ toast("No se pudo leer ese archivo."); _ri.value=""; };
   rd.readAsText(f);
 });
-window.SIMA_VERSION="1.9.64";
+window.SIMA_VERSION="1.9.66";
 </script>
 
 <script>
@@ -9196,9 +9276,33 @@ window.SIMA_VERSION="1.9.64";
 (function(){
   var wrap=document.getElementById("qrWrap"); if(!wrap) return;
   var form=document.getElementById("reportForm");
-  var step=1, price="", pres="reja20", fruitName="Limón", cant="";
+  var step=1, price="", pres="reja20", fruitName="Limón", fruitKey="limon", cant="";
   var steps=wrap.querySelectorAll(".qr-step"), bars=wrap.querySelectorAll(".qr-prog i");
-  function unidad(){ return pres==="kg"?"kg":"rejas"; }
+  function unidad(){ return pres==="kg"?"kg":(pres==="tonelada"?"toneladas":"rejas"); }
+  function presTxt(){ return pres==="kg"?"por kilo neto":(pres==="tonelada"?"por tonelada en báscula":"por reja de 20 kg"); }
+  function pintarPres(){
+    var b1=document.getElementById("qrPres1"), b2=document.getElementById("qrPres2");
+    if(fruitKey==="limon"){
+      b1.setAttribute("data-qr-pres","reja20"); b1.textContent="Por reja de 20 kg";
+      b2.setAttribute("data-qr-pres","kg"); b2.textContent="Por kilo suelto";
+    } else {
+      b1.setAttribute("data-qr-pres","tonelada"); b1.textContent="Por tonelada en báscula";
+      b2.setAttribute("data-qr-pres","kg"); b2.textContent="Por kilo neto de báscula";
+    }
+    [b1,b2].forEach(function(b){ b.classList.toggle("sel",b.getAttribute("data-qr-pres")===pres); });
+    var q=document.getElementById("qrCantQ");
+    if(q) q.textContent = pres==="tonelada" ? "3. ¿Cuántas toneladas netas descargaste?" : "3. ¿Cuántas vendiste?";
+    var ex=document.getElementById("qrCantExactaTxt");
+    if(ex) ex.innerHTML = pres==="tonelada"
+      ? "Escribe las <b>toneladas netas</b> de la báscula (vehículo antes menos después). Si te dieron kilos exactos, regresa y elige por kilo neto."
+      : 'No siempre son 5, 10 o 15. Escribe cuántas <b data-qr-unidad>'+unidad()+'</b> vendiste y corrige con ⌫ si te equivocas.';
+    var vals = pres==="tonelada" ? [1,3,5,10] : (pres==="kg" ? [100,500,1000,3000] : [5,10,15,20]);
+    var bs=wrap.querySelectorAll("[data-qr-cant]");
+    for(var i=0;i<bs.length&&i<vals.length;i++){
+      bs[i].setAttribute("data-qr-cant",vals[i]);
+      bs[i].innerHTML=vals[i]+' <span data-qr-unidad>'+unidad()+'</span>';
+    }
+  }
   function show(n){
     step=n;
     for(var i=0;i<steps.length;i++) steps[i].classList.toggle("on", +steps[i].getAttribute("data-qr")===n);
@@ -9208,7 +9312,7 @@ window.SIMA_VERSION="1.9.64";
   }
   function syncPrice(){
     var d=document.getElementById("qrDisplay");
-    d.innerHTML="$"+(price||"0")+' <small>'+(pres==="kg"?"/ kilo":"/ reja")+"</small>";
+    d.innerHTML="$"+(price||"0")+' <small>'+(pres==="kg"?"/ kilo":(pres==="tonelada"?"/ tonelada":"/ reja"))+"</small>";
     var f=document.getElementById("fPrecio"); if(f){ f.value=price; f.dispatchEvent(new Event("input",{bubbles:true})); }
   }
   function syncCant(){
@@ -9229,7 +9333,7 @@ window.SIMA_VERSION="1.9.64";
   }
   function pintarResumen(){
     var sum=document.getElementById("qrSum");
-    if(sum) sum.innerHTML="🍋 <b>"+fruitName+"</b> a <b>$"+price+"</b> "+(pres==="kg"?"por kilo":"por reja de 20 kg")+" · <b>"+cant+" "+unidad()+"</b>.";
+    if(sum) sum.innerHTML="🍋 <b>"+fruitName+"</b> a <b>$"+price+"</b> "+presTxt()+" · <b>"+cant+" "+unidad()+"</b>.";
     var linea=document.getElementById("qrPuntoLinea");
     var nombre=puntoNombre();
     var dist="";
@@ -9249,9 +9353,9 @@ window.SIMA_VERSION="1.9.64";
     var chip=document.getElementById("qrAyer"); if(!chip) return;
     var ult=null;
     try{ ult=JSON.parse(localStorage.getItem("sima-ultimo-precio")||"null"); }catch(e){}
-    if(ult&&ult.precio>0&&ult.pres===pres){
+    if(ult&&ult.precio>0&&ult.pres===pres&&(!ult.fruta||ult.fruta===fruitKey)){
       chip.hidden=false;
-      chip.textContent="Igual que ayer: $"+ult.precio+(pres==="kg"?" / kilo":" / reja");
+      chip.textContent="Igual que ayer: $"+ult.precio+(pres==="kg"?" / kilo":(pres==="tonelada"?" / tonelada":" / reja"));
       chip.setAttribute("data-precio",ult.precio);
     } else chip.hidden=true;
   }
@@ -9261,7 +9365,16 @@ window.SIMA_VERSION="1.9.64";
     if(t.hasAttribute("data-qr-fruit")){
       var k=t.getAttribute("data-qr-fruit");
       if(typeof selectFruit==="function") selectFruit(k);
+      /* v1.9.66: cada cítrico empieza con su propio precio en blanco;
+         el precio del anterior no se arrastra ni lo limita. */
+      if(fruitKey!==k){ price=""; cant=""; }
+      fruitKey=k;
+      pres = k==="limon" ? "reja20" : "tonelada";
+      var fp0=document.getElementById("fPresent");
+      if(fp0){ fp0.value=pres; fp0.dispatchEvent(new Event("change",{bubbles:true})); }
+      pintarPres(); syncCant();
       fruitName=(window.FRUITS&&FRUITS[k])?FRUITS[k].name:k;
+      syncPrice(); pintarAyer();
       var bs=wrap.querySelectorAll("[data-qr-fruit]");
       for(var i=0;i<bs.length;i++) bs[i].classList.toggle("sel",bs[i]===t);
       show(2); return;
@@ -9272,7 +9385,7 @@ window.SIMA_VERSION="1.9.64";
       for(var i2=0;i2<ps.length;i2++) ps[i2].classList.toggle("sel",ps[i2]===t);
       var fp=document.getElementById("fPresent");
       if(fp){ fp.value=pres; fp.dispatchEvent(new Event("change",{bubbles:true})); }
-      syncPrice(); syncCant(); pintarAyer(); return;
+      pintarPres(); syncPrice(); syncCant(); pintarAyer(); return;
     }
     if(t.id==="qrAyer"){
       price=String(t.getAttribute("data-precio")||"");
@@ -9290,7 +9403,7 @@ window.SIMA_VERSION="1.9.64";
       var v=parseFloat(price);
       if(!(v>0)){ document.getElementById("qrPriceErr").style.display="block"; return; }
       syncPrice();
-      try{ localStorage.setItem("sima-ultimo-precio",JSON.stringify({precio:v,pres:pres})); }catch(e){}
+      try{ localStorage.setItem("sima-ultimo-precio",JSON.stringify({precio:v,pres:pres,fruta:fruitKey})); }catch(e){}
       show(3); return;
     }
     if(t.hasAttribute("data-qr-cant")){
@@ -9352,7 +9465,7 @@ window.SIMA_VERSION="1.9.64";
   if(fpunto) fpunto.addEventListener("change",function(){ if(step===4) pintarResumen(); });
   var again=document.getElementById("againBtn");
   if(again) again.addEventListener("click",function(){ price=""; cant=""; syncPrice(); syncCant(); pintarAyer(); show(1); });
-  syncCant();
+  pintarPres(); syncCant();
 })();
 </script>
 
