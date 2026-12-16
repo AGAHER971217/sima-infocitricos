@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.72</title>
+<title>SIMA Cítricos · v1.9.73</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -648,7 +648,7 @@ select.inp:focus,input.inp:focus,textarea.inp:focus{border-color:var(--green)}
    formulario quedaba cortado por la mitad: la pantalla medía 1347 px
    y el teléfono muestra 860 px). Logo más chico, menos aire y las
    tendencias debajo del formulario; nada se quita. */
-.login-gate{position:absolute;inset:0;z-index:80;background:var(--app-bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:14px 22px calc(24px + env(safe-area-inset-bottom))}
+.login-gate{position:absolute;inset:0;z-index:80;background:var(--app-bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:calc(14px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom))}
 .login-gate::-webkit-scrollbar{display:none}
 .login-gate.hide{display:none}
 .login-stage{position:relative;perspective:900px;display:grid;place-items:center;padding:14px 0 4px}
@@ -1273,7 +1273,7 @@ body,.phone{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro D
 button{font-family:inherit}
 button:active{opacity:.72}
 /* barra superior translúcida */
-.apphead.glass{background:color-mix(in srgb,var(--app-bg) 72%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border:0;border-bottom:.5px solid var(--line);border-radius:0;padding:10px 18px;color:var(--ink)}
+.apphead.glass{background:color-mix(in srgb,var(--app-bg) 82%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:0;border-bottom:.5px solid var(--line);border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;color:var(--ink);box-shadow:none}
 .apphead .tt b{font-family:inherit;font-size:16px;font-weight:700;color:var(--ink)}
 .apphead .tt span{color:var(--muted)}
 .apphead .logo{width:38px;height:38px;border-radius:10px;overflow:hidden}
@@ -1431,6 +1431,266 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
 .ios-switch.on{background:#34C759}
 .ios-switch.on i{transform:translateX(20px)}
 </style>
+
+<style id="ajuste1973">
+/* ===== v1.9.73 · ajuste de dimensiones (captura ZTE de Agustín) =====
+   Iconos y textos en proporción de teléfono, sin hueco blanco abajo.
+   Solo presentación: mismos IDs, misma lógica, gate intacto. */
+/* fondo continuo: ningún hueco blanco bajo la barra inferior */
+html{background:var(--app-bg)}
+@media(max-width:959px){body{background:var(--app-bg)}.layout{padding:0;min-height:100dvh}.phone{height:100dvh}}
+/* encabezado: logo, título y botón de acceso sin apretarse ni partirse */
+.apphead.glass{gap:8px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
+.apphead .logo{width:36px;height:36px;flex:none}
+.apphead .tt{flex:1;min-width:0}
+.apphead .tt b{font-size:15.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apphead .tt>span:not(.guest-badge){font-size:11.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apphead .tt .guest-badge{margin-top:3px;line-height:1.3}
+.apphead .iconbtn,.apphead .avatar{width:36px;height:36px;min-height:36px;flex:none}
+.apphead .iconbtn svg{width:18px;height:18px}
+#guestLoginBtn{font-size:12px!important;padding:7px 11px!important;min-height:36px}
+/* en teléfono angosto la ubicación se parte en dos líneas y se ve fatal:
+   se oculta y quedan título + Modo Invitado, limpios */
+@media(max-width:480px){.apphead .tt>span:not(.guest-badge){display:none}}
+/* contenido: menos aire muerto abajo, textos con respiro */
+.screen{padding:12px 16px 96px}
+.ios-date{font-size:13px;margin-top:6px}
+#scr-inicio .greet{margin:2px 2px 12px}
+#scr-inicio .greet h2{font-size:30px;line-height:1.15}
+.greet p{line-height:1.4}
+#nodataHoy{font-size:16px!important;line-height:1.5;padding:16px}
+/* Simón y botones grandes de Inicio, en proporción */
+.qr-head{padding:14px;gap:12px;border-radius:24px}
+.qr-head .simon-img{width:60px;height:60px;flex:none}
+.qr-bubble{font-size:17px;line-height:1.3}
+.qr-bubble small{font-size:14px;line-height:1.4;margin-top:3px}
+.qr-grid{gap:10px}
+.qr-big{min-height:88px;padding:12px 8px;font-size:18px;line-height:1.2;border-radius:22px}
+.qr-big .qr-emo{font-size:28px;line-height:1.1;margin-bottom:4px}
+/* barra inferior: iconos 20px, etiquetas 11px y sin rectángulo blanco:
+   el safe-area de Android dejaba una banda vacía bajo las etiquetas */
+.tabbar.normal{padding:4px 8px min(calc(6px + env(safe-area-inset-bottom)),16px)}
+.tabbar.normal button{font-size:11px!important;min-height:46px;gap:2px;padding:4px 0 2px;line-height:1.2}
+.tabbar.normal button svg{width:20px;height:20px}
+.tabbar.normal .fab{width:54px;height:54px;min-height:54px;margin-top:-22px}
+.tabbar.normal .fab svg{width:22px;height:22px}
+.tabbar.normal .fab-lbl{font-size:11px!important;margin-top:3px;line-height:1.2}
+.tabbar.admin{padding:4px 8px min(calc(6px + env(safe-area-inset-bottom)),16px)}
+.tabbar.admin button{min-height:46px;gap:2px;padding:4px 2px 2px;line-height:1.2}
+.tabbar.admin button svg{width:20px;height:20px}
+/* login: encabezado compacto, logo y textos sin montarse */
+.login-gate{padding:calc(10px + env(safe-area-inset-top)) 18px calc(18px + min(env(safe-area-inset-bottom),16px))}
+.login-stage{padding:8px 0 2px}
+.login-glow{width:200px;height:200px}
+.login-logo3d{width:80px}
+.login-word{margin-top:4px}
+.login-word b{font-size:24px;line-height:1.15}
+.login-word span.sub{display:block;font-size:11px;letter-spacing:.1em;line-height:1.45;margin-top:3px}
+.login-hint{font-size:13px;line-height:1.45}
+.ux-gate{margin:10px 0 0}
+.ux-gate h2{font-size:23px;line-height:1.25}
+</style>
+
+<style id="pulido1973">
+/* ===== v1.9.73 · pulido premium (hoja de perfil + global) =====
+   Detalle de diseñador: capas, luz, sombras suaves y respuesta al
+   toque. Solo presentación: mismos IDs, misma lógica, gate intacto. */
+.phone{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{transition:transform .16s cubic-bezier(.32,.72,.35,1),opacity .16s ease,box-shadow .2s ease}
+button:active{opacity:.85;transform:scale(.985)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid color-mix(in srgb,var(--green) 65%,transparent);outline-offset:2px}
+/* tarjetas con luz superior y sombra en dos capas */
+.card,.pcard,.point,.feed-card,.offline-card,.rep,.qr-head,.qr-big,.prof-head{
+  box-shadow:0 1px 2px rgba(16,32,16,.05),0 10px 28px rgba(16,32,16,.06),inset 0 1px 0 rgba(255,255,255,.55);
+  border:.5px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.qr-big:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(160deg,#2FAE56,#147A3A 62%,#0F5C2E);box-shadow:0 10px 24px rgba(20,122,58,.34),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ghost{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px rgba(16,32,16,.05)}
+.apphead .avatar{box-shadow:0 3px 10px rgba(22,101,52,.38),inset 0 1px 0 rgba(255,255,255,.4)}
+.apphead .logo{box-shadow:0 2px 8px rgba(16,32,16,.10),inset 0 1px 0 rgba(255,255,255,.6)}
+.tabbar.normal,.tabbar.admin{box-shadow:0 -8px 28px rgba(16,32,16,.08)}
+.tabbar .fab{background:linear-gradient(155deg,#35BC5E,#147A3A 60%,#0E5A2C);box-shadow:0 12px 26px rgba(20,122,58,.45),inset 0 1.5px 0 rgba(255,255,255,.45)}
+.sec-head h2{letter-spacing:-.02em}
+.menu{box-shadow:0 1px 2px rgba(16,32,16,.05),0 10px 28px rgba(16,32,16,.06);border:.5px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.menu button .mi{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 8px rgba(0,0,0,.16)}
+.picker-btn,.price-inp,input.inp,textarea.inp{box-shadow:inset 0 1px 3px rgba(16,32,16,.06);border:.5px solid color-mix(in srgb,var(--line) 70%,transparent)}
+/* hojas: velo con desenfoque y superficie con luz */
+.ios-veil,.sheet-veil{background:rgba(10,20,10,.44);-webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2)}
+.ios-sheet,.sheet{background:linear-gradient(180deg,color-mix(in srgb,var(--app-bg) 88%,#fff) 0%,var(--app-bg) 26%);border-top:.5px solid rgba(255,255,255,.65);box-shadow:0 -18px 54px rgba(8,24,10,.30)}
+.ios-sheet .grab,.sheet .grab{width:44px;height:5px;background:color-mix(in srgb,var(--muted) 38%,transparent);margin:3px auto 18px}
+/* hoja de perfil: tarjeta de identidad premium */
+.ios-perfil-head{position:relative;overflow:hidden;gap:15px;padding:18px;border-radius:26px;margin-bottom:18px;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--surface) 82%,#DFF3DF),var(--surface) 58%);
+  border:.5px solid color-mix(in srgb,var(--line) 60%,transparent);
+  box-shadow:0 2px 4px rgba(16,32,16,.05),0 16px 36px rgba(16,64,32,.12),inset 0 1px 0 rgba(255,255,255,.7)}
+.ios-perfil-head::after{content:"";position:absolute;right:-44px;top:-58px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(101,163,13,.20),rgba(101,163,13,0) 68%);pointer-events:none}
+.ios-perfil-head .ios-perfil-av{display:grid!important;place-items:center;width:62px;height:62px;flex:none;border-radius:50%;
+  background:linear-gradient(150deg,#7CB518,#2E7D32 58%,#14532D);color:#fff;font-size:22px;font-weight:800;letter-spacing:.01em;
+  box-shadow:0 8px 20px rgba(22,101,52,.38),inset 0 1.5px 0 rgba(255,255,255,.45),0 0 0 3px var(--surface),0 0 0 4.5px color-mix(in srgb,var(--lime) 55%,transparent)}
+.ios-perfil-head b{font-size:19.5px;font-weight:800;letter-spacing:-.015em;line-height:1.22}
+.ios-perfil-head #perfilSheetPts{display:inline-flex;align-items:center;margin-top:7px;padding:4px 11px;border-radius:999px;
+  background:linear-gradient(150deg,#FFF3C4,#FBE38E);color:#7A5A00;font-size:13px;font-weight:800;letter-spacing:.01em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 6px rgba(180,140,0,.18)}
+html[data-theme="oscuro"] .ios-perfil-head #perfilSheetPts,html[data-theme="verde"] .ios-perfil-head #perfilSheetPts{background:linear-gradient(150deg,#4A3F10,#3A3312);color:#FDE68A;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.ios-perfil-head .chev{font-size:22px;color:color-mix(in srgb,var(--muted) 75%,transparent)}
+/* grupos y filas de la hoja */
+.ios-group{border-radius:22px;margin-bottom:14px;border:.5px solid color-mix(in srgb,var(--line) 55%,transparent);
+  box-shadow:0 1px 2px rgba(16,32,16,.05),0 10px 26px rgba(16,32,16,.06),inset 0 1px 0 rgba(255,255,255,.55)}
+.ios-row{min-height:60px;padding:13px 16px;font-size:16.5px;font-weight:560;letter-spacing:-.005em}
+.ios-row .ic-sq{width:34px;height:34px;border-radius:10px;font-size:17px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 14px rgba(0,0,0,.14),0 4px 10px rgba(0,0,0,.18)}
+.ios-row .txt{line-height:1.3}
+.ios-row .chev{font-size:21px;color:color-mix(in srgb,var(--muted) 72%,transparent)}
+.ios-row.salir{font-weight:700;letter-spacing:.01em}
+.ios-switch{box-shadow:inset 0 1px 3px rgba(0,0,0,.14)}
+.ios-switch i{box-shadow:0 3px 9px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.9)}
+#perfilSheet .btn-ghost{min-height:54px;font-size:16.5px;font-weight:700;border-radius:18px!important}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+</style>
+
+<style id="reportes1973">
+/* ===== v1.9.73 · Reportes enviados organizado =====
+   Resumen + filtros + últimos 5 + Ver más: nada de lista larga. */
+.mov-resumen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 8px}
+.mov-stat{background:var(--surface);border:.5px solid color-mix(in srgb,var(--line) 55%,transparent);
+  border-radius:16px;padding:10px 4px 8px;text-align:center;
+  box-shadow:0 1px 2px rgba(16,32,16,.05),0 8px 20px rgba(16,32,16,.05),inset 0 1px 0 rgba(255,255,255,.55)}
+.mov-stat b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+.mov-stat span{display:block;font-size:10.5px;font-weight:650;color:var(--muted);line-height:1.25;margin-top:2px}
+.mov-stat.ok b{color:#1F9D4D}.mov-stat.pend b{color:#B45309}.mov-stat.rej b{color:#DC2626}
+.mov-hoy{font-size:12.5px;color:var(--muted);margin:0 2px 10px;line-height:1.45}
+.mov-filtros{display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mov-filtros::-webkit-scrollbar{display:none}
+.mov-filtros .chip{flex:none;min-height:38px;padding:7px 14px;font-size:13.5px;white-space:nowrap}
+.mov-mostrar{font-size:12.5px;font-weight:650;color:var(--muted);margin:0 2px 8px}
+.mov-lista .histrow{padding:11px 0}
+.mov-vermas{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:16px;cursor:pointer;
+  background:var(--surface-2);color:var(--green);font-size:15px;font-weight:750;letter-spacing:-.01em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 8px rgba(16,32,16,.05)}
+.mov-vermas:active{transform:scale(.985)}
+</style>
+<style id="hig1973">
+/* ===== v1.9.73 · Apple HIG por sección =====
+   Claridad, deferencia y profundidad; contenido primero, chrome recesivo.
+   Tipografía del sistema, márgenes 16, blancos táctiles 44+, divulgación progresiva. */
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Public Sans",system-ui,sans-serif;
+  font-size:16px;line-height:1.45;letter-spacing:-.01em;text-rendering:optimizeLegibility}
+h1,h2,h3,.disp{letter-spacing:-.022em}
+.screen{padding:16px 16px 112px}
+.sec-head{margin:24px 2px 10px;align-items:center}
+.sec-head h2{font-size:20px;font-weight:750;line-height:1.2}
+.sec-head a,.sec-head button.link{min-height:44px;padding:10px 4px;font-size:15px;font-weight:600}
+.card{border-radius:20px;padding:16px}
+.small{font-size:13px;line-height:1.45}
+.muted{line-height:1.45}
+button,.chip,.picker-btn{min-height:44px}
+.chip{padding:10px 16px;font-size:15px;font-weight:600;border-radius:99px}
+.inp,select.inp,textarea.inp{font-size:16px;min-height:50px;border-radius:14px;padding:13px 14px}
+.btn-primary,.btn-ghost{min-height:52px;border-radius:16px;font-size:16.5px;font-weight:700}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--green) 55%,transparent);outline-offset:2px}
+/* Inicio: una idea por tarjeta, texto corto (divulgación progresiva) */
+#scr-inicio .card p,#scr-inicio .nov-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#scr-inicio .source-note{font-size:12px}
+/* Precios y detalle: el precio manda, cifras tabulares */
+#scr-precios .pcard .price,#scr-detalle .detail-hero .price{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#scr-precios .pcard{border-radius:20px;padding:16px}
+#scr-detalle .kv .k b{font-variant-numeric:tabular-nums}
+/* Reportar: una decisión por paso, blancos grandes para el pulgar */
+#scr-reportar .picker-btn{min-height:56px;border-radius:16px;font-size:16px}
+#scr-reportar .qr-big{min-height:88px;border-radius:20px}
+#scr-reportar .price-inp input{font-size:24px;font-variant-numeric:tabular-nums}
+/* Puntos, mapa y sugerir: filas tocables de 56, buscador 50 */
+#scr-puntos .histrow,#scr-mapa .histrow{min-height:56px;padding:12px 2px}
+#scr-puntos .searchbar,#scr-sugerir .searchbar{min-height:50px;border-radius:14px}
+#scr-sugerir .btn-primary{margin-top:16px}
+/* Noticias y feed: titular claro, resumen de 3 líneas, fuente discreta */
+#scr-noticias .card h3,#scr-feed .card h3{font-size:17px;font-weight:750;line-height:1.3}
+#scr-noticias .card p,#scr-feed .card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#scr-noticias .ftag,#scr-feed .ftag{font-size:11px;letter-spacing:.04em}
+/* Perfil y verificación: listas agrupadas estilo iOS */
+#scr-perfil .card{border-radius:22px}
+#scr-verificacion .vrow{min-height:56px;padding:12px 2px}
+#scr-verificacion .vrow .end b{font-variant-numeric:tabular-nums}
+/* Admin, exportar y perfiles: denso pero nunca bajo 44 */
+#scr-exportar button,#scr-admin-perfiles button{min-height:44px}
+#scr-admin-perfiles .histrow{min-height:52px}
+/* Tab bar: etiquetas siempre visibles, material translúcido, 49 + safe-area */
+.tabbar.normal,.tabbar.admin{padding-bottom:min(calc(8px + env(safe-area-inset-bottom)),18px)}
+.tabbar button{min-height:49px}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}button{transition:none}}
+@media (prefers-contrast:more){.muted,.small{color:var(--ink)}}
+</style>
+<style id="inicioCorto1973">
+/* ===== v1.9.73 · Inicio corto: tarjetas cortas + Ver más =====
+   Lo principal a la vista (saludo, Simón, precio, precios); mercado,
+   noticias, producción, reportes y resumen detrás de un toque. */
+#scr-inicio .sec-head{margin:18px 2px 10px}
+#scr-inicio .sec-head h2{font-size:19px}
+#scr-inicio .sec-head h2::after{width:24px;height:3px;margin-top:4px}
+/* portada y precio de hoy, compactos */
+#scr-inicio .cover-fb .cover-photo{height:112px}
+#scr-inicio .cover-fb .cover-id{margin-top:-34px;padding-bottom:12px}
+#scr-inicio .cover-fb .cover-logo{width:60px;height:60px}
+#scr-inicio .cover-fb .cover-logo img{width:50px;height:50px}
+#scr-inicio .cover-fb .cover-name{font-size:20px;margin-bottom:2px}
+#scr-inicio .cover-fb .cover-tag{font-size:13.5px;line-height:1.35;margin:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#nodataHoy{font-size:14.5px!important;line-height:1.45;padding:13px 15px}
+#scr-inicio .ux-hoy{padding:16px;border-radius:26px}
+#scr-inicio .ux-hoy .ux-hoy-precio{font-size:42px}
+#scr-inicio .ux-hoy .ux-hoy-sub{font-size:14.5px;line-height:1.4}
+#scr-inicio .ux-hoy-btns{margin-top:12px}
+#scr-inicio .ux-hoy-btns button{min-height:50px;font-size:16px}
+#scr-inicio .hero-price.ux{padding:16px}
+#scr-inicio .ux-hero-note{font-size:12.5px;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Simón, conexión y avisos: una idea, dos líneas máximo */
+#scr-inicio .qr-head{padding:12px 14px;margin-bottom:10px}
+#scr-inicio .qr-big{min-height:78px}
+#scr-inicio .offline-card{padding:11px 13px;margin-top:12px}
+#scr-inicio .offline-card p{font-size:13px;line-height:1.45}
+#scr-inicio .alert{padding:11px 13px;margin-top:12px}
+#scr-inicio .alert p{font-size:13px;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#scr-inicio .nov-card{padding:14px}
+#scr-inicio .nov-card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* precios: tarjeta corta, dato y ya */
+#scr-inicio .grid2{gap:10px}
+#scr-inicio .pcard{padding:13px}
+#scr-inicio .pcard .price{font-size:29px;margin:8px 0 1px}
+#scr-inicio .pcard .rowb .small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#priceCaption{font-size:12px;line-height:1.45}
+/* Ver más en Inicio: lo secundario, detrás de un toque */
+#scr-inicio:not(.inicio-abierto) .inicio-extra{display:none!important}
+.inicio-vermas{order:20;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:18px;cursor:pointer;
+  background:var(--surface);color:var(--green);font-size:15.5px;font-weight:750;letter-spacing:-.01em;
+  box-shadow:0 1px 2px rgba(16,32,16,.05),0 10px 28px rgba(16,32,16,.06),inset 0 1px 0 rgba(255,255,255,.55)}
+.inicio-vermas:active{transform:scale(.985)}
+html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas{color:#A3E635}
+/* feed en Inicio: 2 tarjetas cortas, título y cuerpo a 2 líneas */
+#feedPreview .feed-card,#feedPreview .feed-hero{padding:14px 15px;margin-bottom:10px;border-radius:22px}
+#feedPreview .feed-card h3,#feedPreview .feed-hero h3{font-size:16.5px;line-height:1.25;margin:6px 0 4px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#feedPreview .feed-card p,#feedPreview .feed-hero p{font-size:13.5px;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#feedPreview .feed-hero .big-num{font-size:27px;margin-top:7px}
+#feedPreview .fsrc{margin-top:7px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#feedPreview .inicio-vermas{margin-top:2px}
+/* producción, reportes y resumen: compactos */
+#scr-inicio .prod{width:168px;padding:13px;border-radius:22px}
+#scr-inicio .prod b{font-size:24px;margin-top:20px}
+#scr-inicio .prod span{font-size:12px;line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#scr-inicio .rep{padding:11px 13px;margin-bottom:8px}
+#scr-inicio .rep .mid span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scr-inicio .card{padding:14px}
+#scr-inicio .chart-meta{gap:12px;margin-top:10px}
+#scr-inicio .stat-grid{gap:8px}
+#scr-inicio .stat-grid .s{padding:11px 10px}
+#scr-inicio .source-note{margin-top:16px;line-height:1.5}
+</style>
 </head>
 <body>
 <div id="splashBorrosa" aria-hidden="true"><div class="sb-fondo"></div><div class="sb-velo"></div><div class="sb-frente"><img src="logo.png" alt="SIMA Cítricos"></div></div>
@@ -1510,7 +1770,7 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
   </div>
 </header>
 
-      <p class="nodata-hoy" id="nodataHoy" hidden><b>Hoy todavía no hay precio publicado.</b> Se publica el promedio cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos.</p>
+      <p class="nodata-hoy" id="nodataHoy" hidden><b>Hoy aún no hay precio.</b> Se publica el promedio con 3+ reportes aprobados hoy, sumando todos los puntos.</p>
       <section class="ux-hoy" id="uxHoy" aria-label="Precio de hoy">
         <p class="ux-hoy-k" id="uxHoyK">Limón hoy</p>
         <p class="ux-hoy-precio" id="uxHoyPrecio">—</p>
@@ -1567,12 +1827,12 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
 
         <div class="alert" role="note">
           <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
-          <p><b>Referencia histórica (noviembre):</b> el limón persa promedió $24–26/kg en Báscula de San Manuel, con picos a $27.50.</p>
+          <p><b>Noviembre:</b> limón persa $24–26/kg, picos a $27.50.</p>
         </div>
         <section class="card nov-card" style="order:5" aria-label="Noviembre 2026">
           <span class="nov-k">🍋 Noviembre 2026 · Referencia histórica</span>
           <h3 style="margin:8px 0 4px;font-size:17px">Así se movió el limón en noviembre</h3>
-          <p class="small muted" style="margin:0 0 12px;line-height:1.55">De $14–15 a $27.50 y de vuelta a $18–20. Los precios reales de Info Cítricos y La Perla de los Cítricos, día por día, con lo que pasó cada día.</p>
+          <p class="small muted" style="margin:0 0 12px;line-height:1.5">De $14–15 a $27.50 y de vuelta a $18–20, día por día.</p>
           <button type="button" class="btn-primary" data-go="noviembre-2026" style="margin-top:0">Ver el mes día por día ›</button>
         </section>
 
@@ -1583,46 +1843,47 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
 
         <div class="sec-head"><h2>Precios</h2><span style="display:flex;align-items:center;gap:6px"><button type="button" class="refresh-btn" data-refresh="inicio" title="Actualizar inicio" aria-label="Actualizar inicio">↻</button><button class="link" data-go="precios">Ver todos</button></span></div>
         <div class="grid2" id="priceGrid"></div>
-        <p class="small muted" id="priceCaption" style="margin:10px 2px 0">Referencia histórica · Precio promedio por kg · Primera calidad.</p>
+        <p class="small muted" id="priceCaption" style="margin:10px 2px 0">Promedio publicado por kg.</p>
+        <button type="button" class="inicio-vermas" id="inicioVerMas" aria-expanded="false">Ver más en Inicio · mercado, noticias y producción ›</button>
 
-        <div class="sec-head"><h2>Mercado · 7 días</h2></div>
-        <div class="card">
+        <div class="sec-head inicio-extra"><h2>Mercado · 7 días</h2></div>
+        <div class="card inicio-extra">
           <div class="chips" id="trendChips"></div>
           <div id="trendChart" style="margin-top:14px"></div>
           <div class="chart-meta" id="trendMeta"></div>
         </div>
 
-        <div class="sec-head"><h2>Tendencia de precios · 30 días</h2></div>
-        <div class="card">
+        <div class="sec-head inicio-extra"><h2>Tendencia · 30 días</h2></div>
+        <div class="card inicio-extra">
           <div class="chips" id="trend30Chips"></div>
           <div id="trend30Chart" style="margin-top:14px"></div>
           <p class="small muted" id="trend30Meta" style="margin:10px 0 0;line-height:1.6"></p>
           <details class="vm"><summary>¿Cómo se lee?</summary><p class="small" style="margin:8px 0 0;line-height:1.6">Cada línea es un cultivo y su altura es el precio por kilogramo ese día. La serie tiene 11 puntos, uno cada 3 días, de hace 30 días hasta hoy. Cuando haya reportes verificados, cada línea mostrará el precio por kilogramo de ese día; la producción 2024 del SIAP está en las tarjetas de arriba.</p></details>
         </div>
 
-        <div class="sec-head"><h2>Feed del mercado</h2><span style="display:flex;align-items:center;gap:6px"><button class="link" data-go="feed">Feed completo</button><button class="link" data-go="noticias">Noticias ›</button></span></div>
-        <div id="feedPreview"></div>
+        <div class="sec-head inicio-extra"><h2>Feed del mercado</h2><span style="display:flex;align-items:center;gap:6px"><button class="link" data-go="feed">Feed completo</button><button class="link" data-go="noticias">Noticias ›</button></span></div>
+        <div id="feedPreview" class="inicio-extra"></div>
 
-        <div class="sec-head"><h2>Producción 2024 · SIAP</h2><button class="link" data-sheet="fuentes">Fuentes</button></div>
-        <div class="prod-scroll" id="prodStrip"></div>
+        <div class="sec-head inicio-extra"><h2>Producción 2024 · SIAP</h2><button class="link" data-sheet="fuentes">Fuentes</button></div>
+        <div class="prod-scroll inicio-extra" id="prodStrip"></div>
 
-        <div class="sec-head"><h2>Últimos reportes</h2><button class="link" data-go="perfil">Mis reportes</button></div>
-        <div id="latestReports"></div>
+        <div class="sec-head inicio-extra"><h2>Últimos reportes</h2><button class="link" data-go="perfil">Mis reportes</button></div>
+        <div id="latestReports" class="inicio-extra"></div>
 
-        <div class="sec-head"><h2>Resumen de esta sesión</h2></div>
-        <div class="card">
-          <p class="small" style="margin:0;line-height:1.6">Solo cuenta los reportes capturados en esta sesión, en este teléfono. No cierra el día ni envía ningún cierre a la base.</p>
+        <div class="sec-head inicio-extra"><h2>Resumen de esta sesión</h2></div>
+        <div class="card inicio-extra">
+          <p class="small" style="margin:0;line-height:1.5">Solo esta sesión, en este teléfono.</p>
           <div class="stat-grid">
-            <div class="s"><b id="dayStat1">0</b><span>reportes en esta sesión</span></div>
-            <div class="s"><b id="dayStat2">0</b><span>puntos en esta sesión</span></div>
+            <div class="s"><b id="dayStat1">0</b><span>reportes</span></div>
+            <div class="s"><b id="dayStat2">0</b><span>puntos</span></div>
             <div class="s"><b id="dayPrecioTxt">—</b><span>limón publicado</span></div>
-            <div class="s"><b id="dayGpsCount">0</b><span>registros con sello GPS en esta sesión</span></div>
-            <div class="s"><b id="dayVolKg">—</b><span>kg netos de volumen en los registros con GPS</span></div>
+            <div class="s"><b id="dayGpsCount">0</b><span>con GPS</span></div>
+            <div class="s"><b id="dayVolKg">—</b><span>kg con GPS</span></div>
           </div>
           <button type="button" class="btn-primary day-report-btn" style="margin-top:14px">Ver resumen de esta sesión</button>
         </div>
 
-        <p class="source-note" id="sourceNoteInicio">El precio publicado se publica cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos. Producción: SIAP 2024, real. Fuentes: SIAP y <span id="sniimWordMovil" style="cursor:pointer" title="SNIIM">SNIIM</span>.</p>
+        <p class="source-note" id="sourceNoteInicio">Promedio con 3+ reportes aprobados hoy. Producción: SIAP 2024. Fuentes: SIAP y <span id="sniimWordMovil" style="cursor:pointer" title="SNIIM">SNIIM</span>.</p>
       </section>
 
       <!-- ============ PRECIOS ============ -->
@@ -2074,7 +2335,7 @@ label.fl{font-size:13px;font-weight:600;color:var(--muted);text-transform:upperc
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.72</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.73</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2622,7 +2883,7 @@ function renderTrend30(){
   }).join("");
   var any=ORDER.some(function(k){return FRUITS[k].s30&&FRUITS[k].s30.length>0});
   if(!any){
-    $("trend30Chart").innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Aún no hay serie de 30 días. Cuando haya reportes verificados varios días seguidos, aquí verás la tendencia de cada cultivo.</p>';
+    $("trend30Chart").innerHTML = '<p class="small muted" style="margin:0;line-height:1.5">Aún sin serie de 30 días: faltan reportes verificados.</p>';
     $("trend30Meta").innerHTML = 'Sin datos todavía: se necesitan reportes verificados.';
     return;
   }
@@ -2818,8 +3079,8 @@ window.SIMA_aplicarPreciosPublicos=function(rows){
   var hayPrecio=ORDER.some(function(k){return FRUITS[k].price!=null;});
   var cap=$("priceCaption");
   if(cap) cap.textContent=hayPrecio
-    ? "Precio promedio publicado por kg · precio promedio de Martínez, sin exponer a nadie."
-    : "Todavía no hay precio publicado: se publica cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos.";
+    ? "Promedio publicado por kg · Martínez, sin exponer a nadie."
+    : "Aún sin precio: se publica con 3+ reportes aprobados hoy.";
   var lim=FRUITS.limon, hoy=simaHoyLocalISO();
   var dp=$("dayPrecioTxt"), dp2=$("dayPrecioTxt2"), dd=$("dayDestacadoTxt");
   if(dp) dp.textContent=lim.price!=null?money(lim.price)+"/kg":"—";
@@ -2864,7 +3125,7 @@ function renderTrend(k){
   var ch=document.querySelectorAll("[data-trend]");
   for(var i=0;i<ch.length;i++) ch[i].addEventListener("click",function(){ renderTrend(this.getAttribute("data-trend")); });
   if(!f.s7||f.s7.length===0){
-    $("trendChart").innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Aún no hay serie de 7 días con reportes reales. Cuando haya promedios publicados varios días seguidos, aquí verás la tendencia de '+f.name+'.</p>';
+    $("trendChart").innerHTML = '<p class="small muted" style="margin:0;line-height:1.5">Aún sin serie de 7 días de '+f.name+': faltan promedios publicados.</p>';
     $("trendMeta").innerHTML =
       '<div><span>Promedio publicado</span><b>'+(f.price!=null?money(f.price)+"/kg":"—")+'</b></div>'+
       '<div><span>Fecha</span><b>'+(f.priceFecha?simaFechaTxt(f.priceFecha):"—")+'</b></div>'+
@@ -2919,7 +3180,7 @@ function renderReports(){
     $("latestReports").innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Aún no hay reportes. Cuando lleguen los primeros reportes verificados, aparecerán aquí.</p>';
     $("myReports").innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Aún no tienes reportes. Cuando captures tu primer reporte, aparecerá aquí.</p>';
   } else {
-    $("latestReports").innerHTML = myReports.slice(0,3).map(repHTML).join("");
+    $("latestReports").innerHTML = myReports.slice(0,2).map(repHTML).join("");
     $("myReports").innerHTML = myReports.map(repHTML).join("");
   }
 }
@@ -3790,7 +4051,8 @@ function renderFeed(){
     var one=items.map(function(t){return "<span>"+t+" &nbsp;•&nbsp;</span>"}).join("");
     return one+one;
   })();
-  $("feedPreview").innerHTML = FEED.slice(0,3).map(feedCardHTML).join("");
+  $("feedPreview").innerHTML = FEED.slice(0,2).map(feedCardHTML).join("")
+    +'<button type="button" class="inicio-vermas" data-go="feed">Ver más del mercado ›</button>';
   $("feedFull").innerHTML = FEED.map(feedCardHTML).join("");
 }
 
@@ -5214,8 +5476,8 @@ function updateOfflineUI(){
   function pintar(pend){
     var enLinea = navigator.onLine !== false;
     txt.innerHTML = enLinea
-      ? "Estás en línea."+(pend>0?" Quedan <b>"+pend+" reporte(s) pendiente(s) de envío</b>; se envían solos.":" Sin internet, tus reportes se guardan en este dispositivo y se envían solos al volver la señal.")
-      : "<b>Sin conexión.</b> Tus reportes se guardan en este dispositivo"+(pend>0?" · <b>"+pend+" pendiente(s) de envío</b>":"")+" y se envían solos cuando vuelva la señal.";
+      ? "Estás en línea."+(pend>0?" <b>"+pend+" pendiente(s)</b>; se envían solos.":" Sin señal, tus reportes se guardan y se envían solos.")
+      : "<b>Sin conexión.</b> Tus reportes se guardan aquí"+(pend>0?" · <b>"+pend+" pendiente(s)</b>":"")+" y se envían al volver la señal.";
     var rb=$("offlineRetryBtn"); if(rb) rb.style.display=(pend>0 && enLinea)?"":"none";
   }
   if (typeof window.SIMA_colaPendientesCount === "function") { try { window.SIMA_colaPendientesCount().then(pintar).catch(function(){ pintar(0); }); } catch (e) { pintar(0); } }
@@ -5537,6 +5799,16 @@ pickerInit("fCalidad",[
 renderLoginTrends(); updateOfflineUI();
 renderPriceGrid(); renderTrend("limon"); renderProd(); renderReports();
 renderFeed(); renderNoticias(); renderTrend30();
+/* v1.9.73 Inicio corto: lo secundario detrás de «Ver más en Inicio». */
+document.addEventListener("click",function(e){
+  var b=(e.target&&e.target.closest)?e.target.closest("#inicioVerMas"):null;
+  if(!b) return;
+  var scr=$("scr-inicio"); if(!scr) return;
+  var abierto=scr.classList.toggle("inicio-abierto");
+  b.setAttribute("aria-expanded",abierto?"true":"false");
+  b.textContent=abierto?"Ver menos en Inicio ‹"
+    :"Ver más en Inicio · mercado, noticias y producción ›";
+});
 renderFilterChips(); renderVarieties(); renderBars(); renderRural();
 renderSeg(); selectFruit("limon"); renderPointOptions();
 renderPoints(); renderRoles(); renderMap(); renderAdminAll(); setTheme(currentTheme());
@@ -5798,7 +6070,7 @@ function uxActualizarHero(){ /* héroe de Inicio = precio del día seleccionado 
     }
     barras.innerHTML=pubRow
       +'<div class="ux-bar-row"><span class="ux-bar-lbl">Referencia externa · '+d+' nov</span><span class="ux-bar-val">'+repTxt+' / kg</span><div class="ux-bar-track"><div class="ux-bar-fill" style="width:'+wRep+'%"></div></div></div>';
-    nota.textContent=(pub!=null?"Precio publicado en la app vs referencia externa de noviembre de 2026 (no verificada por SIMA)":"Referencia histórica de noviembre de 2026 (Info Cítricos y La Perla): no es el precio de hoy ni está verificada por SIMA")+cdmxNota+".";
+    nota.textContent=(pub!=null?"Publicado en SIMA vs. referencia de noviembre":"Referencia de noviembre, no verificada por SIMA")+cdmxNota+".";
   }
 }
 function novRender(){
@@ -5995,7 +6267,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.71" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.73" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -6019,7 +6291,9 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     document.body.appendChild(bar);
   }
   if (!MODO_REAL) mostrarErrorConexion(!configurado ? "config" : "cdn");
-  else aviso("Conexión segura · Reportes respaldados", "#1b4d1b", "#c8f7c5");
+  /* v1.9.73: sin barra verde permanente de «Conexión segura»: en la app nativa
+     se montaba sobre la barra de estado y saturaba la parte superior.
+     El error de conexión sí sigue mostrando su velo con Reintentar. */
 
   if (!MODO_REAL) return; /* Sin conexión no se toca nada más. */
 
@@ -8017,6 +8291,9 @@ document.addEventListener("toggle",function(e){
    gracia que Verificación si un nombre o rol no se resuelve por RLS).
    No modifica ningún dato ni cambia ningún flujo. */
 var MOV_CARGANDO=false, MOV_ERROR=null, MOV_DATOS=null;
+/* v1.9.73: Reportes enviados organizado — filtro por estado y
+   solo los últimos 5 a la vista, con Ver más (+10) / Ver menos. */
+var MOV_FILTRO="todos", MOV_VISIBLES=5, MOV_VERIF_VISIBLES=5;
 function movEsc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function movRolTxt(rol){
   var r=String(rol||"").toLowerCase();
@@ -8061,18 +8338,83 @@ function movVerifRow(v){
   var mot=(v.resultado==="rechazado"&&v.observaciones)?(' · Motivo: '+v.observaciones):"";
   return '<div class="histrow" style="align-items:flex-start"><span style="min-width:0"><b>'+movEsc(q.nombre)+'</b> <span class="muted small">('+movEsc(q.rol)+')</span><br><span class="small">'+movEsc(accion)+' · '+movEsc(que)+'</span><br><span class="small muted">'+movEsc(movFechaTxt(v.created_at))+movEsc(mot)+(rep&&rep.folio?" · Folio "+movEsc(rep.folio):"")+'</span></span><span style="flex:none">'+((v.resultado==="aprobado")?'<span class="st ok">Aprobado</span>':'<span class="st rej">Rechazado</span>')+'</span></div>';
 }
+function movEsRevision(f){ return f.estado!=="aprobado"&&f.estado!=="rechazado"; }
 function renderMovimientosAdmin(){
   var box=$("movAdminLista"); if(!box) return;
   if(MOV_CARGANDO){ box.innerHTML='<p class="small muted" style="margin:0">Cargando movimientos…</p>'; return; }
   if(MOV_ERROR){ box.innerHTML='<p class="small" style="margin:0;line-height:1.55">No se pudieron cargar los movimientos. Revisa tu conexión y vuelve a intentar.</p>'; return; }
   if(!MOV_DATOS){ box.innerHTML='<p class="small muted" style="margin:0">Sin movimientos todavía.</p>'; return; }
   var reps=MOV_DATOS.reportes||[], vers=MOV_DATOS.verificaciones||[];
+  /* v1.9.73: resumen primero, sin lista larga que desplazar. */
+  var nOk=0,nRev=0,nRej=0,nHoy=0;
+  var hoy=new Date(), hoyTxt=hoy.getFullYear()+"-"+(hoy.getMonth()+1)+"-"+hoy.getDate();
+  reps.forEach(function(f){
+    if(f.estado==="aprobado") nOk++; else if(f.estado==="rechazado") nRej++; else nRev++;
+    var d=new Date(f.created_at);
+    if(!isNaN(d.getTime())&&(d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate())===hoyTxt) nHoy++;
+  });
   var h='<div class="sec-head"><h2 style="font-size:15px">Reportes enviados ('+reps.length+')</h2></div>';
-  h+=reps.length?('<div class="card">'+reps.map(movReporteRow).join("")+'</div>'):'<p class="small muted" style="margin:0 0 12px">Sin reportes todavía.</p>';
+  if(!reps.length){
+    h+='<p class="small muted" style="margin:0 0 12px">Sin reportes todavía.</p>';
+  }else{
+    h+='<div class="mov-resumen" role="group" aria-label="Resumen de reportes">'
+      +'<div class="mov-stat"><b>'+reps.length+'</b><span>Total</span></div>'
+      +'<div class="mov-stat ok"><b>'+nOk+'</b><span>Aprobados</span></div>'
+      +'<div class="mov-stat pend"><b>'+nRev+'</b><span>En revisión</span></div>'
+      +'<div class="mov-stat rej"><b>'+nRej+'</b><span>Rechazados</span></div></div>';
+    h+='<p class="mov-hoy">Hoy: '+nHoy+(nHoy===1?" reporte":" reportes")
+      +(reps[0]&&reps[0].folio?' · Último folio '+movEsc(reps[0].folio):"")+'</p>';
+    var filtros=[["todos","Todos · "+reps.length],["en_revision","En revisión · "+nRev],
+                 ["aprobado","Aprobados · "+nOk],["rechazado","Rechazados · "+nRej]];
+    h+='<div class="mov-filtros" role="group" aria-label="Filtrar reportes por estado">'
+      +filtros.map(function(fl){
+        return '<button type="button" class="chip'+(MOV_FILTRO===fl[0]?" on":"")+'" data-mov-filtro="'+fl[0]+'" aria-pressed="'+(MOV_FILTRO===fl[0])+'">'+fl[1]+'</button>';
+      }).join("")+'</div>';
+    var filtrados=reps.filter(function(f){
+      if(MOV_FILTRO==="aprobado") return f.estado==="aprobado";
+      if(MOV_FILTRO==="rechazado") return f.estado==="rechazado";
+      if(MOV_FILTRO==="en_revision") return movEsRevision(f);
+      return true;
+    });
+    var visibles=filtrados.slice(0,MOV_VISIBLES);
+    if(!filtrados.length){
+      h+='<p class="small muted" style="margin:2px 2px 12px">Sin reportes en este estado.</p>';
+    }else{
+      h+='<p class="mov-mostrar">'+(visibles.length<filtrados.length
+          ?("Últimos "+visibles.length+" de "+filtrados.length)
+          :("Mostrando "+filtrados.length+(filtrados.length===1?" reporte":" reportes")))+'</p>';
+      h+='<div class="card mov-lista">'+visibles.map(movReporteRow).join("")+'</div>';
+      if(filtrados.length>visibles.length)
+        h+='<button type="button" class="mov-vermas" data-mov-mas>Ver más · quedan '+(filtrados.length-visibles.length)+'</button>';
+      else if(MOV_VISIBLES>5)
+        h+='<button type="button" class="mov-vermas" data-mov-menos>Ver menos</button>';
+    }
+  }
+  /* Verificaciones: también últimos 5, sin lista larga. */
   h+='<div class="sec-head"><h2 style="font-size:15px">Verificaciones realizadas ('+vers.length+')</h2></div>';
-  h+=vers.length?('<div class="card">'+vers.map(movVerifRow).join("")+'</div>'):'<p class="small muted" style="margin:0">Sin verificaciones todavía.</p>';
+  if(!vers.length){
+    h+='<p class="small muted" style="margin:0">Sin verificaciones todavía.</p>';
+  }else{
+    var versVis=vers.slice(0,MOV_VERIF_VISIBLES);
+    if(versVis.length<vers.length) h+='<p class="mov-mostrar">Últimas '+versVis.length+' de '+vers.length+'</p>';
+    h+='<div class="card mov-lista">'+versVis.map(movVerifRow).join("")+'</div>';
+    if(vers.length>versVis.length)
+      h+='<button type="button" class="mov-vermas" data-mov-verif-mas>Ver más · quedan '+(vers.length-versVis.length)+'</button>';
+    else if(MOV_VERIF_VISIBLES>5)
+      h+='<button type="button" class="mov-vermas" data-mov-verif-menos>Ver menos</button>';
+  }
   box.innerHTML=h;
 }
+document.addEventListener("click",function(e){
+  var b=(e.target&&e.target.closest)?e.target.closest("[data-mov-filtro],[data-mov-mas],[data-mov-menos],[data-mov-verif-mas],[data-mov-verif-menos]"):null;
+  if(!b) return;
+  if(b.hasAttribute("data-mov-filtro")){ MOV_FILTRO=b.getAttribute("data-mov-filtro")||"todos"; MOV_VISIBLES=5; }
+  else if(b.hasAttribute("data-mov-mas")) MOV_VISIBLES+=10;
+  else if(b.hasAttribute("data-mov-menos")) MOV_VISIBLES=5;
+  else if(b.hasAttribute("data-mov-verif-mas")) MOV_VERIF_VISIBLES+=10;
+  else if(b.hasAttribute("data-mov-verif-menos")) MOV_VERIF_VISIBLES=5;
+  renderMovimientosAdmin();
+});
 function cargarMovimientosAdminUI(){
   var box=$("movAdminBox"); if(!box) return;
   var esAdmin=false;
@@ -8082,7 +8424,7 @@ function cargarMovimientosAdminUI(){
   if(typeof window.SIMA_cargarMovimientosAdmin!=="function"){ MOV_ERROR="sin-conexion"; renderMovimientosAdmin(); return; }
   MOV_CARGANDO=true; MOV_ERROR=null; renderMovimientosAdmin();
   window.SIMA_cargarMovimientosAdmin().then(function(d){
-    MOV_CARGANDO=false; MOV_ERROR=null; MOV_DATOS=d||{reportes:[],verificaciones:[],usuarios:{}}; renderMovimientosAdmin();
+    MOV_CARGANDO=false; MOV_ERROR=null; MOV_DATOS=d||{reportes:[],verificaciones:[],usuarios:{}}; MOV_VISIBLES=5; MOV_VERIF_VISIBLES=5; renderMovimientosAdmin();
   }).catch(function(){
     MOV_CARGANDO=false; MOV_ERROR="sin-conexion"; renderMovimientosAdmin();
   });
@@ -9881,7 +10223,7 @@ window.SIMA_VERSION="1.9.71";
       if(gate) gate.innerHTML="Precios de cítricos de Martínez de la Torre.<br><b>Hoy todavía no hay precio publicado.</b>";
       if(k) k.textContent="Limón hoy";
       if(pr) pr.textContent="Sin precio todavía";
-      if(sub) sub.textContent="Se publica cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos.";
+      if(sub) sub.textContent="Se publica con 3+ reportes aprobados hoy, sumando todos los puntos.";
       if(typeof window.SIMA_aplicarPreciosPublicos==="function"){ try{ window.SIMA_aplicarPreciosPublicos([]); }catch(e){} }
       return;
     }
