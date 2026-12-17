@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.82</title>
+<title>SIMA Cítricos · v1.9.83</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1693,7 +1693,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
 </style>
 
 <style id="presentacion1980">
-/* v1.9.82 · presentación de entrada: invitar, no asustar.
+/* v1.9.83 · presentación de entrada: invitar, no asustar.
    El precio se presenta como referencia útil con su fecha honesta
    en una píldora suave; fuera el «NO ES DE HOY» en grande.
    Solo presentación: mismos IDs, gate intacto. */
@@ -1736,7 +1736,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
 </style>
 
 <style id="usabilidad1981">
-/* v1.9.82 · usabilidad demo aplicada: Inicio una idea, Hoy/Histórico,
+/* v1.9.83 · usabilidad demo aplicada: Inicio una idea, Hoy/Histórico,
    lenguaje llano, campo primero. Sin cambios de datos ni login. */
 #scr-inicio:not(.inicio-abierto) .cover-fb,
 #scr-inicio:not(.inicio-abierto) .hero,
@@ -1756,6 +1756,28 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
 .tabbar.normal .fab-lbl{font-size:11px}
 button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
 .ux-banda{background:#FFF3D6!important;color:#8A5A00!important}
+</style>
+
+<style id="identidad1983">
+/* v1.9.83 · Identidad SIMA Cítricos (PDF 8pp): paleta por fruta,
+   Simón en movimiento suave, iconos y superficies de estudio.
+   Solo presentación: IDs, login, reportes y menú intactos. */
+:root{--huerta:#124426;--limon:#B7D94A;--naranja:#F28C28;--toronja:#E85D75;--mandarina:#F5B841;--fremont:#D96C33;
+--green:#175C33;--green-deep:var(--huerta);--lime:#7BAE2E;--orange:var(--naranja);--yellow:var(--mandarina);--pink:var(--toronja)}
+.ux-hero{background:radial-gradient(120% 150% at 88% -10%,rgba(245,184,65,.55),transparent 52%),radial-gradient(110% 140% at -10% 110%,rgba(232,93,117,.38),transparent 55%),linear-gradient(150deg,var(--huerta) 0%,#175C33 52%,#0B2E1B 100%)}
+.ux-frutas span:nth-child(1) i{background:var(--limon)!important}
+.ux-frutas span:nth-child(2) i{background:var(--naranja)!important}
+.ux-frutas span:nth-child(3) i{background:var(--toronja)!important}
+.ux-frutas span:nth-child(4) i{background:var(--mandarina)!important}
+.ux-frutas span:nth-child(5) i{background:var(--fremont)!important}
+@keyframes simonSaluda{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-5px) rotate(1.2deg)}}
+.ux-hero .simon-img,.simon-img{animation:simonSaluda 3.4s ease-in-out infinite;transform-origin:50% 85%}
+.hero-price{background:linear-gradient(100deg,#7BAE2E 0%,var(--mandarina) 36%,var(--naranja) 68%,var(--toronja) 100%)}
+.btn-primary{background:linear-gradient(100deg,var(--huerta),#175C33 55%,#7BAE2E)!important}
+.tabbar button.on{color:var(--huerta)}
+.tabbar button.fab{background:linear-gradient(145deg,var(--mandarina),var(--naranja) 55%,var(--fremont));box-shadow:0 0 0 3px rgba(245,184,65,.35),0 8px 22px rgba(217,108,51,.45)}
+.fruit-ic{box-shadow:inset 0 2px 6px rgba(255,255,255,.45),0 6px 14px rgba(18,68,38,.18)}
+@media (prefers-reduced-motion:reduce){.ux-hero .simon-img,.simon-img{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2402,7 +2424,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.82</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.83</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -3499,7 +3521,7 @@ function refKgCultivo(fruit){
   if(nombre){ for(var clave in refs){ if(clave.indexOf(nombre+"|")===0&&refs[clave]!=null) return Number(refs[clave]); } }
   return REFS_SEMILLA_CULTIVO[fruit]!=null?REFS_SEMILLA_CULTIVO[fruit]:null;
 }
-/* v1.9.82: en Báscula San Manuel los cítricos de temporada (naranja,
+/* v1.9.83: en Báscula San Manuel los cítricos de temporada (naranja,
    toronja, mandarina/fremont) quedan ABIERTOS, sin banda: la gente
    documenta lo que le pagan ($2-3/kg = $2,000-3,000/t, bajo el mínimo
    de $4,000/t que salía de la referencia) y el verificador confirma.
@@ -6376,7 +6398,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.82" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.83" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
