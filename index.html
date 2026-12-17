@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.75</title>
+<title>SIMA Cítricos · v1.9.76</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2335,7 +2335,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.75</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.76</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2940,7 +2940,7 @@ function go(name){
     /* v1.9.38: al abrir Reportar, repintar el mini-mapa del punto (el
        contenedor ya tiene tamaño y Leaflet pinta bien). */
     if(name==="reportar"&&typeof renderRepMiniMap==="function"){ try{ renderRepMiniMap(); }catch(e){} }
-    /* v1.9.42: al abrir Reportar, auto-seleccionar el punto más cercano a 300 m (si el GPS ya está). */
+    /* v1.9.42: al abrir Reportar, auto-seleccionar el punto más cercano a 200 m (si el GPS ya está). */
     if(name==="reportar"&&typeof autoSeleccionarPuntoCercano==="function"){ try{ autoSeleccionarPuntoCercano(false); }catch(e){} }
   }
   /* El mapa se dibuja de nuevo al abrirlo: en el arranque Leaflet aún no
@@ -3538,7 +3538,7 @@ $("fCantidad").addEventListener("input",function(){ $("cantErr").style.display="
 /* ============ SELLO GPS DE LA EVIDENCIA ============
    Al adjuntar la foto se capturan latitud y longitud exactas del lugar
    del registro. Se guardan con el reporte, deben coincidir con el punto
-   de acopio elegido (máx. 300 m) y alimentan el mapa de demanda.
+   de acopio elegido (máx. 200 m) y alimentan el mapa de demanda.
    v1.9.7: estas coordenadas de muestra son SOLO el respaldo. Cuando la
    app carga el catálogo real de la base (puntos_captura), las de la base
    las sobrescriben por nombre exacto del punto; si la fila trae latitud
@@ -3556,7 +3556,7 @@ function haversineM(lat1,lng1,lat2,lng2){
    Centros de referencia: Tlapacoyan (19.945946, -97.219087) y
    Martínez de la Torre (20.060, -97.055). Gana el centro más cercano.
    puntosGps es la ubicación pedida para ordenar los puntos; es aparte
-   de gpsData (foto/sello) para no tocar el sello de 300 m. */
+   de gpsData (foto/sello) para no tocar el sello de 200 m. */
 var MUN_TLAPACOYAN = { nombre: "Tlapacoyan", lat: 19.945946, lng: -97.219087 };
 var MUN_MARTINEZ = { nombre: "Martínez de la Torre", lat: 20.060, lng: -97.055 };
 var puntosGps = null, puntosGpsPedido = false;
@@ -3604,10 +3604,10 @@ function puntoRealElegido(){
 }
 
 /* ---------- v1.9.42: punto más cercano por GPS (compartido) ----------
-   Radio ya establecido del sello GPS: 300 m. Lo usan el botón «Sugerir
+   Radio del sello GPS: 200 m general; Báscula de San Manuel 500 m (punto amplio, orden de Agustín 17 dic). Lo usan el botón «Sugerir
    punto de captura» del mapa y la auto-selección de Reportar. Solo LEE el
    catálogo vivo y calcula distancias; no cambia ninguna regla. */
-var SIMA_RADIO_M = 300;
+var SIMA_RADIO_M = 200;
 function radioPuntoM(p){ return (p&&/san manuel/i.test(p.nombre||""))?500:SIMA_RADIO_M; }
 window.SIMA_radioPuntoM=radioPuntoM;
 function puntosActivosEnRadio(lat, lng, radioM){
@@ -3640,10 +3640,10 @@ window.SIMA_decidirSugerencia=decidirSugerencia;
 
 /* ---------- v1.9.42: auto-selección del punto más cercano en Reportar ----------
    Al abrir Reportar (o al llegar el GPS / el catálogo), si #fPunto todavía
-   no tiene un punto válido, pone el punto activo más cercano a 300 m o
+   no tiene un punto válido, pone el punto activo más cercano a 200 m o
    menos, igual que si el usuario lo hubiera elegido a mano (mismo valor +
    evento change, así se repintan el sello y el mini-mapa). Si el punto más
-   cercano está a más de 300 m, no cambia el selector y avisa para elegir
+   cercano está a más de 200 m, no cambia el selector y avisa para elegir
    a mano. Si el catálogo aún no cargó, no hace nada (se reintenta cuando
    cargue). El botón «Actualizar ubicación» sí re-selecciona aunque ya haya
    un punto (forzado: es lo que pide el botón). */
@@ -3689,8 +3689,8 @@ function autoSeleccionarPuntoCercano(forzar){
 window.SIMA_autoSeleccionarPunto=autoSeleccionarPuntoCercano;
 
 /* Botón «Actualizar ubicación» de Reportar: vuelve a leer el GPS,
-   re-selecciona el punto más cercano a 300 m o menos (forzado) y refresca
-   el sello y el mini-mapa. No toca la lógica de envío, la regla 300 m, el
+   re-selecciona el punto más cercano a 200 m o menos (forzado) y refresca
+   el sello y el mini-mapa. No toca la lógica de envío, la regla de radio, el
    sello, la foto ni cantidad/precio. */
 function actualizarUbicacionReportar(){
   var btn=$("repActualizarBtn");
@@ -3731,7 +3731,7 @@ window.SIMA_actualizarUbicacionReportar=actualizarUbicacionReportar;
 var repMiniMapLeaflet=null; /* v1.9.38: instancia Leaflet del mini-mapa del formulario Reportar */
 /* v1.9.38: mini-mapa de validación del punto de captura. Marca el punto
    elegido y, si ya hay GPS capturado (foto), la posición del usuario, con
-   el círculo de 300 m del sello. Debajo, el distintivo de distancia. Solo
+   el círculo de 200 m del sello. Debajo, el distintivo de distancia. Solo
    se dibuja cuando el Reportar está a la vista (Leaflet necesita que el
    contenedor tenga tamaño); al abrir Reportar, go() lo repinta. */
 function renderRepMiniMap(){
@@ -7575,7 +7575,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (punto.latitud == null || punto.longitud == null)
       return error("A este punto todavía le faltan sus coordenadas reales de campo. Se cargan con la primera ronda de campo; mientras tanto el reporte no se puede guardar como real.");
     var distancia = window.haversineM(gps.lat, gps.lng, Number(punto.latitud), Number(punto.longitud));
-    var radioPunto = (typeof radioPuntoM==="function")?radioPuntoM(punto):300;
+    var radioPunto = (typeof radioPuntoM==="function")?radioPuntoM(punto):200;
     if (distancia > radioPunto)
       return error("Estás a " + Math.round(distancia) + " m del punto " + punto.nombre + ". Acércate al punto (menos de " + radioPunto + " m) y vuelve a tomar la foto.");
     /* 5. Conversión interna $/reja -> $/kg y kilos (como ya hace el prototipo). */
@@ -8937,7 +8937,7 @@ window.SIMA_VERSION="1.9.71";
   /* ---------- v1.9.42: «Sugerir punto de captura» desde el mapa ----------
      El botón está junto al mapa (scr-mapa). Lee el GPS, revisa la precisión
      (igual que el reporte: > 100 m no sirve) y busca puntos activos a
-     300 m o menos (el radio ya establecido, decidirSugerencia global):
+     200 m o menos (el radio ya establecido, decidirSugerencia global):
      - 1 punto: insignia verde «✓ Verificado» con su nombre. Solo avisa en
        pantalla: no aprueba, no activa, no cambia nada del punto y no crea
        sugerencias.
@@ -9011,7 +9011,7 @@ window.SIMA_VERSION="1.9.71";
         sugMapaSelector(dec.puntos);
         return;
       }
-      /* Ningún punto a 300 m (o catálogo aún sin cargar): formulario normal con el GPS ya puesto. */
+      /* Ningún punto a 200 m (o catálogo aún sin cargar): formulario normal con el GPS ya puesto. */
       sugMapaPintar("");
       sugGps={lat:lat,lng:lng,when:Date.now(),acc:acc};
       renderSugGps();
