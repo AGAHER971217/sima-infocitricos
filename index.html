@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.79</title>
+<title>SIMA Cítricos · v1.9.80</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1691,6 +1691,49 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
 #scr-inicio .stat-grid .s{padding:11px 10px}
 #scr-inicio .source-note{margin-top:16px;line-height:1.5}
 </style>
+
+<style id="presentacion1980">
+/* v1.9.80 · presentación de entrada: invitar, no asustar.
+   El precio se presenta como referencia útil con su fecha honesta
+   en una píldora suave; fuera el «NO ES DE HOY» en grande.
+   Solo presentación: mismos IDs, gate intacto. */
+.ux-gate{margin:14px 0 0;text-align:left}
+.ux-hero{position:relative;overflow:hidden;border-radius:28px;padding:18px 18px 16px;color:#fff;
+ background:radial-gradient(120% 150% at 88% -10%,rgba(255,198,26,.55),transparent 52%),
+ radial-gradient(110% 140% at -10% 110%,rgba(225,35,88,.38),transparent 55%),
+ linear-gradient(150deg,#0E5A2C 0%,#147A3A 52%,#0B3D22 100%);
+ box-shadow:0 18px 38px rgba(11,61,34,.34),inset 0 1px 0 rgba(255,255,255,.28)}
+.ux-hero::after{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;
+ background:radial-gradient(circle at 35% 32%,rgba(255,225,77,.9),rgba(245,130,32,.55) 62%,transparent 72%);opacity:.5;pointer-events:none}
+.ux-hero-top{position:relative;z-index:1;display:flex;align-items:center;gap:13px}
+.ux-hero .simon-img{width:66px;height:66px;border:3px solid rgba(255,255,255,.85);box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.ux-hero h2{font-size:25px;line-height:1.14;margin:0;letter-spacing:-.02em;color:#fff}
+.ux-hero .ux-hola{font-size:13.5px;line-height:1.4;margin:4px 0 0;color:rgba(255,255,255,.88);font-weight:600}
+.ux-frutas{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 0}
+.ux-frutas span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;
+ padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+ backdrop-filter:blur(4px)}
+.ux-frutas i{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.7)}
+.ux-precio-card{position:relative;z-index:1;margin-top:14px;border-radius:20px;padding:14px 16px 13px;
+ background:rgba(255,255,255,.97);color:#12240f;box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.ux-gate .ux-gate-precio{font-size:15px;font-weight:600;line-height:1.45;margin:0;text-align:left}
+.ux-chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.02em;
+ padding:5px 11px;border-radius:999px;background:#FFF3D6;color:#8A5A00;border:1px solid #F2D492}
+.ux-chip.hoy{background:#E3F6E8;color:#0E5A2C;border-color:#A9DFBB}
+.ux-chip i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.ux-precio-linea{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:9px}
+.ux-precio-cultivo{font-size:16px;font-weight:800;color:#147A3A}
+.ux-gate .ux-gate-precio b.ux-monto{font-size:40px;line-height:1;font-weight:900;letter-spacing:-.03em;color:#0B3D22;font-variant-numeric:tabular-nums}
+.ux-precio-sub{font-size:13.5px;line-height:1.45;color:#42503c;margin-top:7px}
+.ux-precio-cta{font-size:13.5px;line-height:1.45;font-weight:700;color:#0E5A2C;margin-top:8px}
+.ux-beneficios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ux-beneficios div{background:var(--surface);border:.5px solid color-mix(in srgb,var(--line) 55%,transparent);
+ border-radius:16px;padding:11px 8px;text-align:center;font-size:12px;font-weight:700;line-height:1.35;
+ box-shadow:0 6px 16px rgba(16,32,16,.06),inset 0 1px 0 rgba(255,255,255,.55)}
+.ux-beneficios b{display:block;font-size:19px;line-height:1.15;margin-bottom:4px}
+.ux-gate .ux-gate-aviso{font-size:15.5px;line-height:1.5;margin:14px 2px 0;text-align:center}
+@media(max-width:380px){.ux-hero h2{font-size:22px}.ux-gate .ux-gate-precio b.ux-monto{font-size:34px}.ux-hero .simon-img{width:56px;height:56px}}
+</style>
 </head>
 <body>
 <div id="splashBorrosa" aria-hidden="true"><div class="sb-fondo"></div><div class="sb-velo"></div><div class="sb-frente"><img src="logo.png" alt="SIMA Cítricos"></div></div>
@@ -2335,7 +2378,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.79</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.80</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2534,10 +2577,32 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
 
 
       <div class="ux-gate" aria-label="Qué es SIMA">
-        <h2>Antes de vender, mira el precio</h2>
-        <p class="ux-gate-precio" id="uxGatePrecio">Precios de cítricos de Martínez de la Torre, en el bolsillo del productor.</p>
-        <p class="ux-gate-aviso"><b>Regístrate gratis</b> con Google o tu correo y consulta el precio del limón en tiempo real.</p>
-        <p class="ux-gate-aviso" style="margin-top:10px"><a href="#" data-aviso-simple style="font-weight:700">Aviso de privacidad simplificado</a></p>
+        <div class="ux-hero">
+          <div class="ux-hero-top">
+            <img class="simon-img" src="logo.png" alt="Simón el limón" width="66" height="66" loading="lazy" decoding="async">
+            <div>
+              <h2>Antes de vender,<br>mira el precio</h2>
+              <p class="ux-hola">¡Hola! Soy Simón 🍋 El precio real de los cítricos de Martínez, en tu bolsillo.</p>
+            </div>
+          </div>
+          <div class="ux-frutas" aria-label="Cítricos en SIMA">
+            <span><i style="background:#8BC34A"></i>Limón</span>
+            <span><i style="background:#F58220"></i>Naranja</span>
+            <span><i style="background:#F43F6E"></i>Toronja</span>
+            <span><i style="background:#FFC61A"></i>Mandarina</span>
+            <span><i style="background:#FF9E1B"></i>Fremont</span>
+          </div>
+          <div class="ux-precio-card">
+            <p class="ux-gate-precio" id="uxGatePrecio">Precios de cítricos de Martínez de la Torre, en el bolsillo del productor.</p>
+          </div>
+        </div>
+        <div class="ux-beneficios" aria-label="Ventajas de SIMA">
+          <div><b>💲</b>Precio real de Martínez</div>
+          <div><b>🛡️</b>Sin exponer a nadie</div>
+          <div><b>🍋</b>Gratis para productores</div>
+        </div>
+        <p class="ux-gate-aviso"><b>Regístrate gratis</b> con Google o tu correo y consulta el precio en tiempo real.</p>
+        <p class="ux-gate-aviso" style="margin-top:8px"><a href="#" data-aviso-simple style="font-weight:700">Aviso de privacidad simplificado</a></p>
       </div>
 
       <div class="login-card">
@@ -3416,7 +3481,7 @@ function refKgCultivo(fruit){
   if(nombre){ for(var clave in refs){ if(clave.indexOf(nombre+"|")===0&&refs[clave]!=null) return Number(refs[clave]); } }
   return REFS_SEMILLA_CULTIVO[fruit]!=null?REFS_SEMILLA_CULTIVO[fruit]:null;
 }
-/* v1.9.79: en Báscula San Manuel los cítricos de temporada (naranja,
+/* v1.9.80: en Báscula San Manuel los cítricos de temporada (naranja,
    toronja, mandarina/fremont) quedan ABIERTOS, sin banda: la gente
    documenta lo que le pagan ($2-3/kg = $2,000-3,000/t, bajo el mínimo
    de $4,000/t que salía de la referencia) y el verificador confirma.
@@ -6293,7 +6358,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.79" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.80" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -10306,7 +10371,7 @@ window.SIMA_VERSION="1.9.71";
     var gate=document.getElementById("uxGatePrecio");
     var k=document.getElementById("uxHoyK"), pr=document.getElementById("uxHoyPrecio"), sub=document.getElementById("uxHoySub");
     if(!rows||!rows.length){
-      if(gate) gate.innerHTML="Precios de cítricos de Martínez de la Torre.<br><b>Hoy todavía no hay precio publicado.</b>";
+      if(gate) gate.innerHTML="<span class=\"ux-chip\"><i></i>Precio de Martínez</span><span class=\"ux-precio-sub\" style=\"display:block\">Hoy todavía no hay precio publicado. Se publica con 3 reportes aprobados: entra y repórtalo tú.</span>";
       if(k) k.textContent="Limón hoy";
       if(pr) pr.textContent="Sin precio todavía";
       if(sub) sub.textContent="Se publica con 3+ reportes aprobados hoy, sumando todos los puntos.";
@@ -10327,14 +10392,20 @@ window.SIMA_VERSION="1.9.71";
     if(!g) return;
     var prom=g.suma/g.reportes, esHoy=g.fecha===hoyISO();
     var precioTxt="$"+prom.toFixed(2)+" / kg";
-    if(gate) gate.innerHTML=(esHoy?"<b>"+g.cultivo+" hoy: "+precioTxt+"</b>":"⚠ <b>NO ES DE HOY.</b> Último precio publicado ("+g.fecha+"): <b>"+precioTxt+"</b>")
-      +"<br>Promedio de "+g.reportes+" reportes. Precio promedio de Martínez, sin exponer a nadie.";
+    var meses=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    var fp=g.fecha.split("-"), fechaTxt=fp.length===3?(Number(fp[2])+" de "+meses[Number(fp[1])-1]):g.fecha;
+    if(gate) gate.innerHTML=(esHoy
+      ?"<span class=\"ux-chip hoy\"><i></i>Precio de hoy · "+fechaTxt+"</span>"
+      :"<span class=\"ux-chip\"><i></i>Último precio publicado · "+fechaTxt+"</span>")
+      +"<span class=\"ux-precio-linea\"><span class=\"ux-precio-cultivo\">"+g.cultivo+"</span><b class=\"ux-monto\">"+precioTxt+"</b></span>"
+      +"<span class=\"ux-precio-sub\" style=\"display:block\">Promedio de "+g.reportes+" reportes verificados. Precio promedio de Martínez, sin exponer a nadie.</span>"
+      +(esHoy?"":"<span class=\"ux-precio-cta\" style=\"display:block\">El precio de hoy sale con 3 reportes aprobados. Entra y repórtalo tú 🍋</span>");
     if(k) k.textContent=g.cultivo+(esHoy?" hoy":" · último precio publicado");
     if(pr) pr.textContent=precioTxt;
     var equiv=/lim/i.test(g.cultivo)
       ? " · $"+Math.round(prom*19.26)+" por reja de 20 kg aprox."
       : " · $"+Math.round(prom*1000).toLocaleString("es-MX")+" por tonelada aprox.";
-    if(sub) sub.innerHTML=(esHoy?"Promedio de hoy":"<b>⚠ NO ES DE HOY</b> · "+g.fecha)+" · "+g.reportes+" reportes"+equiv;
+    if(sub) sub.innerHTML=(esHoy?"Promedio de hoy":"Último precio publicado · "+fechaTxt)+" · "+g.reportes+" reportes"+equiv;
   }
   function cargar(){
     var url=window.SIMA_SUPABASE_URL, key=window.SIMA_SUPABASE_ANON_KEY;
