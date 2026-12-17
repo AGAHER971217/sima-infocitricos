@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.74</title>
+<title>SIMA Cítricos · v1.9.75</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2089,7 +2089,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
           <b style="font-size:13px">¿Cuándo se publica un precio?</b>
           <p class="small muted" style="margin:6px 0 0;line-height:1.55">Cuando Martínez de la Torre junta <b>3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos</b>, el promedio se publica en Precios. Por privacidad no se muestra el conteo de reportes de cada punto.</p>
         </div>
-        <button class="btn-primary" data-go="mapa" style="margin-top:0;margin-bottom:14px">Ver mapa de puntos</button>
+        <button class="btn-primary" data-go="mapa" style="margin-top:0;margin-bottom:10px">Ver mapa de puntos</button><button type="button" class="btn-ghost" id="ubicarmePuntosBtn" style="width:100%;margin-bottom:14px">📍 Actualizar mi ubicación</button><div id="ubicarmePuntosResult" aria-live="polite" style="margin:-6px 0 14px"></div>
         <div class="qr-wrap qr2" id="qrPuntos"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">¿A dónde vas a vender? 📍<small>Toca una opción.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="mapa"><span class="qr-emo">🗺️</span>Ver mapa</button><button type="button" class="qr-big" data-go="sugerir"><span class="qr-emo">➕</span>Sugerir un punto</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar precio</button><button type="button" class="qr-big" data-go="precios"><span class="qr-emo">💲</span>Ver precios</button></div></div>
         <div id="pointList"></div>
         <div class="card" style="margin:16px 0;padding:14px 16px">
@@ -2153,7 +2153,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
             <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#65A30D"></i> Punto con GPS real en la base</span>
             <span>Sin GPS real, el punto no se ubica en el mapa.</span>
           </div>
-          <button type="button" class="btn-primary" id="sugMapaBtn" style="width:100%;margin-top:12px">Sugerir punto de captura</button>
+          <button type="button" class="btn-primary" id="ubicarmeMapaBtn" style="width:100%;margin-top:12px">📍 Ubicarme en el mapa</button><div id="ubicarmeMapaResult" aria-live="polite" style="margin-top:10px"></div><button type="button" class="btn-ghost" id="sugMapaBtn" style="width:100%;margin-top:10px">Sugerir punto de captura</button>
           <div id="sugMapaResult" style="margin-top:12px" aria-live="polite"></div>
         </div>
         <div class="securenote" role="note">
@@ -2335,7 +2335,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.74</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.75</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -3608,6 +3608,8 @@ function puntoRealElegido(){
    punto de captura» del mapa y la auto-selección de Reportar. Solo LEE el
    catálogo vivo y calcula distancias; no cambia ninguna regla. */
 var SIMA_RADIO_M = 300;
+function radioPuntoM(p){ return (p&&/san manuel/i.test(p.nombre||""))?500:SIMA_RADIO_M; }
+window.SIMA_radioPuntoM=radioPuntoM;
 function puntosActivosEnRadio(lat, lng, radioM){
   var cat=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
   var out=[];
@@ -3615,7 +3617,7 @@ function puntosActivosEnRadio(lat, lng, radioM){
     var p=cat[i];
     if(!p||p.activo===false||p.latitud==null||p.longitud==null) continue;
     var d=haversineM(lat,lng,Number(p.latitud),Number(p.longitud));
-    if(d<=radioM) out.push({punto:p,d:d});
+    if(d<=Math.max(radioM||0,radioPuntoM(p))) out.push({punto:p,d:d});
   }
   out.sort(function(a,b){ return a.d-b.d; });
   return out;
@@ -3669,7 +3671,7 @@ function autoSeleccionarPuntoCercano(forzar){
   if(!base) return "sin-gps";
   var item=puntoMasCercano(base.lat,base.lng,SIMA_RADIO_M);
   if(!item){
-    if(msg) msg.textContent="No hay un punto de captura a menos de 300 m; elige uno de la lista.";
+    if(msg) msg.textContent="No hay un punto de captura cerca de ti; elige uno de la lista.";
     return "lejos";
   }
   if(msg) msg.textContent="";
@@ -3757,7 +3759,7 @@ function renderRepMiniMap(){
     if(repMiniMapLeaflet){ repMiniMapLeaflet.remove(); repMiniMapLeaflet=null; }
     repMiniMapLeaflet=L.map("repMiniMap").setView([lat,lng],15);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap · © Colaboradores de OpenStreetMap"}).addTo(repMiniMapLeaflet);
-    L.circle([lat,lng],{radius:300,color:"#175C33",weight:1.5,fillColor:"#175C33",fillOpacity:.08}).addTo(repMiniMapLeaflet);
+    L.circle([lat,lng],{radius:radioPuntoM(p),color:"#175C33",weight:1.5,fillColor:"#175C33",fillOpacity:.08}).addTo(repMiniMapLeaflet);
     L.marker([lat,lng]).addTo(repMiniMapLeaflet).bindPopup("<b>"+p.nombre+"</b><br>Punto de captura");
     var bounds=[[lat,lng]];
     if(typeof gpsData!=="undefined"&&gpsData){
@@ -3774,10 +3776,10 @@ function renderRepMiniMap(){
   if(badge){
     if(d===null){
       badge.innerHTML='<span class="small muted">Toma la foto para validar tu ubicación en el mapa.</span>';
-    } else if(d<=300){
+    } else if(d<=radioPuntoM(p)){
       badge.innerHTML='<span style="display:inline-block;background:#E7F6EC;color:#175C33;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px">✓ Coincide con el punto · '+Math.round(d)+' m</span>';
     } else {
-      badge.innerHTML='<span style="display:inline-block;background:#FFF3E0;color:#9A6700;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px">Estás a '+Math.round(d)+' m del punto · acércate a menos de 300 m</span>';
+      badge.innerHTML='<span style="display:inline-block;background:#FFF3E0;color:#9A6700;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px">Estás a '+Math.round(d)+' m del punto · acércate a menos de '+radioPuntoM(p)+' m</span>';
     }
   }
 }
@@ -3883,7 +3885,7 @@ function renderStamp(){
   var box=$("gpsStamp");
   if(!gpsData){ box.style.display="none"; box.innerHTML=""; return; }
   var _pr=(typeof puntoRealElegido==="function")?puntoRealElegido():null;
-  var d=gpsDistToSelected(), match=d!==null&&d<=300;
+  var d=gpsDistToSelected(), match=d!==null&&d<=radioPuntoM(_pr);
   var t=gpsData.when;
   var fecha=t.toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"});
   var hora=("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2);
@@ -7573,8 +7575,9 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (punto.latitud == null || punto.longitud == null)
       return error("A este punto todavía le faltan sus coordenadas reales de campo. Se cargan con la primera ronda de campo; mientras tanto el reporte no se puede guardar como real.");
     var distancia = window.haversineM(gps.lat, gps.lng, Number(punto.latitud), Number(punto.longitud));
-    if (distancia >= 300)
-      return error("Estás a " + Math.round(distancia) + " m del punto " + punto.nombre + ". Acércate al punto (menos de 300 m) y vuelve a tomar la foto.");
+    var radioPunto = (typeof radioPuntoM==="function")?radioPuntoM(punto):300;
+    if (distancia > radioPunto)
+      return error("Estás a " + Math.round(distancia) + " m del punto " + punto.nombre + ". Acércate al punto (menos de " + radioPunto + " m) y vuelve a tomar la foto.");
     /* 5. Conversión interna $/reja -> $/kg y kilos (como ya hace el prototipo). */
     var net = (typeof window.netKg === "function") ? window.netKg(pk) : (P.gross - P.tara);
     var precioKg = val / net;
@@ -9021,6 +9024,46 @@ window.SIMA_VERSION="1.9.71";
     },{timeout:10000,enableHighAccuracy:true,maximumAge:0});
   }
   window.SIMA_sugerirDesdeMapa=sugerirDesdeMapa;
+  var miUbicacionMarker=null, miUbicacionCirculo=null;
+  function ubicarmeEnMapa(btnId,resultId,abrirMapa){
+    var btn=document.getElementById(btnId), res=document.getElementById(resultId);
+    function pintar(h){ if(res) res.innerHTML=h; }
+    if(btn){btn.disabled=true;btn.textContent="Leyendo tu ubicación…";}
+    pintar('<p class="small muted" style="margin:0">Leyendo tu ubicación…</p>');
+    function fin(){ if(btn){btn.disabled=false;btn.textContent=(btnId==="ubicarmeMapaBtn"?"📍 Ubicarme en el mapa":"📍 Actualizar mi ubicación");} }
+    if(!navigator.geolocation){fin();pintar('<p class="small" style="margin:0">Este teléfono no puede leer la ubicación.</p>');return;}
+    navigator.geolocation.getCurrentPosition(function(pos){
+      fin();
+      var lat=pos.coords.latitude,lng=pos.coords.longitude,acc=Math.round(pos.coords.accuracy||0);
+      window.simaGpsAcc=pos.coords.accuracy;
+      if(typeof gpsData!=="undefined") gpsData={lat:Math.round(lat*1e6)/1e6,lng:Math.round(lng*1e6)/1e6,real:true,when:new Date()};
+      if(typeof puntosGps!=="undefined") puntosGps={lat:lat,lng:lng,acc:acc};
+      var cat=(window.simaCatalogos&&window.simaCatalogos.puntos)||[], cerca=null;
+      cat.forEach(function(p){ if(p&&p.activo!==false&&p.latitud!=null&&p.longitud!=null){var d=haversineM(lat,lng,Number(p.latitud),Number(p.longitud)); if(!cerca||d<cerca.d) cerca={p:p,d:d};}});
+      var san=cat.filter(function(p){return p&&/san manuel/i.test(p.nombre||"");})[0];
+      var txt='<div class="card" style="padding:12px 14px;margin:0"><b>✓ Ya te ubiqué</b><p class="small muted" style="margin:6px 0 0;line-height:1.55">Precisión ±'+acc+' m.'+(cerca?' Punto con GPS más cercano: <b>'+esc(cerca.p.nombre)+'</b>, a '+Math.round(cerca.d)+' m.':'')+(san&&san.latitud==null?'<br><b>Báscula de San Manuel está activa</b>, pero aún falta guardar su GPS exacto para verla en el mapa y reportar ahí.':'')+'</p></div>';
+      pintar(txt);
+      if(abrirMapa&&typeof go==="function") go("mapa");
+      setTimeout(function(){
+        try{
+          if(typeof renderMap==="function"&&abrirMapa) renderMap();
+          if(typeof mapaLeaflet!=="undefined"&&mapaLeaflet&&typeof L!=="undefined"){
+            if(miUbicacionMarker) mapaLeaflet.removeLayer(miUbicacionMarker);
+            if(miUbicacionCirculo) mapaLeaflet.removeLayer(miUbicacionCirculo);
+            miUbicacionCirculo=L.circle([lat,lng],{radius:Math.max(acc,10),color:"#2563EB",weight:1.5,fillColor:"#2563EB",fillOpacity:.12}).addTo(mapaLeaflet);
+            miUbicacionMarker=L.circleMarker([lat,lng],{radius:8,color:"#fff",weight:3,fillColor:"#2563EB",fillOpacity:1}).addTo(mapaLeaflet).bindPopup("<b>Estás aquí</b><br>Precisión ±"+acc+" m").openPopup();
+            mapaLeaflet.setView([lat,lng],16);
+            var r2=document.getElementById("ubicarmeMapaResult"); if(r2) r2.innerHTML=txt;
+          }
+        }catch(e){}
+      },abrirMapa?250:60);
+      if(typeof toast==="function") toast("Ubicación actualizada.");
+    },function(err){fin();pintar('<p class="small" style="margin:0">'+esc((typeof mensajeErrorGps==="function")?mensajeErrorGps(err):"No se pudo leer tu ubicación. Prende la ubicación del teléfono.")+'</p>');},
+    {timeout:10000,enableHighAccuracy:true,maximumAge:0});
+  }
+  window.SIMA_ubicarmeEnMapa=ubicarmeEnMapa;
+  var ub1=document.getElementById("ubicarmeMapaBtn"); if(ub1) ub1.addEventListener("click",function(){ubicarmeEnMapa("ubicarmeMapaBtn","ubicarmeMapaResult",false);});
+  var ub2=document.getElementById("ubicarmePuntosBtn"); if(ub2) ub2.addEventListener("click",function(){ubicarmeEnMapa("ubicarmePuntosBtn","ubicarmePuntosResult",true);});
   var sugMapaBtn=document.getElementById("sugMapaBtn");
   if(sugMapaBtn) sugMapaBtn.addEventListener("click",function(){ sugerirDesdeMapa(); });
 
