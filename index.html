@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.80</title>
+<title>SIMA Cítricos · v1.9.81</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1693,7 +1693,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
 </style>
 
 <style id="presentacion1980">
-/* v1.9.80 · presentación de entrada: invitar, no asustar.
+/* v1.9.81 · presentación de entrada: invitar, no asustar.
    El precio se presenta como referencia útil con su fecha honesta
    en una píldora suave; fuera el «NO ES DE HOY» en grande.
    Solo presentación: mismos IDs, gate intacto. */
@@ -1734,6 +1734,29 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
 .ux-gate .ux-gate-aviso{font-size:15.5px;line-height:1.5;margin:14px 2px 0;text-align:center}
 @media(max-width:380px){.ux-hero h2{font-size:22px}.ux-gate .ux-gate-precio b.ux-monto{font-size:34px}.ux-hero .simon-img{width:56px;height:56px}}
 </style>
+
+<style id="usabilidad1981">
+/* v1.9.81 · usabilidad demo aplicada: Inicio una idea, Hoy/Histórico,
+   lenguaje llano, campo primero. Sin cambios de datos ni login. */
+#scr-inicio:not(.inicio-abierto) .cover-fb,
+#scr-inicio:not(.inicio-abierto) .hero,
+#scr-inicio:not(.inicio-abierto) .hero-price,
+#scr-inicio:not(.inicio-abierto) .greet,
+#scr-inicio:not(.inicio-abierto) #qrInicio,
+#scr-inicio:not(.inicio-abierto) .offline-card,
+#scr-inicio:not(.inicio-abierto) .searchbar,
+#scr-inicio:not(.inicio-abierto) .alert,
+#scr-inicio:not(.inicio-abierto) .nov-card,
+#scr-inicio:not(.inicio-abierto) .ticker{display:none!important}
+#scr-inicio .ux-hoy{margin-top:6px}
+.ux-como{margin:10px 2px 0;font-size:14px;line-height:1.5}
+.ux-como summary{min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--green);cursor:pointer}
+.tabbar.normal{grid-template-columns:1fr 1fr 84px 1fr}
+.tabbar.normal button{min-height:56px;font-size:12.5px}
+.tabbar.normal .fab-lbl{font-size:11px}
+button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
+.ux-banda{background:#FFF3D6!important;color:#8A5A00!important}
+</style>
 </head>
 <body>
 <div id="splashBorrosa" aria-hidden="true"><div class="sb-fondo"></div><div class="sb-velo"></div><div class="sb-frente"><img src="logo.png" alt="SIMA Cítricos"></div></div>
@@ -1766,7 +1789,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
       <button data-go="noticias"><span class="n">10</span><span>Noticias<small>Lo útil y práctico del campo y del mercado</small></span></button>
       <button data-go="verificacion" id="sideVerifBtn" style="display:none"><span class="n">11</span><span>Verificación<small>Reportes en revisión para aprobar o rechazar</small></span></button>
     </nav>
-    <p class="foot">Cifras de producción: SIAP, cierre 2024, verificadas para Martínez de la Torre (limón 275,077 t · toronja 97,147 t, 1.º nacional). El precio publicado aparece cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos. Fuentes oficiales del sistema: SIAP y <span id="sniimWord">SNIIM</span>.</p>
+    <p class="foot">Cifras de producción: SIAP, cierre 2024, verificadas para Martínez de la Torre (limón 275,077 t · toronja 97,147 t, 1.º nacional). El precio publicado aparece cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico. Fuentes oficiales del sistema: SIAP y <span id="sniimWord">SNIIM</span>.</p>
   </aside>
 
   <div class="phone" id="phone">
@@ -1813,15 +1836,16 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
   </div>
 </header>
 
-      <p class="nodata-hoy" id="nodataHoy" hidden><b>Hoy aún no hay precio.</b> Se publica el promedio con 3+ reportes aprobados hoy, sumando todos los puntos.</p>
+      <p class="nodata-hoy" id="nodataHoy" hidden><b>Hoy aún no hay precio.</b> Sale cuando haya 3 reportes revisados de hoy. Repórtalo tú.</p>
       <section class="ux-hoy" id="uxHoy" aria-label="Precio de hoy">
         <p class="ux-hoy-k" id="uxHoyK">Limón hoy</p>
         <p class="ux-hoy-precio" id="uxHoyPrecio">—</p>
         <p class="ux-hoy-sub" id="uxHoySub">Buscando el precio publicado…</p>
         <div class="ux-hoy-btns">
-          <button type="button" class="ux-reportar" data-go="reportar">Reportar mi venta</button>
+          <button type="button" class="ux-reportar" data-go="reportar">📸 Reportar mi precio</button>
           <button type="button" class="ux-puntos" data-go="puntos">Ver puntos</button>
         </div>
+        <details class="ux-como"><summary>¿Cómo funciona?</summary><p>Cuando hay <b>3 reportes revisados de hoy</b> del mismo cítrico, publicamos el <b>promedio de Martínez, sin exponer a nadie</b>. No tienen que ser el mismo precio.</p></details>
       </section>
 
         <div class="hero glass">
@@ -1834,7 +1858,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
         </div>
 
         <div class="hero-price ux" role="note" aria-label="Precio destacado del día" id="uxHero">
-          <span class="ux-banda">⚠ NO ES DE HOY · precio de noviembre</span><div class="ux-hero-top"><span class="hp-k">Referencia histórica · Limón persa · Primera</span><span id="uxHeroRing"></span></div>
+          <span class="ux-banda">Histórico · noviembre 2026</span><div class="ux-hero-top"><span class="hp-k">Referencia histórica · Limón persa · Primera</span><span id="uxHeroRing"></span></div>
           <span class="hp-name" id="uxHeroFecha">Miércoles 18 de noviembre de 2026</span>
           <span class="hp-row"><span class="hp-price" id="uxHeroPrecio">$26–27.50 <small>/ kg</small></span><span class="hp-chg" id="uxHeroChip">▲ +$1.75 vs 17 nov</span></span>
           <div class="ux-bars" id="uxHeroBarras"></div>
@@ -1872,8 +1896,8 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
           <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
           <p><b>Noviembre:</b> limón persa $24–26/kg, picos a $27.50.</p>
         </div>
-        <section class="card nov-card" style="order:5" aria-label="Noviembre 2026">
-          <span class="nov-k">🍋 Noviembre 2026 · Referencia histórica</span>
+        <section class="card nov-card" style="order:5" aria-label="Histórico noviembre 2026">
+          <span class="nov-k">🍋 Histórico · Noviembre 2026</span>
           <h3 style="margin:8px 0 4px;font-size:17px">Así se movió el limón en noviembre</h3>
           <p class="small muted" style="margin:0 0 12px;line-height:1.5">De $14–15 a $27.50 y de vuelta a $18–20, día por día.</p>
           <button type="button" class="btn-primary" data-go="noviembre-2026" style="margin-top:0">Ver el mes día por día ›</button>
@@ -1926,7 +1950,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
           <button type="button" class="btn-primary day-report-btn" style="margin-top:14px">Ver resumen de esta sesión</button>
         </div>
 
-        <p class="source-note" id="sourceNoteInicio">Promedio con 3+ reportes aprobados hoy. Producción: SIAP 2024. Fuentes: SIAP y <span id="sniimWordMovil" style="cursor:pointer" title="SNIIM">SNIIM</span>.</p>
+        <p class="source-note" id="sourceNoteInicio">Promedio con 3 reportes revisados de hoy. Producción: SIAP 2024. Fuentes: SIAP y <span id="sniimWordMovil" style="cursor:pointer" title="SNIIM">SNIIM</span>.</p>
       </section>
 
       <!-- ============ PRECIOS ============ -->
@@ -1945,7 +1969,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
         <div class="sec-head"><h2>Comparativo semanal</h2></div>
         <div class="card">
           <div id="barsChart"></div>
-          <p class="small muted" style="margin:10px 0 0">Sin serie real todavía: la variación se mostrará cuando haya promedios publicados de dos semanas.</p>
+          <p class="small muted" style="margin:10px 0 0">Aún no hay comparativo. Cuando haya precios de dos semanas, aquí verás si subió o bajó.</p>
         </div>
 
         <div class="sec-head"><h2>Precio medio rural · SIAP</h2></div>
@@ -2130,7 +2154,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
         <p class="ios-sub">Dónde vender, cerca de ti.</p>
         <div class="card" style="margin:12px 0 16px;padding:14px 16px">
           <b style="font-size:13px">¿Cuándo se publica un precio?</b>
-          <p class="small muted" style="margin:6px 0 0;line-height:1.55">Cuando Martínez de la Torre junta <b>3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos</b>, el promedio se publica en Precios. Por privacidad no se muestra el conteo de reportes de cada punto.</p>
+          <p class="small muted" style="margin:6px 0 0;line-height:1.55">Cuando Martínez de la Torre junta <b>3 reportes revisados de hoy del mismo cítrico</b>, el promedio se publica en Precios. Por privacidad no se muestra el conteo de reportes de cada punto.</p>
         </div>
         <button class="btn-primary" data-go="mapa" style="margin-top:0;margin-bottom:10px">Ver mapa de puntos</button><button type="button" class="btn-ghost" id="ubicarmePuntosBtn" style="width:100%;margin-bottom:14px">📍 Actualizar mi ubicación</button><div id="ubicarmePuntosResult" aria-live="polite" style="margin:-6px 0 14px"></div>
         <div class="qr-wrap qr2" id="qrPuntos"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">¿A dónde vas a vender? 📍<small>Toca una opción.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="mapa"><span class="qr-emo">🗺️</span>Ver mapa</button><button type="button" class="qr-big" data-go="sugerir"><span class="qr-emo">➕</span>Sugerir un punto</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar precio</button><button type="button" class="qr-big" data-go="precios"><span class="qr-emo">💲</span>Ver precios</button></div></div>
@@ -2373,12 +2397,12 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
             <span class="role-pill" id="rolePill">Rol: Lector</span>
             <span class="vbadge" id="profBadge" style="margin-top:5px">Cuenta activa</span>
             <span class="goldpill" style="margin-top:5px">★ Nivel Bronce · 0 pts</span>
-            <details class="pts-help"><summary aria-label="¿Para qué sirven los Puntos SIMA?">?</summary><p>Ganas <b>10 puntos</b> por cada reporte aprobado. Niveles: <b>Bronce</b> (0–149 pts), <b>Plata</b> (150–399 pts) y <b>Oro · VIP</b> (400 pts o más). Los puntos no son dinero ni se canjean: reconocen a quien reporta bien.</p></details>
+            <details class="pts-help"><summary aria-label="¿Para qué sirven los Puntos SIMA?">?</summary><p>Cada reporte aprobado te da <b>10 puntos. No son dinero</b>. Niveles: <b>Bronce</b> (0–149 pts), <b>Plata</b> (150–399 pts) y <b>Oro · VIP</b> (400 pts o más). Solo reconocen a quien reporta bien.</p></details>
           </div>
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.80</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.81</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2397,7 +2421,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
           <p class="small muted" style="margin:12px 0 0;line-height:1.55">Cada reporte se revisa con su foto y su GPS antes de aprobarse.</p>
         </div>
 
-        <div class="sec-head"><h2>Recompensas · Puntos SIMA</h2><span class="vbadge">Nivel Bronce</span></div>
+        <div class="sec-head"><h2>Recompensas</h2><span class="vbadge">Nivel Bronce</span></div>
         <div class="pts-card glass">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
             <div><span style="font-size:12px;opacity:.88">Tu saldo de puntos</span><div class="pts-num">0 <small>pts</small></div></div>
@@ -2505,11 +2529,11 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
 
     <!-- bottom nav -->
     <nav class="tabbar normal" aria-label="Navegación principal">
-      <button data-go="inicio" class="on" id="tab-inicio">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11.5 12 4l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z"/><path d="M9.5 21v-6h5v6"/></svg>Inicio
-      </button>
       <button data-go="precios" id="tab-precios">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke-linecap="round"/></svg>Precios
+      </button>
+      <button data-go="puntos" id="tab-puntos">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Puntos
       </button>
       <span class="fab-wrap">
         <button class="fab" data-go="reportar" aria-label="Reportar precio">
@@ -2517,11 +2541,8 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
         </button>
         <span class="fab-lbl" aria-hidden="true">Reportar</span>
       </span>
-      <button data-go="noticias" id="tab-noticias">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Noticias
-      </button>
-      <button data-go="puntos" id="tab-puntos">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Puntos
+      <button data-go="perfil" id="tab-perfil">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Perfil
       </button>
     </nav>
 
@@ -2708,7 +2729,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
         <li>La foto y el GPS de cada reporte.</li>
         <li>Tu verificación facial (rostro), solo si eres administrador.</li>
       </ul>
-      <p class="small muted" style="margin:0;line-height:1.55">Para qué: publicar solo el precio promedio cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos (nunca tu nombre ni tu monto exacto, y sin montos por punto), verificar reportes y evitar fraudes. Tu rostro nunca sale de tu teléfono: solo se guarda como plantilla en este dispositivo y nunca se sube a internet.</p>
+      <p class="small muted" style="margin:0;line-height:1.55">Para qué: publicar solo el precio promedio cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico (nunca tu nombre ni tu monto exacto, y sin montos por punto), verificar reportes y evitar fraudes. Tu rostro nunca sale de tu teléfono: solo se guarda como plantilla en este dispositivo y nunca se sube a internet.</p>
       <p class="small" style="margin:10px 0 0;line-height:1.55;text-align:center"><a href="privacidad.html">Leer el aviso completo</a> · Versión 1.3 · 15 de diciembre de 2026</p>
       <button type="button" class="btn-primary" id="avisoAcceptBtn" style="margin-top:16px">Acepto el aviso de privacidad</button>
       <button type="button" class="btn-ghost" id="avisoLaterBtn">Ahora no</button>
@@ -2725,7 +2746,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
         <li>Al reportar: cultivo, precio, cantidad, punto, la foto de evidencia y el GPS con fecha y hora.</li>
         <li>Tu rostro, solo si eres administrador: se procesa y se guarda únicamente en tu teléfono, nunca se sube a internet.</li>
       </ul>
-      <p class="small muted" style="margin:10px 0 0;line-height:1.55"><b>Para qué:</b> crear y proteger tu cuenta, verificar tus reportes, evitar fraudes y publicar solo el precio promedio cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos. Nunca se publica tu nombre ni tu monto exacto, y no se publican montos por punto. No vendemos tus datos.</p>
+      <p class="small muted" style="margin:10px 0 0;line-height:1.55"><b>Para qué:</b> crear y proteger tu cuenta, verificar tus reportes, evitar fraudes y publicar solo el precio promedio cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico. Nunca se publica tu nombre ni tu monto exacto, y no se publican montos por punto. No vendemos tus datos.</p>
       <p class="small muted" style="margin:10px 0 0;line-height:1.55"><b>Tus derechos:</b> puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su uso (derechos ARCO), y revocar tu consentimiento, escribiendo a 160i0241@martineztorre.tecnm.mx, como explica el aviso completo. Puedes negarte a las finalidades secundarias (análisis académico con datos disociados) sin perder el servicio.</p>
       <p class="small" style="margin:10px 0 0;line-height:1.55;text-align:center"><a href="privacidad.html">Leer el aviso de privacidad completo</a> · Versión 1.3 · 15 de diciembre de 2026</p>
       <button type="button" class="btn-primary" id="avisoSimpleCloseBtn" style="margin-top:16px">Entendido</button>
@@ -2746,7 +2767,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
           <div class="s"><b id="dayVolKg2">—</b><span>kg netos de volumen registrado</span></div>
         </div>
         <div class="card" style="margin-top:12px;padding:13px 14px">
-          <p class="small" style="margin:0;line-height:1.65" id="dayDestacadoTxt"><b>Lo destacado:</b> todavía no se publica precio: Martínez de la Torre todavía no junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos.</p>
+          <p class="small" style="margin:0;line-height:1.65" id="dayDestacadoTxt"><b>Lo destacado:</b> todavía no se publica precio: Martínez de la Torre todavía no junta 3 reportes revisados de hoy del mismo cítrico.</p>
         </div>
         <button type="button" class="btn-primary" id="dayFinishBtn" style="margin-top:16px">Entendido</button>
         <button type="button" class="btn-ghost" id="dayCloseBtn">Cerrar</button>
@@ -2948,8 +2969,8 @@ function renderTrend30(){
   }).join("");
   var any=ORDER.some(function(k){return FRUITS[k].s30&&FRUITS[k].s30.length>0});
   if(!any){
-    $("trend30Chart").innerHTML = '<p class="small muted" style="margin:0;line-height:1.5">Aún sin serie de 30 días: faltan reportes verificados.</p>';
-    $("trend30Meta").innerHTML = 'Sin datos todavía: se necesitan reportes verificados.';
+    $("trend30Chart").innerHTML = '<p class="small muted" style="margin:0;line-height:1.5">Aún no hay tendencia de 30 días. Reporta tu precio para ayudar a formarla.</p>';
+    $("trend30Meta").innerHTML = 'Todavía no hay datos. El precio sale con 3 reportes revisados de hoy.';
     return;
   }
   $("trend30Chart").innerHTML = trend30SVG();
@@ -3145,14 +3166,14 @@ window.SIMA_aplicarPreciosPublicos=function(rows){
   var cap=$("priceCaption");
   if(cap) cap.textContent=hayPrecio
     ? "Promedio publicado por kg · Martínez, sin exponer a nadie."
-    : "Aún sin precio: se publica con 3+ reportes aprobados hoy.";
+    : "Aún sin precio: se publica con 3 reportes revisados de hoy.";
   var lim=FRUITS.limon, hoy=simaHoyLocalISO();
   var dp=$("dayPrecioTxt"), dp2=$("dayPrecioTxt2"), dd=$("dayDestacadoTxt");
   if(dp) dp.textContent=lim.price!=null?money(lim.price)+"/kg":"—";
   if(dp2) dp2.textContent=lim.price!=null?money(lim.price)+"/kg":"—";
   if(dd) dd.innerHTML=lim.price!=null
     ? "<b>Lo destacado:</b> limón publicado "+money(lim.price)+"/kg ("+(lim.priceFecha===hoy?"hoy":simaFechaTxt(lim.priceFecha))+", promedio de "+lim.priceReportes+" reportes)."
-    : "<b>Lo destacado:</b> todavía no se publica precio: Martínez de la Torre todavía no junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos.";
+    : "<b>Lo destacado:</b> todavía no se publica precio: Martínez de la Torre todavía no junta 3 reportes revisados de hoy del mismo cítrico.";
   try{ renderPriceGrid(); }catch(e){}
   try{ renderVarieties(); }catch(e){}
   try{ renderBars(); }catch(e){}
@@ -3176,7 +3197,7 @@ function renderPriceGrid(){
       '<span class="top"><span class="fruit-ic" style="background:'+f.soft+'">'+fruitSVG(f.color,24)+'</span>'+
       '<span><b>'+f.name+'</b><span>'+(f.variedadesReales&&f.variedadesReales[0]?f.variedadesReales[0].variedad:f.varieties[0])+'</span></span></span>'+
       '<span class="price">'+money(f.price)+' <small>/ kg</small></span>'+
-      '<span class="rowb"><span class="small muted">'+(esHoy?"Precio de hoy":"⚠ NO ES DE HOY · "+simaFechaTxt(f.priceFecha))+' · '+f.priceReportes+' reportes</span></span></button>';
+      '<span class="rowb"><span class="small muted">'+(esHoy?"Precio de hoy":"Último precio publicado · "+simaFechaTxt(f.priceFecha))+' · '+f.priceReportes+' reportes</span></span></button>';
   }).join("");
   var cards=document.querySelectorAll(".pcard");
   for(var i=0;i<cards.length;i++) cards[i].addEventListener("click",function(){ openDetail(this.getAttribute("data-fruit")); });
@@ -3271,14 +3292,14 @@ function renderVarieties(){
     });
   });
   if(rows.length===0){
-    $("varietyList").innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Aún no hay precios publicados. Se publica el promedio cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos.</p>';
+    $("varietyList").innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Aún no hay precios publicados. Se publica el promedio cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico.</p>';
     return;
   }
   var hoy=simaHoyLocalISO();
   $("varietyList").innerHTML = rows.map(function(r){
     var f=FRUITS[r.k];
     return '<button class="vrow" data-vfruit="'+r.k+'"><span class="fruit-ic" style="background:'+f.soft+';width:40px;height:40px;border-radius:12px;display:grid;place-items:center">'+fruitSVG(f.color,24)+'</span>'+
-      '<span class="mid"><b>'+f.name+' · '+r.v+'</b><span>'+(r.fecha===hoy?"Precio de hoy":"⚠ NO ES DE HOY · "+simaFechaTxt(r.fecha))+' · '+r.reportes+' reportes</span></span>'+
+      '<span class="mid"><b>'+f.name+' · '+r.v+'</b><span>'+(r.fecha===hoy?"Precio de hoy":"Último precio publicado · "+simaFechaTxt(r.fecha))+' · '+r.reportes+' reportes</span></span>'+
       '<span class="end"><b>'+money(r.p)+'</b><span>promedio / kg</span></span></button>';
   }).join("");
   var vs=document.querySelectorAll("[data-vfruit]");
@@ -3322,12 +3343,12 @@ function openDetail(k){
   var vars=(f.variedadesReales||[]).filter(function(g){return g.fecha===f.priceFecha;});
   var precioHTML=f.price!=null
     ? '<div class="price">'+money(f.price)+' <small style="font-size:13px;color:var(--muted);font-weight:600">/ kg</small></div>'+
-      '<span class="muted small">'+(f.priceFecha===hoy?"Precio de hoy":"⚠ NO ES DE HOY · "+simaFechaTxt(f.priceFecha))+' · promedio de '+f.priceReportes+' reportes</span>'
+      '<span class="muted small">'+(f.priceFecha===hoy?"Precio de hoy":"Último precio publicado · "+simaFechaTxt(f.priceFecha))+' · promedio de '+f.priceReportes+' reportes</span>'
     : '<div class="price" style="font-size:20px">Sin precio todavía</div>'+
-      '<span class="muted small">Se publica cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos.</span>';
+      '<span class="muted small">Se publica cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico.</span>';
   var varsHTML=vars.length
     ? vars.map(function(g){
-        return '<div class="vrow"><span class="mid"><b>'+g.variedad+'</b><span>'+(g.fecha===hoy?"Precio de hoy":"⚠ NO ES DE HOY · "+simaFechaTxt(g.fecha))+' · '+g.reportes+' reportes</span></span><span class="end"><b>'+money(g.promedio)+'</b><span>/ kg</span></span></div>';
+        return '<div class="vrow"><span class="mid"><b>'+g.variedad+'</b><span>'+(g.fecha===hoy?"Precio de hoy":"Último precio publicado · "+simaFechaTxt(g.fecha))+' · '+g.reportes+' reportes</span></span><span class="end"><b>'+money(g.promedio)+'</b><span>/ kg</span></span></div>';
       }).join("")
     : f.varieties.map(function(v){
         return '<div class="vrow"><span class="mid"><b>'+v+'</b><span>Variedad registrada</span></span><span class="end"><b>—</b><span>sin precio todavía</span></span></div>';
@@ -3481,7 +3502,7 @@ function refKgCultivo(fruit){
   if(nombre){ for(var clave in refs){ if(clave.indexOf(nombre+"|")===0&&refs[clave]!=null) return Number(refs[clave]); } }
   return REFS_SEMILLA_CULTIVO[fruit]!=null?REFS_SEMILLA_CULTIVO[fruit]:null;
 }
-/* v1.9.80: en Báscula San Manuel los cítricos de temporada (naranja,
+/* v1.9.81: en Báscula San Manuel los cítricos de temporada (naranja,
    toronja, mandarina/fremont) quedan ABIERTOS, sin banda: la gente
    documenta lo que le pagan ($2-3/kg = $2,000-3,000/t, bajo el mínimo
    de $4,000/t que salía de la referencia) y el verificador confirma.
@@ -4067,7 +4088,7 @@ function renderPoints(){
     var p=POINTS[parseInt(this.getAttribute("data-point-info"),10)-1];
     var kmInfo=(p.gpsReal&&typeof kmDeTi==="function")?kmDeTi(p.lat,p.lng):null;
     var distInfo=(kmInfo!==null)?(" — a "+kmInfo.toFixed(1)+" km de ti"):"";
-    openSheetHTML("<h3>Punto "+p.n+" · "+p.name+"</h3><p>"+p.zone+distInfo+".</p><p>No hay lista pública de reportes por punto: por privacidad solo se publica el promedio en Precios, cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos.</p><p>Tus propios reportes se ven en tu Perfil, en «Mis reportes recientes».</p>"+(p.gpsReal?"":"<p>Este punto todavía no tiene GPS real en la base, por eso no hay enlace de «Cómo llegar» ni distancia.</p>"));
+    openSheetHTML("<h3>Punto "+p.n+" · "+p.name+"</h3><p>"+p.zone+distInfo+".</p><p>No hay lista pública de reportes por punto: por privacidad solo se publica el promedio en Precios, cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico.</p><p>Tus propios reportes se ven en tu Perfil, en «Mis reportes recientes».</p>"+(p.gpsReal?"":"<p>Este punto todavía no tiene GPS real en la base, por eso no hay enlace de «Cómo llegar» ni distancia.</p>"));
   });
 }
 
@@ -4173,7 +4194,7 @@ var SIMA_NOTICIAS=[
    url:""},
   {cat:"Avisos",tag:"ops",
    titulo:"Ya puedes reportar tu precio en SIMA",
-   resumen:"Desde la v1.9.38, el rol Lector también puede reportar precios con foto y GPS. Se publica el promedio cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos.",
+   resumen:"Desde la v1.9.38, el rol Lector también puede reportar precios con foto y GPS. Se publica el promedio cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico.",
    accion:"Entra a Reportar, toma la foto del limón que vas a vender y anota tu precio.",
    fuente:"SIMA Cítricos",
    url:""}
@@ -4200,9 +4221,9 @@ var SHEETS={
   acerca:{t:"Acerca de SIMA Cítricos",h:"<p><b>SIMA Cítricos</b> — Sistema de Información de Mercados Agrícolas para la producción citrícola de Martínez de la Torre, Veracruz.</p><p>Proyecto de Agustín García Hernández, ISC 7.º «B», Instituto Tecnológico Superior de Martínez de la Torre. Docente: Ing. Armando Hernández Basilio.</p><p>Su propósito: que productores, empacadores y compradores consulten el mismo precio del día, capturado en campo y contrastado con SIAP y SNIIM.</p>"},
   alertas:{t:"Alertas de precio",h:"<p><b>Todavía no están disponibles.</b> Hoy la app no manda avisos cuando un precio sube o baja, y no hay ninguna alerta activa en tu cuenta.</p><p>Por ahora, el precio publicado se consulta en la pantalla <b>Precios</b>. Cuando las alertas existan, aquí podrás configurarlas por cultivo.</p>"},
   novedades:{t:"Mejoras de esta versión",h:"<p><b>v1.9.67 · Corrección de auditoría.</b> La app ya no inventa datos:</p><ul><li>El precio publicado alimenta Inicio, Precios y el detalle; sin precio publicado se dice así, sin mínimos ni máximos inventados.</li><li>Sin notificaciones ni alertas falsas: la campana dice «Sin notificaciones nuevas» y las alertas de precio aún no están disponibles.</li><li>Puntos SIMA: solo +10 por reporte aprobado. Los niveles son reconocimiento, sin funciones bloqueadas.</li><li>Mapa de puntos: solo puntos con GPS real; ya no se promete demanda calculada ni montos por punto en la vista pública.</li><li>«Cómo llegar» y distancias solo con GPS real de la base.</li><li>Rol por defecto Lector; en móvil también se puede tocar SNIIM en el pie de Inicio.</li><li>Foto con GPS fresco, sin doble envío sin conexión y sugerencias que no se dan por guardadas si el teléfono no pudo guardarlas.</li></ul>"},
-  verificacion:{t:"¿Cómo sabemos que un precio es real?",h:"<p>Cada reporte se revisa antes de contar:</p><ul><li><b>Foto y GPS:</b> el reporte lleva foto de evidencia y el GPS del momento de tomarla; debe coincidir con el punto elegido.</li><li><b>Rango de cordura:</b> el precio se contrasta contra la referencia del cultivo (banda de ±75%); fuera de banda no se envía.</li><li><b>Revisión humana:</b> una persona verificadora o administradora aprueba o rechaza cada reporte. Nadie verifica sus propios reportes.</li><li><b>Publicación:</b> se publica solo el promedio, cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos. Nunca el monto de una persona ni montos por punto.</li></ul><p>Los reportes en revisión o rechazados no entran al promedio publicado.</p>"},
+  verificacion:{t:"¿Cómo sabemos que un precio es real?",h:"<p>Cada reporte se revisa antes de contar:</p><ul><li><b>Foto y GPS:</b> el reporte lleva foto de evidencia y el GPS del momento de tomarla; debe coincidir con el punto elegido.</li><li><b>Rango de cordura:</b> el precio se contrasta contra la referencia del cultivo (banda de ±75%); fuera de banda no se envía.</li><li><b>Revisión humana:</b> una persona verificadora o administradora aprueba o rechaza cada reporte. Nadie verifica sus propios reportes.</li><li><b>Publicación:</b> se publica solo el promedio, cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico. Nunca el monto de una persona ni montos por punto.</li></ul><p>Los reportes en revisión o rechazados no entran al promedio publicado.</p>"},
   "valor-rural":{t:"Precio de campo vs. precio medio rural",h:"<p>Son dos precios distintos y se usan para cosas distintas:</p><ul><li><b>Precio de campo (diario):</b> el que se observa hoy en el mercado, por cultivo, variedad y calidad. Sirve para negociar hoy.</li><li><b>Precio medio rural (SIAP, anual):</b> el promedio de todo un año por tonelada, sin separar variedad ni calidad. Sirve para comparar años, no para cerrar el trato de hoy.</li></ul><p>Ejemplo: el precio medio rural del limón bajó 20.1% entre 2020 y 2025, aunque el precio diario de campo, cuando haya reportes, se compara contra esa serie. Miden periodos distintos.</p>"},
-  "valor-vender":{t:"3 señales para decidir el día de venta",h:"<ul><li><b>1 · Precio publicado:</b> el promedio de Precios, cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos.</li><li><b>2 · Referencia histórica:</b> noviembre de 2026 muestra cómo se movió el limón día por día; es referencia, no el precio de hoy.</li><li><b>3 · Precio medio rural SIAP:</b> el promedio anual oficial, para comparar años, no para cerrar el trato de hoy.</li></ul><p>Todavía no hay serie diaria suficiente para tendencia de 7 o 30 días con reportes reales; cuando la haya, se mostrará con su fecha.</p>"},
+  "valor-vender":{t:"3 señales para decidir el día de venta",h:"<ul><li><b>1 · Precio publicado:</b> el promedio de Precios, cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico.</li><li><b>2 · Referencia histórica:</b> noviembre de 2026 muestra cómo se movió el limón día por día; es referencia, no el precio de hoy.</li><li><b>3 · Precio medio rural SIAP:</b> el promedio anual oficial, para comparar años, no para cerrar el trato de hoy.</li></ul><p>Todavía no hay serie diaria suficiente para tendencia de 7 o 30 días con reportes reales; cuando la haya, se mostrará con su fecha.</p>"},
   "valor-naranja":{t:"Naranja al doble, limón −20%: la serie 2020–2025",h:"<p>Cifras municipales verificadas del SIAP (precio medio rural, $/tonelada):</p><ul><li><b>Naranja:</b> $3,045 (2020) → $6,229 (2025), +104.6%. Producción estable, cerca de 130 mil t (132,392 t en 2024, 8.º nacional).</li><li><b>Limón:</b> $7,409 (2020) → $5,917 (2025), −20.1%. Producción estable: 272,931 t → 280,078 t (275,077 t en 2024, 2.º nacional, 8.4% del país).</li><li><b>Toronja:</b> 97,726 t (2020) → 99,052 t (2025); en 2024 fue 97,147 t, 1.º nacional con 20.2%; en 2025 llegó a 21.0%.</li></ul><p>La lectura: la región no produjo más limón, pero su precio anual bajó: la oferta nacional pesa más que el volumen local. La naranja se revalorizó al doble sin producir más. Sigue el precio diario de campo, no solo el promedio anual. Fuente: SIAP, Anuario y CSV oficiales, 2020–2025.</p>"}
 };
 function openSheet(key){ var s=SHEETS[key]; if(s) openSheetHTML("<h3>"+s.t+"</h3>"+s.h); }
@@ -6358,7 +6379,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.80" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.81" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -6868,7 +6889,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         if (typeof window.SIMA_aplicarPreciosPublicos === "function") { try { window.SIMA_aplicarPreciosPublicos(r.data || []); } catch (e) {} }
         if (!r.data || !r.data.length) {
           box.innerHTML = "<p style=\"margin:0;font-size:13.5px;line-height:1.55\"><b>Todavía no hay precio publicado. Reporta el tuyo o consulta la referencia histórica.</b><br>"
-            + "<span class=\"muted small\">Se publica el promedio cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos.</span></p>";
+            + "<span class=\"muted small\">Se publica el promedio cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico.</span></p>";
           return;
         }
         var grupos = {};
@@ -6892,7 +6913,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
           var esHoy = g.fecha === hoyISO2;
           html += "<div style=\"display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--surface-2);font-size:17px\">"
             + "<span><b>" + limpio(g.cultivo) + " " + limpio(g.variedad) + "</b><br><span class=\"muted\" style=\"font-size:16px\">" + limpio(g.fecha) + " · " + g.reportes + " reportes</span></span>"
-            + "<span style=\"text-align:right\"><b style=\"font-size:24px\">$" + prom.toFixed(2) + " / kg</b><br><span style=\"font-size:16px\">" + (esHoy ? "Precio de hoy" : "⚠ NO ES DE HOY") + "</span></span></div>";
+            + "<span style=\"text-align:right\"><b style=\"font-size:24px\">$" + prom.toFixed(2) + " / kg</b><br><span style=\"font-size:16px\">" + (esHoy ? "Precio de hoy" : "Último precio publicado") + "</span></span></div>";
         });
         box.innerHTML = html;
       })
@@ -7498,7 +7519,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (txt) {
       txt.innerHTML = "<b>" + datos.cultivoNombre + "</b> · " + datos.cantTxt + " · <b>" + datos.puntoNombre + "</b>.<br><br>"
         + "Todavía <b>NO se publica</b>: quedó guardado en este teléfono y se enviará solo cuando vuelva la señal. No lo vuelvas a reportar.<br><br>"
-        + "Se publica solo el promedio, cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos. Nunca tu nombre ni tu monto.";
+        + "Se publica solo el promedio, cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico. Nunca tu nombre ni tu monto.";
     }
     var wrap = document.getElementById("reportFormWrap");
     if (wrap) wrap.style.display = "none";
@@ -7614,7 +7635,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var txt = document.getElementById("successTxt");
     if (txt) {
       txt.innerHTML = "<b>" + datos.cultivo + "</b> · " + datos.cantTxt + " · <b>" + datos.puntoNombre + "</b>.<br><br>"
-        + "Lo revisa una persona. Se publica solo el promedio, cuando Martínez de la Torre junta 3 o más reportes aprobados del mismo cultivo y variedad el mismo día, sumando todos los puntos. Nunca tu nombre ni tu monto.<br><br>"
+        + "Lo revisa una persona. Se publica solo el promedio, cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico. Nunca tu nombre ni tu monto.<br><br>"
         + "Folio <b>" + datos.folio + "</b>.";
     }
     var wrap = document.getElementById("reportFormWrap");
@@ -10371,10 +10392,10 @@ window.SIMA_VERSION="1.9.71";
     var gate=document.getElementById("uxGatePrecio");
     var k=document.getElementById("uxHoyK"), pr=document.getElementById("uxHoyPrecio"), sub=document.getElementById("uxHoySub");
     if(!rows||!rows.length){
-      if(gate) gate.innerHTML="<span class=\"ux-chip\"><i></i>Precio de Martínez</span><span class=\"ux-precio-sub\" style=\"display:block\">Hoy todavía no hay precio publicado. Se publica con 3 reportes aprobados: entra y repórtalo tú.</span>";
+      if(gate) gate.innerHTML="<span class=\"ux-chip\"><i></i>Precio de Martínez</span><span class=\"ux-precio-sub\" style=\"display:block\">Hoy todavía no hay precio publicado. Se publica con 3 reportes revisados de hoy: entra y repórtalo tú.</span>";
       if(k) k.textContent="Limón hoy";
       if(pr) pr.textContent="Sin precio todavía";
-      if(sub) sub.textContent="Se publica con 3+ reportes aprobados hoy, sumando todos los puntos.";
+      if(sub) sub.textContent="Se publica con 3 reportes revisados de hoy.";
       if(typeof window.SIMA_aplicarPreciosPublicos==="function"){ try{ window.SIMA_aplicarPreciosPublicos([]); }catch(e){} }
       return;
     }
@@ -10399,7 +10420,7 @@ window.SIMA_VERSION="1.9.71";
       :"<span class=\"ux-chip\"><i></i>Último precio publicado · "+fechaTxt+"</span>")
       +"<span class=\"ux-precio-linea\"><span class=\"ux-precio-cultivo\">"+g.cultivo+"</span><b class=\"ux-monto\">"+precioTxt+"</b></span>"
       +"<span class=\"ux-precio-sub\" style=\"display:block\">Promedio de "+g.reportes+" reportes verificados. Precio promedio de Martínez, sin exponer a nadie.</span>"
-      +(esHoy?"":"<span class=\"ux-precio-cta\" style=\"display:block\">El precio de hoy sale con 3 reportes aprobados. Entra y repórtalo tú 🍋</span>");
+      +(esHoy?"":"<span class=\"ux-precio-cta\" style=\"display:block\">El precio de hoy sale con 3 reportes revisados de hoy. Entra y repórtalo tú 🍋</span>");
     if(k) k.textContent=g.cultivo+(esHoy?" hoy":" · último precio publicado");
     if(pr) pr.textContent=precioTxt;
     var equiv=/lim/i.test(g.cultivo)
