@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.78</title>
+<title>SIMA Cítricos · v1.9.79</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2335,7 +2335,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.78</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.79</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -3416,8 +3416,20 @@ function refKgCultivo(fruit){
   if(nombre){ for(var clave in refs){ if(clave.indexOf(nombre+"|")===0&&refs[clave]!=null) return Number(refs[clave]); } }
   return REFS_SEMILLA_CULTIVO[fruit]!=null?REFS_SEMILLA_CULTIVO[fruit]:null;
 }
+/* v1.9.79: en Báscula San Manuel los cítricos de temporada (naranja,
+   toronja, mandarina/fremont) quedan ABIERTOS, sin banda: la gente
+   documenta lo que le pagan ($2-3/kg = $2,000-3,000/t, bajo el mínimo
+   de $4,000/t que salía de la referencia) y el verificador confirma.
+   Limón y los demás puntos siguen con su banda ±75%. */
+function precioAbiertoSanManuel(fruit){
+  if(fruit==="limon") return false;
+  try{ var p=(typeof puntoRealElegido==="function")?puntoRealElegido():null;
+    return !!(p&&/san manuel/i.test(p.nombre||"")); }catch(e){ return false; }
+}
+window.SIMA_precioAbiertoSanManuel=precioAbiertoSanManuel;
 function trendInfo(fruit,pk){
   var net=netKg(pk), refKg=refKgCultivo(fruit);
+  if(precioAbiertoSanManuel(fruit)){ return {ref:null, refKg:null, sales:[], min:null, max:null, net:net, abierto:true}; }
   if(refKg==null){ return {ref:null, refKg:null, sales:[], min:null, max:null, net:net}; }
   var ref=Math.round(refKg*net*2)/2;
   return {ref:ref, refKg:refKg, sales:[ref], min:ref*(1-TOLERANCIA), max:ref*(1+TOLERANCIA), net:net};
@@ -3433,7 +3445,9 @@ function validatePrice(){
     var perKg=val/ti.net;
     if(ti.ref==null){
       state="ok";
-      dyn='<div class="tstat">Tu precio: <b>'+money(val)+'</b> · equivale a <b>'+money(perKg)+' / kg neto</b> ('+P.lbl.toLowerCase()+' − tara = '+ti.net+' kg). <b>Sin precio de referencia todavía:</b> es el primer reporte de este cultivo; un Verificador lo confirmará antes de publicarse.</div>';
+      dyn=ti.abierto
+        ? '<div class="tstat">Tu precio: <b>'+money(val)+'</b> · equivale a <b>'+money(perKg)+' / kg neto</b>. <b>En Báscula San Manuel el precio va abierto:</b> pon lo que te pagaron; un Verificador lo confirmará antes de publicarse.</div>'
+        : '<div class="tstat">Tu precio: <b>'+money(val)+'</b> · equivale a <b>'+money(perKg)+' / kg neto</b> ('+P.lbl.toLowerCase()+' − tara = '+ti.net+' kg). <b>Sin precio de referencia todavía:</b> es el primer reporte de este cultivo; un Verificador lo confirmará antes de publicarse.</div>';
     } else {
       var dev=Math.round((val-ti.ref)/ti.ref*100);
       if(val>ti.max){
@@ -3450,8 +3464,7 @@ function validatePrice(){
   }
   if(ti.ref==null){
     $("trendBox").innerHTML='<b>Registro de tendencias · hoy</b><br>'+
-      f.name+' · '+P.lbl+': aún no hay última venta verificada.<br>'+
-      'Rango permitido: <b>precio mayor a $0</b> (la validación ±75% se activa cuando haya una venta verificada)'+dyn+
+      f.name+' · '+P.lbl+(ti.abierto?' · Báscula San Manuel: <b>precio abierto, desde $0</b> (sin mínimo de $4,000/t).<br>Rango permitido: <b>precio mayor a $0</b>':': aún no hay última venta verificada.<br>Rango permitido: <b>precio mayor a $0</b> (la validación ±75% se activa cuando haya una venta verificada)')+dyn+
       '<div class="tnote">Sin reportes verificados todavía; cuando haya, la tendencia sale de ellos.</div>';
   } else {
     $("trendBox").innerHTML='<b>Registro de tendencias · hoy</b><br>'+
@@ -3904,7 +3917,7 @@ function renderStamp(){
   /* v1.9.38: el sello cambió (nuevo GPS): repintar el mini-mapa del punto. */
   if(typeof renderRepMiniMap==="function"){ try{ renderRepMiniMap(); }catch(e){} }
 }
-$("fPunto").addEventListener("change",function(){ if(gpsData) renderStamp(); $("gpsErr").style.display="none"; if(typeof renderRepMiniMap==="function"){ try{ renderRepMiniMap(); }catch(e){} } });
+$("fPunto").addEventListener("change",function(){ if(typeof validatePrice==="function"){ try{validatePrice();}catch(e){} } if(gpsData) renderStamp(); $("gpsErr").style.display="none"; if(typeof renderRepMiniMap==="function"){ try{ renderRepMiniMap(); }catch(e){} } });
 $("photoBtn").addEventListener("click",function(){
   photoAttached=true;
   $("photoLbl").textContent="Foto agregada · IMG_2481.jpg (prototipo)";
@@ -6280,7 +6293,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.73" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.79" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -7624,7 +7637,8 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var cultivo = buscarCultivo(nombreCultivo, variedad);
     if (!cultivo) return error("Ese cultivo con esa variedad todavía no está en la base de datos. Avísale al administrador para que lo agregue.");
     var ref = refPara(nombreCultivo, variedad);
-    if (ref != null && (precioKg < ref * 0.25 || precioKg > ref * 1.75))
+    var abiertoSM = fruta !== "limon" && /san manuel/i.test(punto.nombre || "");
+    if (!abiertoSM && ref != null && (precioKg < ref * 0.25 || precioKg > ref * 1.75))
       return error("Ese precio ($" + precioKg.toFixed(2) + " / kg) está fuera del rango de " + nombreCultivo.toLowerCase() + (variedad ? " " + variedad : "") + ": su referencia es $" + ref.toFixed(2) + " / kg y el precio tiene que estar entre $" + (ref * 0.25).toFixed(2) + " y $" + (ref * 1.75).toFixed(2) + " por kilo. Cada cítrico se valida contra su propia referencia; revisa la captura.");
     var calidad = document.getElementById("fCalidad").value || "Primera";
     if (!simaUsuario) return error("Tu sesión se cerró. Vuelve a entrar con tu correo y tu contraseña.");
