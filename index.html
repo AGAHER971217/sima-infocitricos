@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.81</title>
+<title>SIMA Cítricos · v1.9.82</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1693,7 +1693,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
 </style>
 
 <style id="presentacion1980">
-/* v1.9.81 · presentación de entrada: invitar, no asustar.
+/* v1.9.82 · presentación de entrada: invitar, no asustar.
    El precio se presenta como referencia útil con su fecha honesta
    en una píldora suave; fuera el «NO ES DE HOY» en grande.
    Solo presentación: mismos IDs, gate intacto. */
@@ -1736,7 +1736,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
 </style>
 
 <style id="usabilidad1981">
-/* v1.9.81 · usabilidad demo aplicada: Inicio una idea, Hoy/Histórico,
+/* v1.9.82 · usabilidad demo aplicada: Inicio una idea, Hoy/Histórico,
    lenguaje llano, campo primero. Sin cambios de datos ni login. */
 #scr-inicio:not(.inicio-abierto) .cover-fb,
 #scr-inicio:not(.inicio-abierto) .hero,
@@ -1751,7 +1751,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
 #scr-inicio .ux-hoy{margin-top:6px}
 .ux-como{margin:10px 2px 0;font-size:14px;line-height:1.5}
 .ux-como summary{min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--green);cursor:pointer}
-.tabbar.normal{grid-template-columns:1fr 1fr 84px 1fr}
+.tabbar.normal{grid-template-columns:1fr 84px 1fr}
 .tabbar.normal button{min-height:56px;font-size:12.5px}
 .tabbar.normal .fab-lbl{font-size:11px}
 button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
@@ -2402,7 +2402,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.81</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.82</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2532,17 +2532,14 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       <button data-go="precios" id="tab-precios">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke-linecap="round"/></svg>Precios
       </button>
-      <button data-go="puntos" id="tab-puntos">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Puntos
-      </button>
       <span class="fab-wrap">
         <button class="fab" data-go="reportar" aria-label="Reportar precio">
           <svg width="30" height="30" style="width:30px;height:30px" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 9 11.6 5.8A1.6 1.6 0 0 1 12.9 5h4.2a1.6 1.6 0 0 1 1.3.8L20.5 9H24a3.5 3.5 0 0 1 3.5 3.5V23A3.5 3.5 0 0 1 24 26.5H6A3.5 3.5 0 0 1 2.5 23V12.5A3.5 3.5 0 0 1 6 9Z" fill="#fff"/><circle cx="15" cy="17.8" r="5.1" fill="none" stroke="#147A3A" stroke-width="2.6"/><circle cx="15" cy="17.8" r="1.7" fill="#147A3A"/><circle cx="25.2" cy="7.2" r="5.6" fill="#FFC107" stroke="#147A3A" stroke-width="1.4"/><text x="25.2" y="10.4" text-anchor="middle" font-size="8.5" font-weight="800" fill="#5B4300" font-family="inherit">$</text></svg>
         </button>
         <span class="fab-lbl" aria-hidden="true">Reportar</span>
       </span>
-      <button data-go="perfil" id="tab-perfil">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Perfil
+      <button data-go="puntos" id="tab-puntos">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Puntos
       </button>
     </nav>
 
@@ -3502,7 +3499,7 @@ function refKgCultivo(fruit){
   if(nombre){ for(var clave in refs){ if(clave.indexOf(nombre+"|")===0&&refs[clave]!=null) return Number(refs[clave]); } }
   return REFS_SEMILLA_CULTIVO[fruit]!=null?REFS_SEMILLA_CULTIVO[fruit]:null;
 }
-/* v1.9.81: en Báscula San Manuel los cítricos de temporada (naranja,
+/* v1.9.82: en Báscula San Manuel los cítricos de temporada (naranja,
    toronja, mandarina/fremont) quedan ABIERTOS, sin banda: la gente
    documenta lo que le pagan ($2-3/kg = $2,000-3,000/t, bajo el mínimo
    de $4,000/t que salía de la referencia) y el verificador confirma.
@@ -6379,7 +6376,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.81" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.82" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
