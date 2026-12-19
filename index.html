@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.84</title>
+<title>SIMA Cítricos · v1.9.85</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1693,7 +1693,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
 </style>
 
 <style id="presentacion1980">
-/* v1.9.84 · presentación de entrada: invitar, no asustar.
+/* v1.9.85 · presentación de entrada: invitar, no asustar.
    El precio se presenta como referencia útil con su fecha honesta
    en una píldora suave; fuera el «NO ES DE HOY» en grande.
    Solo presentación: mismos IDs, gate intacto. */
@@ -1736,7 +1736,7 @@ html[data-theme="oscuro"] .inicio-vermas,html[data-theme="verde"] .inicio-vermas
 </style>
 
 <style id="usabilidad1981">
-/* v1.9.84 · usabilidad demo aplicada: Inicio una idea, Hoy/Histórico,
+/* v1.9.85 · usabilidad demo aplicada: Inicio una idea, Hoy/Histórico,
    lenguaje llano, campo primero. Sin cambios de datos ni login. */
 #scr-inicio:not(.inicio-abierto) .cover-fb,
 #scr-inicio:not(.inicio-abierto) .hero,
@@ -1759,7 +1759,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
 </style>
 
 <style id="identidad1983">
-/* v1.9.84 · Identidad SIMA Cítricos (PDF 8pp): paleta por fruta,
+/* v1.9.85 · Identidad SIMA Cítricos (PDF 8pp): paleta por fruta,
    Simón en movimiento suave, iconos y superficies de estudio.
    Solo presentación: IDs, login, reportes y menú intactos. */
 :root{--huerta:#124426;--limon:#B7D94A;--naranja:#F28C28;--toronja:#E85D75;--mandarina:#F5B841;--fremont:#D96C33;
@@ -1780,7 +1780,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
 @media (prefers-reduced-motion:reduce){.ux-hero .simon-img,.simon-img{animation:none!important}}
 </style>
 <style id="visual1984">
-/* v1.9.84 · Inicio visual: foto cítricos, Simón, tendencia real y todos los cítricos. Solo presentación. */
+/* v1.9.85 · Inicio visual: foto cítricos, Simón, tendencia real y todos los cítricos. Solo presentación. */
 .ux-visual{position:relative;margin:6px 0 12px;border-radius:28px;overflow:hidden;box-shadow:0 16px 34px rgba(18,68,38,.28);background:var(--huerta,#124426)}
 .ux-visual>img.foto{width:100%;height:210px;object-fit:cover;display:block}
 .ux-visual .velo{position:absolute;inset:auto 0 0 0;padding:42px 16px 14px;background:linear-gradient(180deg,transparent,rgba(7,35,18,.88));color:#fff}
@@ -2214,7 +2214,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <b style="font-size:13px">¿Cuándo se publica un precio?</b>
           <p class="small muted" style="margin:6px 0 0;line-height:1.55">Cuando Martínez de la Torre junta <b>3 reportes revisados de hoy del mismo cítrico</b>, el promedio se publica en Precios. Por privacidad no se muestra el conteo de reportes de cada punto.</p>
         </div>
-        <button class="btn-primary" data-go="mapa" style="margin-top:0;margin-bottom:10px">Ver mapa de puntos</button><button type="button" class="btn-ghost" id="ubicarmePuntosBtn" style="width:100%;margin-bottom:14px">📍 Actualizar mi ubicación</button><div id="ubicarmePuntosResult" aria-live="polite" style="margin:-6px 0 14px"></div>
+        <button class="btn-primary" data-go="mapa" style="margin-top:0;margin-bottom:10px">Ver mapa de puntos</button><button type="button" class="btn-ghost" id="ubicarmePuntosBtn" style="width:100%;margin-bottom:14px">📍 Ubicarme y ver ruta más corta</button><div id="ubicarmePuntosResult" aria-live="polite" style="margin:-6px 0 14px"></div>
         <div class="qr-wrap qr2" id="qrPuntos"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">¿A dónde vas a vender? 📍<small>Toca una opción.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="mapa"><span class="qr-emo">🗺️</span>Ver mapa</button><button type="button" class="qr-big" data-go="sugerir"><span class="qr-emo">➕</span>Sugerir un punto</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar precio</button><button type="button" class="qr-big" data-go="precios"><span class="qr-emo">💲</span>Ver precios</button></div></div>
         <div id="pointList"></div>
         <div class="card" style="margin:16px 0;padding:14px 16px">
@@ -2278,7 +2278,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
             <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#65A30D"></i> Punto con GPS real en la base</span>
             <span>Sin GPS real, el punto no se ubica en el mapa.</span>
           </div>
-          <button type="button" class="btn-primary" id="ubicarmeMapaBtn" style="width:100%;margin-top:12px">📍 Ubicarme en el mapa</button><div id="ubicarmeMapaResult" aria-live="polite" style="margin-top:10px"></div><button type="button" class="btn-ghost" id="sugMapaBtn" style="width:100%;margin-top:10px">Sugerir punto de captura</button>
+          <button type="button" class="btn-primary" id="ubicarmeMapaBtn" style="width:100%;margin-top:12px">📍 Ubicarme y ver ruta más corta</button><div id="ubicarmeMapaResult" aria-live="polite" style="margin-top:10px"></div><button type="button" class="btn-ghost" id="sugMapaBtn" style="width:100%;margin-top:10px">Sugerir punto de captura</button>
           <div id="sugMapaResult" style="margin-top:12px" aria-live="polite"></div>
         </div>
         <div class="securenote" role="note">
@@ -2460,7 +2460,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.84</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.85</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -3557,7 +3557,7 @@ function refKgCultivo(fruit){
   if(nombre){ for(var clave in refs){ if(clave.indexOf(nombre+"|")===0&&refs[clave]!=null) return Number(refs[clave]); } }
   return REFS_SEMILLA_CULTIVO[fruit]!=null?REFS_SEMILLA_CULTIVO[fruit]:null;
 }
-/* v1.9.84: en Báscula San Manuel los cítricos de temporada (naranja,
+/* v1.9.85: en Báscula San Manuel los cítricos de temporada (naranja,
    toronja, mandarina/fremont) quedan ABIERTOS, sin banda: la gente
    documenta lo que le pagan ($2-3/kg = $2,000-3,000/t, bajo el mínimo
    de $4,000/t que salía de la referencia) y el verificador confirma.
@@ -6434,7 +6434,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.84" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.85" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -9208,13 +9208,13 @@ window.SIMA_VERSION="1.9.71";
     },{timeout:10000,enableHighAccuracy:true,maximumAge:0});
   }
   window.SIMA_sugerirDesdeMapa=sugerirDesdeMapa;
-  var miUbicacionMarker=null, miUbicacionCirculo=null;
+  var miUbicacionMarker=null, miUbicacionCirculo=null, miRutaLayer=null;
   function ubicarmeEnMapa(btnId,resultId,abrirMapa){
     var btn=document.getElementById(btnId), res=document.getElementById(resultId);
     function pintar(h){ if(res) res.innerHTML=h; }
     if(btn){btn.disabled=true;btn.textContent="Leyendo tu ubicación…";}
     pintar('<p class="small muted" style="margin:0">Leyendo tu ubicación…</p>');
-    function fin(){ if(btn){btn.disabled=false;btn.textContent=(btnId==="ubicarmeMapaBtn"?"📍 Ubicarme en el mapa":"📍 Actualizar mi ubicación");} }
+    function fin(){ if(btn){btn.disabled=false;btn.textContent="📍 Ubicarme y ver ruta más corta";} }
     if(!navigator.geolocation){fin();pintar('<p class="small" style="margin:0">Este teléfono no puede leer la ubicación.</p>');return;}
     navigator.geolocation.getCurrentPosition(function(pos){
       fin();
@@ -9236,8 +9236,34 @@ window.SIMA_VERSION="1.9.71";
             if(miUbicacionCirculo) mapaLeaflet.removeLayer(miUbicacionCirculo);
             miUbicacionCirculo=L.circle([lat,lng],{radius:Math.max(acc,10),color:"#2563EB",weight:1.5,fillColor:"#2563EB",fillOpacity:.12}).addTo(mapaLeaflet);
             miUbicacionMarker=L.circleMarker([lat,lng],{radius:8,color:"#fff",weight:3,fillColor:"#2563EB",fillOpacity:1}).addTo(mapaLeaflet).bindPopup("<b>Estás aquí</b><br>Precisión ±"+acc+" m").openPopup();
-            mapaLeaflet.setView([lat,lng],16);
             var r2=document.getElementById("ubicarmeMapaResult"); if(r2) r2.innerHTML=txt;
+            /* v1.9.85: ruta más corta al punto con GPS más cercano.
+               OSRM gratis, sin pedir datos extra; si falla, línea recta. */
+            if(cerca){
+              var dlat=Number(cerca.p.latitud), dlng=Number(cerca.p.longitud);
+              function pintarRuta(coords,etiqueta){
+                if(miRutaLayer) mapaLeaflet.removeLayer(miRutaLayer);
+                miRutaLayer=L.polyline(coords,{color:"#F28C28",weight:6,opacity:.95,dashArray:etiqueta?"8 8":null}).addTo(mapaLeaflet);
+                mapaLeaflet.fitBounds(miRutaLayer.getBounds(),{padding:[28,28]});
+                var rr=document.getElementById("ubicarmeMapaResult");
+                if(rr) rr.innerHTML=txt+'<p class="small" style="margin:8px 0 0;line-height:1.55"><b>Ruta a '+esc(cerca.p.nombre)+':</b> '+etiqueta+'</p>';
+              }
+              pintarRuta([[lat,lng],[dlat,dlng]],Math.round(cerca.d)+' m en línea recta. Calculando ruta por calles…');
+              fetch("https://router.project-osrm.org/route/v1/driving/"+lng+","+lat+";"+dlng+","+dlat+"?overview=full&geometries=geojson")
+                .then(function(r){return r.json();})
+                .then(function(j){
+                  var ruta=j&&j.routes&&j.routes[0];
+                  if(!ruta||!ruta.geometry||!ruta.geometry.coordinates) throw new Error("sin ruta");
+                  var coords=ruta.geometry.coordinates.map(function(c){return [c[1],c[0]];});
+                  var km=(ruta.distance/1000).toFixed(1), min=Math.max(1,Math.round(ruta.duration/60));
+                  pintarRuta(coords,km+" km · unos "+min+" min en vehículo. Ruta más corta por calles.");
+                })
+                .catch(function(){
+                  pintarRuta([[lat,lng],[dlat,dlng]],Math.round(cerca.d)+" m en línea recta. No se pudo calcular por calles; sigue la línea naranja.");
+                });
+            } else {
+              mapaLeaflet.setView([lat,lng],16);
+            }
           }
         }catch(e){}
       },abrirMapa?250:60);
