@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SIMA Cítricos · v1.9.83 — Service Worker
+   SIMA Cítricos · v1.9.84 — Service Worker
    --------------------------------------------------------------------------
    Guarda el shell de la app (página, manifiesto e íconos) para que SIMA
    abra también sin conexión. Solo cachea archivos del mismo origen; los
@@ -7,7 +7,7 @@
    Al publicar una versión nueva, cambia el nombre del caché (sima-v1954…)
    para que el teléfono tome los archivos nuevos.
    ========================================================================== */
-var CACHE = "sima-v1983";
+var CACHE = "sima-v1984";
 var SHELL = [
   "./",
   "./index.html",
@@ -15,7 +15,9 @@ var SHELL = [
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
-  "./logo.png", /* v1.9.33: primera pantalla Borrosa */
+  "./logo.png",
+  "./citricos.webp",
+  "./simon.webp", /* v1.9.33: primera pantalla Borrosa */
   /* v1.9.16: las librerías viven en el proyecto (./vendor/) y se cachean
      con el shell, para que la app arranque sin depender del CDN. */
   "./vendor/supabase-js.min.js",
