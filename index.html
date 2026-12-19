@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.85</title>
+<title>SIMA Cítricos · v1.9.86</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -428,7 +428,7 @@ select.inp:focus,input.inp:focus,textarea.inp:focus{border-color:var(--green)}
 .err{display:none;color:var(--red);font-size:13px;font-weight:600;margin-top:8px}
 .trendbox{background:var(--green-soft);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--ink)}
 .trendbox .tstat{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
-.trendbox .tstat.out{color:var(--red);font-weight:600}
+.trendbox .tstat.out{color:#B45309;font-weight:600} /* v1.9.86: banda solo alerta ámbar */
 .trendbox .tnote{margin-top:8px;font-size:11.5px;color:var(--muted)}
 .gpsstamp{display:none;margin-top:12px;border:1.6px dashed var(--green);border-radius:14px;padding:13px 14px;background:var(--surface)}
 .gps-head{display:flex;align-items:center;gap:8px;font-size:13.5px}
@@ -2460,7 +2460,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.85</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.86</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -3296,7 +3296,7 @@ function abcHTML(r){
   if(!(r.mio && r.estado==="pend")) return "";
   if(window.editandoLogId===r.id){
     var unit=logEsSuelto(r)?"kg":"reja";
-    return '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><label class="small" style="flex:1;min-width:110px">Precio $/'+unit+'<input type="number" step="0.01" min="0.01" class="inp" data-edit-precio="'+r.id+'" value="'+r.precio+'" style="width:100%"></label><label class="small" style="flex:1;min-width:110px">Cantidad ('+unit+'s)<input type="number" step="0.01" min="0.01" class="inp" data-edit-cant="'+r.id+'" value="'+logCant(r)+'" style="width:100%"></label></div><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn-primary" data-abc="guardar" data-id="'+r.id+'">Guardar cambio</button><button type="button" class="btn-ghost" data-abc="cancelar" data-id="'+r.id+'">Cancelar</button></div><p class="small muted" style="margin:6px 0 0">Solo precio y cantidad. Para cambiar cultivo, punto o calidad, elimina el reporte y captura uno nuevo. El cambio se vuelve a revisar contra la banda de ±75%.</p>';
+    return '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><label class="small" style="flex:1;min-width:110px">Precio $/'+unit+'<input type="number" step="0.01" min="0.01" class="inp" data-edit-precio="'+r.id+'" value="'+r.precio+'" style="width:100%"></label><label class="small" style="flex:1;min-width:110px">Cantidad ('+unit+'s)<input type="number" step="0.01" min="0.01" class="inp" data-edit-cant="'+r.id+'" value="'+logCant(r)+'" style="width:100%"></label></div><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn-primary" data-abc="guardar" data-id="'+r.id+'">Guardar cambio</button><button type="button" class="btn-ghost" data-abc="cancelar" data-id="'+r.id+'">Cancelar</button></div><p class="small muted" style="margin:6px 0 0">Solo precio y cantidad. Para cambiar cultivo, punto o calidad, elimina el reporte y captura uno nuevo. Si el precio queda fuera de la banda ±75% solo se marca «precio raro: revisar»; no se bloquea.</p>';
   }
   return '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn-ghost" data-abc="editar" data-id="'+r.id+'">Editar</button><button type="button" class="btn-ghost" data-abc="eliminar" data-id="'+r.id+'">Eliminar</button></div>';
 }
@@ -3591,37 +3591,36 @@ function validatePrice(){
         : '<div class="tstat">Tu precio: <b>'+money(val)+'</b> · equivale a <b>'+money(perKg)+' / kg neto</b> ('+P.lbl.toLowerCase()+' − tara = '+ti.net+' kg). <b>Sin precio de referencia todavía:</b> es el primer reporte de este cultivo; un Verificador lo confirmará antes de publicarse.</div>';
     } else {
       var dev=Math.round((val-ti.ref)/ti.ref*100);
-      if(val>ti.max){
-        state="out";
-        dyn='<div class="tstat out">Tu precio: <b>'+money(val)+'</b> ('+(dev>0?"+":"")+dev+'% contra la referencia de '+f.name.toLowerCase()+' '+money(ti.refKg)+' / kg). <b>Fuera del rango de '+f.name.toLowerCase()+':</b> para '+P.lbl.toLowerCase()+' el máximo es '+money(ti.max)+' y <b>no se puede enviar</b>. Cada cítrico se valida contra su propia referencia.</div>';
-      }else if(val<ti.min){
-        state="out";
-        dyn='<div class="tstat out">Tu precio: <b>'+money(val)+'</b> ('+dev+'% contra la referencia de '+f.name.toLowerCase()+' '+money(ti.refKg)+' / kg). <b>Fuera del rango de '+f.name.toLowerCase()+':</b> para '+P.lbl.toLowerCase()+' el mínimo es '+money(ti.min)+'; revisa la captura antes de enviar.</div>';
+      if(val>ti.max||val<ti.min){
+        /* v1.9.86 (orden de Agustín): la banda ±75% solo ALERTA, no bloquea.
+           El precio real de campo entra; foto+GPS y revisión humana filtran,
+           y el precio del día sigue saliendo solo con 3 reportes aprobados. */
+        state="warn";
+        dyn='<div class="tstat out">⚠ <b>Precio raro: revisar.</b> Tu precio: <b>'+money(val)+'</b> ('+(dev>0?"+":"")+dev+'% contra la referencia de '+f.name.toLowerCase()+' '+money(ti.refKg)+' / kg, banda ±75%: '+money(ti.min)+' – '+money(ti.max)+'). <b>Sí se puede enviar:</b> si eso te pagaron, déjalo así; un Verificador revisará foto y GPS antes de que cuente.</div>';
       }else{
         state="ok";
-        dyn='<div class="tstat">Tu precio: <b>'+money(val)+'</b> ('+(dev>0?"+":"")+dev+'% vs. tendencia) · equivale a <b>'+money(perKg)+' / kg neto</b> ('+P.lbl.toLowerCase()+' − tara = '+ti.net+' kg). <b>Dentro del rango permitido.</b></div>';
+        dyn='<div class="tstat">Tu precio: <b>'+money(val)+'</b> ('+(dev>0?"+":"")+dev+'% vs. tendencia) · equivale a <b>'+money(perKg)+' / kg neto</b> ('+P.lbl.toLowerCase()+' − tara = '+ti.net+' kg). <b>Dentro de la banda de referencia.</b></div>';
       }
     }
   }
   if(ti.ref==null){
     $("trendBox").innerHTML='<b>Registro de tendencias · hoy</b><br>'+
-      f.name+' · '+P.lbl+(ti.abierto?' · Báscula San Manuel: <b>precio abierto, desde $0</b> (sin mínimo de $4,000/t).<br>Rango permitido: <b>precio mayor a $0</b>':': aún no hay última venta verificada.<br>Rango permitido: <b>precio mayor a $0</b> (la validación ±75% se activa cuando haya una venta verificada)')+dyn+
+      f.name+' · '+P.lbl+(ti.abierto?' · Báscula San Manuel: <b>precio abierto, desde $0</b> (sin mínimo de $4,000/t).<br>Rango permitido: <b>precio mayor a $0</b>':': aún no hay última venta verificada.<br>Precio mayor a $0 (cuando haya referencia, la banda ±75% solo marcará «precio raro: revisar», sin bloquear)')+dyn+
       '<div class="tnote">Sin reportes verificados todavía; cuando haya, la tendencia sale de ellos.</div>';
   } else {
     $("trendBox").innerHTML='<b>Registro de tendencias · hoy</b><br>'+
       f.name+' · '+P.lbl+': referencia <b>'+money(ti.ref)+'</b> ('+money(ti.refKg)+' / kg)<br>'+
-      'Rango permitido para '+f.name.toLowerCase()+': <b>'+money(ti.min)+' – '+money(ti.max)+'</b> (máximo ±75% contra su referencia de '+money(ti.refKg)+' / kg)'+dyn+
-      '<div class="tnote">Cada cítrico se valida contra su propia referencia; el precio de un cultivo no limita a los demás.</div>';
+      'Banda de referencia ±75% para '+f.name.toLowerCase()+': <b>'+money(ti.min)+' – '+money(ti.max)+'</b> (contra su referencia de '+money(ti.refKg)+' / kg). <b>Solo alerta:</b> fuera de la banda el reporte entra marcado «precio raro: revisar»'+dyn+
+      '<div class="tnote">Cada cítrico se contrasta contra su propia referencia; ningún cultivo limita a los demás. Foto, GPS y revisión humana se quedan; el precio del día sale con 3 reportes aprobados.</div>';
   }
   var err=$("priceErr");
-  if(state==="out"){
-    err.textContent = val>ti.max
-      ? "Precio fuera del rango de "+f.name.toLowerCase()+": supera +75% sobre su referencia (máximo "+money(ti.max)+" para "+P.lbl.toLowerCase()+")."
-      : "Precio fuera del rango de "+f.name.toLowerCase()+": está más de 75% por debajo de su referencia (mínimo "+money(ti.min)+" para "+P.lbl.toLowerCase()+").";
-    err.style.display="block";
+  if(state==="warn"){
+    /* v1.9.86: alerta visible, pero no error: el envío sigue. */
+    err.textContent = "⚠ Precio raro: revisar. Está fuera de la banda ±75% de referencia, pero sí se puede enviar; lo revisa una persona con tu foto y GPS.";
+    err.style.display="block"; err.style.color="#B45309";
   }else{
     err.textContent="Precio mayor a $0.";
-    err.style.display="none";
+    err.style.display="none"; err.style.color="";
   }
   if($("fCantidad")) updateVol();
   return state;
@@ -4276,7 +4275,7 @@ var SHEETS={
   acerca:{t:"Acerca de SIMA Cítricos",h:"<p><b>SIMA Cítricos</b> — Sistema de Información de Mercados Agrícolas para la producción citrícola de Martínez de la Torre, Veracruz.</p><p>Proyecto de Agustín García Hernández, ISC 7.º «B», Instituto Tecnológico Superior de Martínez de la Torre. Docente: Ing. Armando Hernández Basilio.</p><p>Su propósito: que productores, empacadores y compradores consulten el mismo precio del día, capturado en campo y contrastado con SIAP y SNIIM.</p>"},
   alertas:{t:"Alertas de precio",h:"<p><b>Todavía no están disponibles.</b> Hoy la app no manda avisos cuando un precio sube o baja, y no hay ninguna alerta activa en tu cuenta.</p><p>Por ahora, el precio publicado se consulta en la pantalla <b>Precios</b>. Cuando las alertas existan, aquí podrás configurarlas por cultivo.</p>"},
   novedades:{t:"Mejoras de esta versión",h:"<p><b>v1.9.67 · Corrección de auditoría.</b> La app ya no inventa datos:</p><ul><li>El precio publicado alimenta Inicio, Precios y el detalle; sin precio publicado se dice así, sin mínimos ni máximos inventados.</li><li>Sin notificaciones ni alertas falsas: la campana dice «Sin notificaciones nuevas» y las alertas de precio aún no están disponibles.</li><li>Puntos SIMA: solo +10 por reporte aprobado. Los niveles son reconocimiento, sin funciones bloqueadas.</li><li>Mapa de puntos: solo puntos con GPS real; ya no se promete demanda calculada ni montos por punto en la vista pública.</li><li>«Cómo llegar» y distancias solo con GPS real de la base.</li><li>Rol por defecto Lector; en móvil también se puede tocar SNIIM en el pie de Inicio.</li><li>Foto con GPS fresco, sin doble envío sin conexión y sugerencias que no se dan por guardadas si el teléfono no pudo guardarlas.</li></ul>"},
-  verificacion:{t:"¿Cómo sabemos que un precio es real?",h:"<p>Cada reporte se revisa antes de contar:</p><ul><li><b>Foto y GPS:</b> el reporte lleva foto de evidencia y el GPS del momento de tomarla; debe coincidir con el punto elegido.</li><li><b>Rango de cordura:</b> el precio se contrasta contra la referencia del cultivo (banda de ±75%); fuera de banda no se envía.</li><li><b>Revisión humana:</b> una persona verificadora o administradora aprueba o rechaza cada reporte. Nadie verifica sus propios reportes.</li><li><b>Publicación:</b> se publica solo el promedio, cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico. Nunca el monto de una persona ni montos por punto.</li></ul><p>Los reportes en revisión o rechazados no entran al promedio publicado.</p>"},
+  verificacion:{t:"¿Cómo sabemos que un precio es real?",h:"<p>Cada reporte se revisa antes de contar:</p><ul><li><b>Foto y GPS:</b> el reporte lleva foto de evidencia y el GPS del momento de tomarla; debe coincidir con el punto elegido.</li><li><b>Precio raro: revisar:</b> el precio se contrasta contra la referencia del cultivo (banda de ±75%); fuera de la banda el reporte sí entra, marcado para que el verificador lo revise con foto y GPS. La banda alerta, no bloquea el precio real de campo.</li><li><b>Revisión humana:</b> una persona verificadora o administradora aprueba o rechaza cada reporte. Nadie verifica sus propios reportes.</li><li><b>Publicación:</b> se publica solo el promedio, cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico. Nunca el monto de una persona ni montos por punto.</li></ul><p>Los reportes en revisión o rechazados no entran al promedio publicado.</p>"},
   "valor-rural":{t:"Precio de campo vs. precio medio rural",h:"<p>Son dos precios distintos y se usan para cosas distintas:</p><ul><li><b>Precio de campo (diario):</b> el que se observa hoy en el mercado, por cultivo, variedad y calidad. Sirve para negociar hoy.</li><li><b>Precio medio rural (SIAP, anual):</b> el promedio de todo un año por tonelada, sin separar variedad ni calidad. Sirve para comparar años, no para cerrar el trato de hoy.</li></ul><p>Ejemplo: el precio medio rural del limón bajó 20.1% entre 2020 y 2025, aunque el precio diario de campo, cuando haya reportes, se compara contra esa serie. Miden periodos distintos.</p>"},
   "valor-vender":{t:"3 señales para decidir el día de venta",h:"<ul><li><b>1 · Precio publicado:</b> el promedio de Precios, cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico.</li><li><b>2 · Referencia histórica:</b> noviembre de 2026 muestra cómo se movió el limón día por día; es referencia, no el precio de hoy.</li><li><b>3 · Precio medio rural SIAP:</b> el promedio anual oficial, para comparar años, no para cerrar el trato de hoy.</li></ul><p>Todavía no hay serie diaria suficiente para tendencia de 7 o 30 días con reportes reales; cuando la haya, se mostrará con su fecha.</p>"},
   "valor-naranja":{t:"Naranja al doble, limón −20%: la serie 2020–2025",h:"<p>Cifras municipales verificadas del SIAP (precio medio rural, $/tonelada):</p><ul><li><b>Naranja:</b> $3,045 (2020) → $6,229 (2025), +104.6%. Producción estable, cerca de 130 mil t (132,392 t en 2024, 8.º nacional).</li><li><b>Limón:</b> $7,409 (2020) → $5,917 (2025), −20.1%. Producción estable: 272,931 t → 280,078 t (275,077 t en 2024, 2.º nacional, 8.4% del país).</li><li><b>Toronja:</b> 97,726 t (2020) → 99,052 t (2025); en 2024 fue 97,147 t, 1.º nacional con 20.2%; en 2025 llegó a 21.0%.</li></ul><p>La lectura: la región no produjo más limón, pero su precio anual bajó: la oferta nacional pesa más que el volumen local. La naranja se revalorizó al doble sin producir más. Sigue el precio diario de campo, no solo el promedio anual. Fuente: SIAP, Anuario y CSV oficiales, 2020–2025.</p>"}
@@ -6434,7 +6433,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.85" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.86" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -6518,7 +6517,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (ml.indexOf("row-level security") !== -1 || ml.indexOf("42501") !== -1 || ml.indexOf("permission denied") !== -1)
       return "No se pudo guardar el reporte. Revisa tu conexión e inténtalo de nuevo.";
     if (ml.indexOf("banda") !== -1 || ml.indexOf("fuera de la banda") !== -1)
-      return "Ese precio está muy lejos del precio de referencia de hoy. Revísalo antes de enviarlo.";
+      return "La base todavía tiene la banda vieja que bloquea precios raros. Falta correr el SQL de banda solo alerta en Supabase; avísale a Agustín.";
     if (ml.indexOf("failed to fetch") !== -1 || ml.indexOf("network") !== -1 || ml.indexOf("fetch") !== -1)
       return "No hay conexión a internet en este momento. Revisa tu conexión y vuelve a intentar.";
     if (ml.indexOf("duplicate key") !== -1 || ml.indexOf("unique") !== -1)
@@ -7769,7 +7768,8 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     precioKg = Math.round(precioKg * 100) / 100;
     var kilosMax = (P.unit === "t" || window.selFruit !== "limon") ? 40000 : 5000;
     if (!(kilos > 0) || kilos > kilosMax) return error("La cantidad no cabe en un reporte (máximo " + kilosMax.toLocaleString("es-MX") + " kg). Revisa la captura.");
-    /* 6. Cultivo y banda ±75% en el teléfono (el servidor la vuelve a revisar). */
+    /* 6. Cultivo. v1.9.86: la banda ±75% ya no bloquea en el teléfono
+       (solo alerta en pantalla); foto, GPS, radio y revisión humana quedan. */
     var fruta = window.selFruit;
     var nombreCultivo = SIMA_FRUTAS[fruta] || "Limón";
     var variedadTxt = document.getElementById("fVariedad").value || "";
@@ -7777,10 +7777,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (/^Valencia/i.test(variedad)) variedad = "Valencia";
     var cultivo = buscarCultivo(nombreCultivo, variedad);
     if (!cultivo) return error("Ese cultivo con esa variedad todavía no está en la base de datos. Avísale al administrador para que lo agregue.");
-    var ref = refPara(nombreCultivo, variedad);
-    var abiertoSM = fruta !== "limon" && /san manuel/i.test(punto.nombre || "");
-    if (!abiertoSM && ref != null && (precioKg < ref * 0.25 || precioKg > ref * 1.75))
-      return error("Ese precio ($" + precioKg.toFixed(2) + " / kg) está fuera del rango de " + nombreCultivo.toLowerCase() + (variedad ? " " + variedad : "") + ": su referencia es $" + ref.toFixed(2) + " / kg y el precio tiene que estar entre $" + (ref * 0.25).toFixed(2) + " y $" + (ref * 1.75).toFixed(2) + " por kilo. Cada cítrico se valida contra su propia referencia; revisa la captura.");
+    /* v1.9.86: sin bloqueo por banda; el verificador ve el precio raro. */
     var calidad = document.getElementById("fCalidad").value || "Primera";
     if (!simaUsuario) return error("Tu sesión se cerró. Vuelve a entrar con tu correo y tu contraseña.");
     /* v1.9.16: paquete del reporte, listo para enviar o para guardar en la
@@ -8676,8 +8673,9 @@ function guardarEdicion(id, btn){
   if(!(kilos>0)||kilos>kilosMaxABC){ toast("La cantidad no cabe en un reporte (máximo "+kilosMaxABC.toLocaleString("es-MX")+" kg)."); return; }
   var ref=refDeReporte(log);
   if(ref!=null&&(precioKg<ref*0.25||precioKg>ref*1.75)){
-    toast("Ese precio ($"+precioKg.toFixed(2)+" / kg) está fuera de la banda de ±75% (referencia $"+ref.toFixed(2)+" / kg).");
-    return;
+    /* v1.9.86: banda solo alerta también al editar; el cambio se guarda
+       y el reporte sigue en revisión humana. */
+    toast("⚠ Precio raro: revisar. Fuera de la banda ±75% (referencia $"+ref.toFixed(2)+" / kg); se guarda y lo revisa una persona.");
   }
   var real=window.SIMA_SUPABASE&&window.SIMA_SUPABASE.modo==="real";
   if(real&&log.dbId){
