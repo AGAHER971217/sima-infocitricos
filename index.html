@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.91</title>
+<title>SIMA Cítricos · v1.9.92</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -273,7 +273,11 @@ button.logo.tap-pulse{animation:logopulse .22s ease}
 .sec-head a,.sec-head button.link{background:none;border:0;color:var(--green);font-weight:700;font-size:13px;padding:6px 2px;min-height:36px}
 /* v1.9.39: fundido del reel de Inicio + botón de actualizar por pantalla */
 .hero img,.cover-photo{transition:opacity .8s ease}
-.refresh-btn{background:linear-gradient(145deg,#1B7A43,#124426);border:2px solid rgba(255,255,255,.85);border-radius:50%;width:46px;height:46px;min-width:46px;font-size:26px;font-weight:700;line-height:1;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 14px rgba(18,68,38,.45)}
+/* v1.9.92: opción 2 circular premium 40px, igual en todas las secciones */
+.refresh-btn{width:40px;height:40px;min-width:40px;min-height:40px;max-width:40px;max-height:40px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.65);background:linear-gradient(145deg,#3ECF6E 0%,#1FA855 48%,#147A3D 100%);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;align-self:center;line-height:0;box-shadow:0 5px 14px rgba(20,122,61,.42),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,0,0,.14);-webkit-tap-highlight-color:transparent}
+.refresh-btn svg{width:20px;height:20px;display:block;pointer-events:none}
+.refresh-btn:hover{filter:brightness(1.05)}
+.refresh-btn:focus-visible{outline:3px solid rgba(183,217,74,.85);outline-offset:2px}
 #adminMapRefreshBtn,#sugRefreshBtn,#puntosAdminRefreshBtn{background:linear-gradient(145deg,#1B7A43,#124426);color:#fff;border:2px solid rgba(255,255,255,.85);border-radius:999px;padding:8px 14px;font-weight:700;box-shadow:0 4px 14px rgba(18,68,38,.35)}
 .refresh-btn:active{transform:scale(.92)}
 .muted{color:var(--muted)}
@@ -1978,7 +1982,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <span class="trackwrap"><span class="track" id="tickerTrack"></span></span>
         </div>
 
-        <div class="sec-head"><h2>Precios</h2><span style="display:flex;align-items:center;gap:6px"><button type="button" class="refresh-btn" data-refresh="inicio" title="Actualizar inicio" aria-label="Actualizar inicio">↻</button><button class="link" data-go="precios">Ver todos</button></span></div>
+        <div class="sec-head"><h2>Precios</h2><span style="display:flex;align-items:center;gap:6px"><button type="button" class="refresh-btn" data-refresh="inicio" title="Actualizar inicio" aria-label="Actualizar inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button><button class="link" data-go="precios">Ver todos</button></span></div>
         <div class="grid2" id="priceGrid"></div>
         <p class="small muted" id="priceCaption" style="margin:10px 2px 0">Promedio publicado por kg.</p>
         <button type="button" class="inicio-vermas" id="inicioVerMas" aria-expanded="false">Ver más en Inicio · mercado, noticias y producción ›</button>
@@ -2025,7 +2029,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
 
       <!-- ============ PRECIOS ============ -->
       <section class="screen" id="scr-precios" aria-label="Consultar precios">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">        <h2 class="ios-large">Precios</h2><button type="button" class="refresh-btn" data-refresh="precios" title="Actualizar precios" aria-label="Actualizar precios">↻</button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">        <h2 class="ios-large">Precios</h2><button type="button" class="refresh-btn" data-refresh="precios" title="Actualizar precios" aria-label="Actualizar precios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button></div>
         <p class="ios-sub">Precio promedio de Martínez, sin exponer a nadie.<br><span class="today-date"></span> · Precio por kilogramo</p>
         <div class="qr-wrap qr2" id="qrPrecios"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">¿Qué precio buscas? 🍋<small>Toca el cítrico y te muestro su precio.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-filter="limon"><span class="qr-emo">🍋</span>Limón</button><button type="button" class="qr-big" data-qr-filter="naranja"><span class="qr-emo">🍊</span>Naranja</button><button type="button" class="qr-big" data-qr-filter="toronja"><span class="qr-emo">🍈</span>Toronja</button><button type="button" class="qr-big" data-qr-filter="mandarina"><span class="qr-emo">🟠</span>Mandarina</button><button type="button" class="qr-big" data-qr-filter="todos"><span class="qr-emo">🧺</span>Todos</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar el mío</button></div></div>
         <div class="chips" id="filterChips" role="group" aria-label="Filtrar por cultivo"></div>
@@ -2059,7 +2063,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       <!-- ============ REPORTAR ============ -->
       <section class="screen" id="scr-reportar" aria-label="Reportar precio">
         <div id="reportFormWrap" class="glass">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">          <h2 class="ios-large">Reportar</h2><button type="button" class="refresh-btn" data-refresh="reportar" title="Actualizar formulario" aria-label="Actualizar formulario">↻</button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">          <h2 class="ios-large">Reportar</h2><button type="button" class="refresh-btn" data-refresh="reportar" title="Actualizar formulario" aria-label="Actualizar formulario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button></div>
           <p class="ios-sub">Una pregunta a la vez. Se verifica antes de publicarse.</p>
 
 
@@ -2220,7 +2224,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
 
       <!-- ============ PUNTOS ============ -->
       <section class="screen" id="scr-puntos" aria-label="Puntos de captura">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">        <h2 class="ios-large">Puntos</h2><button type="button" class="refresh-btn" data-refresh="puntos" title="Actualizar puntos" aria-label="Actualizar puntos">↻</button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">        <h2 class="ios-large">Puntos</h2><button type="button" class="refresh-btn" data-refresh="puntos" title="Actualizar puntos" aria-label="Actualizar puntos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button></div>
         <p class="ios-sub">Dónde vender, cerca de ti.</p>
         <div class="card" style="margin:12px 0 16px;padding:14px 16px">
           <b style="font-size:13px">¿Cuándo se publica un precio?</b>
@@ -2451,7 +2455,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       <!-- ============ VERIFICACIÓN ============ -->
       <section class="screen" id="scr-verificacion" aria-label="Verificación de reportes">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <h2 style="font-size:22px;margin:2px 0 4px">Verificación</h2><button type="button" class="refresh-btn" data-refresh="verificacion" title="Actualizar lista" aria-label="Actualizar lista">↻</button>
+          <h2 style="font-size:22px;margin:2px 0 4px">Verificación</h2><button type="button" class="refresh-btn" data-refresh="verificacion" title="Actualizar lista" aria-label="Actualizar lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="muted small" style="margin:0 0 14px">Reportes en revisión, agrupados por punto de captura · aprueba o rechaza los reportes de otros. Tú no puedes verificar los tuyos.</p>
         <div id="verifLista"></div>
@@ -2469,10 +2473,10 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
             <span class="goldpill" style="margin-top:5px">★ Nivel Bronce · 0 pts</span>
             <details class="pts-help"><summary aria-label="¿Para qué sirven los Puntos SIMA?">?</summary><p>Cada reporte aprobado te da <b>10 puntos. No son dinero</b>. Niveles: <b>Bronce</b> (0–149 pts), <b>Plata</b> (150–399 pts) y <b>Oro · VIP</b> (400 pts o más). Solo reconocen a quien reporta bien.</p></details>
           </div>
-          <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
+          <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.91</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.92</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2560,7 +2564,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
 
       <!-- ============ EXPORTAR DATOS · SOLO ADMINISTRADOR ============ -->
       <section class="screen" id="scr-exportar" aria-label="Exportar datos">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">        <h2 style="font-size:22px;margin:2px 0 4px">Exportar datos</h2><button type="button" class="refresh-btn" data-refresh="exportar" title="Actualizar datos" aria-label="Actualizar datos">↻</button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">        <h2 style="font-size:22px;margin:2px 0 4px">Exportar datos</h2><button type="button" class="refresh-btn" data-refresh="exportar" title="Actualizar datos" aria-label="Actualizar datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button></div>
         <p class="muted small" style="margin:0 0 6px">Solo administrador · Totales por punto según los últimos 100 reportes cargados de la base, registros, volumen y coordenadas GPS. Se genera en tu dispositivo.</p>
         <div id="expSummary"></div>
         <div class="card" style="margin-top:12px">
@@ -6446,7 +6450,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.91" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.92" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
