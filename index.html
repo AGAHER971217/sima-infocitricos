@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.89</title>
+<title>SIMA Cítricos · v1.9.90</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -234,6 +234,7 @@ button.logo.tap-pulse{animation:logopulse .22s ease}
   padding:20px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:86%;overflow-y:auto;
 }
 .admin-modal.show{display:block;animation:adminin .22s ease}
+ @media(max-width:959px){.admin-veil,.admin-modal{display:none!important}#adminPanelBtn{display:none!important}}
 @keyframes adminin{from{opacity:0;transform:translate(-50%,-47%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media (prefers-reduced-motion: reduce){.admin-modal.show{animation:none}}
 .admin-modal .am-logo{display:block;width:118px;margin:2px auto 4px}
@@ -2470,7 +2471,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto">↻</button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.89</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.90</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -5105,6 +5106,7 @@ var adminTaps=0, adminLastTap=0, adminMode=false, faceTimer=null;
 function simaEsReal(){ return !!(window.SIMA_SUPABASE && window.SIMA_SUPABASE.modo === "real"); }
 function simaSesionAdmin(){ try { return (typeof window.SIMA_sesion === "function") ? window.SIMA_sesion() : null; } catch (e) { return null; } }
 function openAdminLogin(){
+  if(window.matchMedia&&window.matchMedia("(max-width:959px)").matches){return;}
   $("adminErr").style.display="none";
   $("adminForm").style.display=adminMode?"none":"block";
   $("adminFace").style.display="none";
@@ -5399,7 +5401,7 @@ window.actualizarMenuAdmin = function () {
     var ses = (typeof window.SIMA_sesion === "function") ? window.SIMA_sesion() : null;
     esAdmin = !!(ses && ses.rolDB === "administrador");
   } catch (e) {}
-  b.style.display = esAdmin ? "" : "none";
+  b.style.display = (esAdmin && !(window.matchMedia&&window.matchMedia("(max-width:959px)").matches)) ? "" : "none";
 };
 (function () {
   var b = document.getElementById("adminPanelBtn");
@@ -6443,7 +6445,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.89" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.90" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
