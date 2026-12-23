@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.97</title>
+<title>SIMA Cítricos · v1.9.98</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -272,7 +272,7 @@ button.logo.tap-pulse{animation:logopulse .22s ease}
  .leaflet-tooltip.sima-radio-label.sima-radio-ambar{color:#92400E}
  .sima-sin-etiquetas-radio .leaflet-tooltip.sima-radio-label{display:none}
 
- /* v1.9.97: logotipos TecNM/ITSMT en pequeno como respaldo academico, sin afirmar adopcion oficial */
+ /* v1.9.98: logotipos TecNM/ITSMT en pequeno como respaldo academico, sin afirmar adopcion oficial */
  .tec-respaldo{margin-top:16px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;color:#334155;text-align:center}
  .tec-respaldo .tec-logos{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
  .tec-logo{display:block;background-repeat:no-repeat;background-position:center;background-size:contain;flex:none}
@@ -2531,7 +2531,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.97</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.98</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -4196,18 +4196,27 @@ function renderPoints(){
     });
   }
   /* v1.9.77: lista diversificada (Agustín 17 dic): Báscula San Manuel
-     un solo punto para cítricos de temporada; Los demás puntos de Martínez
-     son de limón. Sin el punto «Ejemplo». */
+     un solo punto para cítricos de temporada; Independencia y demás
+     puntos son de limón. Sin el punto «Ejemplo». */
   items = items.filter(function(x){ return String(x.p.name||"").trim().toLowerCase() !== "ejemplo"; });
   function grupoDe(p){
     if (/san manuel/i.test(p.name||"")) return 0;
     if ((p.municipio||"Martínez de la Torre") === "Martínez de la Torre") return 1;
     return 2;
   }
-  items.sort(function(a,b){ var g=grupoDe(a.p)-grupoDe(b.p); if(g) return g; if(a.km===null&&b.km===null) return 0; if(a.km===null) return 1; if(b.km===null) return -1; return a.km-b.km; });
+  /* v1.9.98 (Agustín 23 dic): en Independencia salen La curva Cartago,
+     El arenal y El almendro primero, no perdidos por distancia. */
+  function prioridadIndependencia(p){
+    var n=String(p.name||"").trim().toLowerCase();
+    if(n==="la curva cartago") return 0;
+    if(n==="el arenal") return 1;
+    if(n==="el almendro") return 2;
+    return 3;
+  }
+  items.sort(function(a,b){ var g=grupoDe(a.p)-grupoDe(b.p); if(g) return g; if(grupoDe(a.p)===1){ var pr=prioridadIndependencia(a.p)-prioridadIndependencia(b.p); if(pr) return pr; } if(a.km===null&&b.km===null) return 0; if(a.km===null) return 1; if(b.km===null) return -1; return a.km-b.km; });
   var html = hayGps ? "" : '<p class="small muted" style="margin:0 0 12px;line-height:1.55">Activa la ubicación de este teléfono para ver primero los puntos más cercanos a ti.</p>';
   var grupoActual = null;
-  var GRUPOS = ["⚖️ Báscula San Manuel · cítricos de temporada", "🍋 Martínez de la Torre — puntos de limón", "🍋 Otros municipios — puntos de limón"];
+  var GRUPOS = ["⚖️ Báscula San Manuel · cítricos de temporada", "🍋 Independencia · Martínez de la Torre — puntos de limón", "🍋 Otros municipios — puntos de limón"];
   items.forEach(function (x) {
     var p = x.p;
     var g = grupoDe(p);
@@ -4218,7 +4227,7 @@ function renderPoints(){
     var gpsReal=!!(p.gpsReal&&p.lat!=null&&p.lng!=null);
     var distTxt = (gpsReal&&x.km !== null) ? ("a " + x.km.toFixed(1) + " km de ti") : (gpsReal ? "con GPS real en la base" : "sin GPS real en la base todavía");
     html += '<div class="point ux-trade glass"><div class="ph"><span class="num">'+p.n+'</span><div style="flex:1">'+
-       '<h3>'+p.name+'</h3><div class="meta">'+(/san manuel/i.test(p.name)?'Naranja · toronja · fremont · mandarina · limón':(p.zone+' · limón'))+' · '+distTxt+'</div></div></div>'+
+       '<h3>'+p.name+'</h3><div class="meta">'+(/san manuel/i.test(p.name)?'Naranja · toronja · fremont · mandarina · limón':((prioridadIndependencia(p)<3?'Independencia · Martínez de la Torre':p.zone)+' · limón'))+' · '+distTxt+'</div></div></div>'+
       '<div class="pf"><button class="go" data-report-at="'+p.n+'">Reportar aquí</button>'+(gpsReal?'<a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng+'">Cómo llegar</a>':"")+
       '<button class="det" data-point-info="'+p.n+'">Ver reportes</button>'+
       '<span class="st '+(gpsReal?"ok":"pend")+'">'+(gpsReal?"GPS real":"Sin GPS real")+'</span></div></div>';
@@ -6550,7 +6559,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.97" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.98" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
