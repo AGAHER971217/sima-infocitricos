@@ -10,9 +10,9 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v1.9.93</title>
+<title>SIMA Cítricos · v1.9.94</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
-<script>/* v1.9.93: telefono real aunque el navegador pida sitio de escritorio:
+<script>/* v1.9.94: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
 window.SIMA_esTelefono=function(){try{
   var ua=navigator.userAgent||"";
@@ -263,7 +263,7 @@ button.logo.tap-pulse{animation:logopulse .22s ease}
  @media(max-width:959px){.admin-veil,.admin-modal{display:none!important}#adminPanelBtn{display:none!important}}
  html.sima-telefono .admin-veil,html.sima-telefono .admin-modal{display:none!important}
  html.sima-telefono #adminPanelBtn{display:none!important}
- /* v1.9.93 opcion 1: radio por punto, pulso suave a escala real */
+ /* v1.9.94 opcion 1: radio por punto, pulso suave a escala real */
  .sima-radio-pulso{transform-box:fill-box;transform-origin:center;animation:simaRadioPulso 2.6s ease-out infinite;pointer-events:none}
  @keyframes simaRadioPulso{0%{transform:scale(.12);opacity:.55}70%{opacity:.12}100%{transform:scale(1);opacity:0}}
  @media (prefers-reduced-motion: reduce){.sima-radio-pulso{animation:none;opacity:0}}
@@ -2512,7 +2512,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.93</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v1.9.94</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -3813,7 +3813,7 @@ function puntoRealElegido(){
    punto de captura» del mapa y la auto-selección de Reportar. Solo LEE el
    catálogo vivo y calcula distancias; no cambia ninguna regla. */
 var SIMA_RADIO_M = 200;
-function radioPuntoM(p){ return (p&&/san manuel/i.test(p.nombre||""))?500:SIMA_RADIO_M; }
+function radioPuntoM(p){ var r=p?Number(p.radio_m):NaN; if(r>=25&&r<=2000) return Math.round(r); return (p&&/san manuel/i.test(p.nombre||""))?500:SIMA_RADIO_M; }
 window.SIMA_radioPuntoM=radioPuntoM;
 function puntosActivosEnRadio(lat, lng, radioM){
   var cat=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
@@ -4447,10 +4447,10 @@ var mapDay=0, mapSel=null;
 function volLevel(v){if(v==null) return {lbl:"Sin datos",col:"#9AA0A6"}; return v>30?{lbl:"Alta",col:"#E4576B"}:v>=15?{lbl:"Media",col:"#EA7B12"}:{lbl:"Baja",col:"#65A30D"}}
 function volColor(v){return volLevel(v).col}
 
-/* v1.9.93: radio real por punto (200 m; San Manuel 500 m ambar),
+/* v1.9.94: radio real por punto (200 m; San Manuel 500 m ambar),
    borde fijo + anillo de pulso suave + nombre en pequeno. */
-function simaRadioPulso(capa,mapa,lat,lng,nombre){
-  var radio=(typeof radioPuntoM==="function")?radioPuntoM({nombre:nombre}):200;
+function simaRadioPulso(capa,mapa,lat,lng,nombre,punto){
+  var radio=(typeof radioPuntoM==="function")?radioPuntoM(punto||{nombre:nombre}):200;
   var ambar=radio>=500, col=ambar?"#D97706":"#175C33";
   L.circle([lat,lng],{radius:radio,color:col,weight:1.6,opacity:.85,fillColor:col,fillOpacity:.07,interactive:false}).addTo(capa);
   L.circle([lat,lng],{radius:radio,color:col,weight:2.4,opacity:.55,fill:false,interactive:false,className:"sima-radio-pulso"}).addTo(capa);
@@ -4476,7 +4476,7 @@ function renderLeafletMap(){
     mapaLeaflet=L.map("leafletMap").setView([20.0531,-97.0619],13);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap · © Colaboradores de OpenStreetMap"}).addTo(mapaLeaflet);
     conGPS.forEach(function(p){
-      simaRadioPulso(mapaLeaflet,mapaLeaflet,Number(p.latitud),Number(p.longitud),p.nombre);
+      simaRadioPulso(mapaLeaflet,mapaLeaflet,Number(p.latitud),Number(p.longitud),p.nombre,p);
       L.marker([Number(p.latitud),Number(p.longitud)]).addTo(mapaLeaflet).bindPopup("<b>"+p.nombre+"</b><br>Punto de captura con GPS real<br>Martínez de la Torre, Ver.");
     });
     setTimeout(function(){ if(mapaLeaflet) mapaLeaflet.invalidateSize(); },80);
@@ -4659,7 +4659,7 @@ function natPuntosReales(){
   var pts=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
   var out=[];
   pts.forEach(function(p){ if(p.latitud!=null&&p.longitud!=null&&p.activo!==false)
-    out.push({nombre:p.nombre,municipio:p.municipio||"Martínez de la Torre",lat:Number(p.latitud),lng:Number(p.longitud)}); });
+    out.push({nombre:p.nombre,municipio:p.municipio||"Martínez de la Torre",lat:Number(p.latitud),lng:Number(p.longitud),radio_m:p.radio_m}); });
   return out;
 }
 function natErrorHTML(){
@@ -4732,7 +4732,7 @@ function renderNatMap(conservarVista){
   var reales=natPuntosReales();
   if(natLevel<2||(natRegion&&natRegion.pilot)){
     reales.forEach(function(p){
-      simaRadioPulso(natCapa,natMapaLeaflet,p.lat,p.lng,p.nombre);
+      simaRadioPulso(natCapa,natMapaLeaflet,p.lat,p.lng,p.nombre,p);
       L.circleMarker([p.lat,p.lng],{radius:natLevel===2?9:6,color:"#fff",weight:2,fillColor:"#175C33",fillOpacity:.95})
         .addTo(natCapa)
         .bindPopup("<b>"+natEsc(p.nombre)+"</b><br>Punto de captura SIMA<br>"+natEsc(p.municipio)+", Ver.");
@@ -6505,7 +6505,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     var r = document.getElementById("simaCdnRetry");
     if (r) r.addEventListener("click", function () { location.reload(); });
   }
-  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.93" };
+  window.SIMA_SUPABASE = { configurado: configurado, cdnOk: !!cdnOk, modo: MODO_REAL ? "real" : "error", version: "1.9.94" };
   /* v1.9.5: el bloque «Sugerir punto» (al final del archivo) usa el cliente
      real y la sesión; se expone solo lo necesario, sin la llave. */
   window.SIMA_cliente = function(){ return cliente; };
@@ -6740,7 +6740,9 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   function cargarCatalogos() {
     return Promise.all([
       cliente.from("cultivos").select("id_cultivo,nombre,variedad"),
-      cliente.from("puntos_captura").select("id_punto,nombre,municipio,latitud,longitud,activo"), /* v1.9.29: "activo" para revocar puntos */
+      cliente.from("puntos_captura").select("id_punto,nombre,municipio,latitud,longitud,activo,radio_m")
+        .then(function(r){ return (r.error&&/radio_m/.test(r.error.message||""))
+          ? cliente.from("puntos_captura").select("id_punto,nombre,municipio,latitud,longitud,activo") : r; }),
       cliente.from("precios_referencia").select("id_cultivo,variedad,precio_promedio,fecha").order("fecha", { ascending: false })
     ]).then(function (r) {
       var cultivos = r[0], puntos = r[1], refs = r[2];
