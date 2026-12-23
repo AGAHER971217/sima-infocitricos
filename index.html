@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+<meta http-equiv="X-Content-Type-Options" content="nosniff" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
 <link rel="icon" href="./icon-192.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.0.0</title>
+<title>SIMA Cítricos · v2.0.1</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -2536,7 +2537,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.0.0</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.0.1</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2871,7 +2872,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
     <div class="perm-veil" id="avisoSimpleVeil" style="position:fixed"></div>
     <div class="perm-card" id="avisoSimpleCard" role="dialog" aria-modal="true" aria-labelledby="avisoSimpleTitle" style="position:fixed;max-height:88vh;overflow:auto">
       <h3 id="avisoSimpleTitle" style="margin:0 0 6px;font-size:18px">Aviso de privacidad simplificado</h3>
-      <p class="small muted" style="margin:0;line-height:1.55"><b>Quién recaba tus datos:</b> Agustín García Hernández, responsable de SIMA Cítricos (simainfocitricos.com), proyecto académico y gratuito, en Martínez de la Torre, Veracruz. Contacto de privacidad: 160i0241@martineztorre.tecnm.mx.</p>
+      <p class="small muted" style="margin:0;line-height:1.55"><b>Quién recaba tus datos:</b> Agustín García Hernández, responsable de SIMA Cítricos (simacitricos.com), proyecto académico y gratuito, en Martínez de la Torre, Veracruz. Contacto de privacidad: 160i0241@martineztorre.tecnm.mx.</p>
       <p class="small" style="margin:10px 0 4px;line-height:1.55"><b>Qué datos pedimos:</b></p>
       <ul class="small" style="margin:0;padding-left:20px;line-height:1.55">
         <li>Tu nombre, tu correo y tu contraseña (guardada cifrada, nunca en texto plano).</li>
