@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.1.0</title>
+<title>SIMA Cítricos · v2.1.1</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -1703,10 +1703,13 @@ html,body{overflow-x:hidden;max-width:100%}
 .simple-foto b{font-size:24px}
 .simple-foto small{opacity:.75;font-size:14px}
 .simple-field label{display:block;font-weight:800;font-size:18px;margin:0 0 8px}
-.simple-inp{display:flex;align-items:center;gap:10px;width:100%;max-width:100%;min-width:0;background:var(--card,#fff);border:2px solid color-mix(in srgb,var(--green) 35%,transparent);border-radius:20px;padding:8px 18px;min-height:76px}
-.simple-inp span{font-size:30px;font-weight:800;opacity:.65}
-.simple-inp input{flex:1 1 auto;width:100%;min-width:0;max-width:100%;border:0;background:transparent;font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;outline:none;color:inherit}
-.simple-inp small{font-size:17px;font-weight:700;opacity:.65}
+/* v2.1.1: campos legibles, verde oscuro sobre blanco, sin flechitas */
+.simple-inp{display:flex;align-items:center;gap:10px;width:100%;max-width:100%;min-width:0;background:#fff;color:#124426;border:2px solid color-mix(in srgb,var(--green) 35%,transparent);border-radius:20px;padding:8px 18px;min-height:76px}
+.simple-inp span{font-size:30px;font-weight:800;color:#124426}
+.simple-inp input{flex:1 1 auto;width:100%;min-width:0;max-width:100%;border:0;background:transparent;font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;outline:none;color:#124426;-webkit-text-fill-color:#124426;caret-color:#124426;appearance:textfield;-moz-appearance:textfield}
+.simple-inp input::placeholder{color:#5f7a68;opacity:1;-webkit-text-fill-color:#5f7a68}
+.simple-inp input::-webkit-outer-spin-button,.simple-inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.simple-inp small{font-size:17px;font-weight:800;color:#124426;white-space:nowrap}
 .simple-loc{display:flex;gap:12px;align-items:center;width:100%;max-width:100%;min-width:0;border-radius:20px;padding:16px 18px;background:color-mix(in srgb,var(--green) 12%,transparent)}
 .simple-loc .dot{width:14px;height:14px;border-radius:50%;background:#2e9e4f;flex:none}
 .simple-loc>span:last-child{min-width:0;overflow-wrap:anywhere}
@@ -2199,11 +2202,11 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
             </button>
             <div class="simple-field">
               <label for="simplePrecio">Precio por kilo</label>
-              <div class="simple-inp"><span>$</span><input id="simplePrecio" type="number" inputmode="decimal" step="0.10" min="0" placeholder="0.00"><small>/ kg</small></div>
+              <div class="simple-inp"><span>$</span><input id="simplePrecio" type="number" inputmode="decimal" step="0.10" min="0" placeholder="0.00" max="200"><small>/ kg</small></div>
             </div>
             <div class="simple-field">
               <label for="simpleKilos">Kilos que vendiste</label>
-              <div class="simple-inp"><input id="simpleKilos" type="number" inputmode="decimal" step="1" min="0" placeholder="500"><small>kg</small></div>
+              <div class="simple-inp"><input id="simpleKilos" type="number" inputmode="decimal" step="1" min="0" placeholder="500" max="100000"><small>kg</small></div>
             </div>
             <div class="simple-loc" id="simpleLoc"><span class="dot" id="simpleLocDot"></span><span><b id="simpleLocTxt">Localidad: se detecta sola</b><small>Al tomar la foto, por tu ubicación. Sin exponer tu venta.</small></span></div>
             <p class="simple-err" id="simpleErr" role="alert"></p>
@@ -2608,7 +2611,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.0</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.1</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -10943,7 +10946,9 @@ window.SIMA_VERSION="1.9.71";
     var p=parseFloat(precio.value), k=parseFloat(kilos.value);
     if(!window.photoAttached) return falla("Primero toma la foto. Sin foto no se puede verificar.",foto);
     if(!(p>0)) return falla("Escribe el precio por kilo, mayor a $0.",precio);
+    if(p>200) return falla("Ese precio se ve muy alto: revisa que sea por kilo, no por reja ni por tonelada.",precio);
     if(!(k>0)) return falla("Escribe cuántos kilos vendiste.",kilos);
+    if(k>100000) return falla("Esos kilos se ven demasiados: revisa la cantidad, máximo 100,000 kg por reporte.",kilos);
     aplicarCitrico();
     var fP=document.getElementById("fPrecio"), fC=document.getElementById("fCantidad");
     fP.value=p; fP.dispatchEvent(new Event("input",{bubbles:true}));
