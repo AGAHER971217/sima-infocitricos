@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.0.5</title>
+<title>SIMA Cítricos · v2.0.6</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -1681,6 +1681,25 @@ button,.chip,.picker-btn{min-height:44px}
 #scr-reportar .picker-btn{min-height:56px;border-radius:16px;font-size:16px}
 #scr-reportar .qr-big{min-height:88px;border-radius:20px}
 #scr-reportar .price-inp input{font-size:24px;font-variant-numeric:tabular-nums}
+/* v2.0.6: Reportar simple — foto, precio y kilos */
+.simple-rep{display:grid;gap:16px;margin-top:6px}
+.simple-foto{min-height:190px;border-radius:24px;border:2px dashed color-mix(in srgb,var(--green) 55%,transparent);background:color-mix(in srgb,var(--green) 10%,transparent);display:grid;place-items:center;gap:10px;padding:20px;text-align:center;cursor:pointer;width:100%}
+.simple-foto img{max-width:100%;max-height:240px;border-radius:18px;display:none;object-fit:cover}
+.simple-foto .big-cam{font-size:52px;line-height:1}
+.simple-foto b{font-size:24px}
+.simple-foto small{opacity:.75;font-size:14px}
+.simple-field label{display:block;font-weight:800;font-size:18px;margin:0 0 8px}
+.simple-inp{display:flex;align-items:center;gap:10px;background:var(--card,#fff);border:2px solid color-mix(in srgb,var(--green) 35%,transparent);border-radius:20px;padding:8px 18px;min-height:76px}
+.simple-inp span{font-size:30px;font-weight:800;opacity:.65}
+.simple-inp input{flex:1;min-width:0;border:0;background:transparent;font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;outline:none;color:inherit}
+.simple-inp small{font-size:17px;font-weight:700;opacity:.65}
+.simple-loc{display:flex;gap:12px;align-items:center;border-radius:20px;padding:16px 18px;background:color-mix(in srgb,var(--green) 12%,transparent)}
+.simple-loc .dot{width:20px;height:20px;border-radius:50%;background:#999;flex:none}
+.simple-loc b{font-size:18px}.simple-loc small{display:block;opacity:.75;margin-top:2px}
+.simple-enviar{min-height:72px;border-radius:22px;font-size:22px;font-weight:900;width:100%}
+.simple-err{display:none;color:#c62828;font-weight:700;line-height:1.5;margin:0}
+.simple-mas{width:100%;min-height:52px}
+.simple-citrico{justify-self:start;border-radius:999px;padding:10px 16px;font-weight:800}
 /* Puntos, mapa y sugerir: filas tocables de 56, buscador 50 */
 #scr-puntos .histrow,#scr-mapa .histrow{min-height:56px;padding:12px 2px}
 #scr-puntos .searchbar,#scr-sugerir .searchbar{min-height:50px;border-radius:14px}
@@ -2150,11 +2169,35 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       <section class="screen" id="scr-reportar" aria-label="Reportar precio">
         <div id="reportFormWrap" class="glass">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">          <h2 class="ios-large">Reportar</h2><button type="button" class="refresh-btn" data-refresh="reportar" title="Actualizar formulario" aria-label="Actualizar formulario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button></div>
-          <p class="ios-sub">Una pregunta a la vez. Se verifica antes de publicarse.</p>
+          <p class="ios-sub">Foto, precio y kilos. Ya.</p>
 
+
+          <!-- v2.0.6: Reportar simple (Agustín): foto, precio y kilos -->
+          <div class="simple-rep" id="simpleRep">
+            <button type="button" class="simple-citrico" id="simpleCitrico" aria-label="Cambiar cítrico">🍋 Limón Persa · cambiar</button>
+            <button type="button" class="simple-foto" id="simpleFoto">
+              <span class="big-cam" aria-hidden="true">📷</span>
+              <img id="simpleFotoImg" alt="Foto que tomaste">
+              <b id="simpleFotoTxt">Tomar foto</b>
+              <small>Foto privada, solo para verificar. Guarda tu ubicación.</small>
+            </button>
+            <div class="simple-field">
+              <label for="simplePrecio">Precio por kilo</label>
+              <div class="simple-inp"><span>$</span><input id="simplePrecio" type="number" inputmode="decimal" step="0.10" min="0" placeholder="0.00"><small>/ kg</small></div>
+            </div>
+            <div class="simple-field">
+              <label for="simpleKilos">Kilos que vendiste</label>
+              <div class="simple-inp"><input id="simpleKilos" type="number" inputmode="decimal" step="1" min="0" placeholder="500"><small>kg</small></div>
+            </div>
+            <div class="simple-loc" id="simpleLoc"><span class="dot" id="simpleLocDot"></span><span><b id="simpleLocTxt">Localidad: se detecta sola</b><small>Al tomar la foto, por tu ubicación. Sin exponer tu venta.</small></span></div>
+            <p class="simple-err" id="simpleErr" role="alert"></p>
+            <button type="button" class="btn-primary simple-enviar" id="simpleEnviar">Enviar reporte</button>
+            <p class="small muted" style="text-align:center;margin:0">Queda <b>En revisión</b>. Solo sale el promedio, nunca tu precio.</p>
+            <button type="button" class="btn-ghost simple-mas" id="simpleMas">Más opciones</button>
+          </div>
 
           <!-- v1.9.57: respuesta rápida (Simón guía; llena el mismo formulario) -->
-          <div class="qr-wrap" id="qrWrap">
+          <div class="qr-wrap" id="qrWrap" style="display:none">
             <div class="qr-head">
               <img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async">
               <div class="qr-bubble">¡Hola! Soy Simón el limón 🍋<small>Reporta tu precio tocando botones.</small></div>
@@ -2549,7 +2592,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.0.5</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.0.6</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -10799,6 +10842,98 @@ window.SIMA_VERSION="1.9.71";
       .then(function(r){return r.ok?r.json():[];}).then(pintar).catch(function(){pintar([]);});
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",cargar); else cargar();
+})();
+</script>
+<script>
+/* v2.0.6: Reportar simple. Llena el MISMO formulario y usa el MISMO envío
+   verificado (foto obligatoria, GPS/radio, revisión humana, folio, R2 con
+   caída a Supabase). Precio $/kg y kilos directos: presentación "kg". */
+(function(){
+  var foto=document.getElementById("simpleFoto"); if(!foto) return;
+  var precio=document.getElementById("simplePrecio"), kilos=document.getElementById("simpleKilos");
+  var err=document.getElementById("simpleErr");
+  var CITRICOS=[["limon","🍋 Limón Persa"],["naranja","🍊 Naranja"],["toronja","🍈 Toronja"],["mandarina","🟠 Mandarina"]];
+  var citrico="limon";
+  try{ var ult=JSON.parse(localStorage.getItem("sima-ultimo-precio")||"null"); if(ult&&ult.fruta) citrico=ult.fruta; }catch(e){}
+  if(!CITRICOS.some(function(c){return c[0]===citrico;})) citrico="limon";
+  function pintarCitrico(){
+    var c=CITRICOS.filter(function(x){return x[0]===citrico;})[0];
+    document.getElementById("simpleCitrico").textContent=c[1]+" · cambiar";
+  }
+  function aplicarCitrico(){
+    if(typeof selectFruit==="function") selectFruit(citrico);
+    var fp=document.getElementById("fPresent");
+    if(fp){ fp.value="kg"; fp.dispatchEvent(new Event("change",{bubbles:true})); }
+    pintarCitrico();
+  }
+  document.getElementById("simpleCitrico").addEventListener("click",function(){
+    var i=CITRICOS.findIndex(function(c){return c[0]===citrico;});
+    citrico=CITRICOS[(i+1)%CITRICOS.length][0];
+    aplicarCitrico();
+  });
+  foto.addEventListener("click",function(){
+    var pb=document.getElementById("photoBtn"); if(pb) pb.click();
+  });
+  document.addEventListener("change",function(e){
+    var f=e.target&&e.target.files&&e.target.files[0];
+    if(!f||e.target.type!=="file"||!/image/.test(f.type||"")) return;
+    try{
+      var img=document.getElementById("simpleFotoImg");
+      img.src=URL.createObjectURL(f); img.style.display="block";
+      document.getElementById("simpleFotoTxt").textContent="Foto lista · tocar para otra";
+      err.style.display="none";
+    }catch(ex){}
+  },true);
+  var ZONAS=[
+    {titulo:"Independencia",color:"#2e9e4f",centro:[20.045,-97.085]},
+    {titulo:"San Manuel",color:"#f28c28",centro:[20.030,-97.060]},
+    {titulo:"Resto de Martínez",color:"#7b61b8",centro:[20.068,-97.045]}];
+  function pintarLocalidad(){
+    var base=(typeof gpsBasePuntos==="function")?gpsBasePuntos():(window.gpsData||null);
+    var txt=document.getElementById("simpleLocTxt"), dot=document.getElementById("simpleLocDot");
+    if(!base||base.lat==null||typeof haversineM!=="function") return;
+    var mejor=null,bd=1e18;
+    ZONAS.forEach(function(z){
+      var d=haversineM(Number(base.lat),Number(base.lng),z.centro[0],z.centro[1]);
+      if(d<bd){bd=d;mejor=z;}
+    });
+    if(mejor){ txt.textContent="Localidad: "+mejor.titulo; dot.style.background=mejor.color; }
+  }
+  setInterval(pintarLocalidad,1500); pintarLocalidad();
+  document.getElementById("simpleMas").addEventListener("click",function(){
+    var qr=document.getElementById("qrWrap");
+    var abrir=qr.style.display==="none";
+    qr.style.display=abrir?"":"none";
+    this.textContent=abrir?"Ocultar más opciones":"Más opciones";
+    if(abrir) qr.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  function falla(msg,el){ err.textContent=msg; err.style.display="block"; if(el) el.focus(); }
+  document.getElementById("simpleEnviar").addEventListener("click",function(){
+    err.style.display="none";
+    var p=parseFloat(precio.value), k=parseFloat(kilos.value);
+    if(!window.photoAttached) return falla("Primero toma la foto. Sin foto no se puede verificar.",foto);
+    if(!(p>0)) return falla("Escribe el precio por kilo, mayor a $0.",precio);
+    if(!(k>0)) return falla("Escribe cuántos kilos vendiste.",kilos);
+    aplicarCitrico();
+    var fP=document.getElementById("fPrecio"), fC=document.getElementById("fCantidad");
+    fP.value=p; fP.dispatchEvent(new Event("input",{bubbles:true}));
+    fC.value=k; fC.dispatchEvent(new Event("input",{bubbles:true}));
+    if(typeof autoSeleccionarPuntoCercano==="function"){ try{autoSeleccionarPuntoCercano(false);}catch(e){} }
+    var btn=document.querySelector('#reportForm button[type="submit"]');
+    if(btn) btn.click();
+    setTimeout(function(){
+      var msgs=["gpsErr","priceErr","cantErr"].map(function(id){return document.getElementById(id);})
+        .filter(function(el){return el&&el.style.display==="block"&&el.textContent.trim();});
+      if(msgs.length) falla(msgs[msgs.length-1].textContent.trim(),null);
+    },900);
+  });
+  var again=document.getElementById("againBtn");
+  if(again) again.addEventListener("click",function(){
+    precio.value=""; kilos.value="";
+    var img=document.getElementById("simpleFotoImg"); img.style.display="none"; img.removeAttribute("src");
+    document.getElementById("simpleFotoTxt").textContent="Tomar foto";
+  });
+  aplicarCitrico();
 })();
 </script>
 </body>
