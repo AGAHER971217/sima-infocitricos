@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.0.4</title>
+<title>SIMA Cítricos · v2.0.5</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -1920,7 +1920,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       <button data-go="inicio" class="active"><span class="n">1</span><span>Inicio<small>Precio publicado y producción 2024</small></span></button>
       <button data-go="precios"><span class="n">2</span><span>Consultar precios<small>Promedio publicado por cultivo y variedad</small></span></button>
       <button data-go="reportar"><span class="n">3</span><span>Reportar precio<small>Formulario de captura para el rol Reportero</small></span></button>
-      <button data-go="puntos"><span class="n">4</span><span>Puntos de captura<small>Dónde vender y cómo llegar</small></span></button>
+      <button data-go="puntos"><span class="n">4</span><span>Estoy aquí<small>¿Para dónde voy? Sigue el color</small></span></button>
       <button data-go="mapa"><span class="n">5</span><span>Mapa de puntos<small>Ubicación de los puntos con GPS real</small></span></button>
       <button data-go="perfil"><span class="n">6</span><span>Perfil<small>Cuenta, rol y mis reportes</small></span></button>
       <button data-go="feed"><span class="n">7</span><span>Feed del mercado · Nuevo<small>Tendencia de precios 30 días, noticias y datos de valor del SIAP</small></span></button>
@@ -1992,7 +1992,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
         <p class="ux-hoy-sub" id="uxHoySub">Buscando el precio publicado…</p>
         <div class="ux-hoy-btns">
           <button type="button" class="ux-reportar" data-go="reportar">📸 Reportar mi precio</button>
-          <button type="button" class="ux-puntos" data-go="puntos">Ver puntos</button>
+          <button type="button" class="ux-puntos" data-go="puntos">Estoy aquí</button>
         </div>
         <details class="ux-como"><summary>¿Cómo funciona?</summary><p>Cuando hay <b>3 reportes revisados de hoy</b> del mismo cítrico, publicamos el <b>promedio de Martínez, sin exponer a nadie</b>. No tienen que ser el mismo precio.</p></details>
       </section>
@@ -2031,7 +2031,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
 
         
 
-        <div class="qr-wrap qr2" id="qrInicio"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">¡Hola! Soy Simón 🍋<small>¿Qué quieres hacer? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="precios"><span class="qr-emo">💲</span>Ver precios</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar precio</button><button type="button" class="qr-big" data-go="puntos"><span class="qr-emo">📍</span>Puntos de venta</button><button type="button" class="qr-big" data-go="noticias"><span class="qr-emo">📰</span>Noticias del campo</button></div></div>
+        <div class="qr-wrap qr2" id="qrInicio"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">¡Hola! Soy Simón 🍋<small>¿Qué quieres hacer? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="precios"><span class="qr-emo">💲</span>Ver precios</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar precio</button><button type="button" class="qr-big" data-go="puntos"><span class="qr-emo">📍</span>Estoy aquí</button><button type="button" class="qr-big" data-go="noticias"><span class="qr-emo">📰</span>Noticias del campo</button></div></div>
         <div class="offline-card" role="note">
           <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.4" r="1.3" fill="currentColor" stroke="none"/></svg></span>
           <div style="flex:1;min-width:0">
@@ -2309,15 +2309,15 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       </section>
 
       <!-- ============ PUNTOS ============ -->
-      <section class="screen" id="scr-puntos" aria-label="Puntos de captura">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">        <h2 class="ios-large">Estoy aquí</h2><button type="button" class="refresh-btn" data-refresh="puntos" title="Actualizar puntos" aria-label="Actualizar puntos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button></div>
+      <section class="screen" id="scr-puntos" aria-label="Estoy aquí">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">        <h2 class="ios-large">Estoy aquí</h2><button type="button" class="refresh-btn" data-refresh="puntos" title="Actualizar Estoy aquí" aria-label="Actualizar Estoy aquí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button></div>
         <p class="ios-sub">¿Para dónde voy? Sigue el color.</p>
         <div id="pointList"></div>
       </section>
 
       <!-- ============ SUGERIR PUNTO (v1.9.5) ============ -->
       <section class="screen" id="scr-sugerir" aria-label="Sugerir un punto nuevo">
-        <button class="backbtn" data-go="puntos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>Volver a puntos</button>
+        <button class="backbtn" data-go="puntos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>Volver a Estoy aquí</button>
         <h2 style="font-size:22px;margin:2px 0 4px">Sugerir un punto nuevo</h2>
         <p class="muted small" style="margin:0 0 14px;line-height:1.6">¿Conoces un lugar donde compran o venden cítricos y no está en la lista? Sugiérelo aquí. <b>Queda pendiente:</b> nadie lo ve en público hasta que una persona verificadora vaya al lugar y el administrador lo active.</p>
         <div class="qr-wrap qr2" id="qrSugerir"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Sugerir un punto es fácil 🍋<small>Son 3 pasos. Tócalos en orden.</small></div></div><div class="qr2-wide"><button type="button" class="qr-big" data-qr-sug="nombre">1️⃣ Escribir el nombre del lugar</button><button type="button" class="qr-big" data-qr-sug="gps">2️⃣ Marcar dónde estoy (GPS)</button><button type="button" class="qr-big" data-qr-sug="foto">3️⃣ Tomar la foto del lugar</button></div><p class="small muted" id="qrSugEstado" style="margin:10px 2px 0;line-height:1.55">Al terminar los 3, toca «Enviar sugerencia» abajo.</p></div>
@@ -2350,7 +2350,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <h3>¡Sugerencia enviada!</h3>
           <p id="sugSuccessTxt"></p>
           <button class="btn-primary" id="sugAgainBtn">Sugerir otro punto</button>
-          <button class="btn-ghost" data-go="puntos">Volver a puntos</button>
+          <button class="btn-ghost" data-go="puntos">Volver a Estoy aquí</button>
         </div>
       </section>
 
@@ -2358,7 +2358,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       <section class="screen" id="scr-mapa" aria-label="Mapa de puntos">
         <h2 style="font-size:22px;margin:2px 0 4px" id="mapTitle">Mapa de puntos</h2>
         <p class="muted small" style="margin:0 0 14px" id="mapIntro">Ubicación de los puntos con GPS real en la base. Todavía no se calcula demanda ni se muestran montos por punto en la vista pública.</p>
-        <div class="qr-wrap qr2" id="qrMapa"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Mapa de puntos 🗺️<small>Aquí ves dónde están los puntos con GPS real.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="puntos"><span class="qr-emo">📍</span>Ver puntos</button><button type="button" class="qr-big" data-go="sugerir"><span class="qr-emo">➕</span>Sugerir un punto</button></div></div>
+        <div class="qr-wrap qr2" id="qrMapa"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Mapa de puntos 🗺️<small>Aquí ves dónde están los puntos con GPS real.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="puntos"><span class="qr-emo">📍</span>Estoy aquí</button><button type="button" class="qr-big" data-go="sugerir"><span class="qr-emo">➕</span>Sugerir un punto</button></div></div>
         <div class="chips" id="mapDayChips" role="group" aria-label="Elegir día"></div>
         <div class="map-normal-zone">
         <div class="card" style="margin-top:14px;padding:12px">
@@ -2549,7 +2549,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.0.4</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.0.5</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2687,7 +2687,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
         <span class="fab-lbl" aria-hidden="true">Reportar</span>
       </span>
       <button data-go="puntos" id="tab-puntos">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Puntos
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Estoy aquí
       </button>
     </nav>
 
