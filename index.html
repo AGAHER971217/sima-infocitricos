@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.1.1</title>
+<title>SIMA Cítricos · v2.1.2</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -1719,6 +1719,10 @@ html,body{overflow-x:hidden;max-width:100%}
 .simple-err{display:none;color:#c62828;font-weight:700;line-height:1.5;margin:0}
 .simple-mas{width:100%;min-height:52px}
 .simple-citrico{justify-self:start;border-radius:999px;padding:10px 16px;font-weight:800}
+.simple-rejas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:100%}
+.simple-rejas button{min-height:58px;border-radius:18px;font-size:20px;font-weight:900;border:2px solid color-mix(in srgb,var(--green) 40%,transparent);background:color-mix(in srgb,var(--green) 10%,transparent);color:inherit;cursor:pointer}
+.simple-rejas button.on{background:#2e9e4f;color:#fff;border-color:#2e9e4f}
+.simple-nota{margin:0;font-size:14px;opacity:.8;line-height:1.45}
 /* Puntos, mapa y sugerir: filas tocables de 56, buscador 50 */
 #scr-puntos .histrow,#scr-mapa .histrow{min-height:56px;padding:12px 2px}
 #scr-puntos .searchbar,#scr-sugerir .searchbar{min-height:50px;border-radius:14px}
@@ -2188,7 +2192,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       <section class="screen" id="scr-reportar" aria-label="Reportar precio">
         <div id="reportFormWrap" class="glass">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">          <h2 class="ios-large">Reportar</h2><button type="button" class="refresh-btn" data-refresh="reportar" title="Actualizar formulario" aria-label="Actualizar formulario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button></div>
-          <p class="ios-sub">Foto, precio y kilos. Ya.</p>
+          <p class="ios-sub">Foto, precio y cantidad. Ya.</p>
 
 
           <!-- v2.0.6: Reportar simple (Agustín): foto, precio y kilos -->
@@ -2201,12 +2205,25 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
               <small>Foto privada, solo para verificar. Guarda tu ubicación.</small>
             </button>
             <div class="simple-field">
-              <label for="simplePrecio">Precio por kilo</label>
-              <div class="simple-inp"><span>$</span><input id="simplePrecio" type="number" inputmode="decimal" step="0.10" min="0" placeholder="0.00" max="200"><small>/ kg</small></div>
+              <label for="simplePrecio" id="simplePrecioLbl">Precio por reja</label>
+              <div class="simple-inp"><span>$</span><input id="simplePrecio" type="number" inputmode="decimal" step="1" min="0" placeholder="400" max="2000"><small id="simplePrecioUnit">/ reja</small></div>
             </div>
             <div class="simple-field">
-              <label for="simpleKilos">Kilos que vendiste</label>
-              <div class="simple-inp"><input id="simpleKilos" type="number" inputmode="decimal" step="1" min="0" placeholder="500" max="100000"><small>kg</small></div>
+              <label for="simpleKilos" id="simpleCantLbl">¿Cuántas rejas?</label>
+              <div class="simple-rejas" id="simpleRejas">
+                <button type="button" data-rejas="1">1</button>
+                <button type="button" data-rejas="2">2</button>
+                <button type="button" data-rejas="5">5</button>
+                <button type="button" data-rejas="10">10</button>
+                <button type="button" data-rejas="20">20</button>
+                <button type="button" data-rejas="otra">Otra</button>
+              </div>
+              <div class="simple-inp" style="margin-top:10px"><input id="simpleKilos" type="number" inputmode="decimal" step="1" min="0" placeholder="5" max="259"><small id="simpleCantUnit">rejas</small></div>
+              <p class="simple-nota" id="simpleRejaNota">Reja de 20 kg · 19.26 kg netos por reja. La app convierte sola a precio por kilo.</p>
+            </div>
+            <div class="simple-field" id="simpleExactosWrap">
+              <label for="simpleExactos">Kilos exactos, solo si los sabes (opcional)</label>
+              <div class="simple-inp"><input id="simpleExactos" type="number" inputmode="decimal" step="1" min="0" placeholder="Ej. 96" max="5000"><small>kg</small></div>
             </div>
             <div class="simple-loc" id="simpleLoc"><span class="dot" id="simpleLocDot"></span><span><b id="simpleLocTxt">Localidad: se detecta sola</b><small>Al tomar la foto, por tu ubicación. Sin exponer tu venta.</small></span></div>
             <p class="simple-err" id="simpleErr" role="alert"></p>
@@ -2611,7 +2628,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.1</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.2</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -10878,30 +10895,59 @@ window.SIMA_VERSION="1.9.71";
 })();
 </script>
 <script>
-/* v2.0.6: Reportar simple. Llena el MISMO formulario y usa el MISMO envío
-   verificado (foto obligatoria, GPS/radio, revisión humana, folio, R2 con
-   caída a Supabase). Precio $/kg y kilos directos: presentación "kg". */
+/* v2.0.6 Reportar simple; v2.1.2: limón por reja (presentación reja20
+   existente: 20 kg, tara 0.74, neto 19.26 kg) y los demás cítricos por
+   kilo. Llena el MISMO formulario y usa el MISMO envío verificado. */
 (function(){
   var foto=document.getElementById("simpleFoto"); if(!foto) return;
-  var precio=document.getElementById("simplePrecio"), kilos=document.getElementById("simpleKilos");
+  var precio=document.getElementById("simplePrecio"), kilos=document.getElementById("simpleKilos"), exactos=document.getElementById("simpleExactos");
   var err=document.getElementById("simpleErr");
   var CITRICOS=[["limon","🍋 Limón Persa"],["naranja","🍊 Naranja"],["toronja","🍈 Toronja"],["mandarina","🟠 Mandarina"]];
   var citrico="limon";
   try{ var ult=JSON.parse(localStorage.getItem("sima-ultimo-precio")||"null"); if(ult&&ult.fruta) citrico=ult.fruta; }catch(e){}
   if(!CITRICOS.some(function(c){return c[0]===citrico;})) citrico="limon";
+  function esLimon(){ return citrico==="limon"; }
   function pintarCitrico(){
     var c=CITRICOS.filter(function(x){return x[0]===citrico;})[0];
     document.getElementById("simpleCitrico").textContent=c[1]+" · cambiar";
+    var lim=esLimon();
+    document.getElementById("simplePrecioLbl").textContent=lim?"Precio por reja":"Precio por kilo";
+    document.getElementById("simplePrecioUnit").textContent=lim?"/ reja":"/ kg";
+    document.getElementById("simpleCantLbl").textContent=lim?"¿Cuántas rejas?":"Kilos que vendiste";
+    document.getElementById("simpleCantUnit").textContent=lim?"rejas":"kg";
+    document.getElementById("simpleRejas").style.display=lim?"grid":"none";
+    document.getElementById("simpleRejaNota").style.display=lim?"":"none";
+    document.getElementById("simpleExactosWrap").style.display=lim?"":"none";
+    precio.placeholder=lim?"400":"0.00"; precio.max=lim?"2000":"200"; precio.step=lim?"1":"0.10";
+    kilos.placeholder=lim?"5":"500"; kilos.max=lim?"259":"100000";
+    pintarRejas();
   }
-  function aplicarCitrico(){
+  function pintarRejas(){
+    var v=parseFloat(kilos.value);
+    document.querySelectorAll("#simpleRejas [data-rejas]").forEach(function(b){
+      b.classList.toggle("on",parseFloat(b.getAttribute("data-rejas"))===v);
+    });
+  }
+  document.querySelectorAll("#simpleRejas [data-rejas]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var v=b.getAttribute("data-rejas");
+      if(v==="otra"){ kilos.value=""; kilos.focus(); }
+      else kilos.value=v;
+      pintarRejas();
+    });
+  });
+  kilos.addEventListener("input",pintarRejas);
+  function aplicarCitrico(pres){
     if(typeof selectFruit==="function") selectFruit(citrico);
     var fp=document.getElementById("fPresent");
-    if(fp){ fp.value="kg"; fp.dispatchEvent(new Event("change",{bubbles:true})); }
+    if(fp){ fp.value=pres||(esLimon()?"reja20":"kg"); fp.dispatchEvent(new Event("change",{bubbles:true})); }
     pintarCitrico();
   }
   document.getElementById("simpleCitrico").addEventListener("click",function(){
     var i=CITRICOS.findIndex(function(c){return c[0]===citrico;});
     citrico=CITRICOS[(i+1)%CITRICOS.length][0];
+    precio.value=""; kilos.value=""; if(exactos) exactos.value="";
+    err.style.display="none";
     aplicarCitrico();
   });
   foto.addEventListener("click",function(){
@@ -10944,12 +10990,29 @@ window.SIMA_VERSION="1.9.71";
   document.getElementById("simpleEnviar").addEventListener("click",function(){
     err.style.display="none";
     var p=parseFloat(precio.value), k=parseFloat(kilos.value);
+    var ex=exactos?parseFloat(exactos.value):NaN;
     if(!window.photoAttached) return falla("Primero toma la foto. Sin foto no se puede verificar.",foto);
-    if(!(p>0)) return falla("Escribe el precio por kilo, mayor a $0.",precio);
-    if(p>200) return falla("Ese precio se ve muy alto: revisa que sea por kilo, no por reja ni por tonelada.",precio);
-    if(!(k>0)) return falla("Escribe cuántos kilos vendiste.",kilos);
-    if(k>100000) return falla("Esos kilos se ven demasiados: revisa la cantidad, máximo 100,000 kg por reporte.",kilos);
-    aplicarCitrico();
+    if(esLimon()){
+      if(!(p>0)) return falla("Escribe el precio por reja, mayor a $0.",precio);
+      if(p>2000) return falla("Ese precio por reja se ve muy alto: revisa la cantidad, máximo $2,000 por reja.",precio);
+      if(!(k>0)) return falla("Toca o escribe cuántas rejas vendiste.",kilos);
+      if(k>259) return falla("Esas rejas se ven demasiadas: revisa la cantidad, máximo 259 rejas por reporte.",kilos);
+      if(exactos.value.trim()!==""&&(!(ex>0)||ex>5000)) return falla("Revisa los kilos exactos: mayor a 0 y máximo 5,000 kg, o déjalo vacío.",exactos);
+      if(ex>0){
+        /* Kilos exactos conocidos: mismo precio por kilo neto de la reja
+           (precio/reja ÷ 19.26 kg netos), presentación kg, cantidad exacta. */
+        aplicarCitrico("kg");
+        p=Math.round((p/19.26)*100)/100; k=ex;
+      }else{
+        aplicarCitrico("reja20");
+      }
+    }else{
+      if(!(p>0)) return falla("Escribe el precio por kilo, mayor a $0.",precio);
+      if(p>200) return falla("Ese precio se ve muy alto: revisa que sea por kilo, no por reja ni por tonelada.",precio);
+      if(!(k>0)) return falla("Escribe cuántos kilos vendiste.",kilos);
+      if(k>100000) return falla("Esos kilos se ven demasiados: revisa la cantidad, máximo 100,000 kg por reporte.",kilos);
+      aplicarCitrico("kg");
+    }
     var fP=document.getElementById("fPrecio"), fC=document.getElementById("fCantidad");
     fP.value=p; fP.dispatchEvent(new Event("input",{bubbles:true}));
     fC.value=k; fC.dispatchEvent(new Event("input",{bubbles:true}));
@@ -10964,7 +11027,7 @@ window.SIMA_VERSION="1.9.71";
   });
   var again=document.getElementById("againBtn");
   if(again) again.addEventListener("click",function(){
-    precio.value=""; kilos.value="";
+    precio.value=""; kilos.value=""; if(exactos) exactos.value=""; pintarRejas();
     var img=document.getElementById("simpleFotoImg"); img.style.display="none"; img.removeAttribute("src");
     document.getElementById("simpleFotoTxt").textContent="Tomar foto";
   });
