@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.0.8</title>
+<title>SIMA Cítricos · v2.0.9</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -274,20 +274,20 @@ button.logo.tap-pulse{animation:logopulse .22s ease}
  .sima-sin-etiquetas-radio .leaflet-tooltip.sima-radio-label{display:none}
 
  /* v2.0.4: Puntos = solo mapa real unificado por municipio */
- .sima-muni-map{height:min(58vh,540px);min-height:430px;border-radius:24px;overflow:hidden;z-index:0;box-shadow:0 10px 28px rgba(0,0,0,.16)}
+ .sima-muni-map{width:100%;max-width:100%;height:min(58vh,540px);min-height:430px;border-radius:24px;overflow:hidden;z-index:0;box-shadow:0 10px 28px rgba(0,0,0,.16)}
  .sima-muni-label{background:transparent;border:0;box-shadow:none;text-align:center;pointer-events:none}
  .sima-muni-label:before{display:none}
  .sima-muni-name{display:inline-block;color:#fff;font-weight:900;font-size:15px;line-height:1.15;letter-spacing:.02em;text-shadow:0 1px 5px rgba(0,0,0,.45);white-space:nowrap}
  .sima-muni-sub{display:block;color:#fff;font-weight:600;font-size:12px;line-height:1.2;text-shadow:0 1px 4px rgba(0,0,0,.45)}
  .sima-muni-title{color:#fff;font-weight:900;font-size:17px;line-height:1.15;text-shadow:0 1px 6px rgba(0,0,0,.5);white-space:nowrap}
- .sima-zona-card{margin:14px 0 4px;padding:18px;border-radius:24px}
+ .sima-zona-card{max-width:100%;min-width:0;margin:14px 0 4px;padding:18px;border-radius:24px}
  .sima-zona-card h3{margin:0 0 6px;font-size:21px;line-height:1.2}
  .sima-pasos{display:grid;gap:9px;margin:14px 0}
  .sima-paso{display:flex;align-items:center;gap:11px;font-size:16px;line-height:1.35}
  .sima-paso b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#2e9e4f;color:#fff;font-size:15px}
- .sima-color-bars{margin:16px 0 4px}
+ .sima-color-bars{margin:16px 0 4px;max-width:100%;min-width:0}
  .sima-color-bars h3{margin:0 0 12px;font-size:21px}
- .sima-color-row{display:block;width:100%;text-align:left;background:transparent;border:0;padding:8px 6px;border-radius:16px;cursor:pointer;color:inherit;font:inherit}
+ .sima-color-row{display:block;width:100%;max-width:100%;min-width:0;text-align:left;background:transparent;border:0;padding:8px 6px;border-radius:16px;cursor:pointer;color:inherit;font:inherit}
  .sima-color-row.sel{background:rgba(46,158,79,.14);outline:2px solid rgba(46,158,79,.45)}
  .sima-color-top{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
  .sima-color-dot{flex:none;width:18px;height:18px;border-radius:50%}
@@ -1689,21 +1689,30 @@ button,.chip,.picker-btn{min-height:44px}
 #scr-reportar .qr-big{min-height:88px;border-radius:20px}
 #scr-reportar .price-inp input{font-size:24px;font-variant-numeric:tabular-nums}
 /* v2.0.6: Reportar simple — foto, precio y kilos */
-.simple-rep{display:grid;gap:16px;margin-top:6px}
-.simple-foto{min-height:190px;border-radius:24px;border:2px dashed color-mix(in srgb,var(--green) 55%,transparent);background:color-mix(in srgb,var(--green) 10%,transparent);display:grid;place-items:center;gap:10px;padding:20px;text-align:center;cursor:pointer;width:100%}
+/* v2.0.9: ajuste ancho teléfono — nada se sale por la derecha */
+html,body{overflow-x:hidden;max-width:100%}
+.phone,.screen,#reportFormWrap{max-width:100%;min-width:0}
+.apphead{min-width:0;max-width:100%}
+.apphead .tt{min-width:0}
+.simple-rep{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:6px;width:100%;max-width:100%;min-width:0}
+.simple-rep>*{min-width:0;max-width:100%}
+.simple-field{min-width:0;max-width:100%}
+.simple-foto{max-width:100%;min-width:0;min-height:190px;border-radius:24px;border:2px dashed color-mix(in srgb,var(--green) 55%,transparent);background:color-mix(in srgb,var(--green) 10%,transparent);display:grid;place-items:center;gap:10px;padding:20px;text-align:center;cursor:pointer;width:100%}
 .simple-foto img{max-width:100%;max-height:240px;border-radius:18px;display:none;object-fit:cover}
 .simple-foto .big-cam{font-size:52px;line-height:1}
 .simple-foto b{font-size:24px}
 .simple-foto small{opacity:.75;font-size:14px}
 .simple-field label{display:block;font-weight:800;font-size:18px;margin:0 0 8px}
-.simple-inp{display:flex;align-items:center;gap:10px;background:var(--card,#fff);border:2px solid color-mix(in srgb,var(--green) 35%,transparent);border-radius:20px;padding:8px 18px;min-height:76px}
+.simple-inp{display:flex;align-items:center;gap:10px;width:100%;max-width:100%;min-width:0;background:var(--card,#fff);border:2px solid color-mix(in srgb,var(--green) 35%,transparent);border-radius:20px;padding:8px 18px;min-height:76px}
 .simple-inp span{font-size:30px;font-weight:800;opacity:.65}
-.simple-inp input{flex:1;min-width:0;border:0;background:transparent;font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;outline:none;color:inherit}
+.simple-inp input{flex:1 1 auto;width:100%;min-width:0;max-width:100%;border:0;background:transparent;font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;outline:none;color:inherit}
 .simple-inp small{font-size:17px;font-weight:700;opacity:.65}
-.simple-loc{display:flex;gap:12px;align-items:center;border-radius:20px;padding:16px 18px;background:color-mix(in srgb,var(--green) 12%,transparent)}
-.simple-loc .dot{width:20px;height:20px;border-radius:50%;background:#999;flex:none}
+.simple-loc{display:flex;gap:12px;align-items:center;width:100%;max-width:100%;min-width:0;border-radius:20px;padding:16px 18px;background:color-mix(in srgb,var(--green) 12%,transparent)}
+.simple-loc .dot{width:14px;height:14px;border-radius:50%;background:#2e9e4f;flex:none}
+.simple-loc>span:last-child{min-width:0;overflow-wrap:anywhere}
+.simple-loc b,.simple-loc small{overflow-wrap:anywhere}
 .simple-loc b{font-size:18px}.simple-loc small{display:block;opacity:.75;margin-top:2px}
-.simple-enviar{min-height:72px;border-radius:22px;font-size:22px;font-weight:900;width:100%}
+.simple-enviar{max-width:100%;min-width:0;min-height:72px;border-radius:22px;font-size:22px;font-weight:900;width:100%}
 .simple-err{display:none;color:#c62828;font-weight:700;line-height:1.5;margin:0}
 .simple-mas{width:100%;min-height:52px}
 .simple-citrico{justify-self:start;border-radius:999px;padding:10px 16px;font-weight:800}
@@ -2599,7 +2608,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.0.8</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.0.9</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -10907,9 +10916,9 @@ window.SIMA_VERSION="1.9.71";
     }catch(ex){}
   },true);
   var ZONAS=[
-    {titulo:"Independencia",color:"#2e9e4f",centro:[20.045,-97.085]},
-    {titulo:"San Manuel",color:"#f28c28",centro:[20.030,-97.060]},
-    {titulo:"Resto de Martínez",color:"#7b61b8",centro:[20.068,-97.045]}];
+    {titulo:"Independencia",centro:[20.05598,-97.05163]},
+    {titulo:"San Manuel",centro:[20.07666,-97.03073]},
+    {titulo:"Resto de Martínez",centro:[20.068,-97.045]}];
   function pintarLocalidad(){
     var base=(typeof gpsBasePuntos==="function")?gpsBasePuntos():(window.gpsData||null);
     var txt=document.getElementById("simpleLocTxt"), dot=document.getElementById("simpleLocDot");
@@ -10919,7 +10928,7 @@ window.SIMA_VERSION="1.9.71";
       var d=haversineM(Number(base.lat),Number(base.lng),z.centro[0],z.centro[1]);
       if(d<bd){bd=d;mejor=z;}
     });
-    if(mejor){ txt.textContent="Localidad: "+mejor.titulo; dot.style.background=mejor.color; }
+    if(mejor){ txt.textContent="Localidad: "+mejor.titulo; dot.style.background="#2e9e4f"; }
   }
   setInterval(pintarLocalidad,1500); pintarLocalidad();
   document.getElementById("simpleMas").addEventListener("click",function(){
