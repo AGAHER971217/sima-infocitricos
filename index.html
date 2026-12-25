@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.0.9</title>
+<title>SIMA Cítricos · v2.1.0</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -279,7 +279,7 @@ button.logo.tap-pulse{animation:logopulse .22s ease}
  .sima-muni-label:before{display:none}
  .sima-muni-name{display:inline-block;color:#fff;font-weight:900;font-size:15px;line-height:1.15;letter-spacing:.02em;text-shadow:0 1px 5px rgba(0,0,0,.45);white-space:nowrap}
  .sima-muni-sub{display:block;color:#fff;font-weight:600;font-size:12px;line-height:1.2;text-shadow:0 1px 4px rgba(0,0,0,.45)}
- .sima-muni-title{color:#fff;font-weight:900;font-size:17px;line-height:1.15;text-shadow:0 1px 6px rgba(0,0,0,.5);white-space:nowrap}
+ .sima-muni-title{color:#fff;font-weight:800;font-size:12px;line-height:1.15;letter-spacing:.04em;text-shadow:0 1px 4px rgba(255,255,255,.9);white-space:nowrap}
  .sima-zona-card{max-width:100%;min-width:0;margin:14px 0 4px;padding:18px;border-radius:24px}
  .sima-zona-card h3{margin:0 0 6px;font-size:21px;line-height:1.2}
  .sima-pasos{display:grid;gap:9px;margin:14px 0}
@@ -294,16 +294,16 @@ button.logo.tap-pulse{animation:logopulse .22s ease}
  .sima-color-km{margin-left:auto;font-weight:900}
  .sima-color-track{height:14px;border-radius:999px;background:rgba(120,140,125,.28);margin:7px 0 2px 28px;overflow:hidden}
  .sima-color-fill{height:100%;border-radius:999px}
- .sima-estoy-label{background:#2563eb;color:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.35);font-weight:900;font-size:11px;letter-spacing:.04em;padding:4px 9px;border-radius:999px;white-space:nowrap}
+ /* v2.1.0: etiquetas chicas y discretas, no tapan el mapa */
+ .sima-estoy-label{background:rgba(37,99,235,.92);color:#fff;border:0;box-shadow:0 1px 5px rgba(0,0,0,.30);font-weight:800;font-size:9.5px;letter-spacing:.03em;padding:2px 7px;border-radius:999px;white-space:nowrap}
  .sima-estoy-label:before{display:none}
 
  .sima-radio-pulso{animation:simaPulso 2.6s ease-in-out infinite}
  @keyframes simaPulso{0%,100%{stroke-opacity:.95}50%{stroke-opacity:.25}}
- .sima-loc-label{background:#fff;border:0;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.22);text-align:center;padding:5px 10px;pointer-events:none}
+ .sima-loc-label{background:transparent;border:0;box-shadow:none;text-align:center;padding:0;pointer-events:none}
  .sima-loc-label:before{display:none}
- .sima-loc-name{display:block;color:#124426;font-weight:900;font-size:13px;line-height:1.15;white-space:nowrap}
- .sima-loc-sub{display:block;color:#4b6452;font-weight:600;font-size:11px;line-height:1.2;white-space:nowrap}
- @media(max-width:420px){.sima-muni-map{height:52vh;min-height:400px}.sima-muni-name{font-size:13px}.sima-muni-title{font-size:15px}}
+ .sima-loc-name{display:inline-block;color:#124426;font-weight:800;font-size:10.5px;line-height:1.2;letter-spacing:.03em;white-space:nowrap;background:rgba(255,255,255,.82);border-radius:999px;padding:2px 8px;box-shadow:0 1px 5px rgba(0,0,0,.18)}
+ @media(max-width:420px){.sima-muni-map{height:52vh;min-height:400px}.sima-muni-name{font-size:13px}.sima-muni-title{font-size:11px}.sima-loc-name{font-size:9.5px;padding:2px 6px}}
 
  /* v2.0.0: logotipos TecNM/ITSMT en pequeno como respaldo academico, sin afirmar adopcion oficial */
  .tec-respaldo{margin-top:16px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;color:#334155;text-align:center}
@@ -2608,7 +2608,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.0.9</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.0</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -4265,9 +4265,9 @@ function renderPoints(){
   var cont=$("pointList"); if(!cont) return;
   var base=(typeof gpsBasePuntos==="function")?gpsBasePuntos():null;
   var ZONAS=[
-    {id:"independencia",nombre:"INDEPENDENCIA",titulo:"Independencia",sub:"territorio · limón",centro:[20.05598,-97.05163],poligono:SIMA_TERRITORIOS_INEGI.independencia,relleno:"#2e9e4f"},
-    {id:"san-manuel",nombre:"SAN MANUEL",titulo:"San Manuel",sub:"territorio · temporada",centro:[20.07666,-97.03073],poligono:SIMA_TERRITORIOS_INEGI.sanManuel,relleno:"#f59e0b"},
-    {id:"resto",nombre:"RESTO",titulo:"Resto de Martínez",sub:"Martínez",centro:[20.07339,-97.05384],poligono:SIMA_TERRITORIOS_INEGI.municipio,relleno:"#7b61b8"}
+    {id:"independencia",nombre:"INDEPENDENCIA",titulo:"Independencia",sub:"territorio · limón",centro:[20.05598,-97.05163],etiqueta:[20.0508,-97.0615],poligono:SIMA_TERRITORIOS_INEGI.independencia,relleno:"#2e9e4f"},
+    {id:"san-manuel",nombre:"SAN MANUEL",titulo:"San Manuel",sub:"territorio · temporada",centro:[20.07666,-97.03073],etiqueta:[20.0818,-97.0305],poligono:SIMA_TERRITORIOS_INEGI.sanManuel,relleno:"#f59e0b"},
+    {id:"resto",nombre:"RESTO",titulo:"Resto de Martínez",sub:"Martínez",centro:[20.07339,-97.05384],etiqueta:[20.0895,-97.0620],poligono:SIMA_TERRITORIOS_INEGI.municipio,relleno:"#7b61b8"}
   ];
   if(!window.simaZonaElegida||!ZONAS.some(function(z){return z.id===window.simaZonaElegida;})) window.simaZonaElegida=ZONAS[0].id;
   function kmZona(z){
@@ -4344,13 +4344,12 @@ function renderPoints(){
       territorios[z.id].on("click",function(){ elegirZona(z.id); });
     });
     ZONAS.forEach(function(z){
-      var km=kmZona(z);
-      L.marker(z.centro,{interactive:false,icon:L.divIcon({className:"sima-loc-label",html:'<span class="sima-loc-name">'+z.nombre+'</span><span class="sima-loc-sub">'+z.sub+(km!=null?' · '+km.toFixed(1)+' km':'')+'</span>',iconSize:[190,44],iconAnchor:[95,22]})}).addTo(puntosMapaLeaflet);
+      L.marker(z.etiqueta||z.centro,{interactive:false,icon:L.divIcon({className:"sima-loc-label",html:'<span class="sima-loc-name">'+z.nombre+'</span>',iconSize:[130,20],iconAnchor:[65,10]})}).addTo(puntosMapaLeaflet);
     });
-    L.marker([20.095,-97.045],{interactive:false,icon:L.divIcon({className:"sima-muni-label",html:'<span class="sima-muni-title" style="color:#124426;text-shadow:0 1px 4px #fff">MARTÍNEZ DE LA TORRE</span>',iconSize:[220,26],iconAnchor:[110,13]})}).addTo(puntosMapaLeaflet);
+    L.marker([20.0965,-97.045],{interactive:false,icon:L.divIcon({className:"sima-muni-label",html:'<span class="sima-muni-title" style="color:#124426;text-shadow:0 1px 4px #fff">MARTÍNEZ DE LA TORRE</span>',iconSize:[180,20],iconAnchor:[90,10]})}).addTo(puntosMapaLeaflet);
     if(base&&base.lat!=null&&base.lng!=null){
-      L.circleMarker([base.lat,base.lng],{radius:11,color:"#fff",weight:4,fillColor:"#2563eb",fillOpacity:1}).addTo(puntosMapaLeaflet)
-        .bindTooltip("ESTOY AQUÍ",{permanent:true,direction:"bottom",className:"sima-estoy-label",offset:[0,12]});
+      L.circleMarker([base.lat,base.lng],{radius:9,color:"#fff",weight:3,fillColor:"#2563eb",fillOpacity:1}).addTo(puntosMapaLeaflet)
+        .bindTooltip("ESTOY AQUÍ",{permanent:true,direction:"bottom",className:"sima-estoy-label",offset:[0,9]});
     }
     var bounds=L.latLngBounds([[20.04,-97.09],[20.10,-97.01]]);
     if(base&&base.lat!=null&&base.lng!=null) bounds.extend([base.lat,base.lng]);
