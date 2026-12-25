@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.0.1</title>
+<title>SIMA Cítricos · v2.0.2</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -2537,7 +2537,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.0.1</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.0.2</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -4220,7 +4220,28 @@ function renderPoints(){
     return 3;
   }
   items.sort(function(a,b){ var g=grupoDe(a.p)-grupoDe(b.p); if(g) return g; if(grupoDe(a.p)===1){ var pr=prioridadIndependencia(a.p)-prioridadIndependencia(b.p); if(pr) return pr; } if(a.km===null&&b.km===null) return 0; if(a.km===null) return 1; if(b.km===null) return -1; return a.km-b.km; });
-  var html = hayGps ? "" : '<p class="small muted" style="margin:0 0 12px;line-height:1.55">Activa la ubicación de este teléfono para ver primero los puntos más cercanos a ti.</p>';
+  /* v2.0.2 (Agustín 24 dic, opción 1): gráfica de barras de distancia
+     arriba de Puntos. Solo puntos con GPS real y distancia real ya
+     calculada; sin ubicación se dice honesto, sin inventar km. */
+  function escPuntos(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  var cercanos = items.filter(function(x){ return x.p.gpsReal && x.p.lat!=null && x.p.lng!=null && x.km!==null; })
+    .slice().sort(function(a,b){ return a.km-b.km; }).slice(0,5);
+  var graficaHtml = '<div class="card" style="margin:0 0 16px;padding:14px 16px" aria-label="Gráfica de distancia a los puntos más cercanos"><h3 style="margin:0 0 4px;font-size:17px">¿Cuál te queda más cerca?</h3>';
+  if (!base) {
+    graficaHtml += '<p class="small muted" style="margin:0;line-height:1.55">Activa la ubicación de este teléfono y aquí verás, con barras, qué punto te queda más cerca.</p>';
+  } else if (!cercanos.length) {
+    graficaHtml += '<p class="small muted" style="margin:0;line-height:1.55">Todavía no hay puntos con GPS real para medir la distancia desde tu ubicación.</p>';
+  } else {
+    var maxKm = Math.max.apply(null, cercanos.map(function(x){ return x.km; })) || 1;
+    var coloresDist = ['#2e9e4f','#f28c28','#f2b705','#e85d75','#7b61b8'];
+    graficaHtml += cercanos.map(function(x,i){
+      var p=x.p, ancho=Math.max(8,Math.round(x.km/maxKm*100));
+      var sub=/san manuel/i.test(p.name||"") ? 'Cítricos de temporada' : ((prioridadIndependencia(p)<3?'Independencia · Martínez de la Torre':(p.zone||p.municipio||''))+' · limón');
+      return '<div style="padding:10px 0;border-top:1px solid rgba(128,128,128,.25)"><div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><div style="min-width:0"><b>'+(i+1)+'. '+escPuntos(p.name)+'</b><br><span class="small muted">'+escPuntos(sub)+'</span></div><b style="white-space:nowrap;color:'+coloresDist[i%coloresDist.length]+'">'+x.km.toFixed(1)+' km</b></div><div style="height:14px;border-radius:999px;background:rgba(128,128,128,.18);margin-top:7px;overflow:hidden"><div style="height:100%;width:'+ancho+'%;border-radius:999px;background:'+coloresDist[i%coloresDist.length]+'"></div></div></div>';
+    }).join('');
+  }
+  graficaHtml += '</div>';
+  var html = graficaHtml;
   var grupoActual = null;
   var GRUPOS = ["⚖️ Báscula San Manuel · cítricos de temporada", "🍋 Independencia · Martínez de la Torre — puntos de limón", "🍋 Otros municipios — puntos de limón"];
   items.forEach(function (x) {
