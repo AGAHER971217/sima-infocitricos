@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.0.6</title>
+<title>SIMA Cítricos · v2.0.7</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -296,6 +296,13 @@ button.logo.tap-pulse{animation:logopulse .22s ease}
  .sima-color-fill{height:100%;border-radius:999px}
  .sima-estoy-label{background:#2563eb;color:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.35);font-weight:900;font-size:11px;letter-spacing:.04em;padding:4px 9px;border-radius:999px;white-space:nowrap}
  .sima-estoy-label:before{display:none}
+
+ .sima-radio-pulso{animation:simaPulso 2.6s ease-in-out infinite}
+ @keyframes simaPulso{0%,100%{stroke-opacity:.95}50%{stroke-opacity:.25}}
+ .sima-loc-label{background:#fff;border:0;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.22);text-align:center;padding:5px 10px;pointer-events:none}
+ .sima-loc-label:before{display:none}
+ .sima-loc-name{display:block;color:#124426;font-weight:900;font-size:13px;line-height:1.15;white-space:nowrap}
+ .sima-loc-sub{display:block;color:#4b6452;font-weight:600;font-size:11px;line-height:1.2;white-space:nowrap}
  @media(max-width:420px){.sima-muni-map{height:52vh;min-height:400px}.sima-muni-name{font-size:13px}.sima-muni-title{font-size:15px}}
 
  /* v2.0.0: logotipos TecNM/ITSMT en pequeno como respaldo academico, sin afirmar adopcion oficial */
@@ -1939,7 +1946,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       <button data-go="inicio" class="active"><span class="n">1</span><span>Inicio<small>Precio publicado y producción 2024</small></span></button>
       <button data-go="precios"><span class="n">2</span><span>Consultar precios<small>Promedio publicado por cultivo y variedad</small></span></button>
       <button data-go="reportar"><span class="n">3</span><span>Reportar precio<small>Formulario de captura para el rol Reportero</small></span></button>
-      <button data-go="puntos"><span class="n">4</span><span>Estoy aquí<small>¿Para dónde voy? Sigue el color</small></span></button>
+      <button data-go="puntos"><span class="n">4</span><span>Estoy aquí<small>¿Para dónde voy?</small></span></button>
       <button data-go="mapa"><span class="n">5</span><span>Mapa de puntos<small>Ubicación de los puntos con GPS real</small></span></button>
       <button data-go="perfil"><span class="n">6</span><span>Perfil<small>Cuenta, rol y mis reportes</small></span></button>
       <button data-go="feed"><span class="n">7</span><span>Feed del mercado · Nuevo<small>Tendencia de precios 30 días, noticias y datos de valor del SIAP</small></span></button>
@@ -2354,7 +2361,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       <!-- ============ PUNTOS ============ -->
       <section class="screen" id="scr-puntos" aria-label="Estoy aquí">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">        <h2 class="ios-large">Estoy aquí</h2><button type="button" class="refresh-btn" data-refresh="puntos" title="Actualizar Estoy aquí" aria-label="Actualizar Estoy aquí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button></div>
-        <p class="ios-sub">¿Para dónde voy? Sigue el color.</p>
+        <p class="ios-sub">¿Para dónde voy?.</p>
         <div id="pointList"></div>
       </section>
 
@@ -2592,7 +2599,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.0.6</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.0.7</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -4237,39 +4244,71 @@ $("againBtn").addEventListener("click",function(){
 /* ================= PUNTOS ================= */
 var puntosMapaLeaflet=null;
 function renderPoints(){
-  /* v2.0.4 (Agustín 24 dic): Puntos = mapa REAL interactivo (Leaflet/OSM)
-     «Estoy aquí, ¿para dónde voy?». Sin listas de acopios; localidades en
-     burbujas de color, línea punteada y barras del mismo color. */
+  /* v2.0.7 (Agustín 25 dic): sin colores sólidos. Solo radio intermitente
+     (anillos de contorno, un tono verde) y centros REALES calculados del
+     catálogo de puntos agrupados por localidad. Sin acopios exactos. */
   var cont=$("pointList"); if(!cont) return;
   var base=(typeof gpsBasePuntos==="function")?gpsBasePuntos():null;
+  var cat=((window.simaCatalogos&&window.simaCatalogos.puntos)||[]).filter(function(p){
+    return p&&p.activo!==false&&p.latitud!=null&&p.longitud!=null&&
+      /mart/i.test(p.municipio||"Martínez de la Torre");
+  });
+  function esIndependencia(p){ return /curva cartago|el arenal|el almendro/i.test(p.nombre||""); }
+  function esSanManuel(p){ return /b[aá]scula de san manuel/i.test(p.nombre||""); }
+  function centroDe(pts){
+    if(!pts.length) return null;
+    var la=0,lo=0;
+    pts.forEach(function(p){ la+=Number(p.latitud); lo+=Number(p.longitud); });
+    return [la/pts.length,lo/pts.length];
+  }
+  function radioDe(pts,centro,minimo,maximo){
+    if(!pts.length||!centro||typeof haversineM!=="function") return minimo;
+    var r=0;
+    pts.forEach(function(p){ r=Math.max(r,haversineM(centro[0],centro[1],Number(p.latitud),Number(p.longitud))); });
+    return Math.max(minimo,Math.min(maximo,Math.round(r+700)));
+  }
+  var gInd=cat.filter(esIndependencia), gSan=cat.filter(esSanManuel);
+  var gRes=cat.filter(function(p){ return !esIndependencia(p)&&!/san manuel/i.test(p.nombre||""); });
+  var cInd=centroDe(gInd), cSan=centroDe(gSan), cRes=centroDe(gRes);
   var ZONAS=[
-    {id:"independencia",nombre:"INDEPENDENCIA",titulo:"Independencia",sub:"limón",color:"#2e9e4f",texto:"#ffffff",centro:[20.045,-97.085],radio:2600},
-    {id:"san-manuel",nombre:"SAN MANUEL",titulo:"San Manuel",sub:"temporada",color:"#f28c28",texto:"#ffffff",centro:[20.030,-97.060],radio:2400},
-    {id:"resto",nombre:"RESTO",titulo:"Resto de Martínez",sub:"Martínez",color:"#7b61b8",texto:"#ffffff",centro:[20.068,-97.045],radio:2600}
-  ];
-  if(!window.simaZonaElegida||!ZONAS.some(function(z){return z.id===window.simaZonaElegida;})) window.simaZonaElegida="independencia";
+    {id:"independencia",nombre:"INDEPENDENCIA",titulo:"Independencia",sub:"limón",centro:cInd,radio:radioDe(gInd,cInd,1500,3200)},
+    {id:"san-manuel",nombre:"SAN MANUEL",titulo:"San Manuel",sub:"temporada",centro:cSan,radio:1500},
+    {id:"resto",nombre:"RESTO",titulo:"Resto de Martínez",sub:"Martínez",centro:cRes,radio:radioDe(gRes,cRes,1800,3400)}
+  ].filter(function(z){ return !!z.centro; });
+  if(!ZONAS.length){
+    if(puntosMapaLeaflet){ try{puntosMapaLeaflet.remove();}catch(e){} puntosMapaLeaflet=null; }
+    cont.innerHTML='<div class="card"><p class="small muted" style="margin:0;line-height:1.55">Cargando localidades de Martínez de la Torre…</p></div>';
+    return;
+  }
+  if(!window.simaZonaElegida||!ZONAS.some(function(z){return z.id===window.simaZonaElegida;})) window.simaZonaElegida=ZONAS[0].id;
   function kmZona(z){
     if(!base||base.lat==null||base.lng==null||typeof haversineM!=="function") return null;
     return haversineM(Number(base.lat),Number(base.lng),z.centro[0],z.centro[1])/1000;
   }
   function barrasHtml(){
-    var kms=ZONAS.map(kmZona);
-    var maxKm=Math.max.apply(null,kms.filter(function(k){return k!=null;}).concat([0]));
-    var h='<div class="sima-color-bars"><h3>Sigue el color</h3>';
-    ZONAS.forEach(function(z,i){
-      var km=kms[i];
+    var filas=ZONAS.map(function(z){ return {z:z,km:kmZona(z)}; });
+    filas.sort(function(a,b){
+      if(a.km==null&&b.km==null) return 0;
+      if(a.km==null) return 1;
+      if(b.km==null) return -1;
+      return a.km-b.km;
+    });
+    var maxKm=Math.max.apply(null,filas.map(function(f){return f.km;}).filter(function(k){return k!=null;}).concat([0]));
+    var h='<div class="sima-color-bars"><h3>Lo más cerca primero</h3>';
+    filas.forEach(function(f){
+      var z=f.z, km=f.km;
       var pct=(km!=null&&maxKm>0)?Math.max(12,Math.round(km/maxKm*100)):0;
       h+='<button type="button" class="sima-color-row'+(z.id===window.simaZonaElegida?' sel':'')+'" data-zona="'+z.id+'" aria-label="Elegir localidad '+z.titulo+'">'+
-        '<span class="sima-color-top"><span class="sima-color-dot" style="background:'+z.color+'"></span>'+z.titulo+
-        '<span class="sima-color-km" style="color:'+z.color+'">'+(km!=null?km.toFixed(1)+' km':'—')+'</span></span>'+
-        '<span class="sima-color-track" style="display:block"><span class="sima-color-fill" style="display:block;width:'+pct+'%;background:'+z.color+'"></span></span></button>';
+        '<span class="sima-color-top">'+z.titulo+
+        '<span class="sima-color-km" style="color:#2e9e4f">'+(km!=null?km.toFixed(1)+' km':'—')+'</span></span>'+
+        '<span class="sima-color-track" style="display:block;margin-left:0"><span class="sima-color-fill" style="display:block;width:'+pct+'%;background:#2e9e4f"></span></span></button>';
     });
     if(!base) h+='<p class="small muted" style="margin:8px 0 0;line-height:1.5">Activa la ubicación de este dispositivo para ver «Estoy aquí» y las distancias.</p>';
     return h+'</div>';
   }
   function detalleHtml(){
     var z=ZONAS.filter(function(a){return a.id===window.simaZonaElegida;})[0]||ZONAS[0];
-    return '<h3><span class="sima-color-dot" style="display:inline-block;vertical-align:-3px;margin-right:8px;background:'+z.color+'"></span>'+z.titulo+'</h3>'+
+    return '<h3>'+z.titulo+'</h3>'+
       '<p class="small muted" style="margin:0;line-height:1.5">Localidad de '+z.sub+'.</p>'+
       '<div class="sima-pasos">'+
       '<div class="sima-paso"><b>1</b><span>Elige tu localidad</span></div>'+
@@ -4282,13 +4321,15 @@ function renderPoints(){
   cont.innerHTML='<div id="puntosLeafletMap" class="sima-muni-map" aria-label="Mapa interactivo de Martínez de la Torre por localidades"></div>'+
     '<div id="zonaBarras">'+barrasHtml()+'</div>'+
     '<div class="card sima-zona-card" id="zonaDetalle">'+detalleHtml()+'</div>';
-  var circulos={}, lineas={};
+  var anillos={}, lineas={};
   function elegirZona(id){
     window.simaZonaElegida=id;
     ZONAS.forEach(function(a){
       var activa=a.id===id;
-      if(circulos[a.id]) circulos[a.id].setStyle({color:activa?"#123d24":"#ffffff",weight:activa?6:3,fillOpacity:activa?.92:.78});
-      if(lineas[a.id]) lineas[a.id].setStyle({weight:activa?6:4,opacity:activa?1:.75});
+      (anillos[a.id]||[]).forEach(function(c,i){
+        c.setStyle({color:"#124426",weight:activa?(i===0?5:3):(i===0?3:2),opacity:activa?1:.65});
+      });
+      if(lineas[a.id]) lineas[a.id].setStyle({weight:activa?5:3,opacity:activa?.9:.55});
     });
     var b=$("zonaBarras"); if(b){ b.innerHTML=barrasHtml(); enlazarBarras(); }
     var det=$("zonaDetalle"); if(det) det.innerHTML=detalleHtml();
@@ -4300,35 +4341,42 @@ function renderPoints(){
   enlazarBarras();
   if(typeof L==="undefined"){
     var mapaEl=$("puntosLeafletMap");
-    if(mapaEl) mapaEl.innerHTML='<p class="small muted" style="padding:18px;line-height:1.55">El mapa no cargó. Revisa tu conexión y vuelve a abrir Puntos.</p>';
+    if(mapaEl) mapaEl.innerHTML='<p class="small muted" style="padding:18px;line-height:1.55">El mapa no cargó. Revisa tu conexión y vuelve a abrir Estoy aquí.</p>';
     return;
   }
   try{
-    puntosMapaLeaflet=L.map("puntosLeafletMap",{scrollWheelZoom:true}).setView([20.050,-97.062],12);
+    var centroMapa=centroDe(cat)||[20.060,-97.055];
+    puntosMapaLeaflet=L.map("puntosLeafletMap",{scrollWheelZoom:true}).setView(centroMapa,12);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap · © Colaboradores de OpenStreetMap"}).addTo(puntosMapaLeaflet);
-    L.circle([20.050,-97.062],{radius:8500,color:"#2e9e4f",weight:3,opacity:.9,fillColor:"#2e9e4f",fillOpacity:.14,interactive:false}).addTo(puntosMapaLeaflet);
-    L.marker([20.098,-97.062],{interactive:false,icon:L.divIcon({className:"sima-muni-label",html:'<span class="sima-muni-title" style="color:#124426;text-shadow:0 1px 4px #fff">MARTÍNEZ DE LA TORRE</span>',iconSize:[220,26],iconAnchor:[110,13]})}).addTo(puntosMapaLeaflet);
+    L.marker([centroMapa[0]+0.045,centroMapa[1]],{interactive:false,icon:L.divIcon({className:"sima-muni-label",html:'<span class="sima-muni-title" style="color:#124426;text-shadow:0 1px 4px #fff">MARTÍNEZ DE LA TORRE</span>',iconSize:[220,26],iconAnchor:[110,13]})}).addTo(puntosMapaLeaflet);
     if(base&&base.lat!=null&&base.lng!=null){
       ZONAS.forEach(function(z){
-        lineas[z.id]=L.polyline([[base.lat,base.lng],z.centro],{color:z.color,weight:z.id===window.simaZonaElegida?6:4,opacity:z.id===window.simaZonaElegida?1:.75,dashArray:"2 10",lineCap:"round",interactive:false}).addTo(puntosMapaLeaflet);
+        lineas[z.id]=L.polyline([[base.lat,base.lng],z.centro],{color:"#124426",weight:z.id===window.simaZonaElegida?5:3,opacity:z.id===window.simaZonaElegida?.9:.55,dashArray:"2 10",lineCap:"round",interactive:false}).addTo(puntosMapaLeaflet);
       });
     }
     ZONAS.forEach(function(z){
       var sel=z.id===window.simaZonaElegida;
-      var c=L.circle(z.centro,{radius:z.radio,color:sel?"#123d24":"#ffffff",weight:sel?6:3,opacity:1,fillColor:z.color,fillOpacity:sel?.92:.78}).addTo(puntosMapaLeaflet);
-      circulos[z.id]=c;
-      L.marker(z.centro,{interactive:false,icon:L.divIcon({className:"sima-muni-label",html:'<span class="sima-muni-name" style="color:'+z.texto+'">'+z.nombre+'</span><span class="sima-muni-sub" style="color:'+z.texto+'">'+z.sub+'</span>',iconSize:[170,42],iconAnchor:[85,21]})}).addTo(puntosMapaLeaflet);
-      c.on("click",function(){ elegirZona(z.id); });
+      anillos[z.id]=[1,.68,.4].map(function(f,i){
+        var c=L.circle(z.centro,{radius:Math.round(z.radio*f),color:"#124426",weight:sel?(i===0?5:3):(i===0?3:2),opacity:sel?1:.65,fill:false,className:i===0?"sima-radio-pulso":""}).addTo(puntosMapaLeaflet);
+        c.on("click",function(){ elegirZona(z.id); });
+        return c;
+      });
+      L.circleMarker(z.centro,{radius:6,color:"#124426",weight:2,fillColor:"#124426",fillOpacity:1,interactive:false}).addTo(puntosMapaLeaflet);
+      var km=kmZona(z);
+      L.marker(z.centro,{interactive:false,icon:L.divIcon({className:"sima-loc-label",html:'<span class="sima-loc-name">'+z.nombre+'</span><span class="sima-loc-sub">'+z.sub+(km!=null?' · '+km.toFixed(1)+' km':'')+'</span>',iconSize:[170,44],iconAnchor:[85,-14]})}).addTo(puntosMapaLeaflet);
     });
     if(base&&base.lat!=null&&base.lng!=null){
       L.circleMarker([base.lat,base.lng],{radius:11,color:"#fff",weight:4,fillColor:"#2563eb",fillOpacity:1}).addTo(puntosMapaLeaflet)
         .bindTooltip("ESTOY AQUÍ",{permanent:true,direction:"bottom",className:"sima-estoy-label",offset:[0,12]});
     }
+    var bounds=L.latLngBounds(ZONAS.map(function(z){return z.centro;}));
+    if(base&&base.lat!=null&&base.lng!=null) bounds.extend([base.lat,base.lng]);
+    puntosMapaLeaflet.fitBounds(bounds.pad(.35));
     setTimeout(function(){ if(puntosMapaLeaflet) puntosMapaLeaflet.invalidateSize(); },120);
     setTimeout(function(){ if(puntosMapaLeaflet) puntosMapaLeaflet.invalidateSize(); },450);
   }catch(e){
     var el=$("puntosLeafletMap");
-    if(el) el.innerHTML='<p class="small muted" style="padding:18px;line-height:1.55">El mapa no cargó. Revisa tu conexión y vuelve a abrir Puntos.</p>';
+    if(el) el.innerHTML='<p class="small muted" style="padding:18px;line-height:1.55">El mapa no cargó. Revisa tu conexión y vuelve a abrir Estoy aquí.</p>';
   }
 }
 
