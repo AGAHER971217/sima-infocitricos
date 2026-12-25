@@ -2293,13 +2293,6 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
         </div>
         <button class="btn-primary" data-go="mapa" style="margin-top:0;margin-bottom:10px">Ver mapa de puntos</button><button type="button" class="btn-ghost" id="ubicarmePuntosBtn" style="width:100%;margin-bottom:14px">📍 Ubicarme y ver ruta más corta</button><div id="ubicarmePuntosResult" aria-live="polite" style="margin:-6px 0 14px"></div>
         <div class="qr-wrap qr2" id="qrPuntos"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">¿A dónde vas a vender? 📍<small>Toca una opción.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="mapa"><span class="qr-emo">🗺️</span>Ver mapa</button><button type="button" class="qr-big" data-go="sugerir"><span class="qr-emo">➕</span>Sugerir un punto</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar precio</button><button type="button" class="qr-big" data-go="precios"><span class="qr-emo">💲</span>Ver precios</button></div></div>
-        <div class="card" style="margin:0 0 16px;padding:14px 16px">
-          <h3 style="margin:0 0 8px;font-size:17px">Vende y reporta en 3 pasos</h3>
-          <p class="small" style="margin:0;line-height:1.7"><b>1.</b> Elige tu punto en el mapa.<br><b>2.</b> Entra a su radio de captura.<br><b>3.</b> Reporta el precio con foto.</p>
-          <p class="small muted" style="margin:8px 0 0;line-height:1.55">Después, tu reporte queda <b>En revisión</b>. Solo se publica el promedio de Martínez o por zona, sin detallar la ubicación exacta a la que vendiste.</p>
-          <div id="puntosMapaIntegrado" style="height:340px;border-radius:14px;z-index:0;margin-top:12px;background:#e8f0e4" aria-label="Mapa interactivo de puntos de acopio y radios de captura"></div>
-          <p class="small muted" id="puntosMapaNota" style="margin:8px 0 0;line-height:1.5">Mapa de puntos y radios de captura. Toca un punto para reportar aquí o ver cómo llegar.</p>
-        </div>
         <div id="pointList"></div>
         <div class="card" style="margin:16px 0;padding:14px 16px">
           <h3 style="margin:0 0 4px;font-size:16px">¿Falta un punto de venta?</h3>
@@ -3182,7 +3175,6 @@ function go(name){
   if(name==="puntos"||name==="reportar"){
     if(typeof pedirGpsParaPuntos==="function") pedirGpsParaPuntos();
     if(name==="puntos"&&typeof renderPoints==="function") renderPoints();
-    if(name==="puntos"&&typeof renderPuntosMapaIntegrado==="function"){ setTimeout(function(){ try{ renderPuntosMapaIntegrado(); }catch(e){} },120); }
     /* v1.9.38: al abrir Reportar, repintar el mini-mapa del punto (el
        contenedor ya tiene tamaño y Leaflet pinta bien). */
     if(name==="reportar"&&typeof renderRepMiniMap==="function"){ try{ renderRepMiniMap(); }catch(e){} }
@@ -3851,7 +3843,6 @@ function pedirGpsParaPuntos() {
   navigator.geolocation.getCurrentPosition(function (pos) {
     puntosGps = { lat: Math.round(pos.coords.latitude * 1e6) / 1e6, lng: Math.round(pos.coords.longitude * 1e6) / 1e6 };
     if (typeof renderPoints === "function") { try { renderPoints(); } catch (e) {} }
-    if (typeof renderPuntosMapaIntegrado === "function") { try { renderPuntosMapaIntegrado(); } catch (e) {} }
     if (typeof window.SIMA_poblarPuntosReales === "function") { try { window.SIMA_poblarPuntosReales(); } catch (e) {} }
     if (typeof currentScreen!=="undefined"&&currentScreen==="reportar"&&typeof autoSeleccionarPuntoCercano==="function") { try { autoSeleccionarPuntoCercano(false); } catch(e){} }
   }, function () { /* sin permiso o sin señal: se queda el orden actual con el aviso */ }, { timeout: 8000, enableHighAccuracy: true, maximumAge: 60000 });
@@ -4249,8 +4240,65 @@ function renderPoints(){
       return '<div style="padding:10px 0;border-top:1px solid rgba(128,128,128,.25)"><div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><div style="min-width:0"><b>'+(i+1)+'. '+escPuntos(p.name)+'</b><br><span class="small muted">'+escPuntos(sub)+'</span></div><b style="white-space:nowrap;color:'+coloresDist[i%coloresDist.length]+'">'+x.km.toFixed(1)+' km</b></div><div style="height:14px;border-radius:999px;background:rgba(128,128,128,.18);margin-top:7px;overflow:hidden"><div style="height:100%;width:'+ancho+'%;border-radius:999px;background:'+coloresDist[i%coloresDist.length]+'"></div></div></div>';
     }).join('');
   }
+
+  /* v2.0.3 (Agustín 24 dic, opción 1 zonas con burbujas): mapa
+     esquemático POR ZONAS en la misma pantalla Puntos. Sin marcadores
+     exactos de acopios ni nombres individuales en esta tarjeta; la
+     verificación exacta queda privada debajo y al público solo sale
+     promedio por zona/municipio. */
+  function zonaDeItem(x){
+    if (/san manuel/i.test(x.p.name||"")) return "san-manuel";
+    if (prioridadIndependencia(x.p) < 3) return "independencia";
+    return "resto";
+  }
+  var ZONAS = [
+    {id:"independencia", nombre:"INDEPENDENCIA", sub:"zona limón", color:"#2e9e4f", left:"6%", top:"12%", size:"150px"},
+    {id:"san-manuel", nombre:"SAN MANUEL", sub:"zona temporada", color:"#f28c28", left:"56%", top:"4%", size:"132px"},
+    {id:"resto", nombre:"RESTO DE MARTÍNEZ", sub:"zona limón", color:"#7b61b8", left:"34%", top:"52%", size:"118px"}
+  ];
+  var zonaKm = {};
+  items.forEach(function(x){
+    if (x.km === null) return;
+    var z = zonaDeItem(x);
+    if (zonaKm[z] === undefined || x.km < zonaKm[z]) zonaKm[z] = x.km;
+  });
+  var zonaCercana = null, zonaCercanaKm = null;
+  ZONAS.forEach(function(z){
+    if (zonaKm[z.id] !== undefined && (zonaCercanaKm === null || zonaKm[z.id] < zonaCercanaKm)) {
+      zonaCercana = z.id; zonaCercanaKm = zonaKm[z.id];
+    }
+  });
+  if (!window.simaZonaElegida || !ZONAS.some(function(z){return z.id===window.simaZonaElegida;})) {
+    window.simaZonaElegida = zonaCercana || "independencia";
+  }
+  function cercaniaZona(id){
+    if (!base || zonaKm[id] === undefined) return "Activa la ubicación de este teléfono para ver qué zona te queda cerca.";
+    return id === zonaCercana ? "Cerca de ti." : "Más lejos que tu zona más cercana.";
+  }
+  function detalleZonaHtml(id){
+    var z = ZONAS.filter(function(a){return a.id===id;})[0] || ZONAS[0];
+    return '<b style="font-size:16px">Zona elegida: ' + z.nombre + '</b>' +
+      '<p class="small muted" style="margin:4px 0 10px;line-height:1.5">' + cercaniaZona(z.id) + '</p>' +
+      '<p class="small" style="margin:0;line-height:1.7"><b>1.</b> Elige tu zona.<br><b>2.</b> Entra a la zona.<br><b>3.</b> Reporta precio con foto.</p>' +
+      '<p class="small muted" style="margin:10px 0 0;line-height:1.55">Verificación privada: tu reporte queda <b>En revisión</b>. Al público solo sale el promedio por zona o municipio, sin ubicación exacta de venta ni precio por punto.</p>';
+  }
+  var zonaHtml = '<div class="card" style="margin:0 0 16px;padding:14px 16px" aria-label="Mapa por zonas">' +
+    '<h3 style="margin:0 0 4px;font-size:17px">Mapa por zonas</h3>' +
+    '<p class="small muted" style="margin:0 0 12px;line-height:1.5">Toca una zona. No se marca ningún lugar exacto.</p>' +
+    '<div style="position:relative;height:300px;border-radius:16px;overflow:hidden;background:#e3f0e0">' +
+    '<div style="position:absolute;left:-10%;top:62%;width:125%;height:26px;background:#fff;transform:rotate(-18deg);opacity:.85"></div>' +
+    '<div style="position:absolute;left:38%;top:-10%;width:22px;height:125%;background:#fff;transform:rotate(24deg);opacity:.75"></div>' +
+    ZONAS.map(function(z){
+      var sel = z.id === window.simaZonaElegida;
+      return '<button type="button" data-zona="' + z.id + '" aria-pressed="' + (sel?"true":"false") + '" style="position:absolute;left:' + z.left + ';top:' + z.top + ';width:' + z.size + ';height:' + z.size + ';border-radius:50%;border:' + (sel?"5px solid #123d24":"3px solid rgba(255,255,255,.9)") + ';background:' + z.color + ';color:#fff;font-weight:800;font-size:14px;line-height:1.25;padding:10px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)">' + z.nombre + '<br><span style="font-weight:500;font-size:12px">' + z.sub + '</span></button>';
+    }).join('') +
+    (base ? '<div style="position:absolute;right:12%;bottom:10%;display:flex;align-items:center;gap:5px;color:#2563eb;font-weight:800;font-size:13px"><span style="width:15px;height:15px;border-radius:50%;background:#2563eb;border:3px solid #fff;display:inline-block"></span>Tú</div>' : '') +
+    '</div>' +
+    '<div id="zonaDetalle" style="margin-top:14px">' + detalleZonaHtml(window.simaZonaElegida) + '</div>' +
+    '</div>';
+
   graficaHtml += '</div>';
-  var html = graficaHtml;
+  var html = zonaHtml + graficaHtml;
   var grupoActual = null;
   var GRUPOS = ["⚖️ Báscula San Manuel · cítricos de temporada", "🍋 Independencia · Martínez de la Torre — puntos de limón", "🍋 Otros municipios — puntos de limón"];
   items.forEach(function (x) {
@@ -4269,6 +4317,11 @@ function renderPoints(){
       '<span class="st '+(gpsReal?"ok":"pend")+'">'+(gpsReal?"GPS real":"Sin GPS real")+'</span></div></div>';
   });
   $("pointList").innerHTML = html;
+  var zb=document.querySelectorAll("[data-zona]");
+  for(var zi=0;zi<zb.length;zi++) zb[zi].addEventListener("click",function(){
+    window.simaZonaElegida=this.getAttribute("data-zona");
+    renderPoints();
+  });
   var g=document.querySelectorAll("[data-report-at]");
   for(var i=0;i<g.length;i++) g[i].addEventListener("click",function(){
     /* v1.9.38: data-report-at es el n del prototipo; se traduce al id_punto
@@ -4577,70 +4630,13 @@ function renderLeafletMap(){
     return true;
   }catch(e){ return false; }
 }
-
-/* v2.0.3 (Agustín 24 dic): mapa interactivo integrado en la misma
-   pantalla Puntos, con radios de captura medidos (radio_m guardado),
-   pasos simples y verificación sin exponer dónde vendió cada quien. */
-var puntosMapaLeaflet=null;
-window.simaReportarDesdeMapa=function(nombre){
-  var btns=document.querySelectorAll("[data-report-at]");
-  for(var i=0;i<btns.length;i++){
-    var card=btns[i].closest?btns[i].closest(".point"):null;
-    if(card&&card.textContent.indexOf(nombre)>=0){ btns[i].click(); return; }
-  }
-  if(typeof go==="function") go("reportar");
-};
-function renderPuntosMapaIntegrado(){
-  var el=$("puntosMapaIntegrado"), nota=$("puntosMapaNota");
-  if(!el) return false;
-  var scr=$("scr-puntos");
-  if(scr&&!scr.classList.contains("active")) return false;
-  if(typeof L==="undefined"){
-    if(nota) nota.textContent="El mapa no cargó en este momento. Usa el botón «Ver mapa de puntos» de arriba o la lista de abajo.";
-    return false;
-  }
-  var pts=((window.simaCatalogos&&simaCatalogos.puntos)||[]).filter(function(p){return p&&p.latitud!=null&&p.longitud!=null&&p.activo!==false&&String(p.nombre||"").trim().toLowerCase()!=="ejemplo";});
-  try{
-    if(puntosMapaLeaflet){ puntosMapaLeaflet.remove(); puntosMapaLeaflet=null; }
-    puntosMapaLeaflet=L.map("puntosMapaIntegrado").setView([20.0531,-97.0619],13);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap · © Colaboradores de OpenStreetMap"}).addTo(puntosMapaLeaflet);
-    var limites=[];
-    pts.forEach(function(p){
-      var lat=Number(p.latitud), lng=Number(p.longitud);
-      var radio=simaRadioPulso(puntosMapaLeaflet,puntosMapaLeaflet,lat,lng,p.nombre,p);
-      var esc=(typeof natEsc==="function")?natEsc(p.nombre):p.nombre;
-      var km=(typeof kmDeTi==="function")?kmDeTi(lat,lng):null;
-      var dist=km!==null?("<br>A "+km.toFixed(1)+" km de ti"):"";
-      var nomJs=String(p.nombre||"").replace(/\\/g,"\\\\").replace(/'/g,"\\'");
-      L.marker([lat,lng]).addTo(puntosMapaLeaflet).bindPopup(
-        "<b>"+esc+"</b><br>Radio de captura: "+radio+" m"+dist+
-        "<br><button type=\"button\" onclick=\"window.simaReportarDesdeMapa('"+nomJs+"')\" style=\"margin-top:8px;padding:8px 12px;border:0;border-radius:999px;background:#175C33;color:#fff;font-weight:700\">Reportar aquí</button> "+
-        "<a target=\"_blank\" rel=\"noopener\" href=\"https://www.google.com/maps/dir/?api=1&destination="+lat+","+lng+"\" style=\"display:inline-block;margin-top:8px;padding:8px 12px;border-radius:999px;background:#e8f0e4;color:#175C33;font-weight:700;text-decoration:none\">Cómo llegar</a>"
-      );
-      limites.push([lat,lng]);
-    });
-    var base=(typeof gpsBasePuntos==="function")?gpsBasePuntos():null;
-    if(base&&base.lat!=null&&base.lng!=null){
-      L.circleMarker([base.lat,base.lng],{radius:8,color:"#fff",weight:3,fillColor:"#2563EB",fillOpacity:1}).addTo(puntosMapaLeaflet).bindPopup("<b>Estás aquí</b><br>Tu ubicación solo se usa en tu dispositivo.");
-      limites.push([base.lat,base.lng]);
-    }
-    if(limites.length>1) puntosMapaLeaflet.fitBounds(limites,{padding:[28,28]});
-    else if(limites.length===1) puntosMapaLeaflet.setView(limites[0],14);
-    setTimeout(function(){ if(puntosMapaLeaflet) puntosMapaLeaflet.invalidateSize(); },80);
-    if(nota) nota.textContent=pts.length?("Mapa interactivo: "+pts.length+" puntos con GPS real y su radio de captura. Toca un punto para reportar aquí o ver cómo llegar. Tu ubicación solo se usa en tu dispositivo."):"Todavía no hay puntos con GPS real para el mapa. La lista de abajo sigue disponible.";
-    return true;
-  }catch(e){
-    if(nota) nota.textContent="El mapa no cargó en este momento. Usa el botón «Ver mapa de puntos» de arriba o la lista de abajo.";
-    return false;
-  }
-}
 /* v1.9.30: ancho responsivo — al cambiar el ancho de la ventana (rotar la
    tableta, redimensionar el navegador), el mapa Leaflet debe recalcular
    su tamaño para que las teselas no queden cortadas. */
 var _simaResizeT = null;
 window.addEventListener("resize", function(){
   if (_simaResizeT) clearTimeout(_simaResizeT);
-  _simaResizeT = setTimeout(function(){ if (mapaLeaflet) mapaLeaflet.invalidateSize(); if (typeof puntosMapaLeaflet!=="undefined"&&puntosMapaLeaflet) puntosMapaLeaflet.invalidateSize(); if (typeof adminMapaLeaflet!=="undefined"&&adminMapaLeaflet) adminMapaLeaflet.invalidateSize(); if (typeof repMiniMapLeaflet!=="undefined"&&repMiniMapLeaflet) repMiniMapLeaflet.invalidateSize(); if (typeof natMapaLeaflet!=="undefined"&&natMapaLeaflet) natMapaLeaflet.invalidateSize(); }, 150);
+  _simaResizeT = setTimeout(function(){ if (mapaLeaflet) mapaLeaflet.invalidateSize(); if (typeof adminMapaLeaflet!=="undefined"&&adminMapaLeaflet) adminMapaLeaflet.invalidateSize(); if (typeof repMiniMapLeaflet!=="undefined"&&repMiniMapLeaflet) repMiniMapLeaflet.invalidateSize(); if (typeof natMapaLeaflet!=="undefined"&&natMapaLeaflet) natMapaLeaflet.invalidateSize(); }, 150);
 });
 function renderMapSVG(svg){
   $("mapWrap").innerHTML=svg;
@@ -6880,7 +6876,6 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
   function repintarPuntos() {
     if (typeof renderPoints === "function") { try { renderPoints(); } catch (e) {} }
     if (typeof renderMap === "function") { try { renderMap(); } catch (e) {} }
-    if (typeof renderPuntosMapaIntegrado === "function") { try { renderPuntosMapaIntegrado(); } catch (e) {} }
     var fp = document.getElementById("fPunto");
     var sel = (fp && fp.value) ? fp.value : null;
     if (typeof renderPointOptions === "function") { try { renderPointOptions(sel); } catch (e) {} }
