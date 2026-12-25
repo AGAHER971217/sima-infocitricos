@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SIMA Cítricos · v2.0.7 — Service Worker
+   SIMA Cítricos · v2.0.8 — Service Worker
    --------------------------------------------------------------------------
    Guarda el shell de la app (página, manifiesto e íconos) para que SIMA
    abra también sin conexión. Solo cachea archivos del mismo origen; los
@@ -7,7 +7,7 @@
    Al publicar una versión nueva, cambia el nombre del caché (sima-v1954…)
    para que el teléfono tome los archivos nuevos.
    ========================================================================== */
-var CACHE = "sima-v2007-radio-intermitente";
+var CACHE = "sima-v2008-territorio-inegi";
 var SHELL = [
   "./",
   "./index.html",
