@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.1.4</title>
+<title>SIMA Cítricos · v2.1.5</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -1960,6 +1960,15 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
 .conv-copy{width:100%;margin-top:10px;background:var(--green);color:#fff;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:15px;min-height:52px;cursor:pointer}
 @media(max-width:380px){.conv-grid{grid-template-columns:1fr}.float-report{right:12px;padding:13px 15px;font-size:14px}}
 </style>
+
+<style>
+/* v2.1.5: sugerir punto nuevo desde Estoy aquí */
+.sug-estoy{margin-top:16px;padding:16px}
+.sug-estoy h3{margin:0 0 4px;font-size:19px}
+.sug-estoy p{margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.sug-estoy-btn{width:100%;box-sizing:border-box;background:linear-gradient(145deg,#1B8A43,#0E6B31);color:#fff;border:0;border-radius:16px;padding:16px;font:800 16px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;min-height:56px;cursor:pointer;box-shadow:0 10px 24px rgba(14,107,49,.28),inset 0 1.5px 0 rgba(255,255,255,.35)}
+.sug-estoy-btn:active{transform:scale(.98)}
+</style>
 </head>
 <body>
 <div id="splashBorrosa" aria-hidden="true"><div class="sb-fondo"></div><div class="sb-velo"></div><div class="sb-frente"><img src="logo.png" alt="SIMA Cítricos"></div></div>
@@ -2435,6 +2444,12 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">        <h2 class="ios-large">Estoy aquí</h2><button type="button" class="refresh-btn" data-refresh="puntos" title="Actualizar Estoy aquí" aria-label="Actualizar Estoy aquí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button></div>
         <p class="ios-sub">¿Para dónde voy?.</p>
         <div id="pointList"></div>
+        <!-- v2.1.5: sugerir punto nuevo (flujo existente) -->
+        <div class="card sug-estoy" id="sugEstoyAqui">
+          <h3>¿Falta un punto?</h3>
+          <p>Si conoces un lugar donde compran o venden cítricos y no está aquí, sugiérelo. Queda pendiente hasta que se verifique en el lugar.</p>
+          <button type="button" class="sug-estoy-btn" id="sugEstoyAquiBtn" data-go="sugerir">＋ Sugerir un punto nuevo</button>
+        </div>
       </section>
 
       <!-- ============ SUGERIR PUNTO (v1.9.5) ============ -->
@@ -2671,7 +2686,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.4</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.5</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
