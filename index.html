@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.1.3</title>
+<title>SIMA Cítricos · v2.1.4</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -1939,6 +1939,27 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
 #backBtn.show{display:inline-flex}
 #backBtn:active{transform:scale(.96)}
 </style>
+
+<style>
+/* v2.1.4: botón flotante rápido + conversor (vista previa aprobada) */
+.float-report{position:absolute;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:35;display:none;align-items:center;gap:8px;background:linear-gradient(145deg,#FFD60A,#FFB703);color:#4A3200;border:0;border-radius:999px;padding:14px 18px;font:800 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;box-shadow:0 12px 28px rgba(180,120,0,.38),inset 0 1.5px 0 rgba(255,255,255,.65);cursor:pointer;max-width:calc(100% - 32px)}
+.float-report.show{display:inline-flex}
+.float-report:active{transform:scale(.97)}
+.conv-card{margin-top:14px;padding:16px}
+.conv-card h3{margin:0 0 2px;font-size:19px}
+.conv-sub{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.45}
+.conv-citricos{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.conv-citricos button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 13px;font-weight:700;font-size:13.5px;cursor:pointer;min-height:42px}
+.conv-citricos button.on{background:var(--green);border-color:var(--green);color:#fff}
+.conv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.conv-field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.conv-field input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:14px;padding:13px 12px;font-size:19px;font-weight:800;color:#0B3D20;background:var(--surface);min-height:54px}
+.conv-field input:focus{outline:2.5px solid var(--green);border-color:transparent}
+.conv-result{margin-top:12px;background:var(--green-soft);border-radius:16px;padding:14px;font-size:16px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+.conv-result b{color:#0B5A2A}
+.conv-copy{width:100%;margin-top:10px;background:var(--green);color:#fff;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:15px;min-height:52px;cursor:pointer}
+@media(max-width:380px){.conv-grid{grid-template-columns:1fr}.float-report{right:12px;padding:13px 15px;font-size:14px}}
+</style>
 </head>
 <body>
 <div id="splashBorrosa" aria-hidden="true"><div class="sb-fondo"></div><div class="sb-velo"></div><div class="sb-frente"><img src="logo.png" alt="SIMA Cítricos"></div></div>
@@ -2167,6 +2188,28 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <p class="small" style="margin:0;line-height:1.55"><b>Precios verificados.</b> Verificado antes de publicarse. <button type="button" data-sheet="verificacion" style="background:none;border:0;color:var(--green);font-weight:700;font-size:12.5px;padding:4px;min-height:32px">¿Cómo se verifica un precio?</button></p>
         </div>
         <div class="card" style="margin-top:14px;padding:6px 16px" id="varietyList"></div>
+
+        
+        <!-- v2.1.4: conversor reja/kilo/tonelada -->
+        <div class="card conv-card" id="convCard">
+          <h3>Conversor rápido</h3>
+          <p class="conv-sub">Reja de 19.26 kg netos. Escribe un precio y te doy los demás.</p>
+          <div class="conv-citricos" id="convCitricos" role="group" aria-label="Cítrico del conversor">
+            <button type="button" data-conv-citrico="Limón" class="on">🍋 Limón</button>
+            <button type="button" data-conv-citrico="Naranja">🍊 Naranja</button>
+            <button type="button" data-conv-citrico="Toronja">🍈 Toronja</button>
+            <button type="button" data-conv-citrico="Mandarina">🟠 Mandarina</button>
+            <button type="button" data-conv-citrico="Fremont">🍊 Fremont</button>
+          </div>
+          <div class="conv-grid">
+            <div class="conv-field"><label for="convReja">Precio por reja ($)</label><input id="convReja" type="number" inputmode="decimal" min="0" step="any" value="400"></div>
+            <div class="conv-field"><label for="convKilo">Precio por kilo ($)</label><input id="convKilo" type="number" inputmode="decimal" min="0" step="any"></div>
+            <div class="conv-field"><label for="convTon">Precio por tonelada ($)</label><input id="convTon" type="number" inputmode="decimal" min="0" step="any"></div>
+            <div class="conv-field"><label for="convCant">¿Cuántas rejas?</label><input id="convCant" type="number" inputmode="decimal" min="0" step="any" value="10"></div>
+          </div>
+          <div class="conv-result" id="convResult" aria-live="polite"></div>
+          <button type="button" class="conv-copy" id="convCopy">Copiar para WhatsApp</button>
+        </div>
 
         <div class="sec-head"><h2>Comparativo semanal</h2></div>
         <div class="card">
@@ -2628,7 +2671,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.3</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.4</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2753,6 +2796,10 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
         <p class="source-note">Lista real de la base de datos. Solo el Administrador cambia los roles; los cambios se guardan en la base.</p>
       </section>
     </div>
+
+
+    <!-- v2.1.4: botón flotante rápido (solo sobre Precios) -->
+    <button type="button" class="float-report" id="floatReport" data-go="reportar" aria-label="Reportar precio">📸 Reportar precio</button>
 
     <!-- bottom nav -->
     <nav class="tabbar normal" aria-label="Navegación principal">
@@ -11045,6 +11092,59 @@ window.SIMA_VERSION="1.9.71";
     document.getElementById("simpleFotoTxt").textContent="Tomar foto";
   });
   aplicarCitrico();
+})();
+</script>
+
+<script>
+/* v2.1.4: botón flotante sobre Precios + conversor reja/kilo/tonelada */
+(function(){
+  var KG_REJA=19.26, citrico="Limón";
+  function $(id){return document.getElementById(id);}
+  function num(id){var v=parseFloat(($(id)||{}).value);return isFinite(v)&&v>0?v:0;}
+  function fmt(n,dec){return n.toLocaleString("es-MX",{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+  function pintar(origen){
+    var reja=num("convReja"),kilo=num("convKilo"),ton=num("convTon"),cant=num("convCant");
+    if(origen==="reja"&&reja>0){kilo=reja/KG_REJA;ton=kilo*1000;}
+    else if(origen==="kilo"&&kilo>0){reja=kilo*KG_REJA;ton=kilo*1000;}
+    else if(origen==="ton"&&ton>0){kilo=ton/1000;reja=kilo*KG_REJA;}
+    else if(reja>0){kilo=reja/KG_REJA;ton=kilo*1000;}
+    if(origen!=="reja"&&reja>0)$("convReja").value=reja.toFixed(2);
+    if(origen!=="kilo"&&kilo>0)$("convKilo").value=kilo.toFixed(2);
+    if(origen!=="ton"&&ton>0)$("convTon").value=Math.round(ton);
+    var r=$("convResult"); if(!r)return;
+    if(!(reja>0)){r.textContent="Escribe un precio para ver la conversión.";return;}
+    var totalKg=cant*KG_REJA,total=cant*reja;
+    r.innerHTML="<b>"+citrico+":</b> $"+fmt(reja,2)+" por reja = <b>$"+fmt(kilo,2)+"/kg</b> = $"+fmt(ton,0)+" por tonelada."+
+      (cant>0?"<br>"+fmt(cant,cant%1?1:0)+" rejas = "+fmt(totalKg,1)+" kg · Total <b>$"+fmt(total,2)+"</b>":"");
+    r.dataset.texto=citrico+": $"+fmt(reja,2)+" por reja = $"+fmt(kilo,2)+"/kg = $"+fmt(ton,0)+" por tonelada."+(cant>0?" "+fmt(cant,cant%1?1:0)+" rejas = "+fmt(totalKg,1)+" kg, total $"+fmt(total,2)+".":"")+" (SIMA Cítricos)";
+  }
+  [["convReja","reja"],["convKilo","kilo"],["convTon","ton"],["convCant","cant"]].forEach(function(p){
+    var el=$(p[0]); if(el)el.addEventListener("input",function(){pintar(p[1]);});
+  });
+  var grupo=$("convCitricos");
+  if(grupo)grupo.addEventListener("click",function(e){
+    var b=e.target.closest("[data-conv-citrico]"); if(!b)return;
+    citrico=b.getAttribute("data-conv-citrico");
+    grupo.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});
+    pintar("reja");
+  });
+  var copiar=$("convCopy");
+  if(copiar)copiar.addEventListener("click",function(){
+    var texto=($("convResult")||{}).dataset.texto||"";
+    function listo(){copiar.textContent="¡Copiado! Pégalo en WhatsApp";setTimeout(function(){copiar.textContent="Copiar para WhatsApp";},2200);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto).then(listo).catch(function(){fallback();});}
+    else fallback();
+    function fallback(){var ta=document.createElement("textarea");ta.value=texto;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");listo();}catch(e){}ta.remove();}
+  });
+  /* El botón flotante solo vive sobre Precios */
+  function flotante(){
+    var scr=$("scr-precios"),btn=$("floatReport");
+    if(btn)btn.classList.toggle("show",!!(scr&&scr.classList.contains("active")));
+  }
+  var obs=new MutationObserver(flotante);
+  document.querySelectorAll(".screen").forEach(function(sc){obs.observe(sc,{attributes:true,attributeFilter:["class"]});});
+  flotante(); pintar("reja");
+  window.SIMA_convPintar=pintar;
 })();
 </script>
 </body>
