@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.1.11</title>
+<title>SIMA Cítricos · v2.1.12</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -2225,7 +2225,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
         <!-- v2.1.4: conversor reja/kilo/tonelada -->
         <div class="card conv-card" id="convCard">
           <h3>Conversor rápido</h3>
-          <p class="conv-sub">Reja de 23 kg aprox. Escribe un precio y te doy los demás.</p>
+          <p class="conv-sub">Reja de 23 kg con limón, vacía 2 kg, neto 21 kg. Escribe un precio y te doy los demás.</p>
           <div class="conv-citricos" id="convCitricos" role="group" aria-label="Cítrico del conversor">
             <button type="button" data-conv-citrico="Limón" class="on">🍋 Limón</button>
             <button type="button" data-conv-citrico="Naranja">🍊 Naranja</button>
@@ -2294,7 +2294,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
                 <button type="button" data-rejas="otra">Otra</button>
               </div>
               <div class="simple-inp" style="margin-top:10px"><input id="simpleKilos" type="number" inputmode="decimal" step="1" min="0" placeholder="5" max="259"><small id="simpleCantUnit">rejas</small></div>
-              <p class="simple-nota" id="simpleRejaNota">Reja de 23 kg aprox. La app convierte sola a precio por kilo.</p>
+              <p class="simple-nota" id="simpleRejaNota">Reja de 23 kg con limón, vacía 2 kg, neto 21 kg. La app convierte sola a precio por kilo neto.</p>
             </div>
             <div class="simple-field" id="simpleExactosWrap">
               <label for="simpleExactos">Kilos exactos, solo si los sabes (opcional)</label>
@@ -2328,7 +2328,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
             <div class="qr-step" data-qr="2">
               <p class="qr-q">2. ¿Cuánto te pagaron?</p>
               <div class="qr-pres" role="group" aria-label="Presentación">
-                <button type="button" data-qr-pres="reja20" class="sel" id="qrPres1">Por reja de 23 kg aprox.</button>
+                <button type="button" data-qr-pres="reja20" class="sel" id="qrPres1">Por reja de 23 kg (21 kg netos)</button>
                 <button type="button" data-qr-pres="kg" id="qrPres2">Por kilo suelto</button>
               </div>
               <button type="button" class="ux-chip-ayer" id="qrAyer" hidden></button>
@@ -2399,7 +2399,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
             </div>
 
             <label class="fl" for="fPresent">Presentación de venta</label>
-            <button type="button" class="picker-btn" id="fPresent" aria-haspopup="listbox" aria-expanded="false"><span class="picker-lbl">Reja de 23 kg aprox.</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <button type="button" class="picker-btn" id="fPresent" aria-haspopup="listbox" aria-expanded="false"><span class="picker-lbl">Reja de 23 kg (21 kg netos)</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <p class="small muted" id="taraInfo" style="margin:8px 0 0;line-height:1.55"></p>
 
             <label class="fl" for="fPrecio">Precio observado</label>
@@ -2718,7 +2718,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.11</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.12</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -3794,7 +3794,7 @@ function renderPointOptions(selected){
    presentación). Así, si una reja de 20 kg de limón se vendió en $550,
    nadie puede registrar $1,000 por esa misma venta: el tope es $962.50. */
 var PRESENT={
-  reja20:{lbl:"Reja de 23 kg aprox.",gross:23,tara:0,unit:"reja",taraTxt:"<b>Reja de 23 kg aprox.</b> La app calcula el equivalente por kilo con ese peso."},
+  reja20:{lbl:"Reja de 23 kg (21 kg netos)",gross:23,tara:2,unit:"reja",taraTxt:"<b>Reja de 23 kg con limón, vacía 2 kg, neto 21 kg.</b> La app calcula el equivalente por kilo neto."},
   reja28:{lbl:"Reja de 28 kg",gross:28,tara:2,unit:"reja",taraTxt:"<b>Tara estimada reja 28 kg: 1.5–2.5 kg</b> (promedio 2.0 kg) → peso neto aprox. <b>26.0 kg</b>."},
   reja30:{lbl:"Reja de 30 kg",gross:30,tara:2,unit:"reja",taraTxt:"<b>Tara estimada reja 30 kg: 1.5–2.5 kg</b> (promedio 2.0 kg) → peso neto aprox. <b>28.0 kg</b>."},
   kg:{lbl:"Suelto · por kilogramo",gross:1,tara:0,unit:"kg",taraTxt:"Venta suelta: el precio se captura <b>por kilogramo</b>, sin reja ni tara."},
@@ -3807,7 +3807,7 @@ var PRESENT={
    después de descargar y pagan el peso neto. Nada de rejas ahí. */
 function presentacionesDe(fruit){
   if(fruit==="limon") return [
-    {value:"reja20",label:"Reja de 23 kg aprox."},
+    {value:"reja20",label:"Reja de 23 kg (21 kg netos)"},
     {value:"reja28",label:"Reja de 28 kg"},
     {value:"reja30",label:"Reja de 30 kg"},
     {value:"kg",label:"Suelto · por kilogramo"}];
@@ -5255,7 +5255,7 @@ function renderAdminTrends(){
    la venta fue suelta). El total ($) y el volumen en kg netos se derivan
    de la cantidad y el precio unitario ya capturados; no se pide ningún
    dato adicional para obtenerlos. */
-var PRES_NET={"Reja de 23 kg aprox.":23,"Reja de 20 kg":19.26,"Reja de 28 kg":26,"Reja de 30 kg":28};
+var PRES_NET={"Reja de 23 kg (21 kg netos)":21,"Reja de 20 kg":19.26,"Reja de 28 kg":26,"Reja de 30 kg":28};
 function logEsSuelto(r){ return r.pres.indexOf("Suelto")===0; }
 function logCant(r){ return r.cant||1; }
 function logTotal(r){ return logCant(r)*r.precio; }
@@ -6299,7 +6299,7 @@ document.addEventListener("click",function(e){
 });
 /* Opciones fijas de los selectores que antes eran <select> en el HTML. */
 pickerInit("fPresent",[
-  {value:"reja20",label:"Reja de 23 kg aprox."},
+  {value:"reja20",label:"Reja de 23 kg (21 kg netos)"},
   {value:"reja28",label:"Reja de 28 kg"},
   {value:"reja30",label:"Reja de 30 kg"},
   {value:"kg",label:"Suelto · por kilogramo"}
@@ -6743,7 +6743,7 @@ var SIMA_REFS_SEMILLA = { "Limón|Persa": 22.50, "Naranja|Valencia": 16.00 };
    inventadas: lat/lon llegan de la base, o quedan en null. */
 var SIMA_PUNTOS_DOCUMENTO = ["Báscula de San Manuel", "La Colmena", "6 de Mayo", "Lomas de San Ángel"];
 var SIMA_FRUTAS = { limon: "Limón", naranja: "Naranja", toronja: "Toronja", mandarina: "Mandarina" };
-var SIMA_KG_NETOS_REJA20 = 23; /* v2.1.11 reja 23 kg aprox. */
+var SIMA_KG_NETOS_REJA20 = 21; /* v2.1.12 reja 23 kg con limon, vacia 2 kg, neto 21 kg */
 
 (function () {
   "use strict";
@@ -10381,11 +10381,11 @@ window.SIMA_VERSION="1.9.71";
   var step=1, price="", pres="reja20", fruitName="Limón", fruitKey="limon", cant="";
   var steps=wrap.querySelectorAll(".qr-step"), bars=wrap.querySelectorAll(".qr-prog i");
   function unidad(){ return pres==="kg"?"kg":(pres==="tonelada"?"toneladas":"rejas"); }
-  function presTxt(){ return pres==="kg"?"por kilo neto":(pres==="tonelada"?"por tonelada en báscula":"por reja de 23 kg aprox."); }
+  function presTxt(){ return pres==="kg"?"por kilo neto":(pres==="tonelada"?"por tonelada en báscula":"por reja de 23 kg (21 kg netos)"); }
   function pintarPres(){
     var b1=document.getElementById("qrPres1"), b2=document.getElementById("qrPres2");
     if(fruitKey==="limon"){
-      b1.setAttribute("data-qr-pres","reja20"); b1.textContent="Por reja de 23 kg aprox.";
+      b1.setAttribute("data-qr-pres","reja20"); b1.textContent="Por reja de 23 kg (21 kg netos)";
       b2.setAttribute("data-qr-pres","kg"); b2.textContent="Por kilo suelto";
     } else {
       b1.setAttribute("data-qr-pres","tonelada"); b1.textContent="Por tonelada en báscula";
@@ -10872,7 +10872,7 @@ window.SIMA_VERSION="1.9.71";
     if(k) k.textContent=g.cultivo+(esHoy?" hoy":" · último precio publicado");
     if(pr) pr.textContent=precioTxt;
     var equiv=/lim/i.test(g.cultivo)
-      ? " · $"+Math.round(prom*23)+" por reja de 23 kg aprox."
+      ? " · $"+Math.round(prom*21)+" por reja de 23 kg (21 kg netos)"
       : " · $"+Math.round(prom*1000).toLocaleString("es-MX")+" por tonelada aprox.";
     if(sub) sub.innerHTML=(esHoy?"Promedio de hoy":"Último precio publicado · "+fechaTxt)+" · "+g.reportes+" reportes"+equiv;
   }
@@ -11096,7 +11096,7 @@ window.SIMA_VERSION="1.9.71";
         /* Kilos exactos conocidos: mismo precio por kilo neto de la reja
            (precio/reja ÷ 19.26 kg netos), presentación kg, cantidad exacta. */
         aplicarCitrico("kg");
-        p=Math.round((p/23)*100)/100; k=ex;
+        p=Math.round((p/21)*100)/100; k=ex;
       }else{
         aplicarCitrico("reja20");
       }
@@ -11145,7 +11145,7 @@ window.SIMA_VERSION="1.9.71";
 <script>
 /* v2.1.4: botón flotante sobre Precios + conversor reja/kilo/tonelada */
 (function(){
-  var KG_REJA=23, citrico="Limón";
+  var KG_REJA=21, citrico="Limón";
   function $(id){return document.getElementById(id);}
   function num(id){var v=parseFloat(($(id)||{}).value);return isFinite(v)&&v>0?v:0;}
   function fmt(n,dec){return n.toLocaleString("es-MX",{minimumFractionDigits:dec,maximumFractionDigits:dec});}
