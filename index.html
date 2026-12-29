@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.1.12</title>
+<title>SIMA Cítricos · v2.1.13</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -2718,7 +2718,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.12</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.13</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -6743,7 +6743,7 @@ var SIMA_REFS_SEMILLA = { "Limón|Persa": 22.50, "Naranja|Valencia": 16.00 };
    inventadas: lat/lon llegan de la base, o quedan en null. */
 var SIMA_PUNTOS_DOCUMENTO = ["Báscula de San Manuel", "La Colmena", "6 de Mayo", "Lomas de San Ángel"];
 var SIMA_FRUTAS = { limon: "Limón", naranja: "Naranja", toronja: "Toronja", mandarina: "Mandarina" };
-var SIMA_KG_NETOS_REJA20 = 21; /* v2.1.12 reja 23 kg con limon, vacia 2 kg, neto 21 kg */
+var SIMA_KG_NETOS_REJA20 = 21; /* v2.1.13 reja 23 kg con limon, vacia 2 kg, neto 21 kg */
 
 (function () {
   "use strict";
@@ -11057,20 +11057,35 @@ window.SIMA_VERSION="1.9.71";
       err.style.display="none";
     }catch(ex){}
   },true);
-  var ZONAS=[
-    {titulo:"Independencia",centro:[20.05598,-97.05163]},
-    {titulo:"San Manuel",centro:[20.07666,-97.03073]},
-    {titulo:"Resto de Martínez",centro:[20.068,-97.045]}];
+  /* v2.1.13: localidad por POLIGONO INEGI, no por centro mas cercano.
+     Pompeya es localidad de Atzalan (300230056, 20.0256,-97.0636),
+     fuera del municipio de Martinez: antes salia "Independencia" por
+     ser el centro mas cercano (3.6 km). Fuera de Martinez no se afirma
+     una localidad de Martinez. */
+  function dentroPoligono(lat,lng,poligono){
+    var dentro=false;
+    (poligono||[]).forEach(function(anillo){
+      var j=anillo.length-1;
+      for(var i=0;i<anillo.length;i++){
+        var xi=anillo[i][0], yi=anillo[i][1], xj=anillo[j][0], yj=anillo[j][1];
+        if(((yi>lng)!==(yj>lng)) && (lat < (xj-xi)*(lng-yi)/(yj-yi)+xi)) dentro=!dentro;
+        j=i;
+      }
+    });
+    return dentro;
+  }
   function pintarLocalidad(){
     var base=(typeof gpsBasePuntos==="function")?gpsBasePuntos():(window.gpsData||null);
     var txt=document.getElementById("simpleLocTxt"), dot=document.getElementById("simpleLocDot");
-    if(!base||base.lat==null||typeof haversineM!=="function") return;
-    var mejor=null,bd=1e18;
-    ZONAS.forEach(function(z){
-      var d=haversineM(Number(base.lat),Number(base.lng),z.centro[0],z.centro[1]);
-      if(d<bd){bd=d;mejor=z;}
-    });
-    if(mejor){ txt.textContent="Localidad: "+mejor.titulo; dot.style.background="#2e9e4f"; }
+    if(!base||base.lat==null) return;
+    var lat=Number(base.lat), lng=Number(base.lng), t=window.SIMA_TERRITORIOS_INEGI||{};
+    var titulo=null;
+    if(dentroPoligono(lat,lng,t.independencia)) titulo="Independencia";
+    else if(dentroPoligono(lat,lng,t.sanManuel)) titulo="San Manuel";
+    else if(dentroPoligono(lat,lng,t.municipio)) titulo="Resto de Martínez";
+    else if(typeof haversineM==="function" && haversineM(lat,lng,20.0256,-97.0636)<=2500) titulo="Pompeya (Atzalan)";
+    if(titulo){ txt.textContent="Localidad: "+titulo; dot.style.background="#2e9e4f"; }
+    else { txt.textContent="Localidad: fuera de Martínez"; dot.style.background="#f59e0b"; }
   }
   setInterval(pintarLocalidad,1500); pintarLocalidad();
   document.getElementById("simpleMas").addEventListener("click",function(){
