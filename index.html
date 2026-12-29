@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.1.6</title>
+<title>SIMA Cítricos · v2.1.7</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -2003,14 +2003,14 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       </div>
     </div>
     <h1>Precios de cítricos de Martínez de la Torre, <em>en el bolsillo del productor.</em></h1>
-    <p>Sistema de Información de Mercados Agrícolas para la producción citrícola de Martínez de la Torre, Veracruz: consulta de precios del día, captura en campo en los puntos y seguimiento por cultivo — limón, naranja, toronja y mandarina.</p>
+    <p>Sistema de Información de Mercados Agrícolas para la producción citrícola de Martínez de la Torre, Veracruz: consulta de precios del día, captura en campo en los centros de acopio y seguimiento por cultivo — limón, naranja, toronja y mandarina.</p>
     <p>Toca las pantallas en el teléfono o salta directo desde aquí:</p>
     <nav id="sideNav">
       <button data-go="inicio" class="active"><span class="n">1</span><span>Inicio<small>Precio publicado y producción 2024</small></span></button>
       <button data-go="precios"><span class="n">2</span><span>Consultar precios<small>Promedio publicado por cultivo y variedad</small></span></button>
       <button data-go="reportar"><span class="n">3</span><span>Reportar precio<small>Formulario de captura para el rol Reportero</small></span></button>
       <button data-go="puntos"><span class="n">4</span><span>Estoy aquí<small>¿Para dónde voy?</small></span></button>
-      <button data-go="mapa"><span class="n">5</span><span>Mapa de puntos<small>Ubicación de los puntos con GPS real</small></span></button>
+      <button data-go="mapa"><span class="n">5</span><span>Mapa de centros de acopio<small>Ubicación de los centros de acopio con GPS real</small></span></button>
       <button data-go="perfil"><span class="n">6</span><span>Perfil<small>Cuenta, rol y mis reportes</small></span></button>
       <button data-go="feed"><span class="n">7</span><span>Feed del mercado · Nuevo<small>Tendencia de precios 30 días, noticias y datos de valor del SIAP</small></span></button>
       <button data-go="exportar"><span class="n">8</span><span>Exportar datos<small>Descarga los datos en CSV y JSON</small></span></button>
@@ -2092,7 +2092,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       </section>
       <section class="ux-tendencia" id="uxZona" aria-label="Promedio por zona">
         <h3>¿Dónde pagaron mejor?</h3>
-        <p class="sub">Promedio por zona, sin exponer a nadie. Solo sale una zona con 3 o más reportes revisados de 2 o más puntos.</p>
+        <p class="sub">Promedio por zona, sin exponer a nadie. Solo sale una zona con 3 o más reportes revisados de 2 o más centros de acopio.</p>
         <div id="uxZonaLista"><p class="small muted">Cargando zonas…</p></div>
       </section>
 
@@ -2365,8 +2365,8 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
             <div class="qr-step" data-qr="4">
               <p class="qr-q">4. Foto y enviar</p>
               <div class="qr-sum" id="qrSum"></div>
-              <p class="ux-punto-linea" id="qrPuntoLinea">📍 Buscando el punto más cercano…</p>
-              <button type="button" class="qr-big" id="qrCambiarPunto" style="width:100%;min-height:64px">No es aquí · cambiar punto</button>
+              <p class="ux-punto-linea" id="qrPuntoLinea">📍 Buscando el centro de acopio más cercano…</p>
+              <button type="button" class="qr-big" id="qrCambiarPunto" style="width:100%;min-height:64px">No es aquí · cambiar centro de acopio</button>
               <button type="button" class="qr-big" id="qrFoto" style="width:100%;min-height:84px;margin-top:12px">📷 Tomar foto</button>
               <p class="ux-foto-estado" id="qrFotoEstado">Foto privada: solo para verificar.</p>
               <p class="ux-confianza">Se publica solo el promedio. Nunca tu nombre ni tu monto. <a href="#" data-aviso-simple>Aviso de privacidad simplificado</a></p>
@@ -2422,7 +2422,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
             <div class="trendbox" id="volBox" role="note"></div>
             <p class="small muted" style="margin:8px 0 0;line-height:1.55">Solo se pide la cantidad: la app calcula el <b>total de la venta</b> y el <b>volumen en kg netos</b>.</p><details class="vm"><summary>¿Por qué solo la cantidad?</summary><p class="small muted" style="margin:8px 0 0;line-height:1.55">No se pide nada más: ni datos del comprador ni datos personales. La cantidad y el total solo los ve el administrador (bitácora y exportación); el mapa público sigue sin montos, por seguridad.</p></details>
 
-            <label class="fl" for="fPunto">Punto de captura</label>
+            <label class="fl" for="fPunto">Centro de acopio</label>
             <button type="button" class="picker-btn" id="fPunto" aria-haspopup="listbox" aria-expanded="false"><span class="picker-lbl">Selecciona</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <p class="small muted" id="fPuntoAutoMsg" style="margin:6px 0 0;line-height:1.5"></p>
             <div id="repMiniMapWrap" style="margin-top:10px"></div>
@@ -2436,7 +2436,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
               <span id="photoLbl">Foto del limón que vas a vender</span>
             </button>
-            <p class="small muted" style="margin:8px 0 0;line-height:1.55">Tómale foto al limón que vas a vender. La foto guarda el sello GPS del registro (latitud y longitud): debe coincidir con el punto elegido. Si se pesó, también sirve la foto de la báscula o del letrero de precios.</p>
+            <p class="small muted" style="margin:8px 0 0;line-height:1.55">Tómale foto al limón que vas a vender. La foto guarda el sello GPS del registro (latitud y longitud): debe coincidir con el centro de acopio elegido. Si se pesó, también sirve la foto de la báscula o del letrero de precios.</p>
             <div class="gpsstamp" id="gpsStamp" aria-live="polite"></div>
             <p class="err" id="gpsErr"></p>
 
@@ -2463,9 +2463,9 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
         <div id="pointList"></div>
         <!-- v2.1.5: sugerir punto nuevo (flujo existente) -->
         <div class="card sug-estoy" id="sugEstoyAqui">
-          <h3>¿Falta un punto?</h3>
+          <h3>¿Falta un centro de acopio?</h3>
           <p>Si conoces un lugar donde compran o venden cítricos y no está aquí, sugiérelo. Queda pendiente hasta que se verifique en el lugar.</p>
-          <button type="button" class="sug-estoy-btn" id="sugEstoyAquiBtn" data-go="sugerir">＋ Sugerir un punto nuevo</button>
+          <button type="button" class="sug-estoy-btn" id="sugEstoyAquiBtn" data-go="sugerir">＋ Sugerir un centro de acopio</button>
         </div>
         <!-- v2.1.6: zonas citrícolas de México, dentro de Estoy aquí -->
         <div class="card zonas-mx" id="zonasMexico">
@@ -2479,11 +2479,11 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       </section>
 
       <!-- ============ SUGERIR PUNTO (v1.9.5) ============ -->
-      <section class="screen" id="scr-sugerir" aria-label="Sugerir un punto nuevo">
+      <section class="screen" id="scr-sugerir" aria-label="Sugerir un centro de acopio">
         <button class="backbtn" data-go="puntos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>Volver a Estoy aquí</button>
-        <h2 style="font-size:22px;margin:2px 0 4px">Sugerir un punto nuevo</h2>
+        <h2 style="font-size:22px;margin:2px 0 4px">Sugerir un centro de acopio</h2>
         <p class="muted small" style="margin:0 0 14px;line-height:1.6">¿Conoces un lugar donde compran o venden cítricos y no está en la lista? Sugiérelo aquí. <b>Queda pendiente:</b> nadie lo ve en público hasta que una persona verificadora vaya al lugar y el administrador lo active.</p>
-        <div class="qr-wrap qr2" id="qrSugerir"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Sugerir un punto es fácil 🍋<small>Son 3 pasos. Tócalos en orden.</small></div></div><div class="qr2-wide"><button type="button" class="qr-big" data-qr-sug="nombre">1️⃣ Escribir el nombre del lugar</button><button type="button" class="qr-big" data-qr-sug="gps">2️⃣ Marcar dónde estoy (GPS)</button><button type="button" class="qr-big" data-qr-sug="foto">3️⃣ Tomar la foto del lugar</button></div><p class="small muted" id="qrSugEstado" style="margin:10px 2px 0;line-height:1.55">Al terminar los 3, toca «Enviar sugerencia» abajo.</p></div>
+        <div class="qr-wrap qr2" id="qrSugerir"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Sugerir un centro de acopio es fácil 🍋<small>Son 3 pasos. Tócalos en orden.</small></div></div><div class="qr2-wide"><button type="button" class="qr-big" data-qr-sug="nombre">1️⃣ Escribir el nombre del lugar</button><button type="button" class="qr-big" data-qr-sug="gps">2️⃣ Marcar dónde estoy (GPS)</button><button type="button" class="qr-big" data-qr-sug="foto">3️⃣ Tomar la foto del lugar</button></div><p class="small muted" id="qrSugEstado" style="margin:10px 2px 0;line-height:1.55">Al terminar los 3, toca «Enviar sugerencia» abajo.</p></div>
         <div id="sugFormWrap">
           <form id="sugForm" novalidate>
             <label class="fl" for="sugNombre">¿Cómo le dicen a este lugar?</label>
@@ -2512,41 +2512,41 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <div class="big"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m4.5 12.5 5 5 10-11"/></svg></div>
           <h3>¡Sugerencia enviada!</h3>
           <p id="sugSuccessTxt"></p>
-          <button class="btn-primary" id="sugAgainBtn">Sugerir otro punto</button>
+          <button class="btn-primary" id="sugAgainBtn">Sugerir otro centro de acopio</button>
           <button class="btn-ghost" data-go="puntos">Volver a Estoy aquí</button>
         </div>
       </section>
 
       <!-- ============ MAPA DE PUNTOS ============ -->
-      <section class="screen" id="scr-mapa" aria-label="Mapa de puntos">
-        <h2 style="font-size:22px;margin:2px 0 4px" id="mapTitle">Mapa de puntos</h2>
-        <p class="muted small" style="margin:0 0 14px" id="mapIntro">Ubicación de los puntos con GPS real en la base. Todavía no se calcula demanda ni se muestran montos por punto en la vista pública.</p>
-        <div class="qr-wrap qr2" id="qrMapa"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Mapa de puntos 🗺️<small>Aquí ves dónde están los puntos con GPS real.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="puntos"><span class="qr-emo">📍</span>Estoy aquí</button><button type="button" class="qr-big" data-go="sugerir"><span class="qr-emo">➕</span>Sugerir un punto</button></div></div>
+      <section class="screen" id="scr-mapa" aria-label="Mapa de centros de acopio">
+        <h2 style="font-size:22px;margin:2px 0 4px" id="mapTitle">Mapa de centros de acopio</h2>
+        <p class="muted small" style="margin:0 0 14px" id="mapIntro">Ubicación de los centros de acopio con GPS real en la base. Todavía no se calcula demanda ni se muestran montos por centro de acopio en la vista pública.</p>
+        <div class="qr-wrap qr2" id="qrMapa"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Mapa de centros de acopio 🗺️<small>Aquí ves dónde están los centros de acopio con GPS real.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-go="puntos"><span class="qr-emo">📍</span>Estoy aquí</button><button type="button" class="qr-big" data-go="sugerir"><span class="qr-emo">➕</span>Sugerir un centro de acopio</button></div></div>
         <div class="chips" id="mapDayChips" role="group" aria-label="Elegir día"></div>
         <div class="map-normal-zone">
         <div class="card" style="margin-top:14px;padding:12px">
           <div id="mapWrap"></div>
           <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:10px">
-            <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#65A30D"></i> Punto con GPS real en la base</span>
-            <span>Sin GPS real, el punto no se ubica en el mapa.</span>
+            <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#65A30D"></i> Centro de acopio con GPS real en la base</span>
+            <span>Sin GPS real, el centro de acopio no se ubica en el mapa.</span>
           </div>
-          <button type="button" class="btn-primary" id="ubicarmeMapaBtn" style="width:100%;margin-top:12px">📍 Ubicarme y ver ruta más corta</button><div id="ubicarmeMapaResult" aria-live="polite" style="margin-top:10px"></div><button type="button" class="btn-ghost" id="sugMapaBtn" style="width:100%;margin-top:10px">Sugerir punto de captura</button>
+          <button type="button" class="btn-primary" id="ubicarmeMapaBtn" style="width:100%;margin-top:12px">📍 Ubicarme y ver ruta más corta</button><div id="ubicarmeMapaResult" aria-live="polite" style="margin-top:10px"></div><button type="button" class="btn-ghost" id="sugMapaBtn" style="width:100%;margin-top:10px">Sugerir centro de acopio</button>
           <div id="sugMapaResult" style="margin-top:12px" aria-live="polite"></div>
         </div>
         <div class="securenote" role="note">
           <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
-          <p><b>Por seguridad, solo se muestra información general.</b> Ubicación de puntos y promedios publicados; nunca montos de una persona ni por punto.</p><details class="vm"><summary>¿Por qué?</summary><p class="small muted" style="margin:8px 0 0;line-height:1.55">Así se protege a los puntos de acopio: los datos se muestran en forma general, sin detalles que puedan usarse para identificar un lugar en particular.</p></details>
+          <p><b>Por seguridad, solo se muestra información general.</b> Ubicación de centros de acopio y promedios publicados; nunca montos de una persona ni por punto.</p><details class="vm"><summary>¿Por qué?</summary><p class="small muted" style="margin:8px 0 0;line-height:1.55">Así se protege a los centros de acopio: los datos se muestran en forma general, sin detalles que puedan usarse para identificar un lugar en particular.</p></details>
         </div>
         <div class="card" style="margin-top:12px" id="mapSummary"></div>
-        <div class="card" style="margin-top:12px" id="mapDetail"><p class="small muted" style="margin:0;line-height:1.55">Toca un punto para ver su nombre y su ubicación. No se muestran montos por punto.</p></div>
+        <div class="card" style="margin-top:12px" id="mapDetail"><p class="small muted" style="margin:0;line-height:1.55">Toca un centro de acopio para ver su nombre y su ubicación. No se muestran montos por centro de acopio.</p></div>
         <button type="button" class="btn-primary" data-go="mapa-nacional" style="margin-top:12px">Ver mapa nacional · México</button>
-        <p class="small" style="margin:12px 2px 0;line-height:1.55">¿Falta un punto en el mapa? <button type="button" data-go="sugerir" style="background:none;border:0;color:var(--green);font-weight:700;font-size:13px;padding:4px 2px;min-height:32px">Sugiere un punto nuevo ›</button></p>
-        <p class="source-note">Solo se ubican puntos con GPS real guardado en la base. Producción SIAP 2024.</p>
+        <p class="small" style="margin:12px 2px 0;line-height:1.55">¿Falta un centro de acopio en el mapa? <button type="button" data-go="sugerir" style="background:none;border:0;color:var(--green);font-weight:700;font-size:13px;padding:4px 2px;min-height:32px">Sugiere un centro de acopio ›</button></p>
+        <p class="source-note">Solo se ubican centros de acopio con GPS real guardado en la base. Producción SIAP 2024.</p>
         </div><!-- /map-normal-zone -->
 
         <!-- ============ ZONA PRIVILEGIADA · SOLO ADMINISTRADOR ============ -->
         <div id="adminPrivZone">
-          <div class="admin-banner" role="note"><b>Vista de administrador:</b> totales por punto según los últimos 100 reportes cargados de la base.<details class="vm"><summary>¿Qué incluye?</summary><p style="margin:8px 0 0">Totales, promedios y coordenadas guardadas en la base. <b>Nunca</b> se muestra a usuarios normales. Si los reportes no cargaron, se dice «sin datos cargados», nunca $0 como si fuera exacto.</p></details></div>
+          <div class="admin-banner" role="note"><b>Vista de administrador:</b> totales por centro de acopio según los últimos 100 reportes cargados de la base.<details class="vm"><summary>¿Qué incluye?</summary><p style="margin:8px 0 0">Totales, promedios y coordenadas guardadas en la base. <b>Nunca</b> se muestra a usuarios normales. Si los reportes no cargaron, se dice «sin datos cargados», nunca $0 como si fuera exacto.</p></details></div>
           <button type="button" class="link" id="adminMapRefreshBtn" style="margin-top:12px">↻ Recargar mapa</button>
           <div class="card" style="margin-top:14px;padding:12px">
             <div id="adminMapWrap"></div>
@@ -2556,7 +2556,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
             </div>
           </div>
           <div class="card" style="margin-top:12px" id="adminMapSummary"></div>
-          <div class="card" style="margin-top:12px" id="adminMapDetail"><p class="small muted" style="margin:0;line-height:1.55">Toca un punto: total, reportes y promedio según los últimos 100 reportes cargados.</p></div>
+          <div class="card" style="margin-top:12px" id="adminMapDetail"><p class="small muted" style="margin:0;line-height:1.55">Toca un centro de acopio: total, reportes y promedio según los últimos 100 reportes cargados.</p></div>
 
           <div class="sec-head"><h2>Tendencias comerciales · últimos 100 reportes</h2></div>
           <div id="adminTrends"></div>
@@ -2566,19 +2566,19 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <div class="card" style="margin-top:10px" id="coordLog"></div>
           <button type="button" class="btn-ghost" id="coordPrintBtn" style="margin-top:10px">Imprimir bitácora de reportes</button>
 
-          <div class="sec-head"><h2>Puntos sugeridos · pendientes de verificación</h2><button type="button" class="link" id="sugRefreshBtn">↻ Refrescar</button></div>
-          <p class="small muted" style="margin:0 0 4px;line-height:1.55">Sugerencias de la comunidad. <b>Nada de esto es público:</b> solo se ve aquí. La persona verificadora confirma en campo (nombre + GPS) y el administrador activa el punto.</p>
+          <div class="sec-head"><h2>Centros de acopio sugeridos · pendientes de verificación</h2><button type="button" class="link" id="sugRefreshBtn">↻ Refrescar</button></div>
+          <p class="small muted" style="margin:0 0 4px;line-height:1.55">Sugerencias de la comunidad. <b>Nada de esto es público:</b> solo se ve aquí. La persona verificadora confirma en campo (nombre + GPS) y el administrador activa el centro de acopio.</p>
           <div class="card" style="margin-top:10px" id="sugAdminList"></div>
 
-          <!-- Puntos de captura · panel del administrador (v1.9.29) -->
-          <div class="sec-head"><h2>Puntos de captura · verificados</h2><button type="button" class="link" id="puntosAdminRefreshBtn">↻ Actualizar</button></div>
-          <p class="small muted" style="margin:0 0 4px;line-height:1.55">Puntos verificados de la base. <b>Revocar</b> quita el punto de la lista, del mapa y del reporte, sin borrarlo; se puede reactivar. <b>Eliminar</b> solo se puede si el punto no tiene reportes.</p>
+          <!-- Centros de acopio · panel del administrador (v1.9.29) -->
+          <div class="sec-head"><h2>Centros de acopio · verificados</h2><button type="button" class="link" id="puntosAdminRefreshBtn">↻ Actualizar</button></div>
+          <p class="small muted" style="margin:0 0 4px;line-height:1.55">Centros de acopio verificados de la base. <b>Revocar</b> quita el centro de acopio de la lista, del mapa y del reporte, sin borrarlo; se puede reactivar. <b>Eliminar</b> solo se puede si el centro de acopio no tiene reportes.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
             <div style="position:relative;flex:1;min-width:180px">
               <span aria-hidden="true" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:15px">🔍</span>
               <input type="search" id="puntosAdminBuscar" class="inp" placeholder="Buscar por nombre, localidad o número" style="width:100%;padding-left:32px" autocomplete="off">
             </div>
-            <select id="puntosAdminOrden" class="inp" style="min-width:180px" aria-label="Ordenar puntos">
+            <select id="puntosAdminOrden" class="inp" style="min-width:180px" aria-label="Ordenar centros de acopio">
               <option value="numero">Por número (folio)</option>
               <option value="nombre">Por nombre</option>
               <option value="localidad">Por localidad</option>
@@ -2596,13 +2596,13 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       <section class="screen" id="scr-mapa-nacional" aria-label="Mapa nacional de México">
         <button class="backbtn" data-go="mapa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>Volver al mapa local</button>
         <h2 style="font-size:22px;margin:2px 0 4px">Mapa nacional · México</h2>
-        <p class="muted small" style="margin:0 0 14px">Mapa real de México. Toca un estado citrícola; acerca a Veracruz para ver los puntos de Martínez.</p>
+        <p class="muted small" style="margin:0 0 14px">Mapa real de México. Toca un estado citrícola; acerca a Veracruz para ver los centros de acopio de Martínez.</p>
         <div class="card" style="margin-top:0;padding:12px 14px;border:1.6px dashed var(--green)">
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
             <span style="font-family:Sora;font-weight:800;font-size:22px">0</span>
             <div style="flex:1;min-width:180px">
               <b style="font-size:13.5px">Reportes verificados en el país: 0</b>
-              <p class="small muted" style="margin:2px 0 0;line-height:1.5">La app arranca sin registros: solo Veracruz muestra datos SIAP 2024 reales; los demás estados aún no tienen datos verificados. Los puntos reales aparecen cuando cada región active los suyos con GPS de campo.</p>
+              <p class="small muted" style="margin:2px 0 0;line-height:1.5">La app arranca sin registros: solo Veracruz muestra datos SIAP 2024 reales; los demás estados aún no tienen datos verificados. Los centros de acopio reales aparecen cuando cada región active los suyos con GPS de campo.</p>
             </div>
           </div>
         </div>
@@ -2620,7 +2620,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
             <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#65A30D"></i> Demanda baja</span>
             <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#EA7B12"></i> Demanda media</span>
             <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#E4576B"></i> Demanda alta</span>
-            <span>★ Veracruz, piloto</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#175C33"></i> Punto de captura real</span>
+            <span>★ Veracruz, piloto</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#175C33"></i> Centro de acopio real</span>
           </div>
         </div>
         <div class="card" style="margin-top:12px" id="natDetail"><p class="small muted" style="margin:0;line-height:1.55">Toca un estado para ver su producción, su cultivo principal y sus regiones.</p></div>
@@ -2693,7 +2693,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
           <h2 style="font-size:22px;margin:2px 0 4px">Verificación</h2><button type="button" class="refresh-btn" data-refresh="verificacion" title="Actualizar lista" aria-label="Actualizar lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
-        <p class="muted small" style="margin:0 0 14px">Reportes en revisión, agrupados por punto de captura · aprueba o rechaza los reportes de otros. Tú no puedes verificar los tuyos.</p>
+        <p class="muted small" style="margin:0 0 14px">Reportes en revisión, agrupados por centro de acopio · aprueba o rechaza los reportes de otros. Tú no puedes verificar los tuyos.</p>
         <div id="verifLista"></div>
       </section>
 
@@ -2712,7 +2712,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.6</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.7</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -2802,14 +2802,14 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       <!-- ============ EXPORTAR DATOS · SOLO ADMINISTRADOR ============ -->
       <section class="screen" id="scr-exportar" aria-label="Exportar datos">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">        <h2 style="font-size:22px;margin:2px 0 4px">Exportar datos</h2><button type="button" class="refresh-btn" data-refresh="exportar" title="Actualizar datos" aria-label="Actualizar datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button></div>
-        <p class="muted small" style="margin:0 0 6px">Solo administrador · Totales por punto según los últimos 100 reportes cargados de la base, registros, volumen y coordenadas GPS. Se genera en tu dispositivo.</p>
+        <p class="muted small" style="margin:0 0 6px">Solo administrador · Totales por centro de acopio según los últimos 100 reportes cargados de la base, registros, volumen y coordenadas GPS. Se genera en tu dispositivo.</p>
         <div id="expSummary"></div>
         <div class="card" style="margin-top:12px">
           <h3 style="margin:0 0 6px;font-size:15px">Descargas</h3>
           <p class="small muted" style="margin:0;line-height:1.55">Elige el formato. Cada archivo trae su fecha de generación.</p>
           <h4 style="margin:12px 0 4px;font-size:13px">Reportes</h4>
           <button type="button" class="btn-primary" id="expCsvBtn" style="margin-top:0">Descargar CSV · registros y coordenadas</button>
-          <button type="button" class="btn-ghost" id="expMoneyBtn">Descargar CSV · dinero por punto y día</button>
+          <button type="button" class="btn-ghost" id="expMoneyBtn">Descargar CSV · dinero por centro de acopio y día</button>
           <button type="button" class="btn-ghost" id="expPerfilesBtn">Descargar CSV · usuarios y roles</button>
           <button type="button" class="btn-ghost" id="expVerifBtn">Descargar CSV · verificaciones</button>
           <h4 style="margin:14px 0 4px;font-size:13px">Respaldo</h4>
@@ -3005,7 +3005,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
         </form>
         <!-- v1.9.70: entrada de invitado reactivada (solo lectura pública) -->
         <button type="button" id="guestBtn" class="btn-ghost" style="width:100%;margin-top:14px;font-size:17px;font-weight:800">Entrar como invitado</button>
-        <p class="small muted" style="margin:8px 0 0;text-align:center;line-height:1.55">Sin cuenta: solo consultar precios, puntos y noticias. Para reportar un precio, regístrate gratis.</p>
+        <p class="small muted" style="margin:8px 0 0;text-align:center;line-height:1.55">Sin cuenta: solo consultar precios, centros de acopio y noticias. Para reportar un precio, regístrate gratis.</p>
       </div>
 
       <!-- v1.9.33: tendencias debajo del formulario (antes estaban
@@ -3041,7 +3041,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
         <li>La foto y el GPS de cada reporte.</li>
         <li>Tu verificación facial (rostro), solo si eres administrador.</li>
       </ul>
-      <p class="small muted" style="margin:0;line-height:1.55">Para qué: publicar solo el precio promedio cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico (nunca tu nombre ni tu monto exacto, y sin montos por punto), verificar reportes y evitar fraudes. Tu rostro nunca sale de tu teléfono: solo se guarda como plantilla en este dispositivo y nunca se sube a internet.</p>
+      <p class="small muted" style="margin:0;line-height:1.55">Para qué: publicar solo el precio promedio cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico (nunca tu nombre ni tu monto exacto, y sin montos por centro de acopio), verificar reportes y evitar fraudes. Tu rostro nunca sale de tu teléfono: solo se guarda como plantilla en este dispositivo y nunca se sube a internet.</p>
       <p class="small" style="margin:10px 0 0;line-height:1.55;text-align:center"><a href="privacidad.html">Leer el aviso completo</a> · Versión 1.3 · 15 de diciembre de 2026</p>
       <button type="button" class="btn-primary" id="avisoAcceptBtn" style="margin-top:16px">Acepto el aviso de privacidad</button>
       <button type="button" class="btn-ghost" id="avisoLaterBtn">Ahora no</button>
@@ -3055,10 +3055,10 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       <p class="small" style="margin:10px 0 4px;line-height:1.55"><b>Qué datos pedimos:</b></p>
       <ul class="small" style="margin:0;padding-left:20px;line-height:1.55">
         <li>Tu nombre, tu correo y tu contraseña (guardada cifrada, nunca en texto plano).</li>
-        <li>Al reportar: cultivo, precio, cantidad, punto, la foto de evidencia y el GPS con fecha y hora.</li>
+        <li>Al reportar: cultivo, precio, cantidad, centro de acopio, la foto de evidencia y el GPS con fecha y hora.</li>
         <li>Tu rostro, solo si eres administrador: se procesa y se guarda únicamente en tu teléfono, nunca se sube a internet.</li>
       </ul>
-      <p class="small muted" style="margin:10px 0 0;line-height:1.55"><b>Para qué:</b> crear y proteger tu cuenta, verificar tus reportes, evitar fraudes y publicar solo el precio promedio cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico. Nunca se publica tu nombre ni tu monto exacto, y no se publican montos por punto. No vendemos tus datos.</p>
+      <p class="small muted" style="margin:10px 0 0;line-height:1.55"><b>Para qué:</b> crear y proteger tu cuenta, verificar tus reportes, evitar fraudes y publicar solo el precio promedio cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico. Nunca se publica tu nombre ni tu monto exacto, y no se publican montos por centro de acopio. No vendemos tus datos.</p>
       <p class="small muted" style="margin:10px 0 0;line-height:1.55"><b>Tus derechos:</b> puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su uso (derechos ARCO), y revocar tu consentimiento, escribiendo a 160i0241@martineztorre.tecnm.mx, como explica el aviso completo. Puedes negarte a las finalidades secundarias (análisis académico con datos disociados) sin perder el servicio.</p>
       <p class="small" style="margin:10px 0 0;line-height:1.55;text-align:center"><a href="privacidad.html">Leer el aviso de privacidad completo</a> · Versión 1.3 · 15 de diciembre de 2026</p>
       <button type="button" class="btn-primary" id="avisoSimpleCloseBtn" style="margin-top:16px">Entendido</button>
@@ -3125,11 +3125,11 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
     <div class="top-modal" id="topModal" role="dialog" aria-modal="true" aria-labelledby="topTitle">
       <span class="vbadge">Panel al momento · <span id="topWhen">Hoy</span></span>
       <h3 id="topTitle">Lo más fuerte del mercado, en una sola tabla</h3>
-      <p class="small muted" style="margin:0;line-height:1.55">Top 1 y ranking por cultivo, entradas y $ por punto, mapa de ventas y últimas entradas.</p>
+      <p class="small muted" style="margin:0;line-height:1.55">Top 1 y ranking por cultivo, entradas y $ por centro de acopio, mapa de ventas y últimas entradas.</p>
       <div class="top-kpis" id="topKpis"></div>
       <div class="sec-head" style="margin:17px 0 4px"><h2 style="font-size:14.5px">Top precios por cultivo · $/kg</h2></div>
       <table class="top-table" id="topFruitTable" aria-label="Ranking de precios por cultivo, del Top 1 al último"></table>
-      <div class="sec-head" style="margin:17px 0 4px"><h2 style="font-size:14.5px">Entradas y $ por punto · hoy</h2></div>
+      <div class="sec-head" style="margin:17px 0 4px"><h2 style="font-size:14.5px">Entradas y $ por centro de acopio · hoy</h2></div>
       <table class="top-table" id="topPointTable" aria-label="Ranking de puntos por dinero movido y entradas registradas"></table>
       <div class="sec-head" style="margin:17px 0 4px"><h2 style="font-size:14.5px">Mapa visual · dónde más se mueve</h2></div>
       <div class="card" style="padding:10px" id="topMapWrap"></div>
@@ -3313,7 +3313,7 @@ function go(name){
   /* Modo Invitado (v1.9.70): solo lectura pública (precios, puntos,
      noticias, mapa). Reportar, sugerir punto y Perfil piden cuenta. */
   if(guestMode&&(name==="reportar"||name==="perfil"||name==="sugerir")){
-    toast(name==="perfil"?"Para ver tu perfil, regístrate gratis o inicia sesión.":"Para "+(name==="reportar"?"reportar un precio":"sugerir un punto")+", regístrate gratis o inicia sesión.");
+    toast(name==="perfil"?"Para ver tu perfil, regístrate gratis o inicia sesión.":"Para "+(name==="reportar"?"reportar un precio":"sugerir un centro de acopio")+", regístrate gratis o inicia sesión.");
     exitGuestToLogin();
     return;
   }
@@ -3407,7 +3407,7 @@ function refrescarPantalla(nombre){
       toast("Precios actualizados");
     } else if(nombre==="puntos"){
       if(typeof window.SIMA_recargarCatalogos==="function") window.SIMA_recargarCatalogos();
-      toast("Puntos actualizados");
+      toast("Centros de acopio actualizados");
     } else if(nombre==="reportar"){
       if(typeof window.SIMA_recargarCatalogos==="function") window.SIMA_recargarCatalogos();
       toast("Formulario actualizado");
@@ -3578,7 +3578,7 @@ function abcHTML(r){
   if(!(r.mio && r.estado==="pend")) return "";
   if(window.editandoLogId===r.id){
     var unit=logEsSuelto(r)?"kg":"reja";
-    return '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><label class="small" style="flex:1;min-width:110px">Precio $/'+unit+'<input type="number" step="0.01" min="0.01" class="inp" data-edit-precio="'+r.id+'" value="'+r.precio+'" style="width:100%"></label><label class="small" style="flex:1;min-width:110px">Cantidad ('+unit+'s)<input type="number" step="0.01" min="0.01" class="inp" data-edit-cant="'+r.id+'" value="'+logCant(r)+'" style="width:100%"></label></div><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn-primary" data-abc="guardar" data-id="'+r.id+'">Guardar cambio</button><button type="button" class="btn-ghost" data-abc="cancelar" data-id="'+r.id+'">Cancelar</button></div><p class="small muted" style="margin:6px 0 0">Solo precio y cantidad. Para cambiar cultivo, punto o calidad, elimina el reporte y captura uno nuevo. Si el precio queda fuera de la banda ±75% solo se marca «precio raro: revisar»; no se bloquea.</p>';
+    return '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><label class="small" style="flex:1;min-width:110px">Precio $/'+unit+'<input type="number" step="0.01" min="0.01" class="inp" data-edit-precio="'+r.id+'" value="'+r.precio+'" style="width:100%"></label><label class="small" style="flex:1;min-width:110px">Cantidad ('+unit+'s)<input type="number" step="0.01" min="0.01" class="inp" data-edit-cant="'+r.id+'" value="'+logCant(r)+'" style="width:100%"></label></div><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn-primary" data-abc="guardar" data-id="'+r.id+'">Guardar cambio</button><button type="button" class="btn-ghost" data-abc="cancelar" data-id="'+r.id+'">Cancelar</button></div><p class="small muted" style="margin:6px 0 0">Solo precio y cantidad. Para cambiar cultivo, centro de acopio o calidad, elimina el reporte y captura uno nuevo. Si el precio queda fuera de la banda ±75% solo se marca «precio raro: revisar»; no se bloquea.</p>';
   }
   return '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn-ghost" data-abc="editar" data-id="'+r.id+'">Editar</button><button type="button" class="btn-ghost" data-abc="eliminar" data-id="'+r.id+'">Eliminar</button></div>';
 }
@@ -4040,7 +4040,7 @@ function puntoRealElegido(){
 
 /* ---------- v1.9.42: punto más cercano por GPS (compartido) ----------
    Radio del sello GPS: 200 m general; Báscula de San Manuel 500 m (punto amplio, orden de Agustín 17 dic). Lo usan el botón «Sugerir
-   punto de captura» del mapa y la auto-selección de Reportar. Solo LEE el
+   centro de acopio» del mapa y la auto-selección de Reportar. Solo LEE el
    catálogo vivo y calcula distancias; no cambia ninguna regla. */
 var SIMA_RADIO_M = 200;
 function radioPuntoM(p){ var r=p?Number(p.radio_m):NaN; if(r>=25&&r<=2000) return Math.round(r); return (p&&/san manuel/i.test(p.nombre||""))?500:SIMA_RADIO_M; }
@@ -4061,7 +4061,7 @@ function puntoMasCercano(lat, lng, radioM){
   var l=puntosActivosEnRadio(lat,lng,radioM);
   return l.length?l[0]:null;
 }
-/* Decisión pura para «Sugerir punto de captura» (sin DOM): la prueba de
+/* Decisión pura para «Sugerir centro de acopio» (sin DOM): la prueba de
    humo la llama con GPS y catálogo simulados. */
 function decidirSugerencia(lat, lng, acc){
   if(typeof acc==="number"&&acc>100) return {caso:"precision",acc:acc,puntos:[]};
@@ -4106,7 +4106,7 @@ function autoSeleccionarPuntoCercano(forzar){
   if(!base) return "sin-gps";
   var item=puntoMasCercano(base.lat,base.lng,SIMA_RADIO_M);
   if(!item){
-    if(msg) msg.textContent="No hay un punto de captura cerca de ti; elige uno de la lista.";
+    if(msg) msg.textContent="No hay un centro de acopio cerca de ti; elige el centro de acopio donde vendiste.";
     return "lejos";
   }
   if(msg) msg.textContent="";
@@ -4164,7 +4164,7 @@ window.SIMA_actualizarUbicacionReportar=actualizarUbicacionReportar;
   });
 })();
 var repMiniMapLeaflet=null; /* v1.9.38: instancia Leaflet del mini-mapa del formulario Reportar */
-/* v1.9.38: mini-mapa de validación del punto de captura. Marca el punto
+/* v1.9.38: mini-mapa de validación del centro de acopio. Marca el punto
    elegido y, si ya hay GPS capturado (foto), la posición del usuario, con
    el círculo de 200 m del sello. Debajo, el distintivo de distancia. Solo
    se dibuja cuando el Reportar está a la vista (Leaflet necesita que el
@@ -4175,7 +4175,7 @@ function renderRepMiniMap(){
   var p=(typeof puntoRealElegido==="function")?puntoRealElegido():null;
   if(!p){
     if(repMiniMapLeaflet){ try{ repMiniMapLeaflet.remove(); }catch(e){} repMiniMapLeaflet=null; }
-    wrap.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Elige un punto de captura para verlo en el mapa.</p>';
+    wrap.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Elige el centro de acopio donde vendiste para verlo en el mapa.</p>';
     return;
   }
   if(p.latitud==null||p.longitud==null){
@@ -4195,7 +4195,7 @@ function renderRepMiniMap(){
     repMiniMapLeaflet=L.map("repMiniMap").setView([lat,lng],15);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap · © Colaboradores de OpenStreetMap"}).addTo(repMiniMapLeaflet);
     L.circle([lat,lng],{radius:radioPuntoM(p),color:"#175C33",weight:1.5,fillColor:"#175C33",fillOpacity:.08}).addTo(repMiniMapLeaflet);
-    L.marker([lat,lng]).addTo(repMiniMapLeaflet).bindPopup("<b>"+p.nombre+"</b><br>Punto de captura");
+    L.marker([lat,lng]).addTo(repMiniMapLeaflet).bindPopup("<b>"+p.nombre+"</b><br>Centro de acopio");
     var bounds=[[lat,lng]];
     if(typeof gpsData!=="undefined"&&gpsData){
       L.circleMarker([gpsData.lat,gpsData.lng],{radius:7,color:"#ffffff",weight:2,fillColor:"#2563EB",fillOpacity:.95}).addTo(repMiniMapLeaflet).bindPopup("Tu ubicación");
@@ -4329,7 +4329,7 @@ function renderStamp(){
     '<div class="gps-grid">'+
     '<div><span>Latitud</span><b>'+gpsData.lat.toFixed(6)+'</b></div>'+
     '<div><span>Longitud</span><b>'+gpsData.lng.toFixed(6)+'</b></div>'+
-    '<div><span>Punto de captura</span><b>'+(_pr?_pr.nombre:"Sin punto elegido")+'</b></div>'+
+    '<div><span>Centro de acopio</span><b>'+(_pr?_pr.nombre:"Sin centro de acopio elegido")+'</b></div>'+
     '<div><span>Distancia al punto</span><b>'+(d>=1000?(d/1000).toFixed(2)+" km":Math.round(d)+" m")+'</b></div>'+
     '<div><span>Fecha y hora</span><b>'+fecha+' · '+hora+' h</b></div>'+
     '<div><span>Origen</span><b>GPS del dispositivo</b></div></div>'+
@@ -4413,7 +4413,7 @@ function renderPoints(){
       '<div class="sima-paso"><b>2</b><span>Entra a la localidad</span></div>'+
       '<div class="sima-paso"><b>3</b><span>Reporta precio con foto</span></div></div>'+
       '<button type="button" class="btn-primary" data-go="reportar" style="margin:0;width:100%">Reportar precio</button>'+
-      '<p class="small muted" style="margin:14px 0 0;line-height:1.55"><b>Verificación privada debajo.</b> Tu reporte queda <b>En revisión</b>; al público solo sale el promedio por localidad o municipio, sin lugar exacto de venta ni precio por punto.</p>';
+      '<p class="small muted" style="margin:14px 0 0;line-height:1.55"><b>Verificación privada debajo.</b> Tu reporte queda <b>En revisión</b>; al público solo sale el promedio por localidad o municipio, sin lugar exacto de venta ni precio por centro de acopio.</p>';
   }
   if(puntosMapaLeaflet){ try{puntosMapaLeaflet.remove();}catch(e){} puntosMapaLeaflet=null; }
   cont.innerHTML='<div id="puntosLeafletMap" class="sima-muni-map" aria-label="Mapa interactivo de Martínez de la Torre dividido por territorio"></div>'+
@@ -4598,8 +4598,8 @@ var SHEETS={
   fuentes:{t:"Fuentes de datos",h:"<ul><li><b>SIAP</b> — producción y precio medio rural. Cifras 2024 de Martínez de la Torre: limón 275,077 t (2.º nacional), naranja 132,392 t (8.º), toronja 97,147 t (1.º, 20.2% nacional), mandarina 343 t.</li><li><b>SNIIM</b> — precios mayoristas en centrales de abasto.</li><li><b>Captura en campo</b> — precios diarios de los puntos del municipio, validados por un Verificador.</li></ul>"},
   acerca:{t:"Acerca de SIMA Cítricos",h:"<div class=\"tec-respaldo\" aria-label=\"Respaldo académico: Tecnológico Nacional de México e Instituto Tecnológico Superior de Martínez de la Torre\"><div class=\"tec-logos\"><span class=\"tec-logo tec-logo-tecnm\" role=\"img\" aria-label=\"Logotipo del Tecnológico Nacional de México\"></span><span class=\"tec-logo tec-logo-itsmt\" role=\"img\" aria-label=\"Logotipo del Instituto Tecnológico Superior de Martínez de la Torre\"></span></div><p>Proyecto académico desarrollado en el ITSMT · TecNM</p></div><p style=\"margin-top:14px\"><b>SIMA Cítricos</b> — Sistema de Información de Mercados Agrícolas para la producción citrícola de Martínez de la Torre, Veracruz.</p><p>Proyecto de Agustín García Hernández, ISC 7.º «B», Instituto Tecnológico Superior de Martínez de la Torre. Docente: Ing. Armando Hernández Basilio.</p><p>Su propósito: que productores, empacadores y compradores consulten el mismo precio del día, capturado en campo y contrastado con SIAP y SNIIM.</p>"},
   alertas:{t:"Alertas de precio",h:"<p><b>Todavía no están disponibles.</b> Hoy la app no manda avisos cuando un precio sube o baja, y no hay ninguna alerta activa en tu cuenta.</p><p>Por ahora, el precio publicado se consulta en la pantalla <b>Precios</b>. Cuando las alertas existan, aquí podrás configurarlas por cultivo.</p>"},
-  novedades:{t:"Mejoras de esta versión",h:"<p><b>v1.9.67 · Corrección de auditoría.</b> La app ya no inventa datos:</p><ul><li>El precio publicado alimenta Inicio, Precios y el detalle; sin precio publicado se dice así, sin mínimos ni máximos inventados.</li><li>Sin notificaciones ni alertas falsas: la campana dice «Sin notificaciones nuevas» y las alertas de precio aún no están disponibles.</li><li>Puntos SIMA: solo +10 por reporte aprobado. Los niveles son reconocimiento, sin funciones bloqueadas.</li><li>Mapa de puntos: solo puntos con GPS real; ya no se promete demanda calculada ni montos por punto en la vista pública.</li><li>«Cómo llegar» y distancias solo con GPS real de la base.</li><li>Rol por defecto Lector; en móvil también se puede tocar SNIIM en el pie de Inicio.</li><li>Foto con GPS fresco, sin doble envío sin conexión y sugerencias que no se dan por guardadas si el teléfono no pudo guardarlas.</li></ul>"},
-  verificacion:{t:"¿Cómo sabemos que un precio es real?",h:"<p>Cada reporte se revisa antes de contar:</p><ul><li><b>Foto y GPS:</b> el reporte lleva foto de evidencia y el GPS del momento de tomarla; debe coincidir con el punto elegido.</li><li><b>Precio raro: revisar:</b> el precio se contrasta contra la referencia del cultivo (banda de ±75%); fuera de la banda el reporte sí entra, marcado para que el verificador lo revise con foto y GPS. La banda alerta, no bloquea el precio real de campo.</li><li><b>Revisión humana:</b> una persona verificadora o administradora aprueba o rechaza cada reporte. Nadie verifica sus propios reportes.</li><li><b>Publicación:</b> se publica solo el promedio, cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico. Nunca el monto de una persona ni montos por punto.</li></ul><p>Los reportes en revisión o rechazados no entran al promedio publicado.</p>"},
+  novedades:{t:"Mejoras de esta versión",h:"<p><b>v1.9.67 · Corrección de auditoría.</b> La app ya no inventa datos:</p><ul><li>El precio publicado alimenta Inicio, Precios y el detalle; sin precio publicado se dice así, sin mínimos ni máximos inventados.</li><li>Sin notificaciones ni alertas falsas: la campana dice «Sin notificaciones nuevas» y las alertas de precio aún no están disponibles.</li><li>Puntos SIMA: solo +10 por reporte aprobado. Los niveles son reconocimiento, sin funciones bloqueadas.</li><li>Mapa de centros de acopio: solo centros de acopio con GPS real; ya no se promete demanda calculada ni montos por centro de acopio en la vista pública.</li><li>«Cómo llegar» y distancias solo con GPS real de la base.</li><li>Rol por defecto Lector; en móvil también se puede tocar SNIIM en el pie de Inicio.</li><li>Foto con GPS fresco, sin doble envío sin conexión y sugerencias que no se dan por guardadas si el teléfono no pudo guardarlas.</li></ul>"},
+  verificacion:{t:"¿Cómo sabemos que un precio es real?",h:"<p>Cada reporte se revisa antes de contar:</p><ul><li><b>Foto y GPS:</b> el reporte lleva foto de evidencia y el GPS del momento de tomarla; debe coincidir con el centro de acopio elegido.</li><li><b>Precio raro: revisar:</b> el precio se contrasta contra la referencia del cultivo (banda de ±75%); fuera de la banda el reporte sí entra, marcado para que el verificador lo revise con foto y GPS. La banda alerta, no bloquea el precio real de campo.</li><li><b>Revisión humana:</b> una persona verificadora o administradora aprueba o rechaza cada reporte. Nadie verifica sus propios reportes.</li><li><b>Publicación:</b> se publica solo el promedio, cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico. Nunca el monto de una persona ni montos por centro de acopio.</li></ul><p>Los reportes en revisión o rechazados no entran al promedio publicado.</p>"},
   "valor-rural":{t:"Precio de campo vs. precio medio rural",h:"<p>Son dos precios distintos y se usan para cosas distintas:</p><ul><li><b>Precio de campo (diario):</b> el que se observa hoy en el mercado, por cultivo, variedad y calidad. Sirve para negociar hoy.</li><li><b>Precio medio rural (SIAP, anual):</b> el promedio de todo un año por tonelada, sin separar variedad ni calidad. Sirve para comparar años, no para cerrar el trato de hoy.</li></ul><p>Ejemplo: el precio medio rural del limón bajó 20.1% entre 2020 y 2025, aunque el precio diario de campo, cuando haya reportes, se compara contra esa serie. Miden periodos distintos.</p>"},
   "valor-vender":{t:"3 señales para decidir el día de venta",h:"<ul><li><b>1 · Precio publicado:</b> el promedio de Precios, cuando Martínez de la Torre junta 3 reportes revisados de hoy del mismo cítrico.</li><li><b>2 · Referencia histórica:</b> noviembre de 2026 muestra cómo se movió el limón día por día; es referencia, no el precio de hoy.</li><li><b>3 · Precio medio rural SIAP:</b> el promedio anual oficial, para comparar años, no para cerrar el trato de hoy.</li></ul><p>Todavía no hay serie diaria suficiente para tendencia de 7 o 30 días con reportes reales; cuando la haya, se mostrará con su fecha.</p>"},
   "valor-naranja":{t:"Naranja al doble, limón −20%: la serie 2020–2025",h:"<p>Cifras municipales verificadas del SIAP (precio medio rural, $/tonelada):</p><ul><li><b>Naranja:</b> $3,045 (2020) → $6,229 (2025), +104.6%. Producción estable, cerca de 130 mil t (132,392 t en 2024, 8.º nacional).</li><li><b>Limón:</b> $7,409 (2020) → $5,917 (2025), −20.1%. Producción estable: 272,931 t → 280,078 t (275,077 t en 2024, 2.º nacional, 8.4% del país).</li><li><b>Toronja:</b> 97,726 t (2020) → 99,052 t (2025); en 2024 fue 97,147 t, 1.º nacional con 20.2%; en 2025 llegó a 21.0%.</li></ul><p>La lectura: la región no produjo más limón, pero su precio anual bajó: la oferta nacional pesa más que el volumen local. La naranja se revalorizó al doble sin producir más. Sigue el precio diario de campo, no solo el promedio anual. Fuente: SIAP, Anuario y CSV oficiales, 2020–2025.</p>"}
@@ -4749,13 +4749,13 @@ function renderLeafletMap(){
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap · © Colaboradores de OpenStreetMap"}).addTo(mapaLeaflet);
     conGPS.forEach(function(p){
       simaRadioPulso(mapaLeaflet,mapaLeaflet,Number(p.latitud),Number(p.longitud),p.nombre,p);
-      L.marker([Number(p.latitud),Number(p.longitud)]).addTo(mapaLeaflet).bindPopup("<b>"+p.nombre+"</b><br>Punto de captura con GPS real<br>Martínez de la Torre, Ver.");
+      L.marker([Number(p.latitud),Number(p.longitud)]).addTo(mapaLeaflet).bindPopup("<b>"+p.nombre+"</b><br>Centro de acopio con GPS real<br>Martínez de la Torre, Ver.");
     });
     setTimeout(function(){ if(mapaLeaflet) mapaLeaflet.invalidateSize(); },80);
     var note=$("leafletNote");
     if(note) note.textContent=conGPS.length>0?("Mapa real: OpenStreetMap. "+conGPS.length+" de "+pts.length+" puntos con ubicación GPS real en la base."):"Mapa real: OpenStreetMap. Todavía ningún punto tiene GPS real en la base.";
     var sn=document.querySelector("#scr-mapa .source-note");
-    if(sn) sn.textContent="Mapa real con OpenStreetMap. Solo se ubican puntos con GPS real guardado en la base.";
+    if(sn) sn.textContent="Mapa real con OpenStreetMap. Solo se ubican centros de acopio con GPS real guardado en la base.";
     return true;
   }catch(e){ return false; }
 }
@@ -4798,10 +4798,10 @@ function renderMap(){
   svg+='</svg>';
   if(typeof L!=="undefined"){ if(!renderLeafletMap()){ renderMapSVG(svg); } } else { renderMapSVG(svg); }
   var conGPSN=((window.simaCatalogos&&simaCatalogos.puntos)||[]).filter(function(p){return p&&p.activo!==false&&p.latitud!=null&&p.longitud!=null;}).length;
-  $("mapSummary").innerHTML='<span class="small muted">Resumen · puntos con GPS real</span>'+
+  $("mapSummary").innerHTML='<span class="small muted">Resumen · centros de acopio con GPS real</span>'+
     '<div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap">'+
     '<span class="lvlpill" style="background:#65A30D">'+conGPSN+' con GPS real</span></div>'+
-    '<p class="small" style="margin:11px 0 0">Todavía no se calcula demanda por punto. El precio publicado, cuando exista, está en Precios como promedio.</p>';
+    '<p class="small" style="margin:11px 0 0">Todavía no se calcula demanda por centro de acopio. El precio publicado, cuando exista, está en Precios como promedio.</p>';
   if(mapSel) renderMapDetail();
 }
 function renderMapDetail(){
@@ -4809,7 +4809,7 @@ function renderMapDetail(){
   if(!p) return;
   $("mapDetail").innerHTML='<div style="display:flex;gap:12px;align-items:flex-start"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:#65A30D;color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:800">'+p.id+'</span><div style="flex:1;min-width:0">'+
     '<h3 style="margin:1px 0 3px;font-size:15.5px">'+p.name+'</h3>'+
-    '<p class="small muted" style="margin:10px 0 0;line-height:1.55">Punto de captura. Todavía no se calcula demanda ni se muestran montos por punto en la vista pública.</p>'+
+    '<p class="small muted" style="margin:10px 0 0;line-height:1.55">Centro de acopio. Todavía no se calcula demanda ni se muestran montos por centro de acopio en la vista pública.</p>'+
     '<div class="small muted" style="margin-top:9px;line-height:1.55">Cultivo principal registrado: <b style="color:var(--ink)">'+FRUITS[p.crop].name+'</b></div>'+
     '</div></div>';
 }
@@ -4853,7 +4853,7 @@ $("mapWrap").addEventListener("click",function(e){
    La app arranca con 0 reportes verificados: el mapa muestra SIAP 2024
    como base estadística. El círculo crece con la producción (área
    proporcional) y el color es el nivel de demanda. Para activar una
-   región se necesitan mínimo 3 puntos de captura, 1 verificador y el
+   región se necesitan mínimo 3 centros de acopio, 1 verificador y el
    sello GPS. Producción en miles de t (4 cultivos del proyecto):
    Veracruz derivada de SIAP 2024; los demás estados aún no tienen
    datos verificados. */
@@ -4926,7 +4926,7 @@ function natPin(label,sub,r,col,star,ver){
       '<div class="l">'+natEsc(label)+'</div>'+(sub?'<div class="s">'+natEsc(sub)+'</div>':"")+'</div>'});
 }
 /* Puntos reales de SIMA: el mismo catálogo que ya carga la app para el
-   mapa local. Solo nombre, municipio y GPS; jamás montos por punto. */
+   mapa local. Solo nombre, municipio y GPS; jamás montos por centro de acopio. */
 function natPuntosReales(){
   var pts=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
   var out=[];
@@ -5007,7 +5007,7 @@ function renderNatMap(conservarVista){
       simaRadioPulso(natCapa,natMapaLeaflet,p.lat,p.lng,p.nombre,p);
       L.circleMarker([p.lat,p.lng],{radius:natLevel===2?9:6,color:"#fff",weight:2,fillColor:"#175C33",fillOpacity:.95})
         .addTo(natCapa)
-        .bindPopup("<b>"+natEsc(p.nombre)+"</b><br>Punto de captura SIMA<br>"+natEsc(p.municipio)+", Ver.");
+        .bindPopup("<b>"+natEsc(p.nombre)+"</b><br>Centro de acopio SIMA<br>"+natEsc(p.municipio)+", Ver.");
     });
   }
   if(!conservarVista) natVistaNivel();
@@ -5017,18 +5017,18 @@ function renderNatDetail(){
   var el=$("natDetail");
   if(natLevel===0){
     var total=0; NAT_STATES.forEach(function(st){total+=(st.prod||0)});
-    el.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Toca un estado para ver su producción, su cultivo principal y sus regiones. Acerca a Veracruz para ver los puntos reales de Martínez de la Torre.</p>'+
+    el.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Toca un estado para ver su producción, su cultivo principal y sus regiones. Acerca a Veracruz para ver los centros de acopio reales de Martínez de la Torre.</p>'+
        '<p class="small" style="margin:10px 0 0">Producción verificada (SIAP 2024): <b>'+total.toLocaleString("es-MX")+' mil t</b> · '+NAT_STATES.length+' estados citrícolas.</p>'+
-       '<p class="small muted" style="margin:6px 0 0">El círculo crece con la producción del estado. Veracruz lleva ★ porque es el piloto: solo Veracruz tiene producción SIAP 2024 real (3,866 mil t); los demás estados aún no tienen datos verificados. Los puntos reales aparecen cuando cada región active los suyos con GPS de campo.</p>';
+       '<p class="small muted" style="margin:6px 0 0">El círculo crece con la producción del estado. Veracruz lleva ★ porque es el piloto: solo Veracruz tiene producción SIAP 2024 real (3,866 mil t); los demás estados aún no tienen datos verificados. Los centros de acopio reales aparecen cuando cada región active los suyos con GPS de campo.</p>';
   } else if(natLevel===1){
     var s=natState;
     el.innerHTML='<div style="display:flex;gap:12px;align-items:flex-start"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:'+(s.pilot?"#175C33":natDemCol(s.dem))+';color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:800">'+(s.pilot?"★":"")+'</span><div style="flex:1;min-width:0">'+
       '<h3 style="margin:1px 0 3px;font-size:15.5px">'+s.name+(s.pilot?' <span class="small muted">(piloto)</span>':'')+'</h3>'+
        '<div class="small muted">Producción: <b style="color:var(--ink)">'+(s.prod==null?"Sin datos todavía":s.prod.toLocaleString("es-MX")+" mil t")+'</b> · Cultivo: <b style="color:var(--ink)">'+s.crop+'</b></div>'+
-      '<div class="small" style="margin-top:10px">Regiones: <b>'+s.regions.length+'</b> · Para activar una región se necesitan mínimo 3 puntos de captura, 1 verificador y el sello GPS.</div>'+
-      '<p class="small muted" style="margin:8px 0 0">'+(s.pilot?'Dato SIAP 2024 real. Acerca el mapa o toca Martínez de la Torre para ver sus puntos reales.':'Sin producción verificada todavía: solo Veracruz es SIAP 2024 real.')+'</p>'+
-      '<p class="small muted" style="margin:8px 0 0">Toca una región para ver sus puntos de captura.</p></div></div>'+
-      (s.pilot?'<button type="button" class="btn-primary" data-go="mapa" style="margin-top:12px">Ver puntos reales en Martínez</button>':"")+
+      '<div class="small" style="margin-top:10px">Regiones: <b>'+s.regions.length+'</b> · Para activar una región se necesitan mínimo 3 centros de acopio, 1 verificador y el sello GPS.</div>'+
+      '<p class="small muted" style="margin:8px 0 0">'+(s.pilot?'Dato SIAP 2024 real. Acerca el mapa o toca Martínez de la Torre para ver sus centros de acopio reales.':'Sin producción verificada todavía: solo Veracruz es SIAP 2024 real.')+'</p>'+
+      '<p class="small muted" style="margin:8px 0 0">Toca una región para ver sus centros de acopio.</p></div></div>'+
+      (s.pilot?'<button type="button" class="btn-primary" data-go="mapa" style="margin-top:12px">Ver centros de acopio reales en Martínez</button>':"")+
       '<button type="button" class="btn-ghost" data-nat-back="0" style="margin-top:12px">← Volver a México</button>';
   } else {
     var r=natRegion;
@@ -5039,10 +5039,10 @@ function renderNatDetail(){
     el.innerHTML='<h3 style="margin:1px 0 3px;font-size:15.5px">'+r.name+(r.pilot?' <span class="small muted">★ piloto</span>':'')+'</h3>'+
        '<div class="small muted">Producción: <b style="color:var(--ink)">'+(r.prod==null?"Sin datos todavía":r.prod+" mil t")+'</b> · Cultivo: <b style="color:var(--ink)">'+r.crop+'</b></div>'+
       '<p class="small muted" style="margin:8px 0 0">'+(natState.pilot?'Dato SIAP 2024 real.':'Sin producción verificada todavía: solo Veracruz es SIAP 2024 real.')+'</p>'+
-      '<div class="small" style="margin-top:10px">Puntos de captura ('+(r.pilot&&reales.length?reales.length:r.points.length)+'):</div>'+
+      '<div class="small" style="margin-top:10px">Centros de acopio ('+(r.pilot&&reales.length?reales.length:r.points.length)+'):</div>'+
       '<ul class="small" style="margin:6px 0 0;padding-left:18px;line-height:1.7">'+lista+'</ul>'+
-      '<p class="small muted" style="margin:8px 0 0">'+(r.pilot?'Los puntos verdes del mapa son los reales, con su GPS. Sin montos por punto: solo se publica el promedio.':'Estos puntos aún no tienen GPS real: aparecen en el mapa cuando la región se active.')+'</p>'+
-      (r.pilot?'<button type="button" class="btn-primary" data-go="mapa" style="margin-top:12px">Ver puntos reales en Martínez</button>':"")+
+      '<p class="small muted" style="margin:8px 0 0">'+(r.pilot?'Los centros de acopio verdes del mapa son los reales, con su GPS. Sin montos por centro de acopio: solo se publica el promedio.':'Estos centros de acopio aún no tienen GPS real: aparecen en el mapa cuando la región se active.')+'</p>'+
+      (r.pilot?'<button type="button" class="btn-primary" data-go="mapa" style="margin-top:12px">Ver centros de acopio reales en Martínez</button>':"")+
       '<button type="button" class="btn-ghost" data-nat-back="1" style="margin-top:12px">← Volver a '+natState.name+'</button>';
   }
 }
@@ -5078,7 +5078,7 @@ document.addEventListener("click",function(e){
 renderNatMap();
 
 /* ================= DATOS PRIVILEGIADOS · SOLO ADMINISTRADOR =================
-   Dinero por punto y día (últimos 100 reportes cargados de la base),
+   Dinero por centro de acopio y día (últimos 100 reportes cargados de la base),
    conteos de reportes, bitácora de coordenadas y perfiles por
    categoría. Solo se RENDERIZA con adminMode activo (la vista normal
    jamás lo incluye). */
@@ -5221,7 +5221,7 @@ function renderAdminMapDetail(){
     sparkSVG(chrono,"#175C33",150,32)+
     '<div class="small" style="line-height:1.6">'+[3,2,1,0].map(function(d){return MAP_DAYS[d]+": <b>"+adminDineroTxt(ADMIN_MONEY[p.name][d])+"</b>"}).join(" · ")+'</div>'+
     (coord?'<div class="small" style="margin-top:9px;line-height:1.55"><b>Coordenadas del punto:</b> <span style="font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700">'+coord[0].toFixed(6)+", "+coord[1].toFixed(6)+'</span></div>':'')+
-    '<div class="small muted" style="margin-top:7px;line-height:1.55">'+p.verif+'. En la vista normal no se muestran montos por punto.</div>'+
+    '<div class="small muted" style="margin-top:7px;line-height:1.55">'+p.verif+'. En la vista normal no se muestran montos por centro de acopio.</div>'+
     '</div></div>';
 }
 function renderAdminTrends(){
@@ -5243,7 +5243,7 @@ function renderAdminTrends(){
   }).join("");
   $("adminTrends").innerHTML='<div class="card"><p class="small" style="margin:0;line-height:1.55"><b>Movimiento comercial de hoy:</b> '+(window.SIMA_adminDineroCargado?moneyFull(core.total)+' pagados/movidos según los últimos 100 reportes cargados, con '+core.reps+' reportes de hoy.':'sin datos cargados todavía.')+'</p></div>'+
     '<div class="card" style="margin-top:12px;padding:6px 16px">'+rows+'</div>'+
-    '<p class="small muted" style="margin:10px 2px 0;line-height:1.55">Precios por cultivo con su mínimo, máximo y promedio de 7 días, solo para administrador. En la vista normal solo se publican promedios, sin montos por punto.</p>';
+    '<p class="small muted" style="margin:10px 2px 0;line-height:1.55">Precios por cultivo con su mínimo, máximo y promedio de 7 días, solo para administrador. En la vista normal solo se publican promedios, sin montos por centro de acopio.</p>';
 }
 /* Cantidad y volumen de cada registro: cant = rejas vendidas (o kg, si
    la venta fue suelta). El total ($) y el volumen en kg netos se derivan
@@ -5421,7 +5421,7 @@ function buildJSON(){
   var trends={}; ORDER.forEach(function(k){ var f=FRUITS[k]; trends[k]={cultivo:f.full,precio_kg:f.price,fecha_precio:f.priceFecha||null,reportes_precio:f.priceReportes||0,cambio_semana_pct:f.change,min_7d:(f.s7&&f.s7.length?Math.min.apply(null,f.s7):null),max_7d:(f.s7&&f.s7.length?Math.max.apply(null,f.s7):null)}; });
   return JSON.stringify({
     sistema:"SIMA Cítricos",exportado_por:"Administrador",
-    nota:window.SIMA_adminDineroCargado?"Dinero por punto según los últimos 100 reportes cargados de la base.":"Sin datos de dinero cargados todavía; producción SIAP 2024 verificada.",
+    nota:window.SIMA_adminDineroCargado?"Dinero por centro de acopio según los últimos 100 reportes cargados de la base.":"Sin datos de dinero cargados todavía; producción SIAP 2024 verificada.",
     dinero_por_punto:MAP_POINTS.map(function(p){return {id:p.id,punto:p.name,totales_por_dia:ADMIN_MONEY[p.name],reportes_por_dia:ADMIN_REPS[p.name],dias:MAP_DAYS}}),
     registros_coordenadas:COORD_LOGS,
     tendencias:trends,
@@ -5708,10 +5708,10 @@ function enterAdminMode(){
   $("adminForm").style.display="none";
   $("adminSuccess").classList.add("show");
   var sn=$("adminSuccessNote");
-  if (sn) sn.innerHTML = "Identidad confirmada con la verificación facial (cámara). Tu vista cambió al rol <b style=\"color:var(--ink)\">Administrador</b>. En «Mapa» verás los totales por punto según los últimos 100 reportes cargados. Tu sesión está conectada a la base de datos real.";
+  if (sn) sn.innerHTML = "Identidad confirmada con la verificación facial (cámara). Tu vista cambió al rol <b style=\"color:var(--ink)\">Administrador</b>. En «Mapa» verás los totales por centro de acopio según los últimos 100 reportes cargados. Tu sesión está conectada a la base de datos real.";
   $("phone").classList.add("admin-on");
   $("mapTitle").textContent="Reporte de mapa · Administrador";
-  $("mapIntro").innerHTML="Solo administrador: totales por punto según los <b>últimos 100 reportes cargados</b> de la base. Abajo: tendencias y bitácora de coordenadas.";
+  $("mapIntro").innerHTML="Solo administrador: totales por centro de acopio según los <b>últimos 100 reportes cargados</b> de la base. Abajo: tendencias y bitácora de coordenadas.";
   $("rolePill").textContent="Rol: Administrador";
   $("roleNote").textContent=ROLES["Administrador"].note+" (Activado con la verificación facial; tu rol real es "+(window.sessionRole||"Lector")+".)";
   var chips=document.querySelectorAll("[data-role]");
@@ -5764,8 +5764,8 @@ window.actualizarMenuVerificacion = function () {
 function exitAdminMode(){
   adminMode=false; adminSel=null;
   $("phone").classList.remove("admin-on");
-  $("mapTitle").textContent="Mapa de puntos";
-  $("mapIntro").innerHTML="Ubicación de los puntos con GPS real en la base. Todavía no se calcula demanda ni se muestran montos por punto en la vista pública.";
+  $("mapTitle").textContent="Mapa de centros de acopio";
+  $("mapIntro").innerHTML="Ubicación de los centros de acopio con GPS real en la base. Todavía no se calcula demanda ni se muestran montos por centro de acopio en la vista pública.";
   var rolReal=window.sessionRole||"Lector";
   $("rolePill").textContent="Rol: "+rolReal;
   $("roleNote").textContent=ROLES[rolReal]?ROLES[rolReal].note:"";
@@ -5795,7 +5795,7 @@ document.addEventListener("click",function(e){
    anclados, junto al resto de selectores de la app. */
 /* Botones de descarga de la pantalla Exportar */
 $("expCsvBtn").addEventListener("click",function(){ downloadFile("sima-registros-coordenadas.csv",buildRegistrosCSV(),"text/csv;charset=utf-8"); toast("CSV de registros y coordenadas descargado"); });
-$("expMoneyBtn").addEventListener("click",function(){ if(!window.SIMA_adminDineroCargado){ toast("Todavía no cargan los reportes de la base: espera unos segundos y vuelve a intentar."); return; } downloadFile("sima-dinero-por-punto.csv",buildDineroCSV(),"text/csv;charset=utf-8"); toast("CSV de dinero por punto descargado (últimos 100 reportes)"); });
+$("expMoneyBtn").addEventListener("click",function(){ if(!window.SIMA_adminDineroCargado){ toast("Todavía no cargan los reportes de la base: espera unos segundos y vuelve a intentar."); return; } downloadFile("sima-dinero-por-punto.csv",buildDineroCSV(),"text/csv;charset=utf-8"); toast("CSV de dinero por centro de acopio descargado (últimos 100 reportes)"); });
 $("expJsonBtn").addEventListener("click",function(){ downloadFile("sima-respaldo-administrador.json",buildJSON(),"application/json;charset=utf-8"); toast("JSON de respaldo descargado"); });
 /* v1.9.39: descargas nuevas de Exportar. Perfiles espera a que la lista
    real termine de cargar (hasta ~3 s) antes de rendirse. */
@@ -6028,7 +6028,7 @@ $("dayFinishBtn").addEventListener("click",function(){ closeDayReport(); toast("
    Al tocar 12 veces seguidas la palabra SIMA (en el login o en el
    título del encabezado de la app) se abre una ventana emergente con
    TODO lo obtenido al momento, muy concentrado: indicadores del día,
-   Top 1 y ranking de precios por cultivo, entradas y $ por punto, el
+   Top 1 y ranking de precios por cultivo, entradas y $ por centro de acopio, el
    mapa visual de dónde más se ha vendido o comprado y las últimas
    entradas de la bitácora. Todo se calcula al abrir, con los datos
    vivos de la sesión (incluye los reportes capturados en ella).
@@ -6733,7 +6733,7 @@ window.SIMA_FOTOS_R2=SIMA_FOTOS_R2;window.esFotoR2=esFotoR2;window.subirFotoR2=s
    usan si la tabla precios_referencia no se puede leer; el servidor es el
    que manda con el trigger validar_banda_precio. --- */
 var SIMA_REFS_SEMILLA = { "Limón|Persa": 22.50, "Naranja|Valencia": 16.00 };
-/* Los puntos de captura del documento (esquema §6). Sin coordenadas
+/* Los centros de acopio del documento (esquema §6). Sin coordenadas
    inventadas: lat/lon llegan de la base, o quedan en null. */
 var SIMA_PUNTOS_DOCUMENTO = ["Báscula de San Manuel", "La Colmena", "6 de Mayo", "Lomas de San Ángel"];
 var SIMA_FRUTAS = { limon: "Limón", naranja: "Naranja", toronja: "Toronja", mandarina: "Mandarina" };
@@ -7949,7 +7949,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
      (banda, distancia, punto o fecha). Todo lo demás se reintenta. */
   function esRechazoDefinitivo(e) {
     var c = String((e && e.code) || ""), m = String((e && e.message) || "");
-    return c === "23514" || (c === "P0001" && /banda|del punto|coordenadas|punto de captura|fecha de corte/i.test(m));
+    return c === "23514" || (c === "P0001" && /banda|del punto|coordenadas|centro de acopio|fecha de corte/i.test(m));
   }
   function enviarReporteEncolado(item) {
     return sesionViva().then(function (viva) {
@@ -8086,7 +8086,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     /* 2. Punto real de la base de datos. */
     if (!simaCatalogosListos) return error("Todavía se está cargando la lista de puntos. Espera un momento y vuelve a intentar.");
     var punto = puntoRealSeleccionado();
-    if (!punto) return error("Elige un punto de captura de la lista. Sin ese punto el reporte no se puede guardar.");
+    if (!punto) return error("Elige un centro de acopio de la lista. Sin ese punto el reporte no se puede guardar.");
     /* 3. Foto real y GPS real. */
     if (!simaFotoArchivo) return error("Toma la foto del cítrico o de la báscula con el botón de la cámara. Sin foto real el reporte no se puede guardar.");
     var gps = window.gpsData;
@@ -8684,7 +8684,7 @@ function verifEsMio(f){
 function verifNombrePunto(idPunto){
   var cat=(window.simaCatalogos&&window.simaCatalogos.puntos)||[];
   for(var i=0;i<cat.length;i++){ if(cat[i]&&String(cat[i].id_punto)===String(idPunto)) return cat[i].nombre; }
-  return "Punto de captura";
+  return "Centro de acopio";
 }
 function verifNombreCultivo(f){
   var cat=(window.simaCatalogos&&window.simaCatalogos.cultivos)||[];
@@ -8702,7 +8702,7 @@ function verifMunicipioPunto(idPunto){
   for(var i=0;i<cat.length;i++){ if(cat[i]&&String(cat[i].id_punto)===String(idPunto)) return cat[i].municipio||""; }
   return "";
 }
-/* v1.9.43: agrupa los reportes en revisión por punto de captura. Los
+/* v1.9.43: agrupa los reportes en revisión por centro de acopio. Los
    grupos se ordenan por la llegada del reporte más reciente de cada
    grupo (a como van llegando); dentro de cada grupo los reportes quedan
    del más reciente al más viejo (la carga ya viene así). Si un punto no
@@ -9462,7 +9462,7 @@ window.SIMA_VERSION="1.9.71";
     limpiarSugForm();
   });
 
-  /* ---------- v1.9.42: «Sugerir punto de captura» desde el mapa ----------
+  /* ---------- v1.9.42: «Sugerir centro de acopio» desde el mapa ----------
      El botón está junto al mapa (scr-mapa). Lee el GPS, revisa la precisión
      (igual que el reporte: > 100 m no sirve) y busca puntos activos a
      200 m o menos (el radio ya establecido, decidirSugerencia global):
@@ -9485,7 +9485,7 @@ window.SIMA_VERSION="1.9.71";
       '<div style="font-weight:700;margin-top:4px">'+esc(p.nombre)+'</div>'+
       '<p class="small" style="margin:4px 0 0;line-height:1.55">Este punto ya existe y está verificado · a '+d+' m de ti.</p>'+
       '<p class="small muted" style="margin:6px 0 0;line-height:1.55">Esto solo te avisa en pantalla: no cambia nada del punto ni crea sugerencias.</p>'+
-      '<button type="button" class="btn-ghost" id="sugMapaOtroBtn" style="margin-top:10px">Sugerir otro punto</button>'+
+      '<button type="button" class="btn-ghost" id="sugMapaOtroBtn" style="margin-top:10px">Sugerir otro centro de acopio</button>'+
       '</div>'
     );
     var ob=document.getElementById("sugMapaOtroBtn");
@@ -9495,7 +9495,7 @@ window.SIMA_VERSION="1.9.71";
     });
   }
   function sugMapaSelector(lista){
-    var h='<p class="small" style="margin:0 0 8px;line-height:1.55">Hay <b>'+lista.length+' puntos de captura</b> cerca de ti. ¿A cuál te refieres?</p>';
+    var h='<p class="small" style="margin:0 0 8px;line-height:1.55">Hay <b>'+lista.length+' centros de acopio</b> cerca de ti. ¿A cuál te refieres?</p>';
     lista.forEach(function(item,i){
       h+='<button type="button" class="btn-ghost" data-sug-punto="'+i+'" style="width:100%;margin-top:6px;text-align:left">'+esc(item.punto.nombre)+' · a '+Math.round(item.d)+' m</button>';
     });
@@ -9515,7 +9515,7 @@ window.SIMA_VERSION="1.9.71";
     if(btn){ btn.disabled=true; btn.textContent="Leyendo tu ubicación…"; }
     sugMapaPintar('<p class="small muted" style="margin:0;line-height:1.55">Leyendo tu ubicación…</p>');
     function fin(){
-      if(btn){ btn.disabled=false; btn.textContent="Sugerir punto de captura"; }
+      if(btn){ btn.disabled=false; btn.textContent="Sugerir centro de acopio"; }
     }
     if(!navigator.geolocation){
       fin();
@@ -9870,14 +9870,14 @@ window.SIMA_VERSION="1.9.71";
        sin parar, varias veces por segundo. */
   }
 
-  /* ---------- Panel del administrador: puntos de captura (v1.9.29) ----------
+  /* ---------- Panel del administrador: centros de acopio (v1.9.29) ----------
      Lista de puntos verificados de la base, con Revocar / Reactivar /
      Eliminar. Revocar pone activo=false: el punto deja de salir en la
      lista, en el mapa y al reportar, sin borrarse. Eliminar solo se
-     puede si el punto no tiene reportes (la base lo prohíbe con la
+     puede si el centro de acopio no tiene reportes (la base lo prohíbe con la
      llave foránea); si los tiene, se avisa y se sugiere revocar. */
   var puntosAdminWired = false;
-  /* v1.9.38: buscador + orden + revocados aparte en «Puntos de captura ·
+  /* v1.9.38: buscador + orden + revocados aparte en «Centros de acopio ·
      verificados». El texto de búsqueda, el criterio de orden y si la
      sección de revocados está abierta se guardan en variables JS (no en el
      DOM que este render borra), para que sobrevivan a cada repintado. */
@@ -9942,7 +9942,7 @@ window.SIMA_VERSION="1.9.71";
     activos = puntosAdminOrdenar(activos).filter(puntosAdminCoincide);
     revocados = puntosAdminOrdenar(revocados).filter(puntosAdminCoincide);
     if (!lista.length) {
-      box.innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Todavía no hay puntos de captura en la base.</p>';
+      box.innerHTML = '<p class="small muted" style="margin:0;line-height:1.55">Todavía no hay centros de acopio en la base.</p>';
     } else {
       var h = "";
       activos.forEach(function(p){ h += puntosAdminTarjeta(p); });
@@ -10333,7 +10333,7 @@ window.SIMA_VERSION="1.9.71";
       terminarRefresco();
     }
   });
-  /* v1.9.29: botón «Actualizar» de Puntos de captura. Vuelve a traer
+  /* v1.9.29: botón «Actualizar» de Centros de acopio. Vuelve a traer
      los puntos de la base y repinta la lista (activos y revocados). */
   var puntosRefreshBtn = document.getElementById("puntosAdminRefreshBtn");
   if (puntosRefreshBtn) puntosRefreshBtn.addEventListener("click", function(){
@@ -10344,7 +10344,7 @@ window.SIMA_VERSION="1.9.71";
       if (typeof repintarPuntos === "function") { try { repintarPuntos(); } catch (e) {} }
       puntosRefreshBtn.disabled = false;
       puntosRefreshBtn.textContent = "↻ Actualizar";
-      if (typeof toast === "function") toast("Puntos actualizados");
+      if (typeof toast === "function") toast("Centros de acopio actualizados");
     }
     if (typeof window.SIMA_recargarCatalogos === "function") {
       var pr = null;
@@ -11114,7 +11114,7 @@ window.SIMA_VERSION="1.9.71";
       var qr=document.getElementById("qrWrap"), mas=document.getElementById("simpleMas");
       if(qr) qr.style.display="";
       if(mas) mas.textContent="Ocultar más opciones";
-      falla("No hay un punto de captura cerca de tu ubicación. Elige en la lista de abajo el punto donde vendiste.",null);
+      falla("No hay un centro de acopio cerca de tu ubicación. Elige en la lista de abajo el punto donde vendiste.",null);
       if(fPunto) setTimeout(function(){ fPunto.scrollIntoView({behavior:"smooth",block:"center"}); },60);
       return;
     }
