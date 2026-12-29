@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.1.8</title>
+<title>SIMA Cítricos · v2.1.9</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -2470,8 +2470,8 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
         <!-- v2.1.6: zonas citrícolas de México, dentro de Estoy aquí -->
         <div class="card zonas-mx" id="zonasMexico">
           <h3>Zonas citrícolas de México</h3>
-          <p class="zmx-sub">Las principales zonas de comercio citrícola del país. <b>Solo Martínez de la Torre está activo</b> por ahora; las demás son referencia.</p>
-          <div class="zmx-map" id="zmxMap" aria-label="Mapa esquemático de México con 12 estados citrícolas"></div>
+          <p class="zmx-sub">Principales zonas de comercialización citrícola. <b>Solo Martínez de la Torre está activo</b>; las demás son referencia.</p>
+          <div class="zmx-map" id="zmxMap" aria-label="Mapa de México con las principales zonas citrícolas"></div>
           <div class="zmx-chips" id="zmxChips" role="group" aria-label="Estados citrícolas"></div>
           <div class="zmx-det" id="zmxDet" aria-live="polite"></div>
           <p class="zmx-note">Sin precios inventados: solo se publica precio donde hay reportes verificados con foto y GPS.</p>
@@ -2535,7 +2535,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
         </div>
         <div class="securenote" role="note">
           <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
-          <p><b>Por seguridad, solo se muestra información general.</b> Ubicación de centros de acopio y promedios publicados; nunca montos de una persona ni por punto.</p><details class="vm"><summary>¿Por qué?</summary><p class="small muted" style="margin:8px 0 0;line-height:1.55">Así se protege a los centros de acopio: los datos se muestran en forma general, sin detalles que puedan usarse para identificar un lugar en particular.</p></details>
+          <p><b>Por seguridad, solo se muestra información general.</b> Ubicación de centros de acopio y promedios publicados; nunca montos de una persona ni por centro de acopio.</p><details class="vm"><summary>¿Por qué?</summary><p class="small muted" style="margin:8px 0 0;line-height:1.55">Así se protege a los centros de acopio: los datos se muestran en forma general, sin detalles que puedan usarse para identificar un lugar en particular.</p></details>
         </div>
         <div class="card" style="margin-top:12px" id="mapSummary"></div>
         <div class="card" style="margin-top:12px" id="mapDetail"><p class="small muted" style="margin:0;line-height:1.55">Toca un centro de acopio para ver su nombre y su ubicación. No se muestran montos por centro de acopio.</p></div>
@@ -2552,7 +2552,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
             <div id="adminMapWrap"></div>
             <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:10px">
               <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#175C33"></i> Círculo más grande = más dinero en los últimos 100 reportes cargados</span>
-              <span>La etiqueta junto a cada punto es su total en $ de esos reportes</span>
+              <span>La etiqueta junto a cada centro de acopio es su total en $ de esos reportes</span>
             </div>
           </div>
           <div class="card" style="margin-top:12px" id="adminMapSummary"></div>
@@ -2712,7 +2712,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.8</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.9</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -3130,7 +3130,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
       <div class="sec-head" style="margin:17px 0 4px"><h2 style="font-size:14.5px">Top precios por cultivo · $/kg</h2></div>
       <table class="top-table" id="topFruitTable" aria-label="Ranking de precios por cultivo, del Top 1 al último"></table>
       <div class="sec-head" style="margin:17px 0 4px"><h2 style="font-size:14.5px">Entradas y $ por centro de acopio · hoy</h2></div>
-      <table class="top-table" id="topPointTable" aria-label="Ranking de puntos por dinero movido y entradas registradas"></table>
+      <table class="top-table" id="topPointTable" aria-label="Ranking de centros de acopio por dinero movido y entradas registradas"></table>
       <div class="sec-head" style="margin:17px 0 4px"><h2 style="font-size:14.5px">Mapa visual · dónde más se mueve</h2></div>
       <div class="card" style="padding:10px" id="topMapWrap"></div>
       <p class="small" style="margin:8px 2px 0;line-height:1.55" id="topMapNote"></p>
@@ -4184,7 +4184,7 @@ function renderRepMiniMap(){
     return;
   }
   if(typeof L==="undefined"){
-    wrap.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Sin conexión: no se pudo cargar el mapa del punto.</p>';
+    wrap.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Sin conexión: no se pudo cargar el mapa del centro de acopio.</p>';
     return;
   }
   var lat=Number(p.latitud), lng=Number(p.longitud);
@@ -4204,7 +4204,7 @@ function renderRepMiniMap(){
     if(bounds.length>1) repMiniMapLeaflet.fitBounds(bounds,{padding:[30,30],maxZoom:15});
     setTimeout(function(){ if(repMiniMapLeaflet) repMiniMapLeaflet.invalidateSize(); },80);
   }catch(e){
-    wrap.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">No se pudo cargar el mapa del punto.</p>';
+    wrap.innerHTML='<p class="small muted" style="margin:0;line-height:1.55">No se pudo cargar el mapa del centro de acopio.</p>';
     return;
   }
   var badge=$("repMiniMapBadge");
@@ -4212,9 +4212,9 @@ function renderRepMiniMap(){
     if(d===null){
       badge.innerHTML='<span class="small muted">Toma la foto para validar tu ubicación en el mapa.</span>';
     } else if(d<=radioPuntoM(p)){
-      badge.innerHTML='<span style="display:inline-block;background:#E7F6EC;color:#175C33;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px">✓ Coincide con el punto · '+Math.round(d)+' m</span>';
+      badge.innerHTML='<span style="display:inline-block;background:#E7F6EC;color:#175C33;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px">✓ Coincide con el centro de acopio · '+Math.round(d)+' m</span>';
     } else {
-      badge.innerHTML='<span style="display:inline-block;background:#FFF3E0;color:#9A6700;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px">Estás a '+Math.round(d)+' m del punto · acércate a menos de '+radioPuntoM(p)+' m</span>';
+      badge.innerHTML='<span style="display:inline-block;background:#FFF3E0;color:#9A6700;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px">Estás a '+Math.round(d)+' m del centro de acopio · acércate a menos de '+radioPuntoM(p)+' m</span>';
     }
   }
 }
@@ -4325,16 +4325,16 @@ function renderStamp(){
   var fecha=t.toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"});
   var hora=("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2);
   box.style.display="block";
-  box.innerHTML='<div class="gps-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg><b>Sello GPS de la evidencia</b><span class="gps-badge'+(match?"":" bad")+'">'+(match?"✓ Coincide con el punto":"No coincide")+'</span></div>'+
+  box.innerHTML='<div class="gps-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg><b>Sello GPS de la evidencia</b><span class="gps-badge'+(match?"":" bad")+'">'+(match?"✓ Coincide con el centro de acopio":"No coincide")+'</span></div>'+
     '<div class="gps-grid">'+
     '<div><span>Latitud</span><b>'+gpsData.lat.toFixed(6)+'</b></div>'+
     '<div><span>Longitud</span><b>'+gpsData.lng.toFixed(6)+'</b></div>'+
     '<div><span>Centro de acopio</span><b>'+(_pr?_pr.nombre:"Sin centro de acopio elegido")+'</b></div>'+
-    '<div><span>Distancia al punto</span><b>'+(d>=1000?(d/1000).toFixed(2)+" km":Math.round(d)+" m")+'</b></div>'+
+    '<div><span>Distancia al centro de acopio</span><b>'+(d>=1000?(d/1000).toFixed(2)+" km":Math.round(d)+" m")+'</b></div>'+
     '<div><span>Fecha y hora</span><b>'+fecha+' · '+hora+' h</b></div>'+
     '<div><span>Origen</span><b>GPS del dispositivo</b></div></div>'+
-    '<p class="gps-note">Estas coordenadas se guardan con tu reporte para verificar que estabas en el punto.'+(match?"":" <b>El registro debe hacerse en el centro de acopio: actualiza la ubicación estando en el punto o elige el punto correcto.</b>")+'<br>Si estás parado en el punto, el botón de abajo también corrige las coordenadas del punto en la base.</p>'+
-    '<button type="button" class="gps-btn" id="gpsRefresh">Actualizar ubicación del punto</button>';
+    '<p class="gps-note">Estas coordenadas se guardan con tu reporte para verificar que estabas en el centro de acopio.'+(match?"":" <b>El registro debe hacerse en el centro de acopio: actualiza la ubicación estando en el centro de acopio o elige el centro de acopio correcto.</b>")+'<br>Si estás parado en el centro de acopio, el botón de abajo también corrige las coordenadas del centro de acopio en la base.</p>'+
+    '<button type="button" class="gps-btn" id="gpsRefresh">Actualizar ubicación del centro de acopio</button>';
   $("gpsRefresh").addEventListener("click",function(){ actualizarUbicacionPunto(); });
   /* v1.9.38: el sello cambió (nuevo GPS): repintar el mini-mapa del punto. */
   if(typeof renderRepMiniMap==="function"){ try{ renderRepMiniMap(); }catch(e){} }
@@ -4475,7 +4475,7 @@ var ROLES={
   "Lector":{pill:"Rol: Lector",note:"Reporta precios con foto y GPS, y consulta precios del día, históricos y producción. No verifica reportes."},
   "Reportero":{pill:"Rol: Reportero",note:"Captura precios con foto y GPS. Sus reportes entran como «En revisión»."},
   "Verificador":{pill:"Rol: Verificador",note:"Confirma o corrige los reportes del día antes de publicarse como precio oficial."},
-  "Administrador":{pill:"Rol: Administrador",note:"Gestiona usuarios, roles y los puntos; publica el precio del día."}
+  "Administrador":{pill:"Rol: Administrador",note:"Gestiona usuarios, roles y los centros de acopio; publica el precio del día."}
 };
 function renderRoles(){
   $("roleChips").innerHTML = Object.keys(ROLES).map(function(r){
@@ -4753,7 +4753,7 @@ function renderLeafletMap(){
     });
     setTimeout(function(){ if(mapaLeaflet) mapaLeaflet.invalidateSize(); },80);
     var note=$("leafletNote");
-    if(note) note.textContent=conGPS.length>0?("Mapa real: OpenStreetMap. "+conGPS.length+" de "+pts.length+" puntos con ubicación GPS real en la base."):"Mapa real: OpenStreetMap. Todavía ningún punto tiene GPS real en la base.";
+    if(note) note.textContent=conGPS.length>0?("Mapa real: OpenStreetMap. "+conGPS.length+" de "+pts.length+" centros de acopio con ubicación GPS real en la base."):"Mapa real: OpenStreetMap. Todavía ningún centro de acopio tiene GPS real en la base.";
     var sn=document.querySelector("#scr-mapa .source-note");
     if(sn) sn.textContent="Mapa real con OpenStreetMap. Solo se ubican centros de acopio con GPS real guardado en la base.";
     return true;
@@ -4770,7 +4770,7 @@ window.addEventListener("resize", function(){
 function renderMapSVG(svg){
   $("mapWrap").innerHTML=svg;
   var sn=document.querySelector("#scr-mapa .source-note");
-  if(sn) sn.textContent="Mapa esquemático de respaldo, sin precisión real: no ubica puntos sin GPS real. Producción SIAP 2024.";
+  if(sn) sn.textContent="Mapa esquemático de respaldo, sin precisión real: no ubica centros de acopio sin GPS real. Producción SIAP 2024.";
 }
 function renderMap(){
   $("mapDayChips").innerHTML=MAP_DAYS.map(function(d,i){
@@ -5111,7 +5111,7 @@ var adminMapaLeaflet=null;   /* v1.9.32: instancia Leaflet del mapa del administ
    cargados) y su botón «Ver detalle». */
 function adminGroupPopupHTML(members){
   var h='<div style="min-width:160px;line-height:1.45">';
-  if(members.length>1) h+='<b style="font-size:13px">'+members.length+' puntos en este lugar</b>';
+  if(members.length>1) h+='<b style="font-size:13px">'+members.length+' centros de acopio en este lugar</b>';
   members.forEach(function(p){
     var m=(ADMIN_MONEY[p.nombre]&&ADMIN_MONEY[p.nombre][mapDay])||0;
     var r=(ADMIN_REPS[p.nombre]&&ADMIN_REPS[p.nombre][mapDay])||0;
@@ -5198,7 +5198,7 @@ function renderAdminMap(){
       '<div class="s"><b>'+moneyFull(core.total)+'</b><span>total pagado/movido ese día en esos reportes</span></div>'+
       '<div class="s"><b>'+core.reps+'</b><span>reportes de ese día entre los últimos 100</span></div>'+
       '<div class="s"><b>'+(core.reps>0?moneyFull(core.total/core.reps):'—')+'</b><span>promedio por reporte</span></div>'+
-      '<div class="s"><b>'+topP.name+'</b><span>punto con más dinero: '+moneyFull(ADMIN_MONEY[topP.name][mapDay])+'</span></div></div>';
+      '<div class="s"><b>'+topP.name+'</b><span>centro de acopio con más dinero: '+moneyFull(ADMIN_MONEY[topP.name][mapDay])+'</span></div></div>';
   }
   if(adminSel) renderAdminMapDetail();
 }
@@ -5216,11 +5216,11 @@ function renderAdminMapDetail(){
     '<div class="s"><b>'+adminDineroTxt(m)+'</b><span>total pagado / movido este día</span></div>'+
     '<div class="s"><b>'+reps+'</b><span>reportes registrados</span></div>'+
      '<div class="s"><b>'+(reps>0?moneyFull(m/reps):'—')+'</b><span>promedio por reporte</span></div>'+
-    '<div class="s"><b>'+FRUITS[p.crop].name+'</b><span>cultivo principal del punto</span></div></div>'+
+    '<div class="s"><b>'+FRUITS[p.crop].name+'</b><span>cultivo principal del centro de acopio</span></div></div>'+
     '<div class="small muted" style="margin-top:11px">Dinero movido · últimos 4 días (últimos 100 reportes)</div>'+
     sparkSVG(chrono,"#175C33",150,32)+
     '<div class="small" style="line-height:1.6">'+[3,2,1,0].map(function(d){return MAP_DAYS[d]+": <b>"+adminDineroTxt(ADMIN_MONEY[p.name][d])+"</b>"}).join(" · ")+'</div>'+
-    (coord?'<div class="small" style="margin-top:9px;line-height:1.55"><b>Coordenadas del punto:</b> <span style="font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700">'+coord[0].toFixed(6)+", "+coord[1].toFixed(6)+'</span></div>':'')+
+    (coord?'<div class="small" style="margin-top:9px;line-height:1.55"><b>Coordenadas del centro de acopio:</b> <span style="font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700">'+coord[0].toFixed(6)+", "+coord[1].toFixed(6)+'</span></div>':'')+
     '<div class="small muted" style="margin-top:7px;line-height:1.55">'+p.verif+'. En la vista normal no se muestran montos por centro de acopio.</div>'+
     '</div></div>';
 }
@@ -5278,7 +5278,7 @@ var PERFILES_CARGADOS=false;
 var PERFILES_CARGANDO=false;
 var PERFILES_ERROR=null;
 var ROL_TEXTO={administrador:"Administrador",verificador:"Verificador",reportero:"Reportero",lector:"Lector"};
-var ROL_ACT={administrador:"Administra usuarios, puntos y publicación del precio del día",verificador:"Verifica reportes en campo",reportero:"Captura precios en campo",lector:"Solo consulta"};
+var ROL_ACT={administrador:"Administra usuarios, centros de acopio y publicación del precio del día",verificador:"Verifica reportes en campo",reportero:"Captura precios en campo",lector:"Solo consulta"};
 function perfilesCliente(){
   try{
     if(typeof window.SIMA_SUPABASE!=="undefined"&&window.SIMA_SUPABASE.modo==="real"&&typeof window.SIMA_cliente==="function"){
@@ -5795,7 +5795,7 @@ document.addEventListener("click",function(e){
    anclados, junto al resto de selectores de la app. */
 /* Botones de descarga de la pantalla Exportar */
 $("expCsvBtn").addEventListener("click",function(){ downloadFile("sima-registros-coordenadas.csv",buildRegistrosCSV(),"text/csv;charset=utf-8"); toast("CSV de registros y coordenadas descargado"); });
-$("expMoneyBtn").addEventListener("click",function(){ if(!window.SIMA_adminDineroCargado){ toast("Todavía no cargan los reportes de la base: espera unos segundos y vuelve a intentar."); return; } downloadFile("sima-dinero-por-punto.csv",buildDineroCSV(),"text/csv;charset=utf-8"); toast("CSV de dinero por centro de acopio descargado (últimos 100 reportes)"); });
+$("expMoneyBtn").addEventListener("click",function(){ if(!window.SIMA_adminDineroCargado){ toast("Todavía no cargan los reportes de la base: espera unos segundos y vuelve a intentar."); return; } downloadFile("sima-dinero-por-centro-de-acopio.csv",buildDineroCSV(),"text/csv;charset=utf-8"); toast("CSV de dinero por centro de acopio descargado (últimos 100 reportes)"); });
 $("expJsonBtn").addEventListener("click",function(){ downloadFile("sima-respaldo-administrador.json",buildJSON(),"application/json;charset=utf-8"); toast("JSON de respaldo descargado"); });
 /* v1.9.39: descargas nuevas de Exportar. Perfiles espera a que la lista
    real termine de cargar (hasta ~3 s) antes de rendirse. */
@@ -6092,7 +6092,7 @@ function renderTopPanel(){
   var anyPrice=ORDER.some(function(k){return FRUITS[k].price!=null});
   var anyMoney=MAP_POINTS.some(function(p){return ADMIN_MONEY[p.name][0]>0});
   var anyReps=MAP_POINTS.some(function(p){return ADMIN_REPS[p.name][0]>0});
-  $("topWhen").textContent=MAP_DAYS[0]+" · "+MAP_POINTS.length+" puntos en el mapa";
+  $("topWhen").textContent=MAP_DAYS[0]+" · "+MAP_POINTS.length+" centros de acopio en el mapa";
   if(!anyPrice&&!anyMoney&&!anyReps){
     $("topKpis").innerHTML=
       '<div class="s"><b>—</b><span>Sin precio del día todavía</span></div>'+
@@ -6101,7 +6101,7 @@ function renderTopPanel(){
       '<div class="s"><b style="font-size:14.5px;line-height:1.3">Sin datos todavía</b><span>Top 1 en ventas/compras</span></div>';
     $("topFruitTable").innerHTML='<tr><th>#</th><th>Cultivo</th><th class="num">Precio/kg</th><th class="num">Var.</th></tr>'+
       '<tr><td colspan="4" class="small muted" style="padding:10px 0">Aún no hay precios publicados.</td></tr>';
-    $("topPointTable").innerHTML='<tr><th>#</th><th>Punto</th><th class="num">Entradas</th><th class="num">$ movido</th></tr>'+
+    $("topPointTable").innerHTML='<tr><th>#</th><th>Centro de acopio</th><th class="num">Entradas</th><th class="num">$ movido</th></tr>'+
       '<tr><td colspan="4" class="small muted" style="padding:10px 0">Sin reportes todavía.</td></tr>';
     $("topMapWrap").innerHTML='<p class="small muted" style="margin:0;line-height:1.55">Aún no hay dinero movido hoy: el mapa se llena con los primeros reportes verificados.</p>';
     $("topMapNote").innerHTML='Sin datos todavía.';
@@ -6112,7 +6112,7 @@ function renderTopPanel(){
   var pr=MAP_POINTS.map(function(p){return {p:p,money:ADMIN_MONEY[p.name][0],reps:ADMIN_REPS[p.name][0]};}).sort(function(a,b){return b.money-a.money});
   var totMoney=0, totReps=0;
   pr.forEach(function(r){ totMoney+=r.money; totReps+=r.reps; });
-  $("topWhen").textContent=MAP_DAYS[0]+" · "+MAP_POINTS.length+" puntos en el mapa";
+  $("topWhen").textContent=MAP_DAYS[0]+" · "+MAP_POINTS.length+" centros de acopio en el mapa";
   $("topKpis").innerHTML=
     '<div class="s"><b>'+(fr[0].price!=null?money(fr[0].price)+'/kg':'Sin precio')+'</b><span>Top 1 en precio: '+fr[0].full+(fr[0].change!=null?' ('+(fr[0].change>=0?"+":"")+fr[0].change.toFixed(1)+'% en la semana)':' · sin variación registrada')+'</span></div>'+
     '<div class="s"><b>'+adminDineroTxt(totMoney)+'</b><span>dinero movido hoy (últimos 100 reportes)</span></div>'+
@@ -6122,12 +6122,12 @@ function renderTopPanel(){
     fr.map(function(f,i){
       return '<tr><td><span class="rank-n'+(i===0?" r1":"")+'">'+(i+1)+'</span></td><td><b>'+f.full+'</b>'+(i===0?'<span class="top1-tag">TOP 1</span>':'')+'</td><td class="num">'+(f.price!=null?money(f.price):'—')+'</td><td class="num" style="color:'+((f.change!=null&&f.change>=0)?"var(--lime)":"var(--red)")+'">'+(f.change!=null?(f.change>=0?"+":"")+f.change.toFixed(1)+'%':'—')+'</td></tr>';
     }).join("");
-  $("topPointTable").innerHTML='<tr><th>#</th><th>Punto</th><th class="num">Entradas</th><th class="num">$ movido</th></tr>'+
+  $("topPointTable").innerHTML='<tr><th>#</th><th>Centro de acopio</th><th class="num">Entradas</th><th class="num">$ movido</th></tr>'+
     pr.map(function(r,i){
       return '<tr><td><span class="rank-n'+(i===0?" r1":"")+'">'+(i+1)+'</span></td><td><b>'+r.p.name+'</b>'+(i===0?'<span class="top1-tag">TOP 1</span>':'')+'</td><td class="num">'+r.reps+'</td><td class="num">'+adminDineroTxt(r.money)+'</td></tr>';
     }).join("");
   var maxM=pr[0].money;
-  var svg='<svg class="map-svg" viewBox="0 0 360 300" role="img" aria-label="Mapa visual de ventas y compras de hoy: el círculo dorado y más grande es el punto donde más dinero se ha movido">'+
+  var svg='<svg class="map-svg" viewBox="0 0 360 300" role="img" aria-label="Mapa visual de ventas y compras de hoy: el círculo dorado y más grande es el centro de acopio donde más dinero se ha movido">'+
     '<rect class="map-land" x="0" y="0" width="360" height="300" rx="14"/>'+
     '<path class="map-river" d="M30,0 C60,60 20,120 70,170 C110,210 90,260 120,300"/>'+
     '<path class="map-road" d="M0,150 C100,140 220,120 360,100"/>'+
@@ -6988,7 +6988,7 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
       lista.push({ id: siguienteId++, name: pp.nombre, x: x, y: y,
         crop: (v && v.crop) || "limon",
         vol: (v && v.vol) || [null, null, null, null],
-        verif: (v && v.verif) || "Punto activado" });
+        verif: (v && v.verif) || "Centro de acopio activado" });
     });
     window.MAP_POINTS = lista;
     /* Los resúmenes del admin leen ADMIN_MONEY/ADMIN_REPS por nombre
@@ -7246,9 +7246,9 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
         var g2 = document.getElementById("gpsErr");
         /* v1.9.9: mismo mensaje según el motivo (permiso denegado, sin
            señal o tiempo agotado); la acción sigue siendo volver a tomar
-           la foto estando en el punto. */
+           la foto estando en el centro de acopio. */
         var m = (typeof mensajeErrorGps === "function") ? mensajeErrorGps(err) : "No se pudo leer tu ubicación. Prende la ubicación del teléfono e inténtalo de nuevo.";
-        if (g2) { g2.textContent = m + " Vuelve a tomar la foto estando en el punto."; g2.style.display = "block"; }
+        if (g2) { g2.textContent = m + " Vuelve a tomar la foto estando en el centro de acopio."; g2.style.display = "block"; }
       }, { timeout: 8000, enableHighAccuracy: true, maximumAge: 0 } /* v1.9.67: GPS fresco de esta foto */);
     }
   });
@@ -8084,28 +8084,28 @@ var SIMA_KG_NETOS_REJA20 = 19.26;
     if (ce) ce.style.display = "none";
     if (ge) ge.style.display = "none";
     /* 2. Punto real de la base de datos. */
-    if (!simaCatalogosListos) return error("Todavía se está cargando la lista de puntos. Espera un momento y vuelve a intentar.");
+    if (!simaCatalogosListos) return error("Todavía se está cargando la lista de centros de acopio. Espera un momento y vuelve a intentar.");
     var punto = puntoRealSeleccionado();
-    if (!punto) return error("Elige un centro de acopio de la lista. Sin ese punto el reporte no se puede guardar.");
+    if (!punto) return error("Elige un centro de acopio de la lista. Sin ese centro de acopio el reporte no se puede guardar.");
     /* 3. Foto real y GPS real. */
     if (!simaFotoArchivo) return error("Toma la foto del cítrico o de la báscula con el botón de la cámara. Sin foto real el reporte no se puede guardar.");
     var gps = window.gpsData;
-    if (!gps || gps.real !== true) return error("Falta la ubicación real de la foto. Prende la ubicación del teléfono y vuelve a tomar la foto estando en el punto.");
+    if (!gps || gps.real !== true) return error("Falta la ubicación real de la foto. Prende la ubicación del teléfono y vuelve a tomar la foto estando en el centro de acopio.");
     /* v1.9.67: frescura del GPS de la foto (15 min). */
     var gpsCuando = gps.when instanceof Date ? gps.when.getTime() : Number(gps.when || 0);
     if (!gpsCuando || Date.now() - gpsCuando > 15 * 60 * 1000)
-      return error("La ubicación de la foto ya es vieja. Vuelve a tomar la foto estando en el punto para que el GPS sea de ahora.");
+      return error("La ubicación de la foto ya es vieja. Vuelve a tomar la foto estando en el centro de acopio para que el GPS sea de ahora.");
     /* v1.9.14: no se acepta una ubicación imprecisa (> 100 m). */
     var acc = window.simaGpsAcc;
     if (typeof acc === "number" && acc > 100)
       return error("La ubicación del teléfono es poco precisa (±" + Math.round(acc) + " m). Sal a un lugar abierto, espera unos segundos y vuelve a tomar la foto.");
-    /* 4. Distancia al punto: solo si la base ya tiene sus coordenadas reales. */
+    /* 4. Distancia al centro de acopio: solo si la base ya tiene sus coordenadas reales. */
     if (punto.latitud == null || punto.longitud == null)
-      return error("A este punto todavía le faltan sus coordenadas reales de campo. Se cargan con la primera ronda de campo; mientras tanto el reporte no se puede guardar como real.");
+      return error("A este centro de acopio todavía le faltan sus coordenadas reales de campo. Se cargan con la primera ronda de campo; mientras tanto el reporte no se puede guardar como real.");
     var distancia = window.haversineM(gps.lat, gps.lng, Number(punto.latitud), Number(punto.longitud));
     var radioPunto = (typeof radioPuntoM==="function")?radioPuntoM(punto):200;
     if (distancia > radioPunto)
-      return error("Estás a " + Math.round(distancia) + " m del punto " + punto.nombre + ". Acércate al punto (menos de " + radioPunto + " m) y vuelve a tomar la foto.");
+      return error("Estás a " + Math.round(distancia) + " m del centro de acopio " + punto.nombre + ". Acércate al centro de acopio (menos de " + radioPunto + " m) y vuelve a tomar la foto.");
     /* 5. Conversión interna $/reja -> $/kg y kilos (como ya hace el prototipo). */
     var net = (typeof window.netKg === "function") ? window.netKg(pk) : (P.gross - P.tara);
     var precioKg = val / net;
@@ -9096,7 +9096,7 @@ function construirImpresion(){
     var est=r.estado==="ok"?"Verificado":(r.estado==="rech"?"Rechazado":"En revisión");
     return "<tr><td>"+(r.folio||"—")+"</td><td>"+r.fecha+" "+r.hora+"</td><td>"+r.punto+"</td><td>"+r.cultivo+" · "+r.pres+"</td><td>"+money(r.precio)+"</td><td>"+fmtNum(logCant(r))+"</td><td>"+moneyFull(logTotal(r))+"</td><td>"+est+(r.estado==="rech"&&r.motivo?" · "+r.motivo:"")+"</td></tr>";
   }).join("");
-  div.innerHTML="<h1>SIMA Cítricos · Reporte de precios</h1><p>Bitácora de reportes con sello GPS · "+hoy+" · "+COORD_LOGS.length+" registros · Volumen total: "+fmtNum(totalVolKg())+" kg netos</p><table><thead><tr><th>Folio</th><th>Fecha y hora</th><th>Punto</th><th>Cultivo</th><th>Precio</th><th>Cantidad</th><th>Total</th><th>Estado</th></tr></thead><tbody>"+filas+"</tbody></table><p>Reporte solo para el administrador. Los precios son los de la sesión; la producción es SIAP 2024. En público solo se difunde el precio promedio, sin exponer a nadie.</p>";
+  div.innerHTML="<h1>SIMA Cítricos · Reporte de precios</h1><p>Bitácora de reportes con sello GPS · "+hoy+" · "+COORD_LOGS.length+" registros · Volumen total: "+fmtNum(totalVolKg())+" kg netos</p><table><thead><tr><th>Folio</th><th>Fecha y hora</th><th>Centro de acopio</th><th>Cultivo</th><th>Precio</th><th>Cantidad</th><th>Total</th><th>Estado</th></tr></thead><tbody>"+filas+"</tbody></table><p>Reporte solo para el administrador. Los precios son los de la sesión; la producción es SIAP 2024. En público solo se difunde el precio promedio, sin exponer a nadie.</p>";
 }
 function imprimirReporte(){ construirImpresion(); window.print(); }
 
@@ -9333,7 +9333,7 @@ window.SIMA_VERSION="1.9.71";
       var lbl = document.getElementById("sugPhotoLbl");
       if (lbl) lbl.textContent = "Foto agregada · " + f.name;
       var prev = document.getElementById("sugPhotoPrev");
-      if (prev && dataUrl) prev.innerHTML = '<img src="' + dataUrl + '" alt="Foto del punto sugerido" style="width:100%;max-width:340px;border-radius:12px;display:block" />';
+      if (prev && dataUrl) prev.innerHTML = '<img src="' + dataUrl + '" alt="Foto del centro de acopio sugerido" style="width:100%;max-width:340px;border-radius:12px;display:block" />';
       var fe = document.getElementById("sugFotoErr");
       if (fe) fe.style.display = "none";
       /* La foto también toma el GPS, como en el reporte real. Si el GPS
@@ -9447,7 +9447,7 @@ window.SIMA_VERSION="1.9.71";
 
     document.getElementById("sugSuccessTxt").innerHTML =
       "Sugeriste <b>" + esc(nombre) + "</b> (" + sugGps.lat.toFixed(6) + ", " + sugGps.lng.toFixed(6) + ").<br><br>"
-      + "Quedó <b>pendiente</b>: no aparece en el mapa ni en la lista. Una persona verificadora irá al lugar y, si es un punto de venta real, aparecerá en la app."
+      + "Quedó <b>pendiente</b>: no aparece en el mapa ni en la lista. Una persona verificadora irá al lugar y, si es un centro de acopio real, aparecerá en la app."
       + "<br><br>Folio pendiente: se asigna al sincronizar.";
     document.getElementById("sugFormWrap").style.display = "none";
     document.getElementById("sugSuccess").classList.add("show");
@@ -9483,8 +9483,8 @@ window.SIMA_VERSION="1.9.71";
       '<div style="background:#E7F6EC;border:1px solid #16A34A;border-radius:12px;padding:12px 14px">'+
       '<div style="font-weight:800;color:#175C33;font-size:15px">✓ Verificado</div>'+
       '<div style="font-weight:700;margin-top:4px">'+esc(p.nombre)+'</div>'+
-      '<p class="small" style="margin:4px 0 0;line-height:1.55">Este punto ya existe y está verificado · a '+d+' m de ti.</p>'+
-      '<p class="small muted" style="margin:6px 0 0;line-height:1.55">Esto solo te avisa en pantalla: no cambia nada del punto ni crea sugerencias.</p>'+
+      '<p class="small" style="margin:4px 0 0;line-height:1.55">Este centro de acopio ya existe y está verificado · a '+d+' m de ti.</p>'+
+      '<p class="small muted" style="margin:6px 0 0;line-height:1.55">Esto solo te avisa en pantalla: no cambia nada del centro de acopio ni crea sugerencias.</p>'+
       '<button type="button" class="btn-ghost" id="sugMapaOtroBtn" style="margin-top:10px">Sugerir otro centro de acopio</button>'+
       '</div>'
     );
@@ -9569,7 +9569,7 @@ window.SIMA_VERSION="1.9.71";
       var cat=(window.simaCatalogos&&window.simaCatalogos.puntos)||[], cerca=null;
       cat.forEach(function(p){ if(p&&p.activo!==false&&p.latitud!=null&&p.longitud!=null){var d=haversineM(lat,lng,Number(p.latitud),Number(p.longitud)); if(!cerca||d<cerca.d) cerca={p:p,d:d};}});
       var san=cat.filter(function(p){return p&&/san manuel/i.test(p.nombre||"");})[0];
-      var txt='<div class="card" style="padding:12px 14px;margin:0"><b>✓ Ya te ubiqué</b><p class="small muted" style="margin:6px 0 0;line-height:1.55">Precisión ±'+acc+' m.'+(cerca?' Punto con GPS más cercano: <b>'+esc(cerca.p.nombre)+'</b>, a '+Math.round(cerca.d)+' m.':'')+(san&&san.latitud==null?'<br><b>Báscula de San Manuel está activa</b>, pero aún falta guardar su GPS exacto para verla en el mapa y reportar ahí.':'')+'</p></div>';
+      var txt='<div class="card" style="padding:12px 14px;margin:0"><b>✓ Ya te ubiqué</b><p class="small muted" style="margin:6px 0 0;line-height:1.55">Precisión ±'+acc+' m.'+(cerca?' Centro de acopio con GPS más cercano: <b>'+esc(cerca.p.nombre)+'</b>, a '+Math.round(cerca.d)+' m.':'')+(san&&san.latitud==null?'<br><b>Báscula de San Manuel está activa</b>, pero aún falta guardar su GPS exacto para verla en el mapa y reportar ahí.':'')+'</p></div>';
       pintar(txt);
       if(abrirMapa&&typeof go==="function") go("mapa");
       setTimeout(function(){
@@ -9745,7 +9745,7 @@ window.SIMA_VERSION="1.9.71";
           var txt = document.getElementById("sugSuccessTxt");
           var ok = document.getElementById("sugSuccess");
           if (txt && ok && ok.classList.contains("show") && txt.innerHTML.indexOf("Folio pendiente") !== -1) {
-            txt.innerHTML = txt.innerHTML.replace("Folio pendiente: se asigna al sincronizar.", "Folio <b>" + esc(s.folio) + "</b> · guárdalo para preguntar por tu punto.");
+            txt.innerHTML = txt.innerHTML.replace("Folio pendiente: se asigna al sincronizar.", "Folio <b>" + esc(s.folio) + "</b> · guárdalo para preguntar por tu centro de acopio.");
           }
         }
         siguiente();
@@ -9790,8 +9790,8 @@ window.SIMA_VERSION="1.9.71";
       + ' · <a href="https://www.openstreetmap.org/?mlat=' + s.lat + '&mlon=' + s.lng + '#map=16/' + s.lat + '/' + s.lng + '" target="_blank" rel="noopener">ver en el mapa</a>'
       + ' · Folio ' + (s.folio ? '<b>' + esc(s.folio) + '</b>' : 'pendiente') + '</div>';
     if (foto) h += (window.esFotoR2 && window.esFotoR2(foto))
-      ? '<img data-foto-r2="' + esc(foto) + '" alt="Foto del punto sugerido ' + esc(s.nombre) + '" style="width:100%;max-width:340px;border-radius:12px;display:block;margin-top:10px" />'
-      : '<img src="' + esc(foto) + '" alt="Foto del punto sugerido ' + esc(s.nombre) + '" style="width:100%;max-width:340px;border-radius:12px;display:block;margin-top:10px" />';
+      ? '<img data-foto-r2="' + esc(foto) + '" alt="Foto del centro de acopio sugerido ' + esc(s.nombre) + '" style="width:100%;max-width:340px;border-radius:12px;display:block;margin-top:10px" />'
+      : '<img src="' + esc(foto) + '" alt="Foto del centro de acopio sugerido ' + esc(s.nombre) + '" style="width:100%;max-width:340px;border-radius:12px;display:block;margin-top:10px" />';
     if (s.estado === "verificado" && s.constancia) {
       h += '<p class="small" style="margin:10px 0 0;line-height:1.55"><b>Constancia de campo:</b> ' + esc(s.constancia.nota || "Nombre y GPS confirmados en el lugar.") + ' (' + fechaCorta(s.constancia.fecha) + ').</p>';
     }
@@ -9800,7 +9800,7 @@ window.SIMA_VERSION="1.9.71";
       h += '<button type="button" class="btn-primary" data-sug-acc="verificar" data-sug-id="' + esc(s.id) + '" style="margin:0;min-height:48px;padding:10px 16px;font-size:14px">Confirmar en campo</button>';
     }
     if (s.estado === "verificado") {
-      h += '<button type="button" class="btn-primary" data-sug-acc="activar" data-sug-id="' + esc(s.id) + '" style="margin:0;min-height:48px;padding:10px 16px;font-size:14px">Activar punto</button>';
+      h += '<button type="button" class="btn-primary" data-sug-acc="activar" data-sug-id="' + esc(s.id) + '" style="margin:0;min-height:48px;padding:10px 16px;font-size:14px">Activar centro de acopio</button>';
     }
     h += '<button type="button" class="btn-ghost" data-sug-acc="descartar" data-sug-id="' + esc(s.id) + '" style="margin:0;min-height:48px;padding:10px 16px;font-size:14px">Descartar</button>';
     h += '</div></div>';
@@ -9824,7 +9824,7 @@ window.SIMA_VERSION="1.9.71";
       ? '<p class="small" style="margin:0 0 12px;line-height:1.55"><b>Falta crear la tabla puntos_sugeridos en Supabase:</b> las sugerencias se guardan solo en este teléfono. Crea la tabla con el SQL de la v1.9.5 y se sincronizarán solas.</p>'
       : "";
     if (!pendientes.length) {
-      box.innerHTML = notaTabla + '<p class="small muted" style="margin:0;line-height:1.55">No hay sugerencias pendientes. Cuando alguien sugiera un punto nuevo, aparecerá aquí con su nombre, su GPS y su foto.</p>';
+      box.innerHTML = notaTabla + '<p class="small muted" style="margin:0;line-height:1.55">No hay sugerencias pendientes. Cuando alguien sugiera un centro de acopio nuevo, aparecerá aquí con su nombre, su GPS y su foto.</p>';
     } else {
       /* v1.9.20: grupos por municipio según el GPS de cada sugerencia. */
       var porMun = {};
@@ -9952,7 +9952,7 @@ window.SIMA_VERSION="1.9.71";
       var hayRevocados = lista.some(function(p){ return p.activo === false; });
       if (hayRevocados) {
         h += '<details' + (puntosAdminRevocadosAbierto ? ' open' : '') + ' style="margin-top:4px">'
-          + '<summary style="cursor:pointer;font-weight:800;font-size:14px;padding:6px 0;list-style:none">Puntos revocados (' + revocados.length + ') ▸</summary>'
+          + '<summary style="cursor:pointer;font-weight:800;font-size:14px;padding:6px 0;list-style:none">Centros de acopio revocados (' + revocados.length + ') ▸</summary>'
           + '<div style="margin-top:10px">';
         if (revocados.length) {
           revocados.forEach(function(p){ h += puntosAdminTarjeta(p); });
@@ -10167,7 +10167,7 @@ window.SIMA_VERSION="1.9.71";
     if (!hallado) return;
     var s = hallado.s;
     if (s.estado !== "verificado") {
-      if (typeof toast === "function") toast("Primero hay que confirmar el punto en campo.");
+      if (typeof toast === "function") toast("Primero hay que confirmar el centro de acopio en campo.");
       return;
     }
     /* v1.9.19: freno de doble toque (el botón también se deshabilita).
@@ -10194,7 +10194,7 @@ window.SIMA_VERSION="1.9.71";
         yaPunto.verif = "Verificado en campo · activado por el administrador";
         yaPunto.lat = s.lat; yaPunto.lng = s.lng; yaPunto.municipio = munAct;
       } else {
-        POINTS.push({ n: n, name: s.nombre, zone: "Punto sugerido por la comunidad", dist: "—",
+        POINTS.push({ n: n, name: s.nombre, zone: "Centro de acopio sugerido por la comunidad", dist: "—",
           lat: s.lat, lng: s.lng, municipio: munAct,
           time: "Recién activado", done: false, reps: 0, verif: "Verificado en campo · activado por el administrador" });
       }
@@ -10219,7 +10219,7 @@ window.SIMA_VERSION="1.9.71";
       if (typeof renderMap === "function") renderMap();
       renderSugerenciasAdmin();
       cargarSugerenciasRemotas();
-      if (typeof toast === "function") toast("Punto activado: " + s.nombre + " ya está en la lista y en el mapa.");
+      if (typeof toast === "function") toast("Centro de acopio activado: " + s.nombre + " ya está en la lista y en el mapa.");
     }
     /* En modo real, el punto entra primero al catálogo oficial de la base. */
     function activarEnBase(){
@@ -10245,7 +10245,7 @@ window.SIMA_VERSION="1.9.71";
           var txtErr = String((e && (e.message || e.code)) || "") + " " + (e && e.code || "");
           var esDuplicado = /duplicate key|unique|23505|puntos_captura_nombre_municipio_key/i.test(txtErr);
           if (typeof toast === "function") toast(esDuplicado
-            ? "Ese punto ya estaba activado. Recarga la lista con «Refrescar»."
+            ? "Ese centro de acopio ya estaba activado. Recarga la lista con «Refrescar»."
             : (typeof window.SIMA_mensajeLlano === "function" ? window.SIMA_mensajeLlano(e) : "No se pudo activar en la base. Revisa tu conexión o tu rol de administrador."));
         });
     }
@@ -10253,7 +10253,7 @@ window.SIMA_VERSION="1.9.71";
       if (!s.remotoId) {
         /* v1.9.13: sin remotoId la sugerencia nunca llegó a la base (típico:
            sesión de Google de 1 h vencida o sin conexión al sugerir). Antes
-           la activación seguía en local y el aviso "Punto activado" engañaba:
+           la activación seguía en local y el aviso "Centro de acopio activado" engañaba:
            el punto no aparecía en ningún otro dispositivo. Ahora se sube
            primero a la base; si no se puede, NO se activa y se avisa claro.
            La sugerencia queda pendiente. */
@@ -10296,7 +10296,7 @@ window.SIMA_VERSION="1.9.71";
          quedaría solo en este teléfono y en ningún otro lado. */
       liberarActivacion();
       renderSugerenciasAdmin();
-      if (typeof toast === "function") toast("Sin conexión a la base: el punto no se puede activar. Revisa tu conexión.");
+      if (typeof toast === "function") toast("Sin conexión a la base: el centro de acopio no se puede activar. Revisa tu conexión.");
     }
   }
 
@@ -10761,7 +10761,7 @@ window.SIMA_VERSION="1.9.71";
           fp.dispatchEvent(new Event("change",{bubbles:true}));
           window.simaPuntoEsSugerido=true;
           var msg=document.getElementById("fPuntoAutoMsg");
-          if(msg)msg.textContent="🍋 Tu último punto: "+cat[i].nombre+". Si hoy vendes en otro, cámbialo.";
+          if(msg)msg.textContent="🍋 Tu último centro de acopio: "+cat[i].nombre+". Si hoy vendes en otro, cámbialo.";
           break;
         }
       }
@@ -10964,7 +10964,7 @@ window.SIMA_VERSION="1.9.71";
 (function(){
   function pintar(rows){
     var box=document.getElementById("uxZonaLista"); if(!box) return;
-    if(!rows||!rows.length){ box.innerHTML='<p class="small muted">Todavía no hay zona con 3 reportes revisados de 2 puntos. En cuanto junte, aquí sale dónde pagaron mejor.</p>'; return; }
+    if(!rows||!rows.length){ box.innerHTML='<p class="small muted">Todavía no hay zona con 3 reportes revisados de 2 centros de acopio. En cuanto junte, aquí sale dónde pagaron mejor.</p>'; return; }
     var fecha=rows[0].fecha;
     var hoy=rows.filter(function(r){return r.fecha===fecha;}).sort(function(a,b){return b.precio_promedio_kg-a.precio_promedio_kg;});
     var max=Math.max.apply(null,hoy.map(function(r){return Number(r.precio_promedio_kg)||0;}))||1;
@@ -11114,7 +11114,7 @@ window.SIMA_VERSION="1.9.71";
       var qr=document.getElementById("qrWrap"), mas=document.getElementById("simpleMas");
       if(qr) qr.style.display="";
       if(mas) mas.textContent="Ocultar más opciones";
-      falla("No hay un centro de acopio cerca de tu ubicación. Elige en la lista de abajo el punto donde vendiste.",null);
+      falla("No hay un centro de acopio cerca de tu ubicación. Elige en la lista de abajo el centro de acopio donde vendiste.",null);
       if(fPunto) setTimeout(function(){ fPunto.scrollIntoView({behavior:"smooth",block:"center"}); },60);
       return;
     }
@@ -11191,31 +11191,34 @@ window.SIMA_VERSION="1.9.71";
 
 <script>
 /* v2.1.6: mapa esquemático de zonas citrícolas (12 estados del tablero
-   v2.1.8: etiquetas separadas y más chicas, sin encimar ni salirse.
+   v2.1.9: etiquetas separadas y más chicas, sin encimar ni salirse.
    anterior). Solo Martínez activo con precio real 23 dic; demás referencia. */
 (function(){
   var EST=[
-    {n:"Veracruz",x:282,y:162,lx:282,ly:192,c:"Limón, naranja y toronja",pilot:true},
-    {n:"Michoacán",x:172,y:192,lx:172,ly:216,c:"Limón mexicano"},
-    {n:"Tamaulipas",x:272,y:72,lx:272,ly:96,c:"Naranja Valencia"},
-    {n:"San Luis Potosí",x:222,y:122,lx:208,ly:118,a:"end",l:["San Luis","Potosí"],c:"Naranja Valencia"},
-    {n:"Puebla",x:232,y:188,lx:232,ly:212,c:"Naranja"},
-    {n:"Yucatán",x:322,y:218,lx:322,ly:242,c:"Limón y naranja"},
-    {n:"Oaxaca",x:238,y:242,lx:238,ly:266,c:"Limón y naranja"},
-    {n:"Colima",x:122,y:228,lx:122,ly:252,c:"Limón mexicano"},
-    {n:"Sinaloa",x:105,y:102,lx:91,ly:106,a:"end",c:"Naranja y limón"},
-    {n:"Chiapas",x:282,y:278,lx:282,ly:302,c:"Naranja y limón"},
-    {n:"Sonora",x:95,y:52,lx:95,ly:76,c:"Naranja"},
-    {n:"Baja California",x:40,y:36,lx:40,ly:60,l:["Baja","California"],c:"Naranja"}
+    {n:"Baja California",x:52,y:62,lx:52,ly:132,l:["Baja","California"],c:"Naranja"},
+    {n:"Sonora",x:105,y:62,lx:105,ly:48,c:"Naranja"},
+    {n:"Sinaloa",x:132,y:112,lx:118,ly:116,a:"end",c:"Naranja y limón"},
+    {n:"Tamaulipas",x:238,y:88,lx:252,ly:84,a:"start",c:"Naranja Valencia"},
+    {n:"San Luis Potosí",x:218,y:122,lx:204,ly:118,a:"end",l:["San Luis","Potosí"],c:"Naranja Valencia"},
+    {n:"Colima",x:170,y:174,lx:162,ly:196,a:"end",c:"Limón mexicano"},
+    {n:"Michoacán",x:194,y:182,lx:194,ly:206,c:"Limón mexicano"},
+    {n:"Puebla",x:234,y:170,lx:222,ly:192,c:"Naranja"},
+    {n:"Veracruz",x:264,y:146,lx:284,ly:150,a:"start",c:"Limón, naranja y toronja",pilot:true},
+    {n:"Oaxaca",x:236,y:202,lx:232,ly:232,c:"Limón y naranja"},
+    {n:"Chiapas",x:272,y:202,lx:280,ly:232,c:"Naranja y limón"},
+    {n:"Yucatán",x:334,y:130,lx:334,ly:102,c:"Limón y naranja"}
   ];
   var REGS=["Martínez de la Torre","Álamo Temapache","Tlapacoyan","San Rafael","Misantla","Papantla"];
   function render(sel){
     var map=document.getElementById("zmxMap"),chips=document.getElementById("zmxChips"),det=document.getElementById("zmxDet");
     if(!map||!chips||!det) return;
-    var svg='<svg viewBox="0 0 360 320" role="img" aria-label="México, 12 estados citrícolas" style="width:100%;height:auto;display:block">';
+    /* v2.1.9: contorno de México (Baja California + continental con Yucatán) */
+    var svg='<svg viewBox="0 0 360 248" role="img" aria-label="México, 12 zonas citrícolas" style="width:100%;height:auto;display:block">'
+      +'<polygon points="30,26 46,20 52,42 60,74 70,104 76,118 66,120 52,88 40,54 32,36" fill="#C7E4B2" stroke="#147A3A" stroke-width="1.6" stroke-linejoin="round"/>'
+      +'<polygon points="60,40 88,36 118,44 148,40 178,46 205,54 230,62 246,72 250,92 256,112 264,134 276,152 290,166 306,164 314,146 320,124 332,110 348,112 346,134 340,156 326,176 306,184 288,196 272,218 258,234 240,222 222,208 202,196 182,186 164,172 148,152 134,124 118,96 102,70 84,52 68,46" fill="#C7E4B2" stroke="#147A3A" stroke-width="1.6" stroke-linejoin="round"/>';
     EST.forEach(function(e,i){
-      var on=i===sel, r=e.pilot?16:10;
-      /* v2.1.8: etiqueta chica con halo, en su propio lugar (lx/ly), sin encimar */
+      var on=i===sel, r=e.pilot?14:9;
+      /* v2.1.9: etiqueta chica con halo, en su propio lugar (lx/ly), sin encimar */
       var lbl=(e.l||[e.n]).map(function(ln,j){
         return '<text x="'+e.lx+'" y="'+(e.ly+j*11)+'" text-anchor="'+(e.a||"middle")+'" font-size="9.5" font-weight="700" fill="#124426" stroke="#F7F8F1" stroke-width="3" paint-order="stroke">'+ln+'</text>';
       }).join("");
@@ -11237,13 +11240,13 @@ window.SIMA_VERSION="1.9.71";
         }).join("")+"</ul>"+
         '<p class="zmx-note">Último precio publicado de Martínez: Limón Persa $22.63/kg, 23 de diciembre, promedio municipal sin exponer a nadie.</p>';
     }else{
-      det.innerHTML="<b>"+e.n+"</b> · "+e.c+"<br>Zona de referencia. Todavía sin precio en SIMA: se activa cuando haya puntos verificados y reportes con foto y GPS.";
+      det.innerHTML="<b>"+e.n+"</b> · "+e.c+"<br>Zona de referencia. Todavía sin precio en SIMA: se activa cuando haya centros de acopio verificados y reportes con foto y GPS.";
     }
     var els=document.querySelectorAll("[data-zmx]");
     for(var i=0;i<els.length;i++) els[i].addEventListener("click",function(){ render(parseInt(this.getAttribute("data-zmx"),10)); });
   }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){render(0);});
-  else render(0);
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){render(8);});
+  else render(8);
 })();
 </script>
 </body>
