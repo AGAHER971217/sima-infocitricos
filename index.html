@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#175C33" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>SIMA Cítricos · v2.1.13</title>
+<title>SIMA Cítricos · v2.1.14</title>
 <script>try{var _t=localStorage.getItem("sima-theme");if(_t&&["claro","oscuro","verde"].indexOf(_t)>-1)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>/* v1.9.95: telefono real aunque el navegador pida sitio de escritorio:
    el ancho deja de mandar; mandan pantalla, proporcion y tacto. */
@@ -1992,6 +1992,25 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
 .zmx-regs .act{font-weight:800;color:#0E6B31}
 .zmx-note{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
 </style>
+<style>
+/* v2.1.14: calculadora pesado vs reja dentro de Precios */
+.pesado-card{margin-top:14px;padding:16px}
+.pesado-card h3{margin:0 0 2px;font-size:19px}
+.pesado-sub{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.45}
+.pesado-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pesado-field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.pesado-field input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:14px;padding:13px 12px;font-size:19px;font-weight:800;color:#0B3D20;background:var(--surface);min-height:54px}
+.pesado-field input:focus{outline:2.5px solid var(--green);border-color:transparent}
+.pesado-veredicto{margin-top:12px;border-radius:16px;padding:16px;text-align:center;font-size:21px;font-weight:900;line-height:1.3}
+.pesado-veredicto.pesado{background:#E7F6EC;color:#0B5A2A}
+.pesado-veredicto.reja{background:#FFF3D6;color:#7A4A00}
+.pesado-detalle{margin-top:10px;background:var(--green-soft);border-radius:16px;padding:14px;font-size:15.5px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.pesado-detalle b{color:#0B5A2A}
+.pesado-atajos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pesado-atajos button{flex:1;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 10px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:46px}
+.pesado-nota{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+@media(max-width:380px){.pesado-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="splashBorrosa" aria-hidden="true"><div class="sb-fondo"></div><div class="sb-velo"></div><div class="sb-frente"><img src="logo.png" alt="SIMA Cítricos"></div></div>
@@ -2241,6 +2260,27 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           </div>
           <div class="conv-result" id="convResult" aria-live="polite"></div>
           <button type="button" class="conv-copy" id="convCopy">Copiar para WhatsApp</button>
+        </div>
+
+
+        <!-- v2.1.14: calculadora pesado vs reja (vista previa aprobada) -->
+        <div class="card pesado-card" id="pesadoCard">
+          <h3>¿Pesado o por reja?</h3>
+          <p class="pesado-sub">Compara la oferta por reja contra vender pesado por kilo. Reja normal: 21 kg netos.</p>
+          <div class="pesado-grid">
+            <div class="pesado-field"><label for="pesOferta">Oferta por reja ($)</label><input id="pesOferta" type="number" inputmode="decimal" min="0" step="any" value="420"></div>
+            <div class="pesado-field"><label for="pesKilo">Precio por kilo pesado ($)</label><input id="pesKilo" type="number" inputmode="decimal" min="0" step="any" value="18.55"></div>
+            <div class="pesado-field"><label for="pesRejas">¿Cuántas rejas?</label><input id="pesRejas" type="number" inputmode="decimal" min="0" step="any" value="13.5"></div>
+            <div class="pesado-field"><label for="pesKgReja">Kg reales por reja</label><input id="pesKgReja" type="number" inputmode="decimal" min="0" step="any" value="21"></div>
+          </div>
+          <div class="pesado-veredicto" id="pesVeredicto" aria-live="polite"></div>
+          <div class="pesado-detalle" id="pesDetalle"></div>
+          <div class="pesado-atajos">
+            <button type="button" id="pesNormal">Reja normal: 21 kg</button>
+            <button type="button" id="pesEjemplo">Ejemplo: venta 29 dic</button>
+          </div>
+          <button type="button" class="conv-copy" id="pesCopy">Copiar para WhatsApp</button>
+          <p class="pesado-nota">Ejemplo 29 dic: 13.5 rejas, 330 kg reales (24.4 kg por reja), pagaron $6,123 pesado contra $5,670 a $420 por reja. El $18.55/kg de ese día va mezclado con segunda y tercera, no es precio de primera.</p>
         </div>
 
         <div class="sec-head"><h2>Comparativo semanal</h2></div>
@@ -2718,7 +2758,7 @@ button,.btn-primary,.qr-big,.ux-reportar,.ux-puntos{min-height:48px}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.13</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.14</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -6743,7 +6783,7 @@ var SIMA_REFS_SEMILLA = { "Limón|Persa": 22.50, "Naranja|Valencia": 16.00 };
    inventadas: lat/lon llegan de la base, o quedan en null. */
 var SIMA_PUNTOS_DOCUMENTO = ["Báscula de San Manuel", "La Colmena", "6 de Mayo", "Lomas de San Ángel"];
 var SIMA_FRUTAS = { limon: "Limón", naranja: "Naranja", toronja: "Toronja", mandarina: "Mandarina" };
-var SIMA_KG_NETOS_REJA20 = 21; /* v2.1.13 reja 23 kg con limon, vacia 2 kg, neto 21 kg */
+var SIMA_KG_NETOS_REJA20 = 21; /* v2.1.14 reja 23 kg con limon, vacia 2 kg, neto 21 kg */
 
 (function () {
   "use strict";
@@ -11057,7 +11097,7 @@ window.SIMA_VERSION="1.9.71";
       err.style.display="none";
     }catch(ex){}
   },true);
-  /* v2.1.13: localidad por POLIGONO INEGI, no por centro mas cercano.
+  /* v2.1.14: localidad por POLIGONO INEGI, no por centro mas cercano.
      Pompeya es localidad de Atzalan (300230056, 20.0256,-97.0636),
      fuera del municipio de Martinez: antes salia "Independencia" por
      ser el centro mas cercano (3.6 km). Fuera de Martinez no se afirma
@@ -11297,6 +11337,37 @@ window.SIMA_VERSION="1.9.71";
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",arranque);
   else arranque();
+})();
+</script>
+
+<script>
+/* v2.1.14: calculadora pesado vs reja */
+(function(){
+  function $(id){return document.getElementById(id);}
+  function num(id){var v=parseFloat(($(id)||{}).value);return isFinite(v)&&v>0?v:0;}
+  function fmt(n,dec){return n.toLocaleString("es-MX",{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+  function pintar(){
+    var oferta=num("pesOferta"),kilo=num("pesKilo"),rejas=num("pesRejas"),kg=num("pesKgReja");
+    var ver=$("pesVeredicto"),det=$("pesDetalle"); if(!ver||!det)return;
+    if(!(oferta>0&&kilo>0&&rejas>0&&kg>0)){ver.className="pesado-veredicto reja";ver.textContent="Escribe los 4 datos";det.textContent="Oferta por reja, precio por kilo, cuántas rejas y kg reales por reja.";det.dataset.texto="";return;}
+    var totalReja=oferta*rejas,totalKg=rejas*kg,totalPesado=totalKg*kilo,dif=totalPesado-totalReja,equilibrio=oferta/kilo;
+    var ganaPesado=dif>0.005, empate=Math.abs(dif)<=0.005;
+    ver.className="pesado-veredicto "+(ganaPesado?"pesado":"reja");
+    ver.textContent=empate?"Sale igual pesado o por reja":(ganaPesado?"Te conviene pesado":"Te conviene por reja")+" · $"+fmt(Math.abs(dif),2)+" más";
+    det.innerHTML="Por reja: <b>$"+fmt(totalReja,2)+"</b><br>Pesado: "+fmt(totalKg,1)+" kg × $"+fmt(kilo,2)+" = <b>$"+fmt(totalPesado,2)+"</b><br>Equilibrio: si tu reja pasa de <b>"+fmt(equilibrio,1)+" kg</b>, pesado; si viene más ligera, por reja.";
+    det.dataset.texto=(empate?"Sale igual pesado o por reja.":(ganaPesado?"Te conviene pesado":"Te conviene por reja")+", $"+fmt(Math.abs(dif),2)+" más.")+" Por reja $"+fmt(totalReja,2)+"; pesado "+fmt(totalKg,1)+" kg = $"+fmt(totalPesado,2)+". Equilibrio "+fmt(equilibrio,1)+" kg por reja. (SIMA Cítricos)";
+  }
+  ["pesOferta","pesKilo","pesRejas","pesKgReja"].forEach(function(id){var el=$(id);if(el)el.addEventListener("input",pintar);});
+  var normal=$("pesNormal"); if(normal)normal.addEventListener("click",function(){$("pesKgReja").value="21";pintar();});
+  var ej=$("pesEjemplo"); if(ej)ej.addEventListener("click",function(){$("pesOferta").value="420";$("pesKilo").value="18.55";$("pesRejas").value="13.5";$("pesKgReja").value="24.44";pintar();});
+  var copiar=$("pesCopy");
+  if(copiar)copiar.addEventListener("click",function(){
+    var texto=($("pesDetalle")||{}).dataset.texto||""; if(!texto)return;
+    function listo(){copiar.textContent="¡Copiado! Pégalo en WhatsApp";setTimeout(function(){copiar.textContent="Copiar para WhatsApp";},2200);}
+    function fallback(){var ta=document.createElement("textarea");ta.value=texto;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");listo();}catch(e){}ta.remove();}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto).then(listo).catch(fallback);}else fallback();
+  });
+  pintar(); window.SIMA_pesadoPintar=pintar;
 })();
 </script>
 </body>
