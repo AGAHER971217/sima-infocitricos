@@ -2178,6 +2178,17 @@ html[data-theme="verde"] .login-gate{background:linear-gradient(180deg,#123A22 0
 .perm-card,.day-modal,.top-modal{position:fixed;inset:0;left:0;top:0;transform:none;width:100%;max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;box-shadow:none;background:var(--app-bg);padding:calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
 }
 </style>
+<style id="prem2121">
+#scr-inicio.active>#prem2121{order:6}
+.prem2121{background:linear-gradient(160deg,#07140d,#0e2a1a);color:#eafff1;border-radius:26px;padding:18px;margin:14px 0}
+.prem2121 h3{margin:0 0 4px;font-size:20px}.prem2121 .sub{opacity:.82;font-size:13px;margin:0 0 12px}
+.prem-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prem-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:13px;font-size:14px;line-height:1.45}
+.prem-card b{display:block;margin-bottom:3px}.prem-card small{opacity:.85}
+.prem-card input{width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:10px;border:0;font-size:16px;color:#111}
+.prem-wide{grid-column:1/-1}
+@media(max-width:520px){.prem-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <noscript><main style="max-width:720px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;line-height:1.6">
@@ -2397,7 +2408,24 @@ html[data-theme="verde"] .login-gate{background:linear-gradient(180deg,#123A22 0
           <button type="button" class="btn-primary day-report-btn" style="margin-top:14px">Ver resumen de esta sesión</button>
         </div>
 
-        <p class="source-note" id="sourceNoteInicio">Promedio con 3 reportes revisados de hoy. Producción: SIAP 2024. Fuentes: SIAP y <span id="sniimWordMovil" style="cursor:pointer" title="SNIIM">SNIIM</span>.</p>
+        <section class="prem2121" id="prem2121" aria-label="Guía premium del productor">
+<h3>🍋 Guía del productor</h3><p class="sub">Precio real arriba. Lo demás es guía práctica; donde dice Ejemplo, no es dato en vivo.</p>
+<div class="prem-grid">
+<div class="prem-card">🔔<b>Alerta de precio</b><small>Compara el precio publicado de arriba con el anterior. Ejemplo: $18.81 (29 dic) bajó vs $22.63 (23 dic).</small></div>
+<div class="prem-card">🟢<b>¿Hoy compran?</b><small>Aún sin dato confirmado de centros abiertos. Pregunta en tu centro antes de cortar; no afirmamos apertura sin reporte.</small></div>
+<div class="prem-card prem-wide">💰<b>Te queda limpio</b><small>Precio/kg − corte/kg − flete/kg. Escribe tus costos:</small>
+<input id="premPrecio" type="number" inputmode="decimal" placeholder="Precio por kilo, ej. 18.81" aria-label="Precio por kilo">
+<input id="premCorte" type="number" inputmode="decimal" placeholder="Corte por kilo" aria-label="Corte por kilo">
+<input id="premFlete" type="number" inputmode="decimal" placeholder="Flete por kilo" aria-label="Flete por kilo">
+<b id="premLimpio">Te queda: —</b></div>
+<div class="prem-card">📅<b>Calendario del cultivo</b><small>Guía: ene poda ligera · feb abono · floración riego parejo · cosecha mira el precio antes de vender.</small></div>
+<div class="prem-card">🐛<b>Foto de plaga</b><small>Guía: toma foto clara de hoja/fruto y compárala con un técnico. Aún no diagnostica sola.</small></div>
+<div class="prem-card">🧾<b>Mis ventas</b><small>Ejemplo: anota fecha, kilos y precio. Tu historial real está en tus reportes aprobados.</small></div>
+<div class="prem-card">📣<b>Avisos Fomento</b><small>Sin aviso oficial publicado aquí todavía. Cuando Fomento confirme, se publica con fecha.</small></div>
+<div class="prem-card">🌦<b>Clima 7 días</b><small>Guía: si viene lluvia, no fumigues ni abones; espera ventana seca. Revisa pronóstico local antes de aplicar.</small></div>
+<div class="prem-card">📰<b>Noticias del campo</b><small>✂️ Poda sin perder flor · 🌸 Floración a cosecha ene–feb · 🌱 Abono/fertilizante con suelo húmedo · 🍊 Cítricos: precio y plagas.</small></div>
+</div></section>
+<p class="source-note" id="sourceNoteInicio">Promedio con 3 reportes revisados de hoy. Producción: SIAP 2024. Fuentes: SIAP y <span id="sniimWordMovil" style="cursor:pointer" title="SNIIM">SNIIM</span>.</p>
         <div class="tec-respaldo" aria-label="Respaldo académico: Tecnológico Nacional de México e Instituto Tecnológico Superior de Martínez de la Torre"><div class="tec-logos"><span class="tec-logo tec-logo-tecnm" role="img" aria-label="Logotipo del Tecnológico Nacional de México"></span><span class="tec-logo tec-logo-itsmt" role="img" aria-label="Logotipo del Instituto Tecnológico Superior de Martínez de la Torre"></span></div><p>Proyecto académico desarrollado en el ITSMT · TecNM</p></div>
       </section>
 
@@ -2941,7 +2969,7 @@ html[data-theme="verde"] .login-gate{background:linear-gradient(180deg,#123A22 0
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.20</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.21</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -11554,5 +11582,6 @@ window.SIMA_VERSION="1.9.71";
 <script>/* v2.1.16 acceso rapido a herramientas plegadas */
 document.addEventListener('click',function(e){var b=e.target.closest('[data-herramienta]');if(!b)return;var card=document.getElementById(b.getAttribute('data-herramienta'));if(!card)return;var d=card.closest('details');if(d)d.open=true;card.scrollIntoView({behavior:'smooth',block:'start'});});
 </script>
+<script id="prem2121js">(function(){function f(){var p=parseFloat(document.getElementById('premPrecio').value),c=parseFloat(document.getElementById('premCorte').value)||0,fl=parseFloat(document.getElementById('premFlete').value)||0,o=document.getElementById('premLimpio');if(!o)return;o.textContent=isNaN(p)?'Te queda: —':'Te queda: $'+(p-c-fl).toFixed(2)+'/kg limpio';}['premPrecio','premCorte','premFlete'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('input',f)});})();</script>
 </body>
 </html>
