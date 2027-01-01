@@ -2187,7 +2187,16 @@ html[data-theme="verde"] .login-gate{background:linear-gradient(180deg,#123A22 0
 .guia-btn b{display:block;margin:4px 0 2px}.guia-btn small{opacity:.75}
 .guia-btn.on{border-color:#ff8a00;box-shadow:0 0 0 2px #ffd9ad}
 .guia-panel{background:#fff;border:1px solid #dfe8d8;border-radius:18px;padding:16px;margin-top:12px;line-height:1.6;font-size:15px}
-.guia-panel h4{margin:0 0 8px;font-size:17px}.guia-panel input{width:100%;box-sizing:border-box;margin:6px 0;padding:11px;border-radius:12px;border:1px solid #cbd5c0;font-size:16px;color:#17301f;background:#fff}
+.guia-panel h4{margin:0 0 8px;font-size:17px}
+.huerta-paso{border:1px solid #dfe8d8;border-radius:16px;padding:12px;margin:10px 0;background:#fbfef8}
+.huerta-paso h5{margin:0 0 6px;font-size:16px;color:#17301f}
+.huerta-paso label{display:block;font-size:13px;font-weight:700;margin-top:8px;color:#33513c}
+.guia-panel select{width:100%;box-sizing:border-box;margin:6px 0;padding:11px;border-radius:12px;border:1px solid #cbd5c0;font-size:16px;color:#17301f;background:#fff}
+.huerta-res{background:#eef7e6;border:1px solid #cfe3bd;border-radius:14px;padding:12px;margin-top:10px}
+.huerta-linea{display:flex;gap:8px;overflow-x:auto;padding:6px 0;font-size:13px}
+.huerta-linea span{flex:none;background:#fff;border:1px solid #dfe8d8;border-radius:999px;padding:7px 10px}
+.huerta-ejemplo{display:inline-block;background:#fff3d6;border:1px solid #f0d48a;color:#7a5200;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800}
+.guia-panel input{width:100%;box-sizing:border-box;margin:6px 0;padding:11px;border-radius:12px;border:1px solid #cbd5c0;font-size:16px;color:#17301f;background:#fff}
 .guia-meses{display:flex;flex-wrap:wrap;gap:6px}.guia-meses button{padding:8px 11px;border-radius:999px;border:1px solid #cbd5c0;background:#f7fbf3;font-weight:700;cursor:pointer}
 .guia-meses button.on{background:#16803c;color:#fff;border-color:#16803c}
 .guia-dia{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #edf2e6}
@@ -2447,6 +2456,7 @@ html[data-theme="verde"] .login-gate{background:linear-gradient(180deg,#123A22 0
 <div class="guia-grid" id="guiaGrid">
 <button type="button" class="guia-btn" data-guia="clima">🌦<b>Clima 7 días</b><small>Martínez, en vivo</small></button>
 <button type="button" class="guia-btn" data-guia="goes">🛰️<b>Nubes desde el satélite GOES</b><small>México, cada 10 min</small></button>
+<button type="button" class="guia-btn" data-guia="huerta">🌳<b>Mi huerta · Ciclo del limón</b><small>planta → costo real → venta</small></button>
 <button type="button" class="guia-btn" data-guia="calendario">📅<b>Calendario</b><small>poda · abono · flor</small></button>
 <button type="button" class="guia-btn" data-guia="noticias">📰<b>Noticias</b><small>cítricos y mercado</small></button>
 <button type="button" class="guia-btn" data-guia="plaga">🐛<b>Foto de plaga</b><small>sube y te guía</small></button>
@@ -3001,7 +3011,7 @@ html[data-theme="verde"] .login-gate{background:linear-gradient(180deg,#123A22 0
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.26</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.27</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -11662,8 +11672,78 @@ try{fetch(base+'?t='+t,{method:'HEAD',cache:'no-store'}).then(function(r){var lm
 }
 cargar(false);
 }
+function huerta(){
+var KEY='simaHuerta2127';
+var def={zona:'',altitud:'',suelo:'',planta:'Limón Persa',edad:'',hectareas:'1',riego:'',
+insumos:'8000',fertilizante:'14000',jornal:'18000',fumigacion:'9000',riegoCosto:'6000',corte:'9000',flete:'8000',kilos:'6000',precioVenta:''};
+var d={}; for(var k in def)d[k]=def[k];
+var guardado=false;
+try{var raw=localStorage.getItem(KEY); if(raw){var g=JSON.parse(raw); for(var k2 in def) if(g[k2]!=null)d[k2]=g[k2]; guardado=true;}}catch(e){}
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function campo(id,label,tipo,ph){return '<label>'+label+'</label><input id="h_'+id+'" type="'+tipo+'" '+(tipo==='number'?'inputmode="decimal" min="0"':'')+' placeholder="'+ph+'" value="'+esc(d[id])+'">';}
+function sel(id,label,ops){var h='<label>'+label+'</label><select id="h_'+id+'"><option value="">Elige…</option>';ops.forEach(function(o){h+='<option'+(d[id]===o?' selected':'')+'>'+o+'</option>';});return h+'</select>';}
+var lim=(typeof FRUITS!=='undefined'&&FRUITS.limon)?FRUITS.limon:null;
+var precioReal=(lim&&lim.price!=null)?lim.price:null;
+var precioTxt=precioReal!=null?('Precio SIMA publicado: <b>$'+precioReal.toFixed(2)+'/kg</b>'+(lim.priceFecha?' · '+esc(lim.priceFecha):'')+' · promedio de Martínez, sin exponer a nadie.'):'Aún no hay precio SIMA publicado para usar aquí. Escribe el precio que te ofrecen.';
+abrir('<h4>🌳 Mi huerta · Ciclo del limón</h4>'
++'<p>De la planta a la venta, para saber <b>cuánto te cuesta realmente</b> tu limón. '+(guardado?'Tus datos guardados en este teléfono.':'<span class="huerta-ejemplo">Ejemplo editable</span> Cambia los números por los tuyos.')+'</p>'
++'<p><b>Privado:</b> esto se guarda <b>solo en este teléfono</b>. No se sube a ningún servidor en esta fase.</p>'
++'<div class="huerta-linea"><span>🌱 Planta</span><span>🌸 Flor</span><span>🍋 Fruto</span><span>🧺 Cosecha</span><span>💰 Venta</span></div>'
++'<div class="huerta-paso"><h5>1 · Mi parcela</h5>'
++campo('zona','Zona / localidad','text','Ej. Independencia, San Manuel…')
++'<button type="button" class="guia-btn" id="hGps" style="min-height:48px;width:100%"><b>📍 Usar mi GPS para la altitud</b></button><p id="hGpsTxt"></p>'
++campo('altitud','Altitud (metros sobre el mar)','number','Se llena con GPS o escríbela')
++sel('suelo','Tipo de suelo',['Arcilloso','Franco','Arenoso','Franco-arcilloso','Otro / no sé'])
++sel('planta','Tipo de planta / variedad',['Limón Persa','Naranja','Toronja','Mandarina','Fremont','Otro cítrico'])
++campo('edad','Edad de la planta (años)','number','Ej. 8')
++campo('hectareas','Hectáreas','number','Ej. 1')
++sel('riego','Riego',['Temporal','Goteo','Aspersión','Gravedad','Otro'])
++'</div>'
++'<div class="huerta-paso"><h5>2 · Desarrollo del cultivo</h5>'
++'<p>🌸 <b>Floración:</b> riego parejo, cuida abejas.<br>🍋 <b>Cuaje y crecimiento:</b> nutrición y vigilancia de plaga.<br>✂️ <b>Poda y abono:</b> poco y seguido, con suelo húmedo.<br>🐛 <b>Plaga:</b> foto clara en la tarjeta «Foto de plaga».</p>'
++'<p>El clima y las nubes ya están en esta Guía: toca <b>Clima 7 días</b> y <b>Nubes desde el satélite GOES</b> antes de fumigar o abonar.</p></div>'
++'<div class="huerta-paso"><h5>3 · Costos del ciclo ($)</h5>'
++campo('insumos','Insumos / planta','number','')
++campo('fertilizante','Fertilizante / abono','number','')
++campo('jornal','Jornal / mano de obra','number','')
++campo('fumigacion','Fumigación','number','')
++campo('riegoCosto','Riego','number','')
++campo('corte','Corte / cosecha','number','')
++campo('flete','Flete','number','')
++campo('kilos','Kilos que esperas cosechar','number','')
++'<div class="huerta-res" id="hCosto"></div></div>'
++'<div class="huerta-paso"><h5>4 · Cosecha y venta</h5><p>'+precioTxt+'</p>'
++campo('precioVenta','Precio de venta por kilo ($)','number',precioReal!=null?'Déjalo vacío para usar el precio SIMA':'Escribe el precio que te ofrecen')
++'<div class="huerta-res" id="hVenta"></div></div>'
++'<div class="huerta-paso"><h5>¿De dónde sale cada dato?</h5><p>Parcela y costos: <b>tú</b>. Altitud: <b>GPS de tu teléfono</b> si lo permites. Clima: Open-Meteo. Nubes: GOES-19 CIRA/NOAA. Precio: promedio SIMA publicado. Sensores de suelo/clima en huerta: fase siguiente.</p></div>'
++'<button type="button" class="guia-btn" id="hBorrar" style="min-height:48px;width:100%"><b>🗑 Borrar mis datos de este teléfono</b></button>');
+function num(id){var el=document.getElementById('h_'+id);var v=el?parseFloat(el.value):NaN;return isNaN(v)?0:v;}
+function guardar(){var o={};Object.keys(def).forEach(function(id){var el=document.getElementById('h_'+id);if(el)o[id]=el.value;});try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function pintar(){
+var total=num('insumos')+num('fertilizante')+num('jornal')+num('fumigacion')+num('riegoCosto')+num('corte')+num('flete');
+var kilos=num('kilos'),costoKg=kilos>0?total/kilos:0;
+var c=document.getElementById('hCosto');
+c.innerHTML=kilos>0?('Costo total del ciclo: <b>$'+total.toLocaleString('es-MX',{maximumFractionDigits:2})+'</b><br>Tu costo real: <b>$'+costoKg.toFixed(2)+'/kg</b> · <b>$'+(costoKg*21).toFixed(2)+' por reja</b> (21 kg netos)')
+:'Escribe tus costos y los kilos que esperas para ver tu costo real por kilo y por reja.';
+var pv=num('precioVenta'); if(!(pv>0))pv=precioReal||0;
+var v=document.getElementById('hVenta');
+if(kilos>0&&pv>0){var ingreso=pv*kilos,gan=ingreso-total;
+v.innerHTML='<b>'+(gan>=0?'✅ Sí, te queda limpio':'⚠️ Así no te queda limpio')+'</b><br>Venta: '+kilos.toLocaleString('es-MX')+' kg × $'+pv.toFixed(2)+' = <b>$'+ingreso.toLocaleString('es-MX',{maximumFractionDigits:2})+'</b><br>'+(gan>=0?'Te quedan':'Te faltan')+': <b>$'+Math.abs(gan).toLocaleString('es-MX',{maximumFractionDigits:2})+'</b> ('+(gan/kilos>=0?'+':'−')+'$'+Math.abs(gan/kilos).toFixed(2)+'/kg sobre tu costo).<br>Antes de vender, mira el precio 🍋';}
+else{v.innerHTML='Con tu costo y un precio de venta aquí verás si te queda limpio.';}
+}
+Object.keys(def).forEach(function(id){var el=document.getElementById('h_'+id);if(el){el.addEventListener('input',function(){guardar();pintar();});el.addEventListener('change',function(){guardar();pintar();});}});
+document.getElementById('hGps').onclick=function(){var t=document.getElementById('hGpsTxt');
+if(!navigator.geolocation){t.textContent='Este teléfono no dio GPS. Escribe la altitud a mano.';return;}
+t.textContent='Buscando tu ubicación…';
+navigator.geolocation.getCurrentPosition(function(pos){var alt=pos.coords.altitude;
+if(alt!=null&&isFinite(alt)){document.getElementById('h_altitud').value=Math.round(alt);guardar();t.textContent='Altitud de tu GPS: '+Math.round(alt)+' m. Tu ubicación no se guardó ni se subió.';}
+else{t.textContent='Tu GPS no dio altitud. Escríbela a mano si la sabes.';}},
+function(){t.textContent='Sin permiso de ubicación. Escribe la altitud a mano si la sabes.';},{timeout:8000,maximumAge:600000});};
+document.getElementById('hBorrar').onclick=function(){try{localStorage.removeItem(KEY);}catch(e){}huerta();};
+pintar();
+}
 var acciones={
-clima:clima, goes:goes, calendario:calendario, limpio:limpio, ventas:ventas,
+clima:clima, huerta:huerta, goes:goes, calendario:calendario, limpio:limpio, ventas:ventas,
 noticias:function(){abrir(noticias)},
 plaga:function(){abrir('<h4>🐛 Foto de plaga</h4><p>Sube una foto clara de hoja o fruto. SIMA todavía no diagnostica sola: la foto queda aquí para que la compares y la muestres a un técnico.</p><input id="gPlaga" type="file" accept="image/*"><div id="gPlagaPrev"></div><p>Guía rápida: foto de cerca, con luz, hoja por arriba y por abajo, y fruto afectado. Anota cuándo empezó y si es en todo el árbol o en una parte.</p>');
 document.getElementById('gPlaga').onchange=function(e){var f=e.target.files[0];if(!f)return;var img=document.createElement('img');img.style.cssText='width:100%;border-radius:14px;margin-top:8px';img.src=URL.createObjectURL(f);var d=document.getElementById('gPlagaPrev');d.innerHTML='';d.appendChild(img);};},
