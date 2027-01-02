@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-theme="claro">
+<html lang="es" data-theme="oscuro">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -2313,8 +2313,8 @@ html[data-theme="oscuro"] .tabbar.normal .fab-lbl{color:#E2E8F0}
         <span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Martínez de la Torre, Ver.</span>
         <span class="guest-badge" id="guestBadge" style="display:none;background:#e8f3ec;color:#1f6f43;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;width:fit-content">Modo Invitado</span>
       </div>
-      <button class="iconbtn" id="themeBtn" aria-label="Cambiar tema: claro, oscuro o verde" title="Cambiar tema">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
+      <button class="iconbtn" id="themeBtn" aria-label="Cambiar color: claro u oscuro" title="Claro / Oscuro" style="width:auto;padding:0 10px;gap:5px;display:inline-flex;align-items:center;font-weight:800;font-size:12px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg><span id="themeLbl">Oscuro</span>
       </button>
       <button class="iconbtn" id="bellBtn" aria-label="Notificaciones">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9ZM10 20a2.2 2.2 0 0 0 4 0"/></svg>
@@ -3038,7 +3038,7 @@ html[data-theme="oscuro"] .tabbar.normal .fab-lbl{color:#E2E8F0}
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.33</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.34</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -5007,15 +5007,15 @@ function setTheme(t){
   if(THEMES.indexOf(t)<0) t="claro";
   document.documentElement.setAttribute("data-theme",t);
   try{localStorage.setItem("sima-theme",t)}catch(e){}
-  var b=$("themeBtn"); if(b) b.setAttribute("aria-label","Tema actual: "+THEME_LBL[t]+". Tocar para cambiar de tema");
+  var b=$("themeBtn"); if(b) b.setAttribute("aria-label","Color actual: "+THEME_LBL[t]+". Tocar para cambiar claro u oscuro"); var tl=$("themeLbl"); if(tl) tl.textContent=THEME_LBL[t];
   var chips=document.querySelectorAll("[data-theme-set]");
   for(var i=0;i<chips.length;i++) chips[i].classList.toggle("on", chips[i].getAttribute("data-theme-set")===t);
 }
 $("themeBtn").addEventListener("click",function(){
-  var i=THEMES.indexOf(currentTheme());
-  var n=THEMES[(i+1)%THEMES.length];
-  setTheme(n); toast("Tema "+THEME_LBL[n]+" activado");
+  var n=currentTheme()==="oscuro"?"claro":"oscuro";
+  setTheme(n); toast("Color "+THEME_LBL[n]+" activado y guardado");
 });
+setTheme(currentTheme());
 document.addEventListener("click",function(e){
   var el=e.target.closest("[data-theme-set]");
   if(el){ setTheme(el.getAttribute("data-theme-set")); toast("Tema "+THEME_LBL[el.getAttribute("data-theme-set")]+" activado"); }
