@@ -2197,6 +2197,7 @@ html[data-theme="verde"] .login-gate{background:linear-gradient(180deg,#123A22 0
 .huerta-linea span{flex:none;background:#fff;border:1px solid #dfe8d8;border-radius:999px;padding:7px 10px}
 .huerta-ejemplo{display:inline-block;background:#fff3d6;border:1px solid #f0d48a;color:#7a5200;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800}
 .guia-panel input{width:100%;box-sizing:border-box;margin:6px 0;padding:11px;border-radius:12px;border:1px solid #cbd5c0;font-size:16px;color:#17301f;background:#fff}
+.plaga-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.plaga-chips button{padding:11px 13px;border-radius:999px;border:1px solid #cbd5c0;background:#fff;font-weight:700;cursor:pointer;font-size:14px}.plaga-chips button.on{background:#b45309;color:#fff;border-color:#b45309}.plaga-aviso{background:#fff7e0;border:1px solid #f0d48a;border-radius:12px;padding:10px 12px;line-height:1.5}
 .guia-meses{display:flex;flex-wrap:wrap;gap:6px}.guia-meses button{padding:8px 11px;border-radius:999px;border:1px solid #cbd5c0;background:#f7fbf3;font-weight:700;cursor:pointer}
 .guia-meses button.on{background:#16803c;color:#fff;border-color:#16803c}
 .guia-dia{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #edf2e6}
@@ -3012,7 +3013,7 @@ html[data-theme="verde"] .login-gate{background:linear-gradient(180deg,#123A22 0
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.29</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.30</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -11813,11 +11814,82 @@ document.getElementById('cMenos').onclick=function(){var el=document.getElementB
 Object.keys(def).forEach(function(id){var el=document.getElementById('c_'+id);if(el){el.addEventListener('input',function(){guardar();pintar();});}});
 pintar();
 }
+
+function plaga(){
+var KEY='simaPlaga2130';
+var sintomas=[
+['manchas','🟤 Manchas en hoja o fruto'],
+['hollin','⚫ Negro como hollín'],
+['telarana','🕸️ Telaraña o polvo fino'],
+['algodon','☁️ Blanco como algodón'],
+['enrolladas','🍃 Hojas enrolladas o brote torcido'],
+['minas','〰️ Rayitas / minas en la hoja'],
+['picado','🍋 Fruto picado o caído'],
+['amarillas','🟡 Hojas amarillas moteadas'],
+['gomosis','🌳 Goma o pudrición en el tronco'],
+['insectos','🐛 Insectos a la vista']];
+var males=[
+{n:'Ácaros / araña roja',s:['telarana','manchas','amarillas'],d:'Puntos finos, hoja como polvosa o bronceada y telaraña fina, más en tiempo seco y caliente.'},
+{n:'Cochinilla / escama',s:['algodon','hollin','insectos'],d:'Bolitas o costras pegadas en hoja, rama o fruto; deja melaza y luego hollín negro.'},
+{n:'Fumagina (hollín) por mosca blanca o cochinilla',s:['hollin','algodon','insectos'],d:'Capa negra como tizne sobre la hoja. Casi siempre viene de insectos que dejan melaza.'},
+{n:'Minador de la hoja',s:['minas','enrolladas'],d:'Caminitos brillantes dentro de la hoja nueva y hoja que se enrolla, más en brote tierno.'},
+{n:'Psílido asiático (ojo: transmite HLB)',s:['enrolladas','insectos','amarillas'],d:'Insectito en brote nuevo y brote torcido. Es grave porque puede transmitir el HLB; avisa a un técnico.'},
+{n:'Mosca de la fruta',s:['picado'],d:'Fruto con piquete, se ablanda y se cae antes de tiempo; adentro puede traer larva.'},
+{n:'Antracnosis / mancha de hongo',s:['manchas','picado'],d:'Manchas oscuras en hoja o fruto, más con lluvia y humedad; el fruto se mancha y se cae.'},
+{n:'Posible HLB (enverdecimiento) — grave',s:['amarillas','enrolladas','picado'],d:'Amarillo moteado disparejo en la hoja, fruto chico o deformado y caída. No se confirma con foto: necesita técnico y laboratorio.'},
+{n:'Gomosis (Phytophthora)',s:['gomosis','amarillas'],d:'Goma y corteza podrida en el tronco, cerca del suelo; el árbol se amarilla y se debilita.'}];
+var sel={}; var fotoFile=null;
+var hist=[]; try{hist=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+var chips=sintomas.map(function(x){return '<button type="button" data-sint="'+x[0]+'">'+x[1]+'</button>';}).join('');
+var hHist=hist.length?'<div class="huerta-paso"><h5>Tu historial en este teléfono</h5>'+hist.slice(0,5).map(function(x){return '<div class="guia-dia"><span>'+esc(x.f)+'</span><span>'+esc(x.r)+'</span></div>';}).join('')+'</div>':'';
+abrir('<h4>🐛 Foto de plaga</h4>'
++'<p class="plaga-aviso"><b>SIMA todavía no diagnostica con IA.</b> Te guía con la foto y tus síntomas y te dice <b>a qué se parece</b>, sin diagnóstico definitivo. La confirmación es de un técnico.</p>'
++'<div class="huerta-paso"><h5>1 · Foto guiada</h5><p>📷 De cerca y con luz de día, <b>sin flash</b>.<br>🍃 Hoja afectada <b>por arriba y por abajo</b>.<br>🍋 Fruto afectado si hay.<br>🌳 Una foto del árbol completo para ver si es una parte o todo.</p>'
++'<input id="gPlaga" type="file" accept="image/*"><div id="gPlagaPrev"></div></div>'
++'<div class="huerta-paso"><h5>2 · ¿Qué ves? Toca todo lo que aplique</h5><div class="plaga-chips">'+chips+'</div>'
++'<label>¿Desde cuándo y en cuántos árboles?</label><input id="gPlagaNota" type="text" placeholder="Ej. hace 2 semanas, 3 árboles de la orilla">'
++'<button type="button" class="guia-btn" id="gPlagaVer" style="min-height:52px;width:100%"><b>🔎 Ver a qué se parece</b></button>'
++'<div id="gPlagaRes"></div></div>'
++'<div class="huerta-paso"><h5>3 · Qué hacer hoy</h5><p>🚫 <b>No fumigues a ciegas:</b> producto equivocado gasta dinero y mata abejas.<br>✂️ No muevas fruta ni ramas enfermas a otra huerta.<br>📱 Muestra foto y resumen a un técnico o a Fomento Agropecuario.<br>⚠️ Si se parece a HLB o psílido, avisa pronto: es de reporte.</p>'
++'<button type="button" class="guia-btn" id="gPlagaShare" style="min-height:52px;width:100%"><b>📲 Compartir foto y resumen</b></button>'
++'<button type="button" class="guia-btn" id="gPlagaCopy" style="min-height:48px;width:100%;margin-top:8px"><b>Copiar resumen</b></button>'
++'<p id="gPlagaMsg"></p></div>'+hHist);
+var resumen='';
+function calcular(){
+var marcados=Object.keys(sel).filter(function(k){return sel[k];});
+var res=document.getElementById('gPlagaRes');
+if(!marcados.length){res.innerHTML='<p>Toca al menos un síntoma de arriba.</p>';resumen='';return;}
+var punt=males.map(function(m){var c=m.s.filter(function(x){return sel[x];}).length;return {m:m,c:c};}).filter(function(x){return x.c>0;}).sort(function(a,b){return b.c-a.c;});
+var top=punt.slice(0,3);
+var conf=marcados.length>=3?'media-baja':(marcados.length===2?'baja':'muy baja');
+var nombres=sintomas.filter(function(x){return sel[x[0]];}).map(function(x){return x[1].replace(/^\S+\s/,'');});
+var nota=document.getElementById('gPlagaNota').value.trim();
+res.innerHTML='<div class="huerta-res"><b>Se parece a</b> (confianza '+conf+', no es diagnóstico):'
++top.map(function(x,i){return '<p><b>'+(i+1)+'. '+esc(x.m.n)+'</b><br>'+esc(x.m.d)+'</p>';}).join('')
++'<p>Para confirmar: foto clara por ambos lados de la hoja y revisión de un técnico en la huerta.</p></div>';
+resumen='SIMA Cítricos · Foto de plaga\nSíntomas: '+nombres.join(', ')+(nota?'\nNota: '+nota:'')+'\nSe parece a: '+top.map(function(x){return x.m.n;}).join(' / ')+' (confianza '+conf+', no es diagnóstico; falta revisión de técnico).';
+hist.unshift({f:new Date().toLocaleDateString('es-MX'),r:top[0]?top[0].m.n:'sin parecido claro'});
+hist=hist.slice(0,20); try{localStorage.setItem(KEY,JSON.stringify(hist));}catch(e){}
+}
+panel.querySelectorAll('[data-sint]').forEach(function(b){b.onclick=function(){var k=b.dataset.sint;sel[k]=!sel[k];b.classList.toggle('on',!!sel[k]);};});
+document.getElementById('gPlaga').onchange=function(e){var f=e.target.files[0];if(!f)return;fotoFile=f;var img=document.createElement('img');img.alt='Foto de hoja o fruto afectado';img.style.cssText='width:100%;border-radius:14px;margin-top:8px;display:block';img.src=URL.createObjectURL(f);var d=document.getElementById('gPlagaPrev');d.innerHTML='';d.appendChild(img);};
+document.getElementById('gPlagaVer').onclick=calcular;
+document.getElementById('gPlagaCopy').onclick=function(){if(!resumen)calcular();if(!resumen)return;var msg=document.getElementById('gPlagaMsg');
+function listo(){msg.textContent='¡Copiado! Pégalo donde quieras.';}
+function fb(){var ta=document.createElement('textarea');ta.value=resumen;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');listo();}catch(e){msg.textContent=resumen;}ta.remove();}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(resumen).then(listo).catch(fb);}else fb();};
+document.getElementById('gPlagaShare').onclick=function(){if(!resumen)calcular();if(!resumen)return;var msg=document.getElementById('gPlagaMsg');
+var datos={title:'SIMA · Foto de plaga',text:resumen};
+try{if(fotoFile&&navigator.canShare&&navigator.canShare({files:[fotoFile]}))datos.files=[fotoFile];}catch(e){}
+if(navigator.share){navigator.share(datos).catch(function(){});}
+else{window.open('https://wa.me/?text='+encodeURIComponent(resumen),'_blank');msg.textContent='Se abrió WhatsApp con el resumen. Adjunta tu foto en el chat.';}};
+}
+
 var acciones={
 clima:clima, huerta:huerta, contar:contar, goes:goes, calendario:calendario, limpio:limpio, ventas:ventas,
 noticias:function(){abrir(noticias)},
-plaga:function(){abrir('<h4>🐛 Foto de plaga</h4><p>Sube una foto clara de hoja o fruto. SIMA todavía no diagnostica sola: la foto queda aquí para que la compares y la muestres a un técnico.</p><input id="gPlaga" type="file" accept="image/*"><div id="gPlagaPrev"></div><p>Guía rápida: foto de cerca, con luz, hoja por arriba y por abajo, y fruto afectado. Anota cuándo empezó y si es en todo el árbol o en una parte.</p>');
-document.getElementById('gPlaga').onchange=function(e){var f=e.target.files[0];if(!f)return;var img=document.createElement('img');img.style.cssText='width:100%;border-radius:14px;margin-top:8px';img.src=URL.createObjectURL(f);var d=document.getElementById('gPlagaPrev');d.innerHTML='';d.appendChild(img);};},
+plaga:plaga,
 compran:function(){abrir('<h4>🟢 ¿Hoy compran?</h4><p>Aún no hay dato confirmado de centros abiertos hoy, y SIMA no afirma apertura sin reporte.</p><p>Antes de cortar: pregunta en tu centro de acopio si hoy reciben, a qué hora y qué calidades. El movimiento del limón suele empezar después de las 10:00.</p><p>Cuando los centros confirmen diario, aquí se verá abierto/cerrado con hora.</p>')},
 fomento:function(){abrir('<h4>📣 Avisos Fomento</h4><p>Sin aviso oficial publicado aquí todavía.</p><p>Cuando Fomento Agropecuario confirme un apoyo, fecha o requisito, se publica aquí con fecha y fuente. No te fíes de avisos sin fecha ni dependencia.</p>')}
 };
