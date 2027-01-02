@@ -2198,6 +2198,13 @@ html[data-theme="verde"] .login-gate{background:linear-gradient(180deg,#123A22 0
 .huerta-ejemplo{display:inline-block;background:#fff3d6;border:1px solid #f0d48a;color:#7a5200;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800}
 .guia-panel input{width:100%;box-sizing:border-box;margin:6px 0;padding:11px;border-radius:12px;border:1px solid #cbd5c0;font-size:16px;color:#17301f;background:#fff}
 .plaga-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.plaga-chips button{padding:11px 13px;border-radius:999px;border:1px solid #cbd5c0;background:#fff;font-weight:700;cursor:pointer;font-size:14px}.plaga-chips button.on{background:#b45309;color:#fff;border-color:#b45309}.plaga-aviso{background:#fff7e0;border:1px solid #f0d48a;border-radius:12px;padding:10px 12px;line-height:1.5}
+.tut-plaga{border:2px solid #b7d94a;border-radius:18px;padding:14px;margin:10px 0;background:linear-gradient(180deg,#f4ffe8,#fff)}
+.tut-prog{height:10px;background:#e3ecd9;border-radius:99px;overflow:hidden;margin:8px 0}.tut-prog i{display:block;height:100%;background:#2e7d32;border-radius:99px;transition:width .25s}
+.tut-paso{min-height:300px}.tut-paso h5{font-size:19px;margin:4px 0 8px;color:#17301f}.tut-paso p{line-height:1.55}
+.tut-nav{display:flex;gap:8px;margin-top:12px}.tut-nav button{flex:1;min-height:54px;border-radius:14px;border:1px solid #cbd5c0;background:#fff;font-weight:800;font-size:16px;cursor:pointer}.tut-nav button.pri{background:#2e7d32;color:#fff;border-color:#2e7d32}.tut-nav button:disabled{opacity:.4}
+.tut-phone{max-width:320px;margin:10px auto;border:3px solid #17301f;border-radius:26px;padding:14px;background:#fbfef8;text-align:center}
+.tut-chip{display:inline-block;padding:9px 12px;border:1px solid #cbd5c0;border-radius:999px;margin:4px;background:#fff;font-weight:700;cursor:pointer}.tut-chip.on{background:#b45309;color:#fff}
+.tut-comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.tut-comp button{padding:12px 6px;border-radius:14px;border:1px solid #dfe8d8;background:#fff;font-weight:800;cursor:pointer}.tut-comp button.on{border-color:#ff8a00;box-shadow:0 0 0 2px #ffd9ad}
 .guia-meses{display:flex;flex-wrap:wrap;gap:6px}.guia-meses button{padding:8px 11px;border-radius:999px;border:1px solid #cbd5c0;background:#f7fbf3;font-weight:700;cursor:pointer}
 .guia-meses button.on{background:#16803c;color:#fff;border-color:#16803c}
 .guia-dia{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #edf2e6}
@@ -3013,7 +3020,7 @@ html[data-theme="verde"] .login-gate{background:linear-gradient(180deg,#123A22 0
           <button type="button" class="refresh-btn" data-refresh="perfil" title="Actualizar perfil" aria-label="Actualizar perfil" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 1.2 4"/><path d="M20.5 4.5v6.5h-6.5"/></svg></button>
         </div>
         <p class="small muted" style="margin:12px 0 0;line-height:1.55">Instituto Tecnológico Superior de Martínez de la Torre, Veracruz.</p>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.30</p>
+        <p class="small muted" style="margin:4px 0 0;line-height:1.55">SIMA Cítricos · v2.1.31</p>
 
         <div class="qr-wrap qr2" id="qrPerfil"><div class="qr-head"><img class="simon-img" src="logo.png" alt="Simón el limón" width="64" height="64" loading="lazy" decoding="async"><div class="qr-bubble">Tu perfil 🍋<small>¿Qué buscas? Toca un botón.</small></div></div><div class="qr-grid"><button type="button" class="qr-big" data-qr-scroll="myReports"><span class="qr-emo">🧾</span>Mis reportes</button><button type="button" class="qr-big" data-go="reportar"><span class="qr-emo">📸</span>Reportar y ganar +10</button><button type="button" class="qr-big" data-qr-scroll="logoutBtn"><span class="qr-emo">👤</span>Mi cuenta</button><button type="button" class="qr-big" data-go="inicio"><span class="qr-emo">🏠</span>Ir a Inicio</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Simón el limón 🍋</p><div class="qr-grid"><button type="button" class="qr-big" data-simon-set="si">✅ Simón: sí</button><button type="button" class="qr-big" data-simon-set="no">🔕 Simón: no</button></div><p class="qr-q" style="font-size:19px;margin:16px 0 10px">Tema de la app</p><div class="qr-grid" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="qr-big" data-theme-set="claro">☀️ Claro</button><button type="button" class="qr-big" data-theme-set="oscuro">🌙 Oscuro</button><button type="button" class="qr-big" data-theme-set="verde">🍋 Verde</button></div></div>
         <div class="stats3">
@@ -11845,6 +11852,7 @@ var chips=sintomas.map(function(x){return '<button type="button" data-sint="'+x[
 var hHist=hist.length?'<div class="huerta-paso"><h5>Tu historial en este teléfono</h5>'+hist.slice(0,5).map(function(x){return '<div class="guia-dia"><span>'+esc(x.f)+'</span><span>'+esc(x.r)+'</span></div>';}).join('')+'</div>':'';
 abrir('<h4>🐛 Foto de plaga</h4>'
 +'<p class="plaga-aviso"><b>SIMA todavía no diagnostica con IA.</b> Te guía con la foto y tus síntomas y te dice <b>a qué se parece</b>, sin diagnóstico definitivo. La confirmación es de un técnico.</p>'
++'<button type="button" class="guia-btn" id="gPlagaTutorial" style="min-height:54px;width:100%"><b>▶ Ver tutorial paso a paso</b><small>1 minuto · para comprender el contexto</small></button><div id="gPlagaTut"></div>'
 +'<div class="huerta-paso"><h5>1 · Foto guiada</h5><p>📷 De cerca y con luz de día, <b>sin flash</b>.<br>🍃 Hoja afectada <b>por arriba y por abajo</b>.<br>🍋 Fruto afectado si hay.<br>🌳 Una foto del árbol completo para ver si es una parte o todo.</p>'
 +'<input id="gPlaga" type="file" accept="image/*"><div id="gPlagaPrev"></div></div>'
 +'<div class="huerta-paso"><h5>2 · ¿Qué ves? Toca todo lo que aplique</h5><div class="plaga-chips">'+chips+'</div>'
@@ -11872,6 +11880,36 @@ resumen='SIMA Cítricos · Foto de plaga\nSíntomas: '+nombres.join(', ')+(nota?
 hist.unshift({f:new Date().toLocaleDateString('es-MX'),r:top[0]?top[0].m.n:'sin parecido claro'});
 hist=hist.slice(0,20); try{localStorage.setItem(KEY,JSON.stringify(hist));}catch(e){}
 }
+
+var tutPaso=0, tutSint='', tutComp='minador';
+var hojaSVG='<svg viewBox="0 0 300 190" role="img" aria-label="Ejemplo de hoja con minador" style="width:100%;max-width:340px;display:block;margin:8px auto"><rect width="300" height="190" rx="18" fill="#eaf7dc"/><path d="M150 18 C225 45 255 105 150 172 C45 105 75 45 150 18Z" fill="#58a447" stroke="#2e7d32" stroke-width="4"/><path d="M150 24 L150 168" stroke="#2e7d32" stroke-width="4"/><path d="M88 70 q28-22 48 2 q-24 18-48-2M165 58 q34 4 38 34 q-32 2-38-34M92 118 q30-16 50 6 q-28 16-50-6" fill="none" stroke="#f7e8a0" stroke-width="7" stroke-linecap="round"/><circle cx="112" cy="72" r="5" fill="#8a5a12"/><circle cx="188" cy="76" r="5" fill="#8a5a12"/><circle cx="120" cy="122" r="5" fill="#8a5a12"/><text x="150" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#33513c">Ejemplo: caminitos del minador en la hoja</text></svg>';
+var compDatos={
+minador:['〰️ Minador','Caminitos brillantes dentro de la hoja nueva y hoja enrollada.'],
+hlb:['🟡 HLB','Amarillo moteado disparejo. Grave: necesita técnico y laboratorio.'],
+cancro:['🟤 Cancro','Puntos cafés levantados con halo amarillo en hoja o fruto.'],
+escama:['☁️ Escama','Costras o bolitas pegadas; puede dejar hollín negro.'],
+fumagina:['⚫ Fumagina','Capa negra como tizne sobre la hoja, por melaza de insectos.']};
+function tutHTML(){
+var pasos=[
+'<h5>1 de 6 · Abre la Guía</h5><div class="tut-phone">🍋 <b>SIMA Cítricos</b><p>En <b>Precios</b>, baja hasta<br><b>Guía del productor</b>.</p><p>Precios · Reportar · Estoy aquí</p></div><p>Todo queda dentro de SIMA, sin otra sección.</p>',
+'<h5>2 de 6 · Toca «Foto de plaga»</h5><div class="tut-phone">🐛<br><b>Foto de plaga</b><br><small>sube y te guía</small></div><p>Se abre una sola tarjeta. Ahí subes la foto y marcas lo que ves.</p>',
+'<h5>3 de 6 · Toma la foto de cerca</h5>'+hojaSVG+'<p>📷 Luz de día, sin flash. Hoja <b>por arriba y por abajo</b>, fruto afectado y una del árbol completo.</p><p class="plaga-aviso">🍾 <b>Si la foto no es hoja ni fruto</b> —una botella, una persona, el suelo— SIMA no puede compararla. Toma otra foto de la parte afectada.</p>',
+'<h5>4 de 6 · Marca los síntomas</h5><p>Toca lo que ves en tu huerta. Ejemplo:</p><p><button type="button" class="tut-chip'+(tutSint==='minas'?' on':'')+'" data-tutsint="minas">〰️ Rayitas / minas</button><button type="button" class="tut-chip'+(tutSint==='puntos'?' on':'')+'" data-tutsint="puntos">🟤 Puntos cafés</button><button type="button" class="tut-chip'+(tutSint==='amarillas'?' on':'')+'" data-tutsint="amarillas">🟡 Amarillas moteadas</button></p><p id="tutSintMsg">'+(tutSint?'✅ Bien. Así SIMA sabe qué comparar.':'Toca un síntoma de ejemplo para seguir.')+'</p>',
+'<h5>5 de 6 · Revisa a qué se parece</h5><p>Compara con 5 plagas comunes. Toca cada una:</p><div class="tut-comp">'+Object.keys(compDatos).map(function(k){return '<button type="button" data-tutcomp="'+k+'" class="'+(tutComp===k?'on':'')+'">'+compDatos[k][0]+'</button>';}).join('')+'</div><div class="huerta-res"><b>Se parece a: '+compDatos[tutComp][0]+'</b><p>'+compDatos[tutComp][1]+'</p><p><b>No es diagnóstico seguro.</b> Es una guía para saber qué mostrar al técnico.</p></div>',
+'<h5>6 de 6 · Comparte a un técnico</h5><div class="tut-phone">📲<br><b>Compartir foto y resumen</b><p>Foto + síntomas + a qué se parece</p></div><p>Muéstralo a un técnico o a Fomento Agropecuario. <b>No fumigues a ciegas.</b></p><p>✅ Ya comprendiste el contexto. Ahora sube tu foto real abajo.</p>'];
+return '<div class="tut-plaga"><b>🎓 Tutorial · Foto de plaga</b><div class="tut-prog"><i style="width:'+Math.round((tutPaso+1)/6*100)+'%"></i></div><div class="tut-paso">'+pasos[tutPaso]+'</div><div class="tut-nav"><button type="button" id="tutAtras" '+(tutPaso===0?'disabled':'')+'>‹ Atrás</button><button type="button" id="tutSaltar">Saltar</button><button type="button" class="pri" id="tutSig">'+(tutPaso===5?'Terminar ✓':'Siguiente ›')+'</button></div></div>';
+}
+function pintarTut(){
+var d=document.getElementById('gPlagaTut'); if(!d)return; d.innerHTML=tutHTML();
+var a=document.getElementById('tutAtras'),sg=document.getElementById('tutSig'),sl=document.getElementById('tutSaltar');
+if(a)a.onclick=function(){tutPaso=Math.max(0,tutPaso-1);pintarTut();};
+if(sl)sl.onclick=function(){try{localStorage.setItem('simaTutorialPlaga2131','1');}catch(e){} d.innerHTML='';};
+if(sg)sg.onclick=function(){if(tutPaso<5){tutPaso++;pintarTut();}else{try{localStorage.setItem('simaTutorialPlaga2131','1');}catch(e){} d.innerHTML='<p class="plaga-aviso">✅ Tutorial terminado. Sube tu foto real en <b>1 · Foto guiada</b>.</p>';var f=document.getElementById('gPlaga');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});}};
+d.querySelectorAll('[data-tutsint]').forEach(function(b){b.onclick=function(){tutSint=b.dataset.tutsint;if(tutSint==='minas')tutComp='minador';if(tutSint==='puntos')tutComp='cancro';if(tutSint==='amarillas')tutComp='hlb';pintarTut();};});
+d.querySelectorAll('[data-tutcomp]').forEach(function(b){b.onclick=function(){tutComp=b.dataset.tutcomp;pintarTut();};});
+}
+document.getElementById('gPlagaTutorial').onclick=function(){tutPaso=0;pintarTut();document.getElementById('gPlagaTut').scrollIntoView({behavior:'smooth',block:'start'});};
+try{if(!localStorage.getItem('simaTutorialPlaga2131'))pintarTut();}catch(e){pintarTut();}
 panel.querySelectorAll('[data-sint]').forEach(function(b){b.onclick=function(){var k=b.dataset.sint;sel[k]=!sel[k];b.classList.toggle('on',!!sel[k]);};});
 document.getElementById('gPlaga').onchange=function(e){var f=e.target.files[0];if(!f)return;fotoFile=f;var img=document.createElement('img');img.alt='Foto de hoja o fruto afectado';img.style.cssText='width:100%;border-radius:14px;margin-top:8px;display:block';img.src=URL.createObjectURL(f);var d=document.getElementById('gPlagaPrev');d.innerHTML='';d.appendChild(img);};
 document.getElementById('gPlagaVer').onclick=calcular;
